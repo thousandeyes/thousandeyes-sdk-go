@@ -178,7 +178,7 @@ func main() {
 	aid := "1234" // string | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 	expand := []agents.AgentListExpand{agents.AgentListExpand("cluster-member")} // []AgentListExpand | Optional parameter, off by default. Indicates which agent sub-resource to expand. For example, if you wish to expand the `clusterMembers` sub-resource, pass the `?expand=cluster-member` query. (optional)
 	agentTypes := []agents.CloudEnterpriseAgentType{agents.CloudEnterpriseAgentType("cloud")} // []CloudEnterpriseAgentType | Specifies the type of agent to request. (optional)
-	labels := []string{"Inner_example"} // []string | Specifies the labels of the agents to request. (optional)
+	labels := []string{"myCustomLabeledAgent"} // []string | Specifies the labels of the agents to request. (optional)
 	tagKeys := []string{"myCustomTagKeyForAgent"} // []string | Specifies which tag keys to request from the agents. (optional)
 
 	configuration := client.NewConfiguration().WithAuthToken("<bearer-token>")
