@@ -496,7 +496,7 @@ func TestCloudAndEnterpriseAgentsAPIService_GetAgents(t *testing.T) {
 	var aid string = "1234"
 	var expand []AgentListExpand
 	var agentTypes []CloudEnterpriseAgentType
-	var labels []string
+	var labels []string = []string{"myCustomLabeledAgent"}
 	var tagKeys []string
 	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"agents\" : [ {\n    \"agentId\" : \"281474976710706\",\n    \"agentType\" : \"enterprise-cluster\",\n    \"prefix\" : \"99.128.0.0/11\",\n    \"coordinates\" : {\n      \"latitude\" : 37.77493,\n      \"longitude\" : -122.41942\n    },\n    \"agentName\" : \"thousandeyes-stg-va-254\",\n    \"networkProviderInfo\" : {\n      \"asn\" : 7018,\n      \"name\" : \"AT&T Services, Inc.\",\n      \"type\" : \"isp\"\n    },\n    \"countryId\" : \"US\",\n    \"enabled\" : true,\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n    \"location\" : \"San Francisco Bay Area\",\n    \"verifySslCertificates\" : true\n  }, {\n    \"agentId\" : \"281474976710706\",\n    \"agentType\" : \"enterprise-cluster\",\n    \"prefix\" : \"99.128.0.0/11\",\n    \"coordinates\" : {\n      \"latitude\" : 37.77493,\n      \"longitude\" : -122.41942\n    },\n    \"agentName\" : \"thousandeyes-stg-va-254\",\n    \"networkProviderInfo\" : {\n      \"asn\" : 7018,\n      \"name\" : \"AT&T Services, Inc.\",\n      \"type\" : \"isp\"\n    },\n    \"countryId\" : \"US\",\n    \"enabled\" : true,\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n    \"location\" : \"San Francisco Bay Area\",\n    \"verifySslCertificates\" : true\n  } ]\n}")
 	responseStatus := 200
@@ -557,7 +557,7 @@ func TestCloudAndEnterpriseAgentsAPIService_GetAgents_Errors(t *testing.T) {
 	var aid string = "1234"
 	var expand []AgentListExpand
 	var agentTypes []CloudEnterpriseAgentType
-	var labels []string
+	var labels []string = []string{"myCustomLabeledAgent"}
 	var tagKeys []string
 
 	runErrorCase := func(

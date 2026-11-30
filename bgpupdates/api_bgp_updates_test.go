@@ -31,13 +31,13 @@ func TestBGPUpdatesAPIService_GetBgpUpdates(t *testing.T) {
 	var expand []BgpDataExpandOption
 	var startDate time.Time
 	var endDate time.Time
-	var prefixes []string
+	var prefixes []string = []string{"192.0.2.0/24"}
 	var originAses []int64
-	var asPaths []string
+	var asPaths []string = []string{"64512 64513"}
 	var rpkiStatuses []BgpRpkiStatus
 	var updateType []BgpUpdateType
-	var monitorIds []string
-	var communities []string
+	var monitorIds []string = []string{"101"}
+	var communities []string = []string{"64512:100"}
 	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"next\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"previous\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"updates\" : [ {\n    \"monitorId\" : \"101\",\n    \"prefix\" : \"192.0.2.0/24\",\n    \"asPath\" : [ 64512, 64513 ],\n    \"originAs\" : 64512,\n    \"monitor\" : {\n      \"monitorId\" : \"101\",\n      \"ipAddress\" : \"10.0.0.1\",\n      \"asn\" : 64512,\n      \"monitorType\" : \"private\",\n      \"monitorName\" : \"Private monitor\",\n      \"countryId\" : \"US\"\n    },\n    \"rpkiStatus\" : \"Valid\",\n    \"communities\" : [ \"64512:100\" ],\n    \"updateType\" : \"announcement\",\n    \"timestamp\" : \"2024-05-31T16:08:37Z\"\n  }, {\n    \"monitorId\" : \"101\",\n    \"prefix\" : \"192.0.2.0/24\",\n    \"asPath\" : [ 64512, 64513 ],\n    \"originAs\" : 64512,\n    \"monitor\" : {\n      \"monitorId\" : \"101\",\n      \"ipAddress\" : \"10.0.0.1\",\n      \"asn\" : 64512,\n      \"monitorType\" : \"private\",\n      \"monitorName\" : \"Private monitor\",\n      \"countryId\" : \"US\"\n    },\n    \"rpkiStatus\" : \"Valid\",\n    \"communities\" : [ \"64512:100\" ],\n    \"updateType\" : \"announcement\",\n    \"timestamp\" : \"2024-05-31T16:08:37Z\"\n  } ]\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
@@ -112,13 +112,13 @@ func TestBGPUpdatesAPIService_GetBgpUpdates_Errors(t *testing.T) {
 	var expand []BgpDataExpandOption
 	var startDate time.Time
 	var endDate time.Time
-	var prefixes []string
+	var prefixes []string = []string{"192.0.2.0/24"}
 	var originAses []int64
-	var asPaths []string
+	var asPaths []string = []string{"64512 64513"}
 	var rpkiStatuses []BgpRpkiStatus
 	var updateType []BgpUpdateType
-	var monitorIds []string
-	var communities []string
+	var monitorIds []string = []string{"101"}
+	var communities []string = []string{"64512:100"}
 
 	runErrorCase := func(
 		t *testing.T,
