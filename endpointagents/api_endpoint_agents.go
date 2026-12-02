@@ -27,6 +27,159 @@ import (
 // EndpointAgentsAPIService EndpointAgentsAPI service
 type EndpointAgentsAPIService client.Service
 
+type ApiBulkRestoreEndpointAgentsRequest struct {
+
+	ApiService *EndpointAgentsAPIService
+	endpointAgentBulkRestoreRequest *EndpointAgentBulkRestoreRequest
+	aid *string
+}
+
+// Agent IDs to restore.
+func (r ApiBulkRestoreEndpointAgentsRequest) EndpointAgentBulkRestoreRequest(endpointAgentBulkRestoreRequest EndpointAgentBulkRestoreRequest) ApiBulkRestoreEndpointAgentsRequest {
+	r.endpointAgentBulkRestoreRequest = &endpointAgentBulkRestoreRequest
+	return r
+}
+
+// A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
+func (r ApiBulkRestoreEndpointAgentsRequest) Aid(aid string) ApiBulkRestoreEndpointAgentsRequest {
+	r.aid = &aid
+	return r
+}
+
+func (r ApiBulkRestoreEndpointAgentsRequest) Execute() (*EndpointAgentBulkRestoreResponse, *http.Response, error) {
+	return r.ApiService.BulkRestoreEndpointAgentsExecute(r)
+}
+
+/*
+BulkRestoreEndpointAgents Bulk restore endpoint agents
+
+Restores recoverable Endpoint Agents in the specified account group that were deleted up to one year ago. Provide the IDs of the agents to restore in the `agentIds` request property.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit endpoint agent settings* permission (`SETTINGS_ENDPOINT_AGENTS_UPDATE`).
+
+If the required permission is missing, the API returns a request-level `403 Forbidden` and no agents are processed.
+
+Submit 1 to 1,000 nonblank agent IDs per request. Duplicate IDs are processed once, and results are returned in the order of each ID's first occurrence. Repeat the request with additional agent IDs to restore more than 1,000 agents. Use `deletedOnly=true` when listing agents to find recoverable deleted agents.
+
+Each agent receives an independent result. Unknown agent IDs and IDs outside the selected account group return `404`. Already-active agents return `200` without a state change.
+
+Restored agents retain their license type and enabled or disabled state. Previous labels, test assignments, and wireless sensor configurations are not restored. If restoring the eligible agents would exceed the available license or account capacity, none of those agents are restored and each returns an item status of `403` within a `207 Multi-Status` response. Results for unknown, unrecoverable, or already-active agents are still returned.
+
+A `202` item status means the API accepted the restore request. Restoration may still be pending.
+To check the agent's current state, follow the item's `agent` link.
+This follow-up request requires the permissions listed in [Retrieve endpoint agent](https://developer.cisco.com/docs/thousandeyes/v7/retrieve-endpoint-agent/).
+
+Requests that pass request-level validation and authorization return `207 Multi-Status`, even if every item fails. Malformed requests return `400 Bad Request`. An unexpected server or transport failure can occur after some restore requests have been accepted. Retrying an already-active agent is a successful no-op.
+
+
+
+ @return ApiBulkRestoreEndpointAgentsRequest
+*/
+func (a *EndpointAgentsAPIService) BulkRestoreEndpointAgents() ApiBulkRestoreEndpointAgentsRequest {
+	return ApiBulkRestoreEndpointAgentsRequest{
+		ApiService: a,
+	}
+}
+
+// Execute executes the request
+//  @return EndpointAgentBulkRestoreResponse
+func (a *EndpointAgentsAPIService) BulkRestoreEndpointAgentsExecute(r ApiBulkRestoreEndpointAgentsRequest) (*EndpointAgentBulkRestoreResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		localVarReturnValue  *EndpointAgentBulkRestoreResponse
+	)
+
+	localBasePath := a.Client.GetConfig().ServerURL
+
+	localVarPath := localBasePath + "/endpoint/agents/restore/bulk"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.endpointAgentBulkRestoreRequest == nil {
+		return localVarReturnValue, nil, internalerror.ReportError("endpointAgentBulkRestoreRequest is required and must be specified")
+	}
+
+	if r.aid != nil {
+		request.ParameterAddToHeaderOrQuery(localVarQueryParams, "aid", r.aid, "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := request.SelectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/hal+json", "application/json", "application/problem+json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := request.SelectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.endpointAgentBulkRestoreRequest
+	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ValidationError
+			return localVarReturnValue, localVarHTTPResponse, internalerror.DecodeError(a.Client.Decode, &v, localVarBody, localVarHTTPResponse)
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v UnauthorizedError
+			return localVarReturnValue, localVarHTTPResponse, internalerror.DecodeError(a.Client.Decode, &v, localVarBody, localVarHTTPResponse)
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			return localVarReturnValue, localVarHTTPResponse, internalerror.DecodeError(a.Client.Decode, &v, localVarBody, localVarHTTPResponse)
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			return localVarReturnValue, localVarHTTPResponse, internalerror.DecodeError(a.Client.Decode, &v, localVarBody, localVarHTTPResponse)
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			return localVarReturnValue, localVarHTTPResponse, internalerror.DecodeError(a.Client.Decode, &v, localVarBody, localVarHTTPResponse)
+		}
+		return localVarReturnValue, localVarHTTPResponse, internalerror.DecodeError(a.Client.Decode, nil, localVarBody, localVarHTTPResponse)
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &internalerror.GenericAPIError{
+			Body:  localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiDeleteEndpointAgentRequest struct {
 
 	ApiService *EndpointAgentsAPIService
@@ -799,6 +952,7 @@ type ApiGetEndpointAgentsRequest struct {
 	aid *string
 	expand *[]ExpandEndpointAgentOptions
 	includeDeleted *bool
+	deletedOnly *bool
 	useAllPermittedAids *bool
 	agentName *string
 	computerName *string
@@ -832,6 +986,12 @@ func (r ApiGetEndpointAgentsRequest) Expand(expand []ExpandEndpointAgentOptions)
 // When requesting entities, set to &#x60;true&#x60; if you want to see deleted entities.
 func (r ApiGetEndpointAgentsRequest) IncludeDeleted(includeDeleted bool) ApiGetEndpointAgentsRequest {
 	r.includeDeleted = &includeDeleted
+	return r
+}
+
+// When &#x60;true&#x60;, returns only recoverable agents deleted up to one year ago. This takes precedence over &#x60;includeDeleted&#x60;. 
+func (r ApiGetEndpointAgentsRequest) DeletedOnly(deletedOnly bool) ApiGetEndpointAgentsRequest {
+	r.deletedOnly = &deletedOnly
 	return r
 }
 
@@ -902,6 +1062,11 @@ GetEndpointAgents List endpoint agents
 
 Retrieves a list of endpoint agents in a given account group.
 
+Set `includeDeleted=true` to include recoverable deleted agents alongside active agents,
+or set `deletedOnly=true` to list only recoverable deleted agents.
+Both options return deleted agents only if they were deleted up to one year ago.
+Use the `id` values returned for deleted agents as `agentIds` in a bulk restore request.
+
 **Required permissions**
 
 This operation requires all of the following permissions:
@@ -957,6 +1122,12 @@ func (a *EndpointAgentsAPIService) GetEndpointAgentsExecute(r ApiGetEndpointAgen
 	}
 	if r.includeDeleted != nil {
 		request.ParameterAddToHeaderOrQuery(localVarQueryParams, "includeDeleted", r.includeDeleted, "")
+	}
+	if r.deletedOnly != nil {
+		request.ParameterAddToHeaderOrQuery(localVarQueryParams, "deletedOnly", r.deletedOnly, "")
+	} else {
+		var defaultValue bool = false
+		r.deletedOnly = &defaultValue
 	}
 	if r.useAllPermittedAids != nil {
 		request.ParameterAddToHeaderOrQuery(localVarQueryParams, "useAllPermittedAids", r.useAllPermittedAids, "")

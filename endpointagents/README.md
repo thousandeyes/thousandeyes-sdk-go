@@ -110,6 +110,7 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *EndpointAgentLogItemsAPI* | [**GetEndpointAgentLogItems**](docs/EndpointAgentLogItemsAPI.md#getendpointagentlogitems) | **Get** /endpoint/agents/{agentId}/logs | List endpoint agent log items
+*EndpointAgentsAPI* | [**BulkRestoreEndpointAgents**](docs/EndpointAgentsAPI.md#bulkrestoreendpointagents) | **Post** /endpoint/agents/restore/bulk | Bulk restore endpoint agents
 *EndpointAgentsAPI* | [**DeleteEndpointAgent**](docs/EndpointAgentsAPI.md#deleteendpointagent) | **Delete** /endpoint/agents/{agentId} | Delete endpoint agent
 *EndpointAgentsAPI* | [**DisableEndpointAgent**](docs/EndpointAgentsAPI.md#disableendpointagent) | **Post** /endpoint/agents/{agentId}/disable | Disable endpoint agent
 *EndpointAgentsAPI* | [**EnableEndpointAgent**](docs/EndpointAgentsAPI.md#enableendpointagent) | **Post** /endpoint/agents/{agentId}/enable | Enable endpoint agent

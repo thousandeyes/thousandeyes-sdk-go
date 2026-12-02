@@ -51,7 +51,9 @@ model_endpoint_test_base.go
 model_endpoint_test_bulk_delete_result.go
 model_endpoint_test_bulk_delete_validation_error.go
 model_endpoint_test_links.go
+model_endpoint_test_patch_agent_selector_type.go
 model_endpoint_test_protocol.go
+model_endpoint_test_selector_update.go
 model_endpoint_test_self_link.go
 model_endpoint_tests.go
 model_error.go
