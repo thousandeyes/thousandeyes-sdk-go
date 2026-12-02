@@ -26,6 +26,13 @@ type EndpointHttpTestUpdate struct {
 	// Indicates if test is enabled.
 	IsEnabled *bool `json:"isEnabled,omitempty"`
 	TcpProbeMode *TestProbeMode `json:"tcpProbeMode,omitempty"`
+	AgentSelectorType *EndpointTestPatchAgentSelectorType `json:"agentSelectorType,omitempty"`
+	// Replacement agent UUIDs. Only valid for specific-agents.
+	Agents []string `json:"agents,omitempty"`
+	// Replacement tag IDs, resolved in the caller's account group. Only valid for agent-tags, or an existing tag selector when the type is omitted.
+	TagIds []string `json:"tagIds,omitempty"`
+	// Maximum number of agents executing the test, subject to the account's scheduled or dynamic test limit.
+	MaxMachines utils.NullableInt32 `json:"maxMachines,omitempty"`
 	// The test target URL. You can optionally specify the protocol (`http` or `https`).   - **Default Protocol:** If no protocol is specified, `https` is used by default.  - **Port Number:** To specify a port, append it to the URL with a colon after the hostname or IP address (e.g., `https://example.com:443`).      - If no port is specified in the URL, the `port` is determined by the default for protocol (HTTP: 80, HTTPS: 443). 
 	Url *string `json:"url,omitempty"`
 }
@@ -223,6 +230,146 @@ func (o *EndpointHttpTestUpdate) SetTcpProbeMode(v TestProbeMode) {
 	o.TcpProbeMode = &v
 }
 
+// GetAgentSelectorType returns the AgentSelectorType field value if set, zero value otherwise.
+func (o *EndpointHttpTestUpdate) GetAgentSelectorType() EndpointTestPatchAgentSelectorType {
+	if o == nil || utils.IsNil(o.AgentSelectorType) {
+		var ret EndpointTestPatchAgentSelectorType
+		return ret
+	}
+	return *o.AgentSelectorType
+}
+
+// GetAgentSelectorTypeOk returns a tuple with the AgentSelectorType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EndpointHttpTestUpdate) GetAgentSelectorTypeOk() (*EndpointTestPatchAgentSelectorType, bool) {
+	if o == nil || utils.IsNil(o.AgentSelectorType) {
+		return nil, false
+	}
+	return o.AgentSelectorType, true
+}
+
+// HasAgentSelectorType returns a boolean if a field has been set.
+func (o *EndpointHttpTestUpdate) HasAgentSelectorType() bool {
+	if o != nil && !utils.IsNil(o.AgentSelectorType) {
+		return true
+	}
+
+	return false
+}
+
+// SetAgentSelectorType gets a reference to the given EndpointTestPatchAgentSelectorType and assigns it to the AgentSelectorType field.
+func (o *EndpointHttpTestUpdate) SetAgentSelectorType(v EndpointTestPatchAgentSelectorType) {
+	o.AgentSelectorType = &v
+}
+
+// GetAgents returns the Agents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EndpointHttpTestUpdate) GetAgents() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.Agents
+}
+
+// GetAgentsOk returns a tuple with the Agents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EndpointHttpTestUpdate) GetAgentsOk() ([]string, bool) {
+	if o == nil || utils.IsNil(o.Agents) {
+		return nil, false
+	}
+	return o.Agents, true
+}
+
+// HasAgents returns a boolean if a field has been set.
+func (o *EndpointHttpTestUpdate) HasAgents() bool {
+	if o != nil && !utils.IsNil(o.Agents) {
+		return true
+	}
+
+	return false
+}
+
+// SetAgents gets a reference to the given []string and assigns it to the Agents field.
+func (o *EndpointHttpTestUpdate) SetAgents(v []string) {
+	o.Agents = v
+}
+
+// GetTagIds returns the TagIds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EndpointHttpTestUpdate) GetTagIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.TagIds
+}
+
+// GetTagIdsOk returns a tuple with the TagIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EndpointHttpTestUpdate) GetTagIdsOk() ([]string, bool) {
+	if o == nil || utils.IsNil(o.TagIds) {
+		return nil, false
+	}
+	return o.TagIds, true
+}
+
+// HasTagIds returns a boolean if a field has been set.
+func (o *EndpointHttpTestUpdate) HasTagIds() bool {
+	if o != nil && !utils.IsNil(o.TagIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetTagIds gets a reference to the given []string and assigns it to the TagIds field.
+func (o *EndpointHttpTestUpdate) SetTagIds(v []string) {
+	o.TagIds = v
+}
+
+// GetMaxMachines returns the MaxMachines field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EndpointHttpTestUpdate) GetMaxMachines() int32 {
+	if o == nil || utils.IsNil(o.MaxMachines.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxMachines.Get()
+}
+
+// GetMaxMachinesOk returns a tuple with the MaxMachines field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EndpointHttpTestUpdate) GetMaxMachinesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxMachines.Get(), o.MaxMachines.IsSet()
+}
+
+// HasMaxMachines returns a boolean if a field has been set.
+func (o *EndpointHttpTestUpdate) HasMaxMachines() bool {
+	if o != nil && o.MaxMachines.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxMachines gets a reference to the given NullableInt32 and assigns it to the MaxMachines field.
+func (o *EndpointHttpTestUpdate) SetMaxMachines(v int32) {
+	o.MaxMachines.Set(&v)
+}
+// SetMaxMachinesNil sets the value for MaxMachines to be an explicit nil
+func (o *EndpointHttpTestUpdate) SetMaxMachinesNil() {
+	o.MaxMachines.Set(nil)
+}
+
+// UnsetMaxMachines ensures that no value is present for MaxMachines, not even an explicit nil
+func (o *EndpointHttpTestUpdate) UnsetMaxMachines() {
+	o.MaxMachines.Unset()
+}
+
 // GetUrl returns the Url field value if set, zero value otherwise.
 func (o *EndpointHttpTestUpdate) GetUrl() string {
 	if o == nil || utils.IsNil(o.Url) {
@@ -279,6 +426,18 @@ func (o EndpointHttpTestUpdate) ToMap() (map[string]interface{}, error) {
 	}
 	if !utils.IsNil(o.TcpProbeMode) {
 		toSerialize["tcpProbeMode"] = o.TcpProbeMode
+	}
+	if !utils.IsNil(o.AgentSelectorType) {
+		toSerialize["agentSelectorType"] = o.AgentSelectorType
+	}
+	if o.Agents != nil {
+		toSerialize["agents"] = o.Agents
+	}
+	if o.TagIds != nil {
+		toSerialize["tagIds"] = o.TagIds
+	}
+	if o.MaxMachines.IsSet() {
+		toSerialize["maxMachines"] = o.MaxMachines.Get()
 	}
 	if !utils.IsNil(o.Url) {
 		toSerialize["url"] = o.Url

@@ -4,6 +4,7 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**BulkRestoreEndpointAgents**](EndpointAgentsAPI.md#BulkRestoreEndpointAgents) | **Post** /endpoint/agents/restore/bulk | Bulk restore endpoint agents
 [**DeleteEndpointAgent**](EndpointAgentsAPI.md#DeleteEndpointAgent) | **Delete** /endpoint/agents/{agentId} | Delete endpoint agent
 [**DisableEndpointAgent**](EndpointAgentsAPI.md#DisableEndpointAgent) | **Post** /endpoint/agents/{agentId}/disable | Disable endpoint agent
 [**EnableEndpointAgent**](EndpointAgentsAPI.md#EnableEndpointAgent) | **Post** /endpoint/agents/{agentId}/enable | Enable endpoint agent
@@ -13,6 +14,76 @@ Method | HTTP request | Description
 [**GetEndpointAgentsConnectionString**](EndpointAgentsAPI.md#GetEndpointAgentsConnectionString) | **Get** /endpoint/agents/connection-string | Get agent connection string
 [**UpdateEndpointAgent**](EndpointAgentsAPI.md#UpdateEndpointAgent) | **Patch** /endpoint/agents/{agentId} | Update endpoint agent
 
+
+
+## BulkRestoreEndpointAgents
+
+> EndpointAgentBulkRestoreResponse BulkRestoreEndpointAgents().EndpointAgentBulkRestoreRequest(endpointAgentBulkRestoreRequest).Aid(aid).Execute()
+
+Bulk restore endpoint agents
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"fmt"
+	"os"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v3/endpointagents"
+)
+
+func main() {
+	endpointAgentBulkRestoreRequest := *endpointagents.NewEndpointAgentBulkRestoreRequest([]string{"AgentIds_example"}) // EndpointAgentBulkRestoreRequest | Agent IDs to restore.
+	aid := "1234" // string | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
+
+	configuration := client.NewConfiguration().WithAuthToken("<bearer-token>")
+	apiClient := client.NewAPIClient(configuration)
+
+	api := (*endpointagents.EndpointAgentsAPIService)(&apiClient.Common)
+
+	resp, r, err := api.BulkRestoreEndpointAgents().EndpointAgentBulkRestoreRequest(endpointAgentBulkRestoreRequest).Aid(aid).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentsAPI.BulkRestoreEndpointAgents``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BulkRestoreEndpointAgents`: EndpointAgentBulkRestoreResponse
+	json, _ := resp.MarshalJSON()
+	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentsAPI.BulkRestoreEndpointAgents`: %v\n", string(json))
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a ApiBulkRestoreEndpointAgentsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **endpointAgentBulkRestoreRequest** | [**EndpointAgentBulkRestoreRequest**](EndpointAgentBulkRestoreRequest.md) | Agent IDs to restore. | 
+ **aid** | **string** | A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | 
+
+### Return type
+
+[**EndpointAgentBulkRestoreResponse**](EndpointAgentBulkRestoreResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/hal+json, application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)[[Back to README]](../README.md)
 
 
 ## DeleteEndpointAgent
@@ -386,7 +457,7 @@ Name | Type | Description  | Notes
 
 ## GetEndpointAgents
 
-> ListEndpointAgentsResponse GetEndpointAgents().Max(max).Cursor(cursor).Aid(aid).Expand(expand).IncludeDeleted(includeDeleted).UseAllPermittedAids(useAllPermittedAids).AgentName(agentName).ComputerName(computerName).Execute()
+> ListEndpointAgentsResponse GetEndpointAgents().Max(max).Cursor(cursor).Aid(aid).Expand(expand).IncludeDeleted(includeDeleted).DeletedOnly(deletedOnly).UseAllPermittedAids(useAllPermittedAids).AgentName(agentName).ComputerName(computerName).Execute()
 
 List endpoint agents
 
@@ -410,6 +481,7 @@ func main() {
 	aid := "1234" // string | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 	expand := []endpointagents.ExpandEndpointAgentOptions{endpointagents.ExpandEndpointAgentOptions("clients")} // []ExpandEndpointAgentOptions | This optional parameter allows you to control the expansion of test resources associated with the agent. By default, no expansion occurs when this query parameter is omitted. To expand the \"clients\" resource, include the query parameter `?expand=clients`.  For multiple expansions, you have two options:    * Separate the values with commas. For example, `?expandAgent=clients,tasks`. * Specify the parameter multiple times. For example, `?expandAgent=clients&expandAgent=tasks`.  This parameter offers flexibility for users to customize the expansion of specific resources related to the agent.  (optional)
 	includeDeleted := false // bool | When requesting entities, set to `true` if you want to see deleted entities. (optional)
+	deletedOnly := true // bool | When `true`, returns only recoverable agents deleted up to one year ago. This takes precedence over `includeDeleted`.  (optional) (default to false)
 	useAllPermittedAids := false // bool | Set to `true` to load data from all accounts the user has access to. (optional) (default to false)
 	agentName := "agentName_example" // string | Returns only agents with the specified name.  This is an exact match only.  (optional)
 	computerName := "computerName_example" // string | Returns only agents with the specified computer name. This is an exact match only.  (optional)
@@ -419,7 +491,7 @@ func main() {
 
 	api := (*endpointagents.EndpointAgentsAPIService)(&apiClient.Common)
 
-	resp, r, err := api.GetEndpointAgents().Max(max).Cursor(cursor).Aid(aid).Expand(expand).IncludeDeleted(includeDeleted).UseAllPermittedAids(useAllPermittedAids).AgentName(agentName).ComputerName(computerName).Execute()
+	resp, r, err := api.GetEndpointAgents().Max(max).Cursor(cursor).Aid(aid).Expand(expand).IncludeDeleted(includeDeleted).DeletedOnly(deletedOnly).UseAllPermittedAids(useAllPermittedAids).AgentName(agentName).ComputerName(computerName).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentsAPI.GetEndpointAgents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -446,6 +518,7 @@ Name | Type | Description  | Notes
  **aid** | **string** | A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | 
  **expand** | [**[]ExpandEndpointAgentOptions**](ExpandEndpointAgentOptions.md) | This optional parameter allows you to control the expansion of test resources associated with the agent. By default, no expansion occurs when this query parameter is omitted. To expand the \&quot;clients\&quot; resource, include the query parameter &#x60;?expand&#x3D;clients&#x60;.  For multiple expansions, you have two options:    * Separate the values with commas. For example, &#x60;?expandAgent&#x3D;clients,tasks&#x60;. * Specify the parameter multiple times. For example, &#x60;?expandAgent&#x3D;clients&amp;expandAgent&#x3D;tasks&#x60;.  This parameter offers flexibility for users to customize the expansion of specific resources related to the agent.  | 
  **includeDeleted** | **bool** | When requesting entities, set to &#x60;true&#x60; if you want to see deleted entities. | 
+ **deletedOnly** | **bool** | When &#x60;true&#x60;, returns only recoverable agents deleted up to one year ago. This takes precedence over &#x60;includeDeleted&#x60;.  | [default to false]
  **useAllPermittedAids** | **bool** | Set to &#x60;true&#x60; to load data from all accounts the user has access to. | [default to false]
  **agentName** | **string** | Returns only agents with the specified name.  This is an exact match only.  | 
  **computerName** | **string** | Returns only agents with the specified computer name. This is an exact match only.  | 
