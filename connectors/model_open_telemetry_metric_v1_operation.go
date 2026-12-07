@@ -23,8 +23,8 @@ type OpenTelemetryMetricV1Operation struct {
 	// The unique ID of the resource.
 	Id *string `json:"id,omitempty"`
 	// The date when the resource was last modified (Unix timestamp in milliseconds).
-	LastModifiedDate *int64                               `json:"lastModifiedDate,omitempty"`
-	Links            *OpenTelemetryMetricV1OperationLinks `json:"_links,omitempty"`
+	LastModifiedDate *int64     `json:"lastModifiedDate,omitempty"`
+	Links            *SelfLinks `json:"_links,omitempty"`
 	// The operation name, up to 255 characters after trimming.
 	Name string `json:"name"`
 	// Whether the operation is enabled. Unassigned operations do not export data.
@@ -129,9 +129,9 @@ func (o *OpenTelemetryMetricV1Operation) SetLastModifiedDate(v int64) {
 }
 
 // GetLinks returns the Links field value if set, zero value otherwise.
-func (o *OpenTelemetryMetricV1Operation) GetLinks() OpenTelemetryMetricV1OperationLinks {
+func (o *OpenTelemetryMetricV1Operation) GetLinks() SelfLinks {
 	if o == nil || utils.IsNil(o.Links) {
-		var ret OpenTelemetryMetricV1OperationLinks
+		var ret SelfLinks
 		return ret
 	}
 	return *o.Links
@@ -139,7 +139,7 @@ func (o *OpenTelemetryMetricV1Operation) GetLinks() OpenTelemetryMetricV1Operati
 
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OpenTelemetryMetricV1Operation) GetLinksOk() (*OpenTelemetryMetricV1OperationLinks, bool) {
+func (o *OpenTelemetryMetricV1Operation) GetLinksOk() (*SelfLinks, bool) {
 	if o == nil || utils.IsNil(o.Links) {
 		return nil, false
 	}
@@ -155,8 +155,8 @@ func (o *OpenTelemetryMetricV1Operation) HasLinks() bool {
 	return false
 }
 
-// SetLinks gets a reference to the given OpenTelemetryMetricV1OperationLinks and assigns it to the Links field.
-func (o *OpenTelemetryMetricV1Operation) SetLinks(v OpenTelemetryMetricV1OperationLinks) {
+// SetLinks gets a reference to the given SelfLinks and assigns it to the Links field.
+func (o *OpenTelemetryMetricV1Operation) SetLinks(v SelfLinks) {
 	o.Links = &v
 }
 

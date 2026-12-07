@@ -23,10 +23,10 @@ type SplunkHecConnector struct {
 	// The unique ID of the resource.
 	Id *string `json:"id,omitempty"`
 	// The date when the resource was last modified (Unix timestamp in milliseconds).
-	LastModifiedDate *int64                               `json:"lastModifiedDate,omitempty"`
-	Links            *OpenTelemetryMetricV1OperationLinks `json:"_links,omitempty"`
-	Type             SplunkHecConnectorType               `json:"type"`
-	Name             string                               `json:"name"`
+	LastModifiedDate *int64                 `json:"lastModifiedDate,omitempty"`
+	Links            *SelfLinks             `json:"_links,omitempty"`
+	Type             SplunkHecConnectorType `json:"type"`
+	Name             string                 `json:"name"`
 	// The HTTPS HEC ingestion URL.
 	Target         string                       `json:"target"`
 	Authentication SplunkHecTokenAuthentication `json:"authentication"`
@@ -126,9 +126,9 @@ func (o *SplunkHecConnector) SetLastModifiedDate(v int64) {
 }
 
 // GetLinks returns the Links field value if set, zero value otherwise.
-func (o *SplunkHecConnector) GetLinks() OpenTelemetryMetricV1OperationLinks {
+func (o *SplunkHecConnector) GetLinks() SelfLinks {
 	if o == nil || utils.IsNil(o.Links) {
-		var ret OpenTelemetryMetricV1OperationLinks
+		var ret SelfLinks
 		return ret
 	}
 	return *o.Links
@@ -136,7 +136,7 @@ func (o *SplunkHecConnector) GetLinks() OpenTelemetryMetricV1OperationLinks {
 
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SplunkHecConnector) GetLinksOk() (*OpenTelemetryMetricV1OperationLinks, bool) {
+func (o *SplunkHecConnector) GetLinksOk() (*SelfLinks, bool) {
 	if o == nil || utils.IsNil(o.Links) {
 		return nil, false
 	}
@@ -152,8 +152,8 @@ func (o *SplunkHecConnector) HasLinks() bool {
 	return false
 }
 
-// SetLinks gets a reference to the given OpenTelemetryMetricV1OperationLinks and assigns it to the Links field.
-func (o *SplunkHecConnector) SetLinks(v OpenTelemetryMetricV1OperationLinks) {
+// SetLinks gets a reference to the given SelfLinks and assigns it to the Links field.
+func (o *SplunkHecConnector) SetLinks(v SelfLinks) {
 	o.Links = &v
 }
 

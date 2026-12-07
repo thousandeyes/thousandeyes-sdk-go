@@ -23,16 +23,16 @@ type OpenTelemetryConnector struct {
 	// The unique ID of the resource.
 	Id *string `json:"id,omitempty"`
 	// The date when the resource was last modified (Unix timestamp in milliseconds).
-	LastModifiedDate *int64                               `json:"lastModifiedDate,omitempty"`
-	Links            *OpenTelemetryMetricV1OperationLinks `json:"_links,omitempty"`
-	Type             OpenTelemetryConnectorType           `json:"type"`
-	Name             string                               `json:"name"`
+	LastModifiedDate *int64                     `json:"lastModifiedDate,omitempty"`
+	Links            *SelfLinks                 `json:"_links,omitempty"`
+	Type             OpenTelemetryConnectorType `json:"type"`
+	Name             string                     `json:"name"`
 	// The HTTPS ingestion URL. HTTP uses the complete URL without appending a path. gRPC requires a host and optional port, with no path.
 	Target         string                                `json:"target"`
 	Transport      OpenTelemetryTransport                `json:"transport"`
 	Authentication *OpenTelemetryConnectorAuthentication `json:"authentication,omitempty"`
 	// Custom headers. Repeated names use separate entries; currently only the last value per case-insensitive name is sent.
-	Headers []OpenTelemetryConnectorHeader `json:"headers,omitempty"`
+	Headers []Header `json:"headers,omitempty"`
 }
 
 type _OpenTelemetryConnector OpenTelemetryConnector
@@ -123,9 +123,9 @@ func (o *OpenTelemetryConnector) SetLastModifiedDate(v int64) {
 }
 
 // GetLinks returns the Links field value if set, zero value otherwise.
-func (o *OpenTelemetryConnector) GetLinks() OpenTelemetryMetricV1OperationLinks {
+func (o *OpenTelemetryConnector) GetLinks() SelfLinks {
 	if o == nil || utils.IsNil(o.Links) {
-		var ret OpenTelemetryMetricV1OperationLinks
+		var ret SelfLinks
 		return ret
 	}
 	return *o.Links
@@ -133,7 +133,7 @@ func (o *OpenTelemetryConnector) GetLinks() OpenTelemetryMetricV1OperationLinks 
 
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OpenTelemetryConnector) GetLinksOk() (*OpenTelemetryMetricV1OperationLinks, bool) {
+func (o *OpenTelemetryConnector) GetLinksOk() (*SelfLinks, bool) {
 	if o == nil || utils.IsNil(o.Links) {
 		return nil, false
 	}
@@ -149,8 +149,8 @@ func (o *OpenTelemetryConnector) HasLinks() bool {
 	return false
 }
 
-// SetLinks gets a reference to the given OpenTelemetryMetricV1OperationLinks and assigns it to the Links field.
-func (o *OpenTelemetryConnector) SetLinks(v OpenTelemetryMetricV1OperationLinks) {
+// SetLinks gets a reference to the given SelfLinks and assigns it to the Links field.
+func (o *OpenTelemetryConnector) SetLinks(v SelfLinks) {
 	o.Links = &v
 }
 
@@ -283,9 +283,9 @@ func (o *OpenTelemetryConnector) SetAuthentication(v OpenTelemetryConnectorAuthe
 }
 
 // GetHeaders returns the Headers field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OpenTelemetryConnector) GetHeaders() []OpenTelemetryConnectorHeader {
+func (o *OpenTelemetryConnector) GetHeaders() []Header {
 	if o == nil {
-		var ret []OpenTelemetryConnectorHeader
+		var ret []Header
 		return ret
 	}
 	return o.Headers
@@ -294,7 +294,7 @@ func (o *OpenTelemetryConnector) GetHeaders() []OpenTelemetryConnectorHeader {
 // GetHeadersOk returns a tuple with the Headers field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OpenTelemetryConnector) GetHeadersOk() ([]OpenTelemetryConnectorHeader, bool) {
+func (o *OpenTelemetryConnector) GetHeadersOk() ([]Header, bool) {
 	if o == nil || utils.IsNil(o.Headers) {
 		return nil, false
 	}
@@ -310,8 +310,8 @@ func (o *OpenTelemetryConnector) HasHeaders() bool {
 	return false
 }
 
-// SetHeaders gets a reference to the given []OpenTelemetryConnectorHeader and assigns it to the Headers field.
-func (o *OpenTelemetryConnector) SetHeaders(v []OpenTelemetryConnectorHeader) {
+// SetHeaders gets a reference to the given []Header and assigns it to the Headers field.
+func (o *OpenTelemetryConnector) SetHeaders(v []Header) {
 	o.Headers = v
 }
 
