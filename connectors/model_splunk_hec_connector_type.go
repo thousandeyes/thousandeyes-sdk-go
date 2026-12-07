@@ -14,7 +14,7 @@ import (
 	"fmt"
 )
 
-// SplunkHecConnectorType Connector resource type.
+// SplunkHecConnectorType The connector type.
 type SplunkHecConnectorType string
 
 // List of SplunkHecConnectorType

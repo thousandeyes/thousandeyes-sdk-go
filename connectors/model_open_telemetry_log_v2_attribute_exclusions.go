@@ -17,7 +17,7 @@ import (
 // checks if the OpenTelemetryLogV2AttributeExclusions type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetryLogV2AttributeExclusions{}
 
-// OpenTelemetryLogV2AttributeExclusions Attribute names excluded from exported telemetry. Omitted/null/[] means no exclusions on create and replacement PUT.
+// OpenTelemetryLogV2AttributeExclusions Attribute names to exclude. An empty list excludes no attributes.
 type OpenTelemetryLogV2AttributeExclusions struct {
 	Exclude []V2LogAttributeFilterName `json:"exclude,omitempty"`
 }

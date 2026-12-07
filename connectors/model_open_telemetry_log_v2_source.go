@@ -14,7 +14,7 @@ import (
 	"fmt"
 )
 
-// OpenTelemetryLogV2Source Enabled source. Values are specific to this signal and data model version.
+// OpenTelemetryLogV2Source The data sources available for this signal and data model version.
 type OpenTelemetryLogV2Source string
 
 // List of OpenTelemetryLogV2Source

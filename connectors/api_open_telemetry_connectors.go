@@ -47,7 +47,7 @@ func (r ApiCreateOpenTelemetryConnectorRequest) Execute() (*OpenTelemetryConnect
 /*
 CreateOpenTelemetryConnector Create OpenTelemetry Connector
 
-Creates an independent destination; assign it separately to an Operation. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Creates a OpenTelemetry connector.
 
 	@return ApiCreateOpenTelemetryConnectorRequest
 */
@@ -172,7 +172,7 @@ func (r ApiDeleteOpenTelemetryConnectorRequest) Execute() (*http.Response, error
 /*
 DeleteOpenTelemetryConnector Delete OpenTelemetry Connector
 
-Deletes this Connector and its association, leaving the Operation and its enabled intent intact. A surviving unassociated Operation does not deliver data. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
 
 	@param id The connector ID.
 	@return ApiDeleteOpenTelemetryConnectorRequest
@@ -283,7 +283,7 @@ func (r ApiGetOpenTelemetryConnectorRequest) Execute() (*OpenTelemetryConnector,
 /*
 GetOpenTelemetryConnector Retrieve OpenTelemetry Connector
 
-Returns the Connector with configured secrets/header values masked as *****. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns the OpenTelemetry connector specified by ID.
 
 	@param id The connector ID.
 	@return ApiGetOpenTelemetryConnectorRequest
@@ -405,7 +405,7 @@ func (r ApiGetOpenTelemetryConnectorsRequest) Execute() (*OpenTelemetryConnector
 /*
 GetOpenTelemetryConnectors List OpenTelemetry Connectors
 
-Lists Connectors in the selected account group, including unassociated resources. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns a list of OpenTelemetry connectors.
 
 	@return ApiGetOpenTelemetryConnectorsRequest
 */
@@ -525,7 +525,7 @@ func (r ApiListOpenTelemetryConnectorOperationsRequest) Execute() (*Assignments,
 /*
 ListOpenTelemetryConnectorOperations List assigned Operation IDs
 
-Returns zero or one assigned Operation ID. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns the IDs of operations assigned to the connector.
 
 	@param id The connector ID.
 	@return ApiListOpenTelemetryConnectorOperationsRequest
@@ -654,7 +654,7 @@ func (r ApiSetOpenTelemetryConnectorOperationsRequest) Execute() (*Assignments, 
 /*
 SetOpenTelemetryConnectorOperations Replace assigned Operation
 
-Replaces the zero-or-one assignment; [] unassigns. Operations and Connectors may exist independently. Reject an Operation already assigned elsewhere instead of moving it. Assignment changes preserve enabled intent. Customers cannot change associations on partner-managed Operations (403). Compatibility, account and busy-resource validation failures return 400. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
 
 	@param id The connector ID.
 	@return ApiSetOpenTelemetryConnectorOperationsRequest
@@ -794,7 +794,7 @@ func (r ApiUpdateOpenTelemetryConnectorRequest) Execute() (*OpenTelemetryConnect
 /*
 UpdateOpenTelemetryConnector Update OpenTelemetry Connector
 
-Updates the existing Connector using the public Connector replacement and masked-secret rules. With unchanged authentication type, exact ***** restores stored secret values; literals replace them. Missing original secrets cannot be restored. Do not rely on omitted credentials to retain stored values. Header mask restoration matches exact names and occurrences; ambiguous partial masking of repeated names is rejected. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Updates the OpenTelemetry connector specified by ID.
 
 	@param id The connector ID.
 	@return ApiUpdateOpenTelemetryConnectorRequest

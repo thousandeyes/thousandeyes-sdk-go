@@ -47,7 +47,7 @@ func (r ApiCreateSplunkHecConnectorRequest) Execute() (*SplunkHecConnector, *htt
 /*
 CreateSplunkHecConnector Create Splunk HEC Connector
 
-Creates an independent destination; assign it separately to an Operation. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Creates a Splunk HEC connector.
 
 	@return ApiCreateSplunkHecConnectorRequest
 */
@@ -172,7 +172,7 @@ func (r ApiDeleteSplunkHecConnectorRequest) Execute() (*http.Response, error) {
 /*
 DeleteSplunkHecConnector Delete Splunk HEC Connector
 
-Deletes this Connector and its association, leaving the Operation and its enabled intent intact. A surviving unassociated Operation does not deliver data. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Deletes the Splunk HEC connector specified by ID. The associated operation is retained.
 
 	@param id The connector ID.
 	@return ApiDeleteSplunkHecConnectorRequest
@@ -283,7 +283,7 @@ func (r ApiGetSplunkHecConnectorRequest) Execute() (*SplunkHecConnector, *http.R
 /*
 GetSplunkHecConnector Retrieve Splunk HEC Connector
 
-Returns the Connector with configured secrets/header values masked as *****. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns the Splunk HEC connector specified by ID.
 
 	@param id The connector ID.
 	@return ApiGetSplunkHecConnectorRequest
@@ -405,7 +405,7 @@ func (r ApiGetSplunkHecConnectorsRequest) Execute() (*SplunkHecConnectors, *http
 /*
 GetSplunkHecConnectors List Splunk HEC Connectors
 
-Lists Connectors in the selected account group, including unassociated resources. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns a list of Splunk HEC connectors.
 
 	@return ApiGetSplunkHecConnectorsRequest
 */
@@ -525,7 +525,7 @@ func (r ApiListSplunkHecConnectorOperationsRequest) Execute() (*Assignments, *ht
 /*
 ListSplunkHecConnectorOperations List assigned Operation IDs
 
-Returns zero or one assigned Operation ID. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns the IDs of operations assigned to the connector.
 
 	@param id The connector ID.
 	@return ApiListSplunkHecConnectorOperationsRequest
@@ -654,7 +654,7 @@ func (r ApiSetSplunkHecConnectorOperationsRequest) Execute() (*Assignments, *htt
 /*
 SetSplunkHecConnectorOperations Replace assigned Operation
 
-Replaces the zero-or-one assignment; [] unassigns. Operations and Connectors may exist independently. Reject an Operation already assigned elsewhere instead of moving it. Assignment changes preserve enabled intent. Customers cannot change associations on partner-managed Operations (403). Compatibility, account and busy-resource validation failures return 400. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
 
 	@param id The connector ID.
 	@return ApiSetSplunkHecConnectorOperationsRequest
@@ -794,7 +794,7 @@ func (r ApiUpdateSplunkHecConnectorRequest) Execute() (*SplunkHecConnector, *htt
 /*
 UpdateSplunkHecConnector Update Splunk HEC Connector
 
-Updates the existing Connector using the public Connector replacement and masked-secret rules. With unchanged authentication type, exact ***** restores stored secret values; literals replace them. Missing original secrets cannot be restored. Do not rely on omitted credentials to retain stored values. Header mask restoration matches exact names and occurrences; ambiguous partial masking of repeated names is rejected. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Updates the Splunk HEC connector specified by ID.
 
 	@param id The connector ID.
 	@return ApiUpdateSplunkHecConnectorRequest

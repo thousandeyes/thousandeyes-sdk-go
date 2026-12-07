@@ -17,7 +17,7 @@ import (
 // checks if the OpenTelemetryTestSelectors type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetryTestSelectors{}
 
-// OpenTelemetryTestSelectors Within this test domain, explicit IDs and tests matching any supplied tag are combined and deduplicated. Empty selections select no tests. Omitted/null lists are empty on create and replacement PUT.
+// OpenTelemetryTestSelectors Selects tests by ID or by any matching tag. Empty selections match no tests.
 type OpenTelemetryTestSelectors struct {
 	TestIds []string `json:"testIds,omitempty"`
 	TagIds  []string `json:"tagIds,omitempty"`

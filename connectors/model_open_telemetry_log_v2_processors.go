@@ -17,7 +17,7 @@ import (
 // checks if the OpenTelemetryLogV2Processors type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetryLogV2Processors{}
 
-// OpenTelemetryLogV2Processors Optional processing. Omitted/null settings and empty objects configure no corresponding filters, replacing any previous settings on PUT.
+// OpenTelemetryLogV2Processors Processing applied to exported telemetry.
 type OpenTelemetryLogV2Processors struct {
 	Filter NullableOpenTelemetryLogV2Filter `json:"filter,omitempty"`
 }

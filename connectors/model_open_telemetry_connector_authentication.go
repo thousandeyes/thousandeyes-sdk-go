@@ -15,7 +15,7 @@ import (
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/internal/utils"
 )
 
-// OpenTelemetryConnectorAuthentication - Optional configured authentication. Omit on create for no configured method. Custom Authorization headers take precedence for delivery, matched case-insensitively. Existing public Connector validation and masked-secret update semantics apply; omission is not a secret-preservation token.
+// OpenTelemetryConnectorAuthentication - The authentication settings. Custom Authorization headers take precedence. Masked values retain the corresponding secret when the authentication method is unchanged.
 type OpenTelemetryConnectorAuthentication struct {
 	OpenTelemetryBasicAuthentication                  *OpenTelemetryBasicAuthentication
 	OpenTelemetryBearerTokenAuthentication            *OpenTelemetryBearerTokenAuthentication

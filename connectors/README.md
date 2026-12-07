@@ -106,3 +106,4 @@ Class | Method | HTTP request | Description
 *WebhookOperationsAPI* | [**GetWebhookOperation**](docs/WebhookOperationsAPI.md#getwebhookoperation) | **Get** /operations/webhooks/{id} | Retrieve webhook operation
 *WebhookOperationsAPI* | [**GetWebhookOperations**](docs/WebhookOperationsAPI.md#getwebhookoperations) | **Get** /operations/webhooks | List webhook operations
 *WebhookOperationsAPI* | [**UpdateWebhookOperation**](docs/WebhookOperationsAPI.md#updatewebhookoperation) | **Put** /operations/webhooks/{id} | Update webhook operation
+

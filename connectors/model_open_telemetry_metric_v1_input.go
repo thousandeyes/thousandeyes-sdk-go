@@ -18,9 +18,9 @@ import (
 // checks if the OpenTelemetryMetricV1Input type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetryMetricV1Input{}
 
-// OpenTelemetryMetricV1Input Input configuration. Empty selectors are accepted; a selected source only produces data when its required selectors and other eligibility conditions match.
+// OpenTelemetryMetricV1Input The sources and selectors for the operation.
 type OpenTelemetryMetricV1Input struct {
-	// Complete explicit source selection. Required and nonempty on create and PUT; no default sources are inferred.
+	// The sources to export. At least one source is required.
 	Sources   []OpenTelemetryMetricV1Source  `json:"sources"`
 	Selectors NullableOpenTelemetrySelectors `json:"selectors,omitempty"`
 }

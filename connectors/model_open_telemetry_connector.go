@@ -18,20 +18,20 @@ import (
 // checks if the OpenTelemetryConnector type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetryConnector{}
 
-// OpenTelemetryConnector OTLP destination. May exist without an Operation and may be associated with at most one Operation. PUT follows existing public Connector replacement, validation and masked-secret rules. With unchanged authentication type, exact ***** masks retain corresponding stored secrets; literal values replace them. Omission does not universally preserve credentials, and changing methods does not carry secrets across methods. Deletion removes this Connector and its association, leaving the Operation and its enabled intent intact.
+// OpenTelemetryConnector An OpenTelemetry connector. Supports at most one assigned operation.
 type OpenTelemetryConnector struct {
-	// Server-assigned resource ID. Input values are ignored.
+	// The unique ID of the resource.
 	Id *string `json:"id,omitempty"`
-	// Last modification time as a Unix timestamp in milliseconds.
+	// The date when the resource was last modified (Unix timestamp in milliseconds).
 	LastModifiedDate *int64                               `json:"lastModifiedDate,omitempty"`
 	Links            *OpenTelemetryMetricV1OperationLinks `json:"_links,omitempty"`
 	Type             OpenTelemetryConnectorType           `json:"type"`
 	Name             string                               `json:"name"`
-	// HTTP: exact final HTTPS ingestion URL, including any required path; signal-specific paths are not appended. gRPC: HTTPS host and optional port with no path. Existing URL validation also applies.
+	// The HTTPS ingestion URL. HTTP uses the complete URL without appending a path. gRPC requires a host and optional port, with no path.
 	Target         string                                `json:"target"`
 	Transport      OpenTelemetryTransport                `json:"transport"`
 	Authentication *OpenTelemetryConnectorAuthentication `json:"authentication,omitempty"`
-	// Optional custom headers. Represent repeated names as separate entries. Current release limitation: only the last value per case-insensitive name is forwarded. Custom Authorization takes precedence over configured authentication. Header values are masked on read.
+	// Custom headers. Repeated names use separate entries; currently only the last value per case-insensitive name is sent.
 	Headers []OpenTelemetryConnectorHeader `json:"headers,omitempty"`
 }
 

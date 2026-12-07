@@ -14,7 +14,7 @@ import (
 	"fmt"
 )
 
-// OpenTelemetryConnectorType Connector resource type.
+// OpenTelemetryConnectorType The connector type.
 type OpenTelemetryConnectorType string
 
 // List of OpenTelemetryConnectorType

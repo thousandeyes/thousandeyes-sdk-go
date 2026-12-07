@@ -17,7 +17,7 @@ import (
 // checks if the OpenTelemetryConnectors type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetryConnectors{}
 
-// OpenTelemetryConnectors OTLP Connectors in the selected account group.
+// OpenTelemetryConnectors A list of OpenTelemetry connectors.
 type OpenTelemetryConnectors struct {
 	Items []OpenTelemetryConnector `json:"items,omitempty"`
 	Links *SelfLinks               `json:"_links,omitempty"`

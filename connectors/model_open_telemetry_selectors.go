@@ -17,7 +17,7 @@ import (
 // checks if the OpenTelemetrySelectors type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetrySelectors{}
 
-// OpenTelemetrySelectors Optional grouped selections. test-result uses either/both test domains; har and netpath use networkAppSyntheticsTests; local-network uses endpointAgents. Nonempty selectors that apply to none of input.sources return 400. Empty selections are accepted and can produce no data. Omitted/null groups and lists are empty, including omitted siblings in supplied objects.
+// OpenTelemetrySelectors Selectors for the selected sources. test-result uses either test group, har/netpath use networkAppSyntheticsTests, and local-network uses endpointAgents. Nonempty selectors must apply to a selected source.
 type OpenTelemetrySelectors struct {
 	NetworkAppSyntheticsTests NullableOpenTelemetryTestSelectors          `json:"networkAppSyntheticsTests,omitempty"`
 	EndpointExperienceTests   NullableOpenTelemetryTestSelectors          `json:"endpointExperienceTests,omitempty"`

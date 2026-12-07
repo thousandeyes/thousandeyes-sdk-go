@@ -20,14 +20,14 @@ var _ utils.MappedNullable = &OpenTelemetryOauthClientCredentialsAuthentication{
 
 // OpenTelemetryOauthClientCredentialsAuthentication struct for OpenTelemetryOauthClientCredentialsAuthentication
 type OpenTelemetryOauthClientCredentialsAuthentication struct {
-	// Configured authentication method.
+	// The authentication method.
 	Type          string `json:"type"`
 	OauthClientId string `json:"oauthClientId"`
-	// Client secret; returned masked. On same-type update, ***** retains the stored secret.
+	// The client secret. Returned as *****. Use ***** to retain the current secret when updating.
 	OauthClientSecret string `json:"oauthClientSecret"`
-	// OAuth token endpoint. Existing Connector URL validation accepts HTTP or HTTPS.
+	// The OAuth token URL. Supports HTTP and HTTPS.
 	OauthTokenUrl string `json:"oauthTokenUrl"`
-	// Optional space-separated OAuth scopes.
+	// Space-separated OAuth scopes.
 	Scope *string `json:"scope,omitempty"`
 }
 

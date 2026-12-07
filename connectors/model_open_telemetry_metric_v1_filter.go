@@ -17,7 +17,7 @@ import (
 // checks if the OpenTelemetryMetricV1Filter type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetryMetricV1Filter{}
 
-// OpenTelemetryMetricV1Filter Existing filter capabilities for this signal/version. Omitted/null children and lists impose no corresponding restriction. Metric exclusions are supported only for metric Operations.
+// OpenTelemetryMetricV1Filter Filters for the selected signal and data model version.
 type OpenTelemetryMetricV1Filter struct {
 	AttributesFilter NullableOpenTelemetryMetricV1AttributeExclusions `json:"attributesFilter,omitempty"`
 	TestTypesFilter  NullableOpenTelemetryTestTypesFilter             `json:"testTypesFilter,omitempty"`

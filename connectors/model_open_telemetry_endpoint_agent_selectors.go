@@ -17,7 +17,7 @@ import (
 // checks if the OpenTelemetryEndpointAgentSelectors type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetryEndpointAgentSelectors{}
 
-// OpenTelemetryEndpointAgentSelectors Endpoint-agent tags for local-network data. Empty selections select no agents.
+// OpenTelemetryEndpointAgentSelectors Selects endpoint agents by tag for local-network data.
 type OpenTelemetryEndpointAgentSelectors struct {
 	TagIds []string `json:"tagIds,omitempty"`
 }

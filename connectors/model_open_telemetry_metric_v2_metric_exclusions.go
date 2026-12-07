@@ -17,7 +17,7 @@ import (
 // checks if the OpenTelemetryMetricV2MetricExclusions type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetryMetricV2MetricExclusions{}
 
-// OpenTelemetryMetricV2MetricExclusions Metric names excluded from export, using this data model's generated catalog. Omitted/null/[] means no exclusions.
+// OpenTelemetryMetricV2MetricExclusions Metric names to exclude. An empty list excludes no metrics.
 type OpenTelemetryMetricV2MetricExclusions struct {
 	Exclude []V2MetricFilterName `json:"exclude,omitempty"`
 }

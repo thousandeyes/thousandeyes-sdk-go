@@ -20,9 +20,9 @@ var _ utils.MappedNullable = &OpenTelemetryBearerTokenAuthentication{}
 
 // OpenTelemetryBearerTokenAuthentication struct for OpenTelemetryBearerTokenAuthentication
 type OpenTelemetryBearerTokenAuthentication struct {
-	// Configured authentication method.
+	// The authentication method.
 	Type string `json:"type"`
-	// Bearer token; returned masked. On same-type update, ***** retains the stored secret.
+	// The bearer token. Returned as *****. Use ***** to retain the current token when updating.
 	Token string `json:"token"`
 }
 

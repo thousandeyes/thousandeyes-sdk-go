@@ -18,25 +18,25 @@ import (
 // checks if the OpenTelemetryMetricV1Operation type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetryMetricV1Operation{}
 
-// OpenTelemetryMetricV1Operation OpenTelemetry Operation configuration and read-only state. Create and PUT require name, enabled, signal, dataModelVersion and input.sources. PUT fully replaces writable configuration; omitted/null optional settings reset as on create. Unknown and read-only request properties are ignored recursively. On PUT, signal and dataModelVersion must match the existing resource or the request returns 400. Changing either requires a new Operation.
+// OpenTelemetryMetricV1Operation An OpenTelemetry operation.
 type OpenTelemetryMetricV1Operation struct {
-	// Server-assigned resource ID. Input values are ignored.
+	// The unique ID of the resource.
 	Id *string `json:"id,omitempty"`
-	// Last modification time as a Unix timestamp in milliseconds.
+	// The date when the resource was last modified (Unix timestamp in milliseconds).
 	LastModifiedDate *int64                               `json:"lastModifiedDate,omitempty"`
 	Links            *OpenTelemetryMetricV1OperationLinks `json:"_links,omitempty"`
-	// Operation name. Must contain non-whitespace characters and be at most 255 characters after trimming; existing account-scoped uniqueness rules apply.
+	// The operation name, up to 255 characters after trimming.
 	Name string `json:"name"`
-	// Configured enabled intent, independent of status. An unassociated Operation can remain enabled but does not deliver data. Assignment changes do not change this value.
+	// Whether the operation is enabled. Unassigned operations do not export data.
 	Enabled bool `json:"enabled"`
-	// OpenTelemetry signal. Fixed at creation.
+	// The OpenTelemetry signal. Cannot be changed after creation.
 	Signal string `json:"signal"`
-	// Data model version fixed at creation; not a concurrency revision.
+	// The data model version. Cannot be changed after creation.
 	DataModelVersion string                                  `json:"dataModelVersion"`
 	Type             *OpenTelemetryOperationType             `json:"type,omitempty"`
 	Input            OpenTelemetryMetricV1Input              `json:"input"`
 	Processors       NullableOpenTelemetryMetricV1Processors `json:"processors,omitempty"`
-	// Last-reported delivery/connectivity status. Independent of enabled intent and not an instantaneous delivery guarantee.
+	// The delivery status, independent of whether the operation is enabled.
 	Status *OperationStatus `json:"status,omitempty"`
 }
 

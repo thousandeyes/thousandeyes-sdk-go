@@ -20,10 +20,10 @@ var _ utils.MappedNullable = &OpenTelemetryBasicAuthentication{}
 
 // OpenTelemetryBasicAuthentication struct for OpenTelemetryBasicAuthentication
 type OpenTelemetryBasicAuthentication struct {
-	// Configured authentication method.
+	// The authentication method.
 	Type     string `json:"type"`
 	Username string `json:"username"`
-	// Password; returned masked. On same-type update, ***** retains the stored secret. Supply a literal to replace it.
+	// The password. Returned as *****. Use ***** to retain the current password when updating.
 	Password string `json:"password"`
 }
 

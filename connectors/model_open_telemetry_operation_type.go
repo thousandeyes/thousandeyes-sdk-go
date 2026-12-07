@@ -14,7 +14,7 @@ import (
 	"fmt"
 )
 
-// OpenTelemetryOperationType OpenTelemetry Operation resource type.
+// OpenTelemetryOperationType The operation type.
 type OpenTelemetryOperationType string
 
 // List of OpenTelemetryOperationType

@@ -17,7 +17,7 @@ import (
 // checks if the OpenTelemetryOperations type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetryOperations{}
 
-// OpenTelemetryOperations Complete accessible account-group collection, including disabled and unassociated Operations. Unpaginated; no continuation links.
+// OpenTelemetryOperations A list of OpenTelemetry operations.
 type OpenTelemetryOperations struct {
 	Items []OpenTelemetryOperation `json:"items,omitempty"`
 	Links *SelfLinks               `json:"_links,omitempty"`

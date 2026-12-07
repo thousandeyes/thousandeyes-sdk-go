@@ -14,7 +14,7 @@ import (
 	"fmt"
 )
 
-// OpenTelemetryMetricV1Source Enabled source. Values are specific to this signal and data model version.
+// OpenTelemetryMetricV1Source The data sources available for this signal and data model version.
 type OpenTelemetryMetricV1Source string
 
 // List of OpenTelemetryMetricV1Source

@@ -14,7 +14,7 @@ import (
 	"fmt"
 )
 
-// OpenTelemetryTransport OTLP transport. Explicitly required; there is no default. HTTP target is the final HTTPS ingestion URL, including its required path. gRPC target is an HTTPS host and optional port, without a path.
+// OpenTelemetryTransport The OTLP transport.
 type OpenTelemetryTransport string
 
 // List of OpenTelemetryTransport

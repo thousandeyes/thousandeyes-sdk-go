@@ -17,7 +17,7 @@ import (
 // checks if the SplunkHecConnectors type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &SplunkHecConnectors{}
 
-// SplunkHecConnectors Splunk HEC Connectors in the selected account group.
+// SplunkHecConnectors A list of Splunk HEC connectors.
 type SplunkHecConnectors struct {
 	Items []SplunkHecConnector `json:"items,omitempty"`
 	Links *SelfLinks           `json:"_links,omitempty"`

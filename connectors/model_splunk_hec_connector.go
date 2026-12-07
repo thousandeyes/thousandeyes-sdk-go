@@ -18,23 +18,23 @@ import (
 // checks if the SplunkHecConnector type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &SplunkHecConnector{}
 
-// SplunkHecConnector Splunk HEC destination for an independent OpenTelemetry Operation. At most one Operation may be associated. Existing public Connector replacement, validation and masked-token update semantics apply. Deletion removes only this Connector and the association, leaving the Operation intact.
+// SplunkHecConnector A Splunk HEC connector. Supports at most one assigned operation.
 type SplunkHecConnector struct {
-	// Server-assigned resource ID. Input values are ignored.
+	// The unique ID of the resource.
 	Id *string `json:"id,omitempty"`
-	// Last modification time as a Unix timestamp in milliseconds.
+	// The date when the resource was last modified (Unix timestamp in milliseconds).
 	LastModifiedDate *int64                               `json:"lastModifiedDate,omitempty"`
 	Links            *OpenTelemetryMetricV1OperationLinks `json:"_links,omitempty"`
 	Type             SplunkHecConnectorType               `json:"type"`
 	Name             string                               `json:"name"`
-	// Final HTTPS HEC ingestion endpoint, subject to existing Connector URL validation.
+	// The HTTPS HEC ingestion URL.
 	Target         string                       `json:"target"`
 	Authentication SplunkHecTokenAuthentication `json:"authentication"`
-	// Optional source override. Effective default when omitted on create is ThousandEyesOTel.
+	// The event source. Defaults to ThousandEyesOTel.
 	Source *string `json:"source,omitempty"`
-	// Optional source type override. Effective default when omitted on create is ThousandEyesOTel.
+	// The event source type. Defaults to ThousandEyesOTel.
 	SourceType *string `json:"sourceType,omitempty"`
-	// Optional index override. Omission on create supplies no explicit index override.
+	// The destination index.
 	Index *string `json:"index,omitempty"`
 }
 
