@@ -17,29 +17,29 @@ import (
 
 // OpenTelemetryConnectorAuthentication - The authentication settings. Custom Authorization headers take precedence. Masked values retain the corresponding secret when the authentication method is unchanged.
 type OpenTelemetryConnectorAuthentication struct {
-	OpenTelemetryBasicAuthentication                  *OpenTelemetryBasicAuthentication
-	OpenTelemetryBearerTokenAuthentication            *OpenTelemetryBearerTokenAuthentication
-	OpenTelemetryOauthClientCredentialsAuthentication *OpenTelemetryOauthClientCredentialsAuthentication
+	BasicAuthentication                  *BasicAuthentication
+	BearerTokenAuthentication            *BearerTokenAuthentication
+	OauthClientCredentialsAuthentication *OauthClientCredentialsAuthentication
 }
 
-// OpenTelemetryBasicAuthenticationAsOpenTelemetryConnectorAuthentication is a convenience function that returns OpenTelemetryBasicAuthentication wrapped in OpenTelemetryConnectorAuthentication
-func OpenTelemetryBasicAuthenticationAsOpenTelemetryConnectorAuthentication(v *OpenTelemetryBasicAuthentication) OpenTelemetryConnectorAuthentication {
+// BasicAuthenticationAsOpenTelemetryConnectorAuthentication is a convenience function that returns BasicAuthentication wrapped in OpenTelemetryConnectorAuthentication
+func BasicAuthenticationAsOpenTelemetryConnectorAuthentication(v *BasicAuthentication) OpenTelemetryConnectorAuthentication {
 	return OpenTelemetryConnectorAuthentication{
-		OpenTelemetryBasicAuthentication: v,
+		BasicAuthentication: v,
 	}
 }
 
-// OpenTelemetryBearerTokenAuthenticationAsOpenTelemetryConnectorAuthentication is a convenience function that returns OpenTelemetryBearerTokenAuthentication wrapped in OpenTelemetryConnectorAuthentication
-func OpenTelemetryBearerTokenAuthenticationAsOpenTelemetryConnectorAuthentication(v *OpenTelemetryBearerTokenAuthentication) OpenTelemetryConnectorAuthentication {
+// BearerTokenAuthenticationAsOpenTelemetryConnectorAuthentication is a convenience function that returns BearerTokenAuthentication wrapped in OpenTelemetryConnectorAuthentication
+func BearerTokenAuthenticationAsOpenTelemetryConnectorAuthentication(v *BearerTokenAuthentication) OpenTelemetryConnectorAuthentication {
 	return OpenTelemetryConnectorAuthentication{
-		OpenTelemetryBearerTokenAuthentication: v,
+		BearerTokenAuthentication: v,
 	}
 }
 
-// OpenTelemetryOauthClientCredentialsAuthenticationAsOpenTelemetryConnectorAuthentication is a convenience function that returns OpenTelemetryOauthClientCredentialsAuthentication wrapped in OpenTelemetryConnectorAuthentication
-func OpenTelemetryOauthClientCredentialsAuthenticationAsOpenTelemetryConnectorAuthentication(v *OpenTelemetryOauthClientCredentialsAuthentication) OpenTelemetryConnectorAuthentication {
+// OauthClientCredentialsAuthenticationAsOpenTelemetryConnectorAuthentication is a convenience function that returns OauthClientCredentialsAuthentication wrapped in OpenTelemetryConnectorAuthentication
+func OauthClientCredentialsAuthenticationAsOpenTelemetryConnectorAuthentication(v *OauthClientCredentialsAuthentication) OpenTelemetryConnectorAuthentication {
 	return OpenTelemetryConnectorAuthentication{
-		OpenTelemetryOauthClientCredentialsAuthentication: v,
+		OauthClientCredentialsAuthentication: v,
 	}
 }
 
@@ -55,73 +55,73 @@ func (dst *OpenTelemetryConnectorAuthentication) UnmarshalJSON(data []byte) erro
 
 	// check if the discriminator value is 'basic'
 	if jsonDict["type"] == "basic" {
-		// try to unmarshal JSON data into OpenTelemetryBasicAuthentication
-		err = json.Unmarshal(data, &dst.OpenTelemetryBasicAuthentication)
+		// try to unmarshal JSON data into BasicAuthentication
+		err = json.Unmarshal(data, &dst.BasicAuthentication)
 		if err == nil {
-			return nil // data stored in dst.OpenTelemetryBasicAuthentication, return on the first match
+			return nil // data stored in dst.BasicAuthentication, return on the first match
 		} else {
-			dst.OpenTelemetryBasicAuthentication = nil
-			return fmt.Errorf("failed to unmarshal OpenTelemetryConnectorAuthentication as OpenTelemetryBasicAuthentication: %s", err.Error())
+			dst.BasicAuthentication = nil
+			return fmt.Errorf("failed to unmarshal OpenTelemetryConnectorAuthentication as BasicAuthentication: %s", err.Error())
 		}
 	}
 
 	// check if the discriminator value is 'bearer-token'
 	if jsonDict["type"] == "bearer-token" {
-		// try to unmarshal JSON data into OpenTelemetryBearerTokenAuthentication
-		err = json.Unmarshal(data, &dst.OpenTelemetryBearerTokenAuthentication)
+		// try to unmarshal JSON data into BearerTokenAuthentication
+		err = json.Unmarshal(data, &dst.BearerTokenAuthentication)
 		if err == nil {
-			return nil // data stored in dst.OpenTelemetryBearerTokenAuthentication, return on the first match
+			return nil // data stored in dst.BearerTokenAuthentication, return on the first match
 		} else {
-			dst.OpenTelemetryBearerTokenAuthentication = nil
-			return fmt.Errorf("failed to unmarshal OpenTelemetryConnectorAuthentication as OpenTelemetryBearerTokenAuthentication: %s", err.Error())
+			dst.BearerTokenAuthentication = nil
+			return fmt.Errorf("failed to unmarshal OpenTelemetryConnectorAuthentication as BearerTokenAuthentication: %s", err.Error())
 		}
 	}
 
 	// check if the discriminator value is 'oauth-client-credentials'
 	if jsonDict["type"] == "oauth-client-credentials" {
-		// try to unmarshal JSON data into OpenTelemetryOauthClientCredentialsAuthentication
-		err = json.Unmarshal(data, &dst.OpenTelemetryOauthClientCredentialsAuthentication)
+		// try to unmarshal JSON data into OauthClientCredentialsAuthentication
+		err = json.Unmarshal(data, &dst.OauthClientCredentialsAuthentication)
 		if err == nil {
-			return nil // data stored in dst.OpenTelemetryOauthClientCredentialsAuthentication, return on the first match
+			return nil // data stored in dst.OauthClientCredentialsAuthentication, return on the first match
 		} else {
-			dst.OpenTelemetryOauthClientCredentialsAuthentication = nil
-			return fmt.Errorf("failed to unmarshal OpenTelemetryConnectorAuthentication as OpenTelemetryOauthClientCredentialsAuthentication: %s", err.Error())
+			dst.OauthClientCredentialsAuthentication = nil
+			return fmt.Errorf("failed to unmarshal OpenTelemetryConnectorAuthentication as OauthClientCredentialsAuthentication: %s", err.Error())
 		}
 	}
 
-	// check if the discriminator value is 'OpenTelemetryBasicAuthentication'
-	if jsonDict["type"] == "OpenTelemetryBasicAuthentication" {
-		// try to unmarshal JSON data into OpenTelemetryBasicAuthentication
-		err = json.Unmarshal(data, &dst.OpenTelemetryBasicAuthentication)
+	// check if the discriminator value is 'BasicAuthentication'
+	if jsonDict["type"] == "BasicAuthentication" {
+		// try to unmarshal JSON data into BasicAuthentication
+		err = json.Unmarshal(data, &dst.BasicAuthentication)
 		if err == nil {
-			return nil // data stored in dst.OpenTelemetryBasicAuthentication, return on the first match
+			return nil // data stored in dst.BasicAuthentication, return on the first match
 		} else {
-			dst.OpenTelemetryBasicAuthentication = nil
-			return fmt.Errorf("failed to unmarshal OpenTelemetryConnectorAuthentication as OpenTelemetryBasicAuthentication: %s", err.Error())
+			dst.BasicAuthentication = nil
+			return fmt.Errorf("failed to unmarshal OpenTelemetryConnectorAuthentication as BasicAuthentication: %s", err.Error())
 		}
 	}
 
-	// check if the discriminator value is 'OpenTelemetryBearerTokenAuthentication'
-	if jsonDict["type"] == "OpenTelemetryBearerTokenAuthentication" {
-		// try to unmarshal JSON data into OpenTelemetryBearerTokenAuthentication
-		err = json.Unmarshal(data, &dst.OpenTelemetryBearerTokenAuthentication)
+	// check if the discriminator value is 'BearerTokenAuthentication'
+	if jsonDict["type"] == "BearerTokenAuthentication" {
+		// try to unmarshal JSON data into BearerTokenAuthentication
+		err = json.Unmarshal(data, &dst.BearerTokenAuthentication)
 		if err == nil {
-			return nil // data stored in dst.OpenTelemetryBearerTokenAuthentication, return on the first match
+			return nil // data stored in dst.BearerTokenAuthentication, return on the first match
 		} else {
-			dst.OpenTelemetryBearerTokenAuthentication = nil
-			return fmt.Errorf("failed to unmarshal OpenTelemetryConnectorAuthentication as OpenTelemetryBearerTokenAuthentication: %s", err.Error())
+			dst.BearerTokenAuthentication = nil
+			return fmt.Errorf("failed to unmarshal OpenTelemetryConnectorAuthentication as BearerTokenAuthentication: %s", err.Error())
 		}
 	}
 
-	// check if the discriminator value is 'OpenTelemetryOauthClientCredentialsAuthentication'
-	if jsonDict["type"] == "OpenTelemetryOauthClientCredentialsAuthentication" {
-		// try to unmarshal JSON data into OpenTelemetryOauthClientCredentialsAuthentication
-		err = json.Unmarshal(data, &dst.OpenTelemetryOauthClientCredentialsAuthentication)
+	// check if the discriminator value is 'OauthClientCredentialsAuthentication'
+	if jsonDict["type"] == "OauthClientCredentialsAuthentication" {
+		// try to unmarshal JSON data into OauthClientCredentialsAuthentication
+		err = json.Unmarshal(data, &dst.OauthClientCredentialsAuthentication)
 		if err == nil {
-			return nil // data stored in dst.OpenTelemetryOauthClientCredentialsAuthentication, return on the first match
+			return nil // data stored in dst.OauthClientCredentialsAuthentication, return on the first match
 		} else {
-			dst.OpenTelemetryOauthClientCredentialsAuthentication = nil
-			return fmt.Errorf("failed to unmarshal OpenTelemetryConnectorAuthentication as OpenTelemetryOauthClientCredentialsAuthentication: %s", err.Error())
+			dst.OauthClientCredentialsAuthentication = nil
+			return fmt.Errorf("failed to unmarshal OpenTelemetryConnectorAuthentication as OauthClientCredentialsAuthentication: %s", err.Error())
 		}
 	}
 
@@ -130,16 +130,16 @@ func (dst *OpenTelemetryConnectorAuthentication) UnmarshalJSON(data []byte) erro
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src OpenTelemetryConnectorAuthentication) MarshalJSON() ([]byte, error) {
-	if src.OpenTelemetryBasicAuthentication != nil {
-		return json.Marshal(&src.OpenTelemetryBasicAuthentication)
+	if src.BasicAuthentication != nil {
+		return json.Marshal(&src.BasicAuthentication)
 	}
 
-	if src.OpenTelemetryBearerTokenAuthentication != nil {
-		return json.Marshal(&src.OpenTelemetryBearerTokenAuthentication)
+	if src.BearerTokenAuthentication != nil {
+		return json.Marshal(&src.BearerTokenAuthentication)
 	}
 
-	if src.OpenTelemetryOauthClientCredentialsAuthentication != nil {
-		return json.Marshal(&src.OpenTelemetryOauthClientCredentialsAuthentication)
+	if src.OauthClientCredentialsAuthentication != nil {
+		return json.Marshal(&src.OauthClientCredentialsAuthentication)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -150,16 +150,16 @@ func (obj *OpenTelemetryConnectorAuthentication) GetActualInstance() interface{}
 	if obj == nil {
 		return nil
 	}
-	if obj.OpenTelemetryBasicAuthentication != nil {
-		return obj.OpenTelemetryBasicAuthentication
+	if obj.BasicAuthentication != nil {
+		return obj.BasicAuthentication
 	}
 
-	if obj.OpenTelemetryBearerTokenAuthentication != nil {
-		return obj.OpenTelemetryBearerTokenAuthentication
+	if obj.BearerTokenAuthentication != nil {
+		return obj.BearerTokenAuthentication
 	}
 
-	if obj.OpenTelemetryOauthClientCredentialsAuthentication != nil {
-		return obj.OpenTelemetryOauthClientCredentialsAuthentication
+	if obj.OauthClientCredentialsAuthentication != nil {
+		return obj.OauthClientCredentialsAuthentication
 	}
 
 	// all schemas are nil
