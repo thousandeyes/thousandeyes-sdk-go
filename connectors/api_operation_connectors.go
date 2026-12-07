@@ -1,7 +1,7 @@
 /*
 Integrations API
 
-**Note:** The Webhook Operations APIs are not available for ThousandEyes for Government instance.  Manage connectors and operations. 
+**Note:** The Webhook Operations APIs are not available for ThousandEyes for Government instance.  Manage connectors and operations.
 
 */
 
@@ -20,16 +20,14 @@ import (
 	"strings"
 )
 
-
 // OperationConnectorsAPIService OperationConnectorsAPI service
 type OperationConnectorsAPIService client.Service
 
 type ApiGetOperationConnectorsRequest struct {
-
 	ApiService *OperationConnectorsAPIService
-	type_ string
-	id string
-	aid *string
+	type_      string
+	id         string
+	aid        *string
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -45,26 +43,27 @@ func (r ApiGetOperationConnectorsRequest) Execute() (*Assignments, *http.Respons
 /*
 GetOperationConnectors Retrieve connectors assigned to an operation
 
-Returns a list of connectors assigned to a specific operation.
+Returns a list of connectors assigned to a specific operation. For type opentelemetry, returns zero or one Connector ID. Requires IntegrationsRead.
 
- @param type_ The operation type. @param id The operation ID.
- @return ApiGetOperationConnectorsRequest
+	@param type_ The operation type. @param id The operation ID.
+	@return ApiGetOperationConnectorsRequest
 */
-func (a *OperationConnectorsAPIService) GetOperationConnectors(type_ string , id string ) ApiGetOperationConnectorsRequest {
+func (a *OperationConnectorsAPIService) GetOperationConnectors(type_ string, id string) ApiGetOperationConnectorsRequest {
 	return ApiGetOperationConnectorsRequest{
 		ApiService: a,
-		type_: type_,
-		id: id,
+		type_:      type_,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return Assignments
+//
+//	@return Assignments
 func (a *OperationConnectorsAPIService) GetOperationConnectorsExecute(r ApiGetOperationConnectorsRequest) (*Assignments, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		localVarReturnValue  *Assignments
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		localVarReturnValue *Assignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL
@@ -141,7 +140,7 @@ func (a *OperationConnectorsAPIService) GetOperationConnectorsExecute(r ApiGetOp
 	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &internalerror.GenericAPIError{
-			Body:  localVarBody,
+			Body:         localVarBody,
 			ErrorMessage: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
@@ -151,13 +150,12 @@ func (a *OperationConnectorsAPIService) GetOperationConnectorsExecute(r ApiGetOp
 }
 
 type ApiSetOperationConnectorsRequest struct {
-
-	ApiService *OperationConnectorsAPIService
-	type_ string
-	id string
-	requestBody *[]string
+	ApiService             *OperationConnectorsAPIService
+	type_                  string
+	id                     string
+	requestBody            *[]string
 	confirmDisabledObjects *bool
-	aid *string
+	aid                    *string
 }
 
 // List of connector IDs to assign to the operation.
@@ -185,26 +183,27 @@ func (r ApiSetOperationConnectorsRequest) Execute() (*Assignments, *http.Respons
 /*
 SetOperationConnectors Assign connectors to an operation
 
-Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed.
+Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed. For type opentelemetry, [connectorId] replaces the zero-or-one assignment and [] unassigns. Operations and Connectors may exist independently. Enabled intent is unchanged. Reject busy/incompatible/account-mismatched Connectors with 400 instead of moving them from another Operation. Customers cannot assign, replace or unassign a Connector on a partner-managed Operation (403), even with IntegrationsUpdate.
 
- @param type_ The operation type. @param id The operation ID.
- @return ApiSetOperationConnectorsRequest
+	@param type_ The operation type. @param id The operation ID.
+	@return ApiSetOperationConnectorsRequest
 */
-func (a *OperationConnectorsAPIService) SetOperationConnectors(type_ string , id string ) ApiSetOperationConnectorsRequest {
+func (a *OperationConnectorsAPIService) SetOperationConnectors(type_ string, id string) ApiSetOperationConnectorsRequest {
 	return ApiSetOperationConnectorsRequest{
 		ApiService: a,
-		type_: type_,
-		id: id,
+		type_:      type_,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return Assignments
+//
+//	@return Assignments
 func (a *OperationConnectorsAPIService) SetOperationConnectorsExecute(r ApiSetOperationConnectorsRequest) (*Assignments, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		localVarReturnValue  *Assignments
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		localVarReturnValue *Assignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL
@@ -298,7 +297,7 @@ func (a *OperationConnectorsAPIService) SetOperationConnectorsExecute(r ApiSetOp
 	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &internalerror.GenericAPIError{
-			Body:  localVarBody,
+			Body:         localVarBody,
 			ErrorMessage: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
