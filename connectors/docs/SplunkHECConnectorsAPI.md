@@ -387,7 +387,7 @@ import (
 
 func main() {
 	id := "cb1b8033-ea2d-4e9b-a920-fe87850693cf" // string | The connector ID.
-	requestBody := []string{"cb1b8033-ea2d-4e9b-a920-fe87850693cf"} // []string |
+	requestBody := []string{"Property_example"} // []string |
 	aid := "1234" // string | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
 	configuration := client.NewConfiguration().WithAuthToken("<bearer-token>")
