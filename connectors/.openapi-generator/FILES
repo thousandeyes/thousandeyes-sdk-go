@@ -34,6 +34,8 @@ model_bearer_token_authentication.go
 model_conjur_connector.go
 model_conjur_connectors.go
 model_conjur_host_authentication.go
+model_connector_assignments.go
+model_connector_reference.go
 model_connector_type.go
 model_credential_vault_operation.go
 model_credential_vault_operations.go
@@ -85,7 +87,9 @@ model_open_telemetry_trace_v2_operation.go
 model_open_telemetry_trace_v2_processors.go
 model_open_telemetry_trace_v2_source.go
 model_open_telemetry_transport.go
+model_operation_assignments.go
 model_operation_category.go
+model_operation_reference.go
 model_operation_status.go
 model_operation_type.go
 model_other_token_authentication.go

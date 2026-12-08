@@ -295,7 +295,7 @@ Name | Type | Description  | Notes
 
 ## ListSplunkHecConnectorOperations
 
-> Assignments ListSplunkHecConnectorOperations(id).Aid(aid).Execute()
+> OperationAssignments ListSplunkHecConnectorOperations(id).Aid(aid).Execute()
 
 List assigned Operation IDs
 
@@ -327,7 +327,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.ListSplunkHecConnectorOperations``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListSplunkHecConnectorOperations`: Assignments
+	// response from `ListSplunkHecConnectorOperations`: OperationAssignments
 	json, _ := resp.MarshalJSON()
 	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.ListSplunkHecConnectorOperations`: %v\n", string(json))
 }
@@ -351,7 +351,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 
@@ -367,7 +367,7 @@ Name | Type | Description  | Notes
 
 ## SetSplunkHecConnectorOperations
 
-> Assignments SetSplunkHecConnectorOperations(id).RequestBody(requestBody).Aid(aid).Execute()
+> OperationAssignments SetSplunkHecConnectorOperations(id).RequestBody(requestBody).Aid(aid).Execute()
 
 Replace assigned Operation
 
@@ -400,7 +400,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.SetSplunkHecConnectorOperations``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetSplunkHecConnectorOperations`: Assignments
+	// response from `SetSplunkHecConnectorOperations`: OperationAssignments
 	json, _ := resp.MarshalJSON()
 	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.SetSplunkHecConnectorOperations`: %v\n", string(json))
 }
@@ -425,7 +425,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 

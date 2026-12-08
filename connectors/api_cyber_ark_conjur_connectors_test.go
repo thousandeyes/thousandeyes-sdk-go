@@ -723,10 +723,10 @@ func TestCyberArkConjurConnectorsAPIService_GetConjurConnectorOperations(t *test
 
 	var id string = "cb1b8033-ea2d-4e9b-a920-fe87850693cf"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"items\" : [ \"ca39314d-eb4f-496f-9435-b5d20b1bfbff\", \"ca39314d-eb4f-496f-9435-b5d20b1bfbff\" ]\n}")
+	responseBodyJSON := []byte("{\n  \"operations\" : [ {\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"id\" : \"ca39314d-eb4f-496f-9435-b5d20b1bfbff\",\n    \"type\" : \"opentelemetry\"\n  }, {\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"id\" : \"ca39314d-eb4f-496f-9435-b5d20b1bfbff\",\n    \"type\" : \"opentelemetry\"\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"items\" : [ \"ca39314d-eb4f-496f-9435-b5d20b1bfbff\", \"ca39314d-eb4f-496f-9435-b5d20b1bfbff\" ]\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
-	var expectedResponse Assignments
+	var expectedResponse OperationAssignments
 	if err := json.Unmarshal(responseBodyJSON, &expectedResponse); err != nil {
 		t.Fatalf("unmarshal response body: %v", err)
 	}
@@ -1169,10 +1169,10 @@ func TestCyberArkConjurConnectorsAPIService_SetConjurConnectorOperations(t *test
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"items\" : [ \"ca39314d-eb4f-496f-9435-b5d20b1bfbff\", \"ca39314d-eb4f-496f-9435-b5d20b1bfbff\" ]\n}")
+	responseBodyJSON := []byte("{\n  \"operations\" : [ {\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"id\" : \"ca39314d-eb4f-496f-9435-b5d20b1bfbff\",\n    \"type\" : \"opentelemetry\"\n  }, {\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"id\" : \"ca39314d-eb4f-496f-9435-b5d20b1bfbff\",\n    \"type\" : \"opentelemetry\"\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"items\" : [ \"ca39314d-eb4f-496f-9435-b5d20b1bfbff\", \"ca39314d-eb4f-496f-9435-b5d20b1bfbff\" ]\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
-	var expectedResponse Assignments
+	var expectedResponse OperationAssignments
 	if err := json.Unmarshal(responseBodyJSON, &expectedResponse); err != nil {
 		t.Fatalf("unmarshal response body: %v", err)
 	}

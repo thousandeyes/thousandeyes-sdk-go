@@ -518,7 +518,7 @@ func (r ApiListSplunkHecConnectorOperationsRequest) Aid(aid string) ApiListSplun
 	return r
 }
 
-func (r ApiListSplunkHecConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
+func (r ApiListSplunkHecConnectorOperationsRequest) Execute() (*OperationAssignments, *http.Response, error) {
 	return r.ApiService.ListSplunkHecConnectorOperationsExecute(r)
 }
 
@@ -539,12 +539,12 @@ func (a *SplunkHECConnectorsAPIService) ListSplunkHecConnectorOperations(id stri
 
 // Execute executes the request
 //
-//	@return Assignments
-func (a *SplunkHECConnectorsAPIService) ListSplunkHecConnectorOperationsExecute(r ApiListSplunkHecConnectorOperationsRequest) (*Assignments, *http.Response, error) {
+//	@return OperationAssignments
+func (a *SplunkHECConnectorsAPIService) ListSplunkHecConnectorOperationsExecute(r ApiListSplunkHecConnectorOperationsRequest) (*OperationAssignments, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		localVarReturnValue *Assignments
+		localVarReturnValue *OperationAssignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL
@@ -647,7 +647,7 @@ func (r ApiSetSplunkHecConnectorOperationsRequest) Aid(aid string) ApiSetSplunkH
 	return r
 }
 
-func (r ApiSetSplunkHecConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
+func (r ApiSetSplunkHecConnectorOperationsRequest) Execute() (*OperationAssignments, *http.Response, error) {
 	return r.ApiService.SetSplunkHecConnectorOperationsExecute(r)
 }
 
@@ -668,12 +668,12 @@ func (a *SplunkHECConnectorsAPIService) SetSplunkHecConnectorOperations(id strin
 
 // Execute executes the request
 //
-//	@return Assignments
-func (a *SplunkHECConnectorsAPIService) SetSplunkHecConnectorOperationsExecute(r ApiSetSplunkHecConnectorOperationsRequest) (*Assignments, *http.Response, error) {
+//	@return OperationAssignments
+func (a *SplunkHECConnectorsAPIService) SetSplunkHecConnectorOperationsExecute(r ApiSetSplunkHecConnectorOperationsRequest) (*OperationAssignments, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPut
 		localVarPostBody    interface{}
-		localVarReturnValue *Assignments
+		localVarReturnValue *OperationAssignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL

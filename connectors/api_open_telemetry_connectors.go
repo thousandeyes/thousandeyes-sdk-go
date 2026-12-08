@@ -518,7 +518,7 @@ func (r ApiListOpenTelemetryConnectorOperationsRequest) Aid(aid string) ApiListO
 	return r
 }
 
-func (r ApiListOpenTelemetryConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
+func (r ApiListOpenTelemetryConnectorOperationsRequest) Execute() (*OperationAssignments, *http.Response, error) {
 	return r.ApiService.ListOpenTelemetryConnectorOperationsExecute(r)
 }
 
@@ -539,12 +539,12 @@ func (a *OpenTelemetryConnectorsAPIService) ListOpenTelemetryConnectorOperations
 
 // Execute executes the request
 //
-//	@return Assignments
-func (a *OpenTelemetryConnectorsAPIService) ListOpenTelemetryConnectorOperationsExecute(r ApiListOpenTelemetryConnectorOperationsRequest) (*Assignments, *http.Response, error) {
+//	@return OperationAssignments
+func (a *OpenTelemetryConnectorsAPIService) ListOpenTelemetryConnectorOperationsExecute(r ApiListOpenTelemetryConnectorOperationsRequest) (*OperationAssignments, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		localVarReturnValue *Assignments
+		localVarReturnValue *OperationAssignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL
@@ -647,7 +647,7 @@ func (r ApiSetOpenTelemetryConnectorOperationsRequest) Aid(aid string) ApiSetOpe
 	return r
 }
 
-func (r ApiSetOpenTelemetryConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
+func (r ApiSetOpenTelemetryConnectorOperationsRequest) Execute() (*OperationAssignments, *http.Response, error) {
 	return r.ApiService.SetOpenTelemetryConnectorOperationsExecute(r)
 }
 
@@ -668,12 +668,12 @@ func (a *OpenTelemetryConnectorsAPIService) SetOpenTelemetryConnectorOperations(
 
 // Execute executes the request
 //
-//	@return Assignments
-func (a *OpenTelemetryConnectorsAPIService) SetOpenTelemetryConnectorOperationsExecute(r ApiSetOpenTelemetryConnectorOperationsRequest) (*Assignments, *http.Response, error) {
+//	@return OperationAssignments
+func (a *OpenTelemetryConnectorsAPIService) SetOpenTelemetryConnectorOperationsExecute(r ApiSetOpenTelemetryConnectorOperationsRequest) (*OperationAssignments, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPut
 		localVarPostBody    interface{}
-		localVarReturnValue *Assignments
+		localVarReturnValue *OperationAssignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL

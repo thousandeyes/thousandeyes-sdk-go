@@ -523,7 +523,7 @@ func (r ApiListGenericConnectorOperationsRequest) Aid(aid string) ApiListGeneric
 	return r
 }
 
-func (r ApiListGenericConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
+func (r ApiListGenericConnectorOperationsRequest) Execute() (*OperationAssignments, *http.Response, error) {
 	return r.ApiService.ListGenericConnectorOperationsExecute(r)
 }
 
@@ -543,12 +543,12 @@ func (a *GenericConnectorsAPIService) ListGenericConnectorOperations(id string )
 }
 
 // Execute executes the request
-//  @return Assignments
-func (a *GenericConnectorsAPIService) ListGenericConnectorOperationsExecute(r ApiListGenericConnectorOperationsRequest) (*Assignments, *http.Response, error) {
+//  @return OperationAssignments
+func (a *GenericConnectorsAPIService) ListGenericConnectorOperationsExecute(r ApiListGenericConnectorOperationsRequest) (*OperationAssignments, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
-		localVarReturnValue  *Assignments
+		localVarReturnValue  *OperationAssignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL
@@ -653,7 +653,7 @@ func (r ApiSetGenericConnectorOperationsRequest) Aid(aid string) ApiSetGenericCo
 	return r
 }
 
-func (r ApiSetGenericConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
+func (r ApiSetGenericConnectorOperationsRequest) Execute() (*OperationAssignments, *http.Response, error) {
 	return r.ApiService.SetGenericConnectorOperationsExecute(r)
 }
 
@@ -673,12 +673,12 @@ func (a *GenericConnectorsAPIService) SetGenericConnectorOperations(id string ) 
 }
 
 // Execute executes the request
-//  @return Assignments
-func (a *GenericConnectorsAPIService) SetGenericConnectorOperationsExecute(r ApiSetGenericConnectorOperationsRequest) (*Assignments, *http.Response, error) {
+//  @return OperationAssignments
+func (a *GenericConnectorsAPIService) SetGenericConnectorOperationsExecute(r ApiSetGenericConnectorOperationsRequest) (*OperationAssignments, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
-		localVarReturnValue  *Assignments
+		localVarReturnValue  *OperationAssignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL

@@ -229,7 +229,7 @@ Name | Type | Description  | Notes
 
 ## GetConjurConnectorOperations
 
-> Assignments GetConjurConnectorOperations(id).Aid(aid).Execute()
+> OperationAssignments GetConjurConnectorOperations(id).Aid(aid).Execute()
 
 List operation IDs for a Conjur connector
 
@@ -261,7 +261,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.GetConjurConnectorOperations``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetConjurConnectorOperations`: Assignments
+	// response from `GetConjurConnectorOperations`: OperationAssignments
 	json, _ := resp.MarshalJSON()
 	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.GetConjurConnectorOperations`: %v\n", string(json))
 }
@@ -285,7 +285,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 
@@ -369,7 +369,7 @@ Name | Type | Description  | Notes
 
 ## SetConjurConnectorOperations
 
-> Assignments SetConjurConnectorOperations(id).ConfirmDisabledObjects(confirmDisabledObjects).RequestBody(requestBody).Aid(aid).Execute()
+> OperationAssignments SetConjurConnectorOperations(id).ConfirmDisabledObjects(confirmDisabledObjects).RequestBody(requestBody).Aid(aid).Execute()
 
 Assign operations to a Conjur connector
 
@@ -403,7 +403,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.SetConjurConnectorOperations``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetConjurConnectorOperations`: Assignments
+	// response from `SetConjurConnectorOperations`: OperationAssignments
 	json, _ := resp.MarshalJSON()
 	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.SetConjurConnectorOperations`: %v\n", string(json))
 }
@@ -429,7 +429,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 

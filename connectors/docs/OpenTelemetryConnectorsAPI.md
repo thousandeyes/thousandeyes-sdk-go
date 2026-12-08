@@ -295,7 +295,7 @@ Name | Type | Description  | Notes
 
 ## ListOpenTelemetryConnectorOperations
 
-> Assignments ListOpenTelemetryConnectorOperations(id).Aid(aid).Execute()
+> OperationAssignments ListOpenTelemetryConnectorOperations(id).Aid(aid).Execute()
 
 List assigned Operation IDs
 
@@ -327,7 +327,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.ListOpenTelemetryConnectorOperations``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListOpenTelemetryConnectorOperations`: Assignments
+	// response from `ListOpenTelemetryConnectorOperations`: OperationAssignments
 	json, _ := resp.MarshalJSON()
 	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.ListOpenTelemetryConnectorOperations`: %v\n", string(json))
 }
@@ -351,7 +351,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 
@@ -367,7 +367,7 @@ Name | Type | Description  | Notes
 
 ## SetOpenTelemetryConnectorOperations
 
-> Assignments SetOpenTelemetryConnectorOperations(id).RequestBody(requestBody).Aid(aid).Execute()
+> OperationAssignments SetOpenTelemetryConnectorOperations(id).RequestBody(requestBody).Aid(aid).Execute()
 
 Replace assigned Operation
 
@@ -400,7 +400,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.SetOpenTelemetryConnectorOperations``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetOpenTelemetryConnectorOperations`: Assignments
+	// response from `SetOpenTelemetryConnectorOperations`: OperationAssignments
 	json, _ := resp.MarshalJSON()
 	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.SetOpenTelemetryConnectorOperations`: %v\n", string(json))
 }
@@ -425,7 +425,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 
