@@ -316,6 +316,119 @@ error for each request and each retry. The SDK does not provide request or
 response middleware. To observe every attempt, for example for metrics or
 tracing, wrap the transport of a custom HTTP client; it runs once per attempt.
 
+### Custom HTTP client: proxy, TLS, and timeouts
+
+By default, the SDK uses a pooled HTTP client that:
+
+- Uses the proxy from the `HTTPS_PROXY`, `HTTP_PROXY`, and `NO_PROXY`
+  environment variables.
+- Verifies server certificates and host names against the system certificate
+  pool.
+- Uses a 30-second connection timeout, a 10-second TLS handshake timeout, and
+  keeps idle connections for 90 seconds.
+
+For other proxy, TLS, or timeout settings, build your own `http.Client` and set
+it in `Configuration.HTTPClient`. The SDK has no separate proxy or TLS options.
+The following function builds a client with each setting; pass empty strings
+for the ones you do not need:
+
+```go
+func newHTTPClient(proxyURL, caBundleFile, certFile, keyFile string) (*http.Client, error) {
+	// Start from Go's default transport. Without a Proxy setting below, it keeps
+	// using the proxy environment variables.
+	transport := http.DefaultTransport.(*http.Transport).Clone()
+
+	// Proxy: an http:// or https:// URL, optionally with user:password@.
+	if proxyURL != "" {
+		proxy, err := url.Parse(proxyURL)
+		if err != nil {
+			return nil, fmt.Errorf("parse proxy URL: %w", err)
+		}
+		transport.Proxy = http.ProxyURL(proxy)
+	}
+
+	tlsConfig := &tls.Config{MinVersion: tls.VersionTLS12}
+
+	// Custom CA bundle, for example for a TLS-inspecting proxy. These CAs are
+	// trusted in addition to the system certificate pool.
+	if caBundleFile != "" {
+		roots, err := x509.SystemCertPool()
+		if err != nil {
+			roots = x509.NewCertPool()
+		}
+		bundle, err := os.ReadFile(caBundleFile)
+		if err != nil {
+			return nil, fmt.Errorf("read CA bundle: %w", err)
+		}
+		if !roots.AppendCertsFromPEM(bundle) {
+			return nil, errors.New("CA bundle contains no PEM certificates")
+		}
+		tlsConfig.RootCAs = roots
+	}
+
+	// Client certificate and key, when the server requires mutual TLS.
+	if certFile != "" || keyFile != "" {
+		certificate, err := tls.LoadX509KeyPair(certFile, keyFile)
+		if err != nil {
+			return nil, fmt.Errorf("load client certificate: %w", err)
+		}
+		tlsConfig.Certificates = []tls.Certificate{certificate}
+	}
+	transport.TLSClientConfig = tlsConfig
+
+	// Timeouts and connection reuse.
+	transport.DialContext = (&net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}).DialContext
+	transport.TLSHandshakeTimeout = 10 * time.Second
+	transport.ResponseHeaderTimeout = 30 * time.Second
+	transport.IdleConnTimeout = 90 * time.Second
+	transport.MaxIdleConns = 100
+	transport.MaxIdleConnsPerHost = 10
+
+	return &http.Client{Transport: transport, Timeout: 60 * time.Second}, nil
+}
+```
+
+Use the client in the configuration before you create the API client:
+
+```go
+httpClient, err := newHTTPClient(os.Getenv("TE_PROXY_URL"), os.Getenv("TE_CA_BUNDLE"), "", "")
+if err != nil {
+	log.Fatal(err)
+}
+configuration := client.NewConfiguration().WithAuthToken(token)
+configuration.HTTPClient = httpClient
+apiClient := client.NewAPIClient(configuration)
+```
+
+The settings work as follows:
+
+| Setting | Effect |
+| --- | --- |
+| `transport.Proxy` | Sends requests through the proxy. HTTPS requests are tunneled with `CONNECT`, so the server certificate is still verified end to end. |
+| `tls.Config.RootCAs` | CAs used to verify the server certificate. |
+| `tls.Config.Certificates` | Client certificate presented when the server requests one. |
+| `tls.Config.ServerName` | Name checked against the server certificate. Leave it empty to use the host in the request URL. Set it only when you connect through an address that differs from the name in the certificate, such as an IP address. |
+| `net.Dialer.Timeout` | Time to open a connection. |
+| `TLSHandshakeTimeout` | Time to complete the TLS handshake. |
+| `ResponseHeaderTimeout` | Time to wait for response headers after the request is sent. |
+| `IdleConnTimeout`, `MaxIdleConns`, `MaxIdleConnsPerHost` | How long and how many idle connections are kept for reuse. |
+| `http.Client.Timeout` | Limit for one attempt, including reading the response body. To limit the whole call, including retries and waits, use a context deadline. |
+
+Certificate and host name verification are enabled by default and in the
+example above. Do not set `InsecureSkipVerify`: it turns verification off, so
+anyone who can intercept the connection can read your API token and data.
+Certificate errors are not retried. If you disable verification temporarily for
+local troubleshooting, never use that client in production:
+
+```go
+tlsConfig.InsecureSkipVerify = true // UNSAFE: disables certificate and host name verification.
+```
+
+The SDK does not modify your client, its transport, or its TLS settings, and it
+adds its retry layer around them, as described in
+[Retries with a custom HTTP client](#retries-with-a-custom-http-client). Your
+transport runs once for each attempt.
+
 ## Support
 
 Use the
