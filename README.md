@@ -119,7 +119,7 @@ func main() {
 `client.NewConfiguration()` defaults to
 `https://api.thousandeyes.com/v7`. Configuration methods can provide a token or
 different API v7 endpoint, while fields on the configuration allow a custom
-HTTP client, context, and user agent. Create and reuse a configured API client;
+HTTP client, retry settings, context, and user agent. Create and reuse a configured API client;
 do not modify its configuration while requests are in flight.
 
 `Debug` is disabled by default and should remain disabled in production. When
@@ -186,11 +186,135 @@ Generated `Execute` methods return a decoded model, an `*http.Response`, and an
 `error`. Check the error before using the model. The response can be nil when a
 request fails before the server responds or retry attempts are exhausted.
 
-The shared client automatically retries recoverable connection failures, HTTP
-429 responses, and most HTTP 5xx responses. It honors supported rate-limit and
-`Retry-After` headers before falling back to exponential backoff. Because this
-also applies to generated mutation operations, design non-idempotent workflows
-to tolerate an ambiguous response and a retried request.
+#### Default retry behavior
+
+By default, the shared client retries a request up to 4 times (5 attempts in
+total) when:
+
+- The request fails before a response is received, for example because a
+  connection is refused or reset. Errors that a retry cannot fix are not
+  retried: too many redirects, an unsupported URL scheme, an invalid header,
+  and TLS certificate verification failures.
+- The server returns `429 Too Many Requests`.
+- The server returns a 5xx status other than `501 Not Implemented`.
+
+Retries apply to every HTTP method, including generated mutation operations
+(`POST`, `PUT`, `PATCH`, and `DELETE`). The client keeps the request body in
+memory and sends the complete original body and headers on each attempt. A
+mutation can succeed on the server even when the client sees a connection error
+or a 5xx response, so design non-idempotent workflows to tolerate an ambiguous
+result and a repeated request.
+
+Before each retry, the client waits:
+
+1. On `429` and `503` responses, for the time in a valid `Retry-After` header
+   (seconds or an HTTP date).
+2. Otherwise, until the time in the first valid rate-limit reset header, in
+   this order: `x-organization-rate-limit-reset`, then
+   `x-instant-test-rate-limit-reset`. The value is a Unix timestamp in seconds.
+   When both headers are valid, the organization header wins.
+3. Otherwise, with exponential backoff that starts at 1 second and is capped at
+   30 seconds.
+
+Missing or invalid header values, such as text, negative or out-of-range
+numbers, or a reset value with surrounding spaces, are ignored and the next rule
+applies. A `Retry-After` date or reset time in the past means the client retries
+without waiting. Waits directed by the server are not capped at 30 seconds, so
+the server can ask the client to wait longer.
+
+Use a context deadline to limit the total time of a call. When the request
+context is canceled or its deadline passes, the client stops waiting, does not
+start another attempt, and returns the context error, which you can check with
+`errors.Is(err, context.DeadlineExceeded)` or `errors.Is(err, context.Canceled)`.
+When all attempts fail, the call returns a nil response and an error that ends
+in `giving up after N attempt(s)`.
+
+#### Configure retries
+
+Set `Configuration.Retry`, or use `WithRetry`, before creating the API client.
+Unset fields keep the defaults:
+
+```go
+configuration := client.NewConfiguration().
+	WithAuthToken(token).
+	WithRetry(client.RetryConfig{
+		MaxRetries: 2,
+		WaitMin:    500 * time.Millisecond,
+		WaitMax:    10 * time.Second,
+	})
+apiClient := client.NewAPIClient(configuration)
+```
+
+| Field | Default | Description |
+| --- | --- | --- |
+| `Disabled` | `false` | Send each request once, without the SDK retry layer. `429` and `503` responses are returned to the caller. |
+| `MaxRetries` | `4` | Maximum number of retries after the first attempt. Zero uses the default; use `Disabled` to turn retries off. |
+| `WaitMin`, `WaitMax` | `1s`, `30s` | Bounds of the exponential backoff. They do not cap waits directed by the server. |
+| `CheckRetry` | `client.DefaultRetryPolicy` | Decides whether to retry. The default backoff still applies. |
+| `Backoff` | `client.ThousandEyesBackoff` | Decides how long to wait. Replaces all of the default backoff, including its header handling. |
+
+A custom `CheckRetry` replaces only the decision of whether to retry. For
+example, to stop retrying server errors while still retrying connection
+failures and `429` responses:
+
+```go
+retry := client.RetryConfig{
+	CheckRetry: func(ctx context.Context, resp *http.Response, err error) (bool, error) {
+		if err == nil && resp.StatusCode >= http.StatusInternalServerError {
+			return false, nil
+		}
+		return client.DefaultRetryPolicy(ctx, resp, err)
+	},
+}
+```
+
+Even with a custom `CheckRetry`, the client never starts another attempt after
+the request context is canceled or its deadline passes.
+
+A custom `Backoff` replaces all of the default wait logic. To keep the default
+behavior but ignore a header family, remove those headers from a copy of the
+response and call `client.ThousandEyesBackoff`. For example, to ignore the
+rate-limit reset headers:
+
+```go
+func ignoreRateLimitResetHeaders(min, max time.Duration, attempt int, resp *http.Response) time.Duration {
+	if resp != nil {
+		withoutReset := *resp
+		withoutReset.Header = resp.Header.Clone()
+		withoutReset.Header.Del("x-organization-rate-limit-reset")
+		withoutReset.Header.Del("x-instant-test-rate-limit-reset")
+		resp = &withoutReset
+	}
+	return client.ThousandEyesBackoff(min, max, attempt, resp)
+}
+```
+
+To ignore `Retry-After` instead, delete that header in the same way.
+
+#### Retries with a custom HTTP client
+
+Retries stay enabled when you set `Configuration.HTTPClient`. The SDK sends each
+attempt through your client and does not modify the client or its transport.
+`NewAPIClient` sets `Configuration.HTTPClient` to the client the SDK uses, which
+adds the retry layer around yours. You can reuse the same configuration for
+several API clients; the retry layer is not added twice, and each new API client
+uses the `Retry` settings at the time it is created. If you replace `HTTPClient`
+through `GetConfig()` after creating the API client, requests go through the new
+client as-is, without SDK retries. The client's `Timeout` applies to each
+attempt, not to the whole call. With `Disabled: true`, the SDK uses your client
+directly.
+
+If your client or its transport also retries requests, the attempts multiply.
+For example, a transport that tries each request 3 times behind the SDK's 5
+attempts can send up to 15 requests. Keep retries in one layer.
+
+#### Logging and observing attempts
+
+`Debug` logs the request once before it is sent and the final response once,
+not each retry attempt. Separately, the retry layer writes a line to standard
+error for each request and each retry. The SDK does not provide request or
+response middleware. To observe every attempt, for example for metrics or
+tracing, wrap the transport of a custom HTTP client; it runs once per attempt.
 
 ## Support
 

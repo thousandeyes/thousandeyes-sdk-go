@@ -14,8 +14,6 @@ import (
 	"reflect"
 	"regexp"
 	"strings"
-
-	"github.com/hashicorp/go-retryablehttp"
 )
 
 const sensitiveFieldPattern = `(?:password|secret(?:[_-]?key)?|api[_-]?key|` +
@@ -42,23 +40,21 @@ type Service struct {
 	Client *APIClient
 }
 
+// NewRetryAPIClient returns an HTTP client that wraps httpClient with the SDK
+// default retry behavior. httpClient is not modified.
 func NewRetryAPIClient(httpClient *http.Client) *http.Client {
-	retryClient := retryablehttp.NewClient()
-	retryClient.CheckRetry = retryablehttp.DefaultRetryPolicy
-	retryClient.Backoff = thousandEyesBackoff
-
-	if httpClient != nil {
-		retryClient.HTTPClient = httpClient
-	}
-
-	// Return the retry-enabled client
-	return retryClient.StandardClient()
+	return newSDKHTTPClient(httpClient, nil)
 }
 
 // NewAPIClient creates a new API client.
-// optionally a custom http.Client to allow for advanced features such as caching.
+// cfg.HTTPClient can be a custom http.Client for advanced features such as a
+// proxy, custom TLS settings or caching. cfg.Retry configures SDK retries.
+// NewAPIClient sets cfg.HTTPClient to the client the SDK uses, which wraps the
+// supplied client with the SDK retry layer unless retries are disabled. The
+// supplied client and its transport are never modified, and reusing cfg for
+// another client does not nest retry layers.
 func NewAPIClient(cfg *Configuration) *APIClient {
-	cfg.HTTPClient = NewRetryAPIClient(cfg.HTTPClient)
+	cfg.HTTPClient = newSDKHTTPClient(cfg.HTTPClient, cfg.Retry)
 
 	c := new(APIClient)
 	c.cfg = cfg
@@ -68,7 +64,9 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 }
 
 // GetConfig Allow modification of underlying config for alternate implementations and testing
-// Caution: modifying the configuration while live can cause data races and potentially unwanted behavior
+// Caution: modifying the configuration while live can cause data races and potentially unwanted behavior.
+// Retry is read only when the client is created. Replacing HTTPClient afterwards makes the client send
+// requests through the new http.Client as-is, without SDK retries.
 func (c *APIClient) GetConfig() *Configuration {
 	return c.cfg
 }
