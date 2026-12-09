@@ -33,7 +33,7 @@ import (
 )
 
 func main() {
-	openTelemetryOperation := connectors.OpenTelemetryOperation{OpenTelemetryLogV2Operation: connectors.NewOpenTelemetryLogV2Operation("LogV2 export", false, "log", "v2", *connectors.NewOpenTelemetryLogV2Input([]connectors.OpenTelemetryLogV2Source{connectors.OpenTelemetryLogV2Source("activity-log")}))} // OpenTelemetryOperation |
+	openTelemetryOperation := connectors.OpenTelemetryOperation{OpenTelemetryLogOperation: connectors.OpenTelemetryLogOperation{OpenTelemetryLogV2Operation: connectors.NewOpenTelemetryLogV2Operation("LogV2 export", false, "log", "v2", *connectors.NewOpenTelemetryLogV2Input([]connectors.OpenTelemetryLogV2Source{connectors.OpenTelemetryLogV2Source("activity-log")}))}} // OpenTelemetryOperation |
 	aid := "1234" // string | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
 	configuration := client.NewConfiguration().WithAuthToken("<bearer-token>")
@@ -313,7 +313,7 @@ import (
 
 func main() {
 	id := "cb1b8033-ea2d-4e9b-a920-fe87850693cf" // string | The operation ID.
-	openTelemetryOperation := connectors.OpenTelemetryOperation{OpenTelemetryLogV2Operation: connectors.NewOpenTelemetryLogV2Operation("LogV2 export", false, "log", "v2", *connectors.NewOpenTelemetryLogV2Input([]connectors.OpenTelemetryLogV2Source{connectors.OpenTelemetryLogV2Source("activity-log")}))} // OpenTelemetryOperation |
+	openTelemetryOperation := connectors.OpenTelemetryOperation{OpenTelemetryLogOperation: connectors.OpenTelemetryLogOperation{OpenTelemetryLogV2Operation: connectors.NewOpenTelemetryLogV2Operation("LogV2 export", false, "log", "v2", *connectors.NewOpenTelemetryLogV2Input([]connectors.OpenTelemetryLogV2Source{connectors.OpenTelemetryLogV2Source("activity-log")}))}} // OpenTelemetryOperation |
 	aid := "1234" // string | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
 	configuration := client.NewConfiguration().WithAuthToken("<bearer-token>")

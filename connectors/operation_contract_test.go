@@ -67,8 +67,15 @@ func TestOpenTelemetryContractVariants(t *testing.T) {
 				t.Fatal(err)
 			}
 			actual := result.GetActualInstance()
-			if metric, ok := actual.(*OpenTelemetryMetricOperation); ok {
-				actual = metric.GetActualInstance()
+			switch signal := actual.(type) {
+			case *OpenTelemetryMetricOperation:
+				actual = signal.GetActualInstance()
+			case *OpenTelemetryLogOperation:
+				actual = signal.GetActualInstance()
+			case *OpenTelemetryTraceOperation:
+				actual = signal.GetActualInstance()
+			default:
+				t.Fatalf("expected a signal wrapper, got %T", actual)
 			}
 			if reflect.TypeOf(actual) != reflect.TypeOf(tc.leaf) {
 				t.Fatalf("decoded %T, want %T", actual, tc.leaf)
@@ -142,7 +149,8 @@ func buildLogV2Contract() OpenTelemetryOperation {
 	processors.SetFilter(*f)
 	leaf := NewOpenTelemetryLogV2Operation("contract", false, "log", "v2", *NewOpenTelemetryLogV2Input([]OpenTelemetryLogV2Source{OPENTELEMETRYLOGV2SOURCE_ACTIVITY_LOG}))
 	leaf.SetProcessors(*processors)
-	return OpenTelemetryLogV2OperationAsOpenTelemetryOperation(leaf)
+	wrapped := OpenTelemetryLogV2OperationAsOpenTelemetryLogOperation(leaf)
+	return OpenTelemetryLogOperationAsOpenTelemetryOperation(&wrapped)
 }
 func buildTraceV2Contract() OpenTelemetryOperation {
 	f := NewOpenTelemetryTraceV2Filter()
@@ -158,7 +166,8 @@ func buildTraceV2Contract() OpenTelemetryOperation {
 	processors.SetFilter(*f)
 	leaf := NewOpenTelemetryTraceV2Operation("contract", false, "trace", "v2", *NewOpenTelemetryTraceV2Input([]OpenTelemetryTraceV2Source{OPENTELEMETRYTRACEV2SOURCE_HAR}))
 	leaf.SetProcessors(*processors)
-	return OpenTelemetryTraceV2OperationAsOpenTelemetryOperation(leaf)
+	wrapped := OpenTelemetryTraceV2OperationAsOpenTelemetryTraceOperation(leaf)
+	return OpenTelemetryTraceOperationAsOpenTelemetryOperation(&wrapped)
 }
 
 func TestOpenTelemetryOptionalReplacementSettings(t *testing.T) {

@@ -17,15 +17,15 @@ import (
 
 // OpenTelemetryOperation - An OpenTelemetry operation. Updates replace writable settings; omitted or null optional settings are reset. Unknown and read-only input properties are ignored. Partner-managed operations are read-only.
 type OpenTelemetryOperation struct {
-	OpenTelemetryLogV2Operation   *OpenTelemetryLogV2Operation
-	OpenTelemetryMetricOperation  *OpenTelemetryMetricOperation
-	OpenTelemetryTraceV2Operation *OpenTelemetryTraceV2Operation
+	OpenTelemetryLogOperation    *OpenTelemetryLogOperation
+	OpenTelemetryMetricOperation *OpenTelemetryMetricOperation
+	OpenTelemetryTraceOperation  *OpenTelemetryTraceOperation
 }
 
-// OpenTelemetryLogV2OperationAsOpenTelemetryOperation is a convenience function that returns OpenTelemetryLogV2Operation wrapped in OpenTelemetryOperation
-func OpenTelemetryLogV2OperationAsOpenTelemetryOperation(v *OpenTelemetryLogV2Operation) OpenTelemetryOperation {
+// OpenTelemetryLogOperationAsOpenTelemetryOperation is a convenience function that returns OpenTelemetryLogOperation wrapped in OpenTelemetryOperation
+func OpenTelemetryLogOperationAsOpenTelemetryOperation(v *OpenTelemetryLogOperation) OpenTelemetryOperation {
 	return OpenTelemetryOperation{
-		OpenTelemetryLogV2Operation: v,
+		OpenTelemetryLogOperation: v,
 	}
 }
 
@@ -36,10 +36,10 @@ func OpenTelemetryMetricOperationAsOpenTelemetryOperation(v *OpenTelemetryMetric
 	}
 }
 
-// OpenTelemetryTraceV2OperationAsOpenTelemetryOperation is a convenience function that returns OpenTelemetryTraceV2Operation wrapped in OpenTelemetryOperation
-func OpenTelemetryTraceV2OperationAsOpenTelemetryOperation(v *OpenTelemetryTraceV2Operation) OpenTelemetryOperation {
+// OpenTelemetryTraceOperationAsOpenTelemetryOperation is a convenience function that returns OpenTelemetryTraceOperation wrapped in OpenTelemetryOperation
+func OpenTelemetryTraceOperationAsOpenTelemetryOperation(v *OpenTelemetryTraceOperation) OpenTelemetryOperation {
 	return OpenTelemetryOperation{
-		OpenTelemetryTraceV2Operation: v,
+		OpenTelemetryTraceOperation: v,
 	}
 }
 
@@ -55,13 +55,13 @@ func (dst *OpenTelemetryOperation) UnmarshalJSON(data []byte) error {
 
 	// check if the discriminator value is 'log'
 	if jsonDict["signal"] == "log" {
-		// try to unmarshal JSON data into OpenTelemetryLogV2Operation
-		err = json.Unmarshal(data, &dst.OpenTelemetryLogV2Operation)
+		// try to unmarshal JSON data into OpenTelemetryLogOperation
+		err = json.Unmarshal(data, &dst.OpenTelemetryLogOperation)
 		if err == nil {
-			return nil // data stored in dst.OpenTelemetryLogV2Operation, return on the first match
+			return nil // data stored in dst.OpenTelemetryLogOperation, return on the first match
 		} else {
-			dst.OpenTelemetryLogV2Operation = nil
-			return fmt.Errorf("failed to unmarshal OpenTelemetryOperation as OpenTelemetryLogV2Operation: %s", err.Error())
+			dst.OpenTelemetryLogOperation = nil
+			return fmt.Errorf("failed to unmarshal OpenTelemetryOperation as OpenTelemetryLogOperation: %s", err.Error())
 		}
 	}
 
@@ -79,25 +79,25 @@ func (dst *OpenTelemetryOperation) UnmarshalJSON(data []byte) error {
 
 	// check if the discriminator value is 'trace'
 	if jsonDict["signal"] == "trace" {
-		// try to unmarshal JSON data into OpenTelemetryTraceV2Operation
-		err = json.Unmarshal(data, &dst.OpenTelemetryTraceV2Operation)
+		// try to unmarshal JSON data into OpenTelemetryTraceOperation
+		err = json.Unmarshal(data, &dst.OpenTelemetryTraceOperation)
 		if err == nil {
-			return nil // data stored in dst.OpenTelemetryTraceV2Operation, return on the first match
+			return nil // data stored in dst.OpenTelemetryTraceOperation, return on the first match
 		} else {
-			dst.OpenTelemetryTraceV2Operation = nil
-			return fmt.Errorf("failed to unmarshal OpenTelemetryOperation as OpenTelemetryTraceV2Operation: %s", err.Error())
+			dst.OpenTelemetryTraceOperation = nil
+			return fmt.Errorf("failed to unmarshal OpenTelemetryOperation as OpenTelemetryTraceOperation: %s", err.Error())
 		}
 	}
 
-	// check if the discriminator value is 'OpenTelemetryLogV2Operation'
-	if jsonDict["signal"] == "OpenTelemetryLogV2Operation" {
-		// try to unmarshal JSON data into OpenTelemetryLogV2Operation
-		err = json.Unmarshal(data, &dst.OpenTelemetryLogV2Operation)
+	// check if the discriminator value is 'OpenTelemetryLogOperation'
+	if jsonDict["signal"] == "OpenTelemetryLogOperation" {
+		// try to unmarshal JSON data into OpenTelemetryLogOperation
+		err = json.Unmarshal(data, &dst.OpenTelemetryLogOperation)
 		if err == nil {
-			return nil // data stored in dst.OpenTelemetryLogV2Operation, return on the first match
+			return nil // data stored in dst.OpenTelemetryLogOperation, return on the first match
 		} else {
-			dst.OpenTelemetryLogV2Operation = nil
-			return fmt.Errorf("failed to unmarshal OpenTelemetryOperation as OpenTelemetryLogV2Operation: %s", err.Error())
+			dst.OpenTelemetryLogOperation = nil
+			return fmt.Errorf("failed to unmarshal OpenTelemetryOperation as OpenTelemetryLogOperation: %s", err.Error())
 		}
 	}
 
@@ -113,15 +113,15 @@ func (dst *OpenTelemetryOperation) UnmarshalJSON(data []byte) error {
 		}
 	}
 
-	// check if the discriminator value is 'OpenTelemetryTraceV2Operation'
-	if jsonDict["signal"] == "OpenTelemetryTraceV2Operation" {
-		// try to unmarshal JSON data into OpenTelemetryTraceV2Operation
-		err = json.Unmarshal(data, &dst.OpenTelemetryTraceV2Operation)
+	// check if the discriminator value is 'OpenTelemetryTraceOperation'
+	if jsonDict["signal"] == "OpenTelemetryTraceOperation" {
+		// try to unmarshal JSON data into OpenTelemetryTraceOperation
+		err = json.Unmarshal(data, &dst.OpenTelemetryTraceOperation)
 		if err == nil {
-			return nil // data stored in dst.OpenTelemetryTraceV2Operation, return on the first match
+			return nil // data stored in dst.OpenTelemetryTraceOperation, return on the first match
 		} else {
-			dst.OpenTelemetryTraceV2Operation = nil
-			return fmt.Errorf("failed to unmarshal OpenTelemetryOperation as OpenTelemetryTraceV2Operation: %s", err.Error())
+			dst.OpenTelemetryTraceOperation = nil
+			return fmt.Errorf("failed to unmarshal OpenTelemetryOperation as OpenTelemetryTraceOperation: %s", err.Error())
 		}
 	}
 
@@ -130,16 +130,16 @@ func (dst *OpenTelemetryOperation) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src OpenTelemetryOperation) MarshalJSON() ([]byte, error) {
-	if src.OpenTelemetryLogV2Operation != nil {
-		return json.Marshal(&src.OpenTelemetryLogV2Operation)
+	if src.OpenTelemetryLogOperation != nil {
+		return json.Marshal(&src.OpenTelemetryLogOperation)
 	}
 
 	if src.OpenTelemetryMetricOperation != nil {
 		return json.Marshal(&src.OpenTelemetryMetricOperation)
 	}
 
-	if src.OpenTelemetryTraceV2Operation != nil {
-		return json.Marshal(&src.OpenTelemetryTraceV2Operation)
+	if src.OpenTelemetryTraceOperation != nil {
+		return json.Marshal(&src.OpenTelemetryTraceOperation)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -150,16 +150,16 @@ func (obj *OpenTelemetryOperation) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
-	if obj.OpenTelemetryLogV2Operation != nil {
-		return obj.OpenTelemetryLogV2Operation
+	if obj.OpenTelemetryLogOperation != nil {
+		return obj.OpenTelemetryLogOperation
 	}
 
 	if obj.OpenTelemetryMetricOperation != nil {
 		return obj.OpenTelemetryMetricOperation
 	}
 
-	if obj.OpenTelemetryTraceV2Operation != nil {
-		return obj.OpenTelemetryTraceV2Operation
+	if obj.OpenTelemetryTraceOperation != nil {
+		return obj.OpenTelemetryTraceOperation
 	}
 
 	// all schemas are nil
