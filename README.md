@@ -205,15 +205,18 @@ mutation can succeed on the server even when the client sees a connection error
 or a 5xx response, so design non-idempotent workflows to tolerate an ambiguous
 result and a repeated request.
 
-Before each retry, the client waits:
+Before each retry, the client waits as follows:
 
-1. On `429` and `503` responses, for the time in a valid `Retry-After` header
+1. If the attempt failed without an HTTP response, for example because the
+   connection was refused or reset, the client retries immediately, without
+   waiting. The `WaitMin` and `WaitMax` settings do not apply to this case.
+2. On `429` and `503` responses, for the time in a valid `Retry-After` header
    (seconds or an HTTP date).
-2. Otherwise, until the time in the first valid rate-limit reset header, in
+3. Otherwise, until the time in the first valid rate-limit reset header, in
    this order: `x-organization-rate-limit-reset`, then
    `x-instant-test-rate-limit-reset`. The value is a Unix timestamp in seconds.
    When both headers are valid, the organization header wins.
-3. Otherwise, with exponential backoff that starts at 1 second and is capped at
+4. Otherwise, with exponential backoff that starts at 1 second and is capped at
    30 seconds.
 
 Missing or invalid header values, such as text, negative or out-of-range
@@ -226,8 +229,9 @@ Use a context deadline to limit the total time of a call. When the request
 context is canceled or its deadline passes, the client stops waiting, does not
 start another attempt, and returns the context error, which you can check with
 `errors.Is(err, context.DeadlineExceeded)` or `errors.Is(err, context.Canceled)`.
-When all attempts fail, the call returns a nil response and an error that ends
-in `giving up after N attempt(s)`.
+When all attempts fail, the call returns a nil response and an error that
+contains `giving up after N attempt(s)`, followed by the last error when the
+attempt failed without a response.
 
 #### Configure retries
 
@@ -249,7 +253,7 @@ apiClient := client.NewAPIClient(configuration)
 | --- | --- | --- |
 | `Disabled` | `false` | Send each request once, without the SDK retry layer. `429` and `503` responses are returned to the caller. |
 | `MaxRetries` | `4` | Maximum number of retries after the first attempt. Zero uses the default; use `Disabled` to turn retries off. |
-| `WaitMin`, `WaitMax` | `1s`, `30s` | Bounds of the exponential backoff. They do not cap waits directed by the server. |
+| `WaitMin`, `WaitMax` | `1s`, `30s` | Bounds of the exponential backoff (rule 4 above). They do not apply to failures without a response, and they do not cap waits directed by the server. |
 | `CheckRetry` | `client.DefaultRetryPolicy` | Decides whether to retry. The default backoff still applies. |
 | `Backoff` | `client.ThousandEyesBackoff` | Decides how long to wait. Replaces all of the default backoff, including its header handling. |
 
@@ -295,14 +299,18 @@ To ignore `Retry-After` instead, delete that header in the same way.
 
 Retries stay enabled when you set `Configuration.HTTPClient`. The SDK sends each
 attempt through your client and does not modify the client or its transport.
-`NewAPIClient` sets `Configuration.HTTPClient` to the client the SDK uses, which
-adds the retry layer around yours. You can reuse the same configuration for
-several API clients; the retry layer is not added twice, and each new API client
-uses the `Retry` settings at the time it is created. If you replace `HTTPClient`
-through `GetConfig()` after creating the API client, requests go through the new
-client as-is, without SDK retries. The client's `Timeout` applies to each
-attempt, not to the whole call. With `Disabled: true`, the SDK uses your client
-directly.
+`NewAPIClient` sets `Configuration.HTTPClient` to the HTTP client it uses, which
+adds the SDK layer around yours. You can reuse the same configuration for
+several API clients, also with different `Retry` settings: each API client keeps
+the `Retry` settings it was created with, and the retry layer is never added
+twice. Other configuration fields, such as `AuthToken`, are shared by the API
+clients created from the configuration, so a refreshed token applies to all of
+them. If you replace `HTTPClient` through `GetConfig()` after creating the API
+client, requests go through the new client as-is, without SDK retries. The
+client's `Timeout` applies to each attempt, not to the whole call. With
+`Disabled: true`, each request is sent once through your client. Redirects are
+handled only by your client: if its `CheckRedirect` stops redirects, the SDK
+returns the 3xx response and does not follow it.
 
 If your client or its transport also retries requests, the attempts multiply.
 For example, a transport that tries each request 3 times behind the SDK's 5
@@ -329,34 +337,83 @@ By default, the SDK uses a pooled HTTP client that:
 
 For other proxy, TLS, or timeout settings, build your own `http.Client` and set
 it in `Configuration.HTTPClient`. The SDK has no separate proxy or TLS options.
-The following function builds a client with each setting; pass empty strings
-for the ones you do not need:
+
+The following complete program builds such a client and lists agents with it.
+It reads each setting from an environment variable; leave a variable unset when
+you do not need that setting:
+
+| Variable | Setting |
+| --- | --- |
+| `TE_TOKEN` | API token (required) |
+| `TE_AID` | Account group ID (optional) |
+| `TE_PROXY_URL` | Proxy URL: `http://` or `https://`, optionally with `user:password@` |
+| `TE_CA_BUNDLE` | PEM file with extra CA certificates to trust |
+| `TE_CLIENT_CERT`, `TE_CLIENT_KEY` | PEM client certificate and private key, when the server requires mutual TLS |
+| `TE_TLS_SERVER_NAME` | Name to verify in the server certificate, when it differs from the host you connect to |
+
+Go uses the same TLS settings for the connection to an `https://` proxy and to
+the API. With an `https://` proxy, the server name and the client certificate
+also apply to the proxy connection, so set `TE_TLS_SERVER_NAME`,
+`TE_CLIENT_CERT`, and `TE_CLIENT_KEY` only with an `http://` proxy or without a
+proxy. A CA bundle can include the CAs for both the proxy and the API.
 
 ```go
-func newHTTPClient(proxyURL, caBundleFile, certFile, keyFile string) (*http.Client, error) {
+package main
+
+import (
+	"crypto/tls"
+	"crypto/x509"
+	"errors"
+	"fmt"
+	"log"
+	"net"
+	"net/http"
+	"net/url"
+	"os"
+	"time"
+
+	"github.com/thousandeyes/thousandeyes-sdk-go/v3/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
+)
+
+// httpClientOptions holds the optional settings for the custom HTTP client.
+// Leave a field empty when you do not need it.
+type httpClientOptions struct {
+	ProxyURL       string
+	CABundleFile   string
+	ClientCertFile string
+	ClientKeyFile  string
+	TLSServerName  string
+}
+
+func newHTTPClient(options httpClientOptions) (*http.Client, error) {
 	// Start from Go's default transport. Without a Proxy setting below, it keeps
 	// using the proxy environment variables.
 	transport := http.DefaultTransport.(*http.Transport).Clone()
 
 	// Proxy: an http:// or https:// URL, optionally with user:password@.
-	if proxyURL != "" {
-		proxy, err := url.Parse(proxyURL)
+	if options.ProxyURL != "" {
+		proxy, err := url.Parse(options.ProxyURL)
 		if err != nil {
 			return nil, fmt.Errorf("parse proxy URL: %w", err)
 		}
 		transport.Proxy = http.ProxyURL(proxy)
 	}
 
-	tlsConfig := &tls.Config{MinVersion: tls.VersionTLS12}
+	tlsConfig := &tls.Config{
+		MinVersion: tls.VersionTLS12,
+		// Empty means: verify the host in the request URL.
+		ServerName: options.TLSServerName,
+	}
 
 	// Custom CA bundle, for example for a TLS-inspecting proxy. These CAs are
 	// trusted in addition to the system certificate pool.
-	if caBundleFile != "" {
+	if options.CABundleFile != "" {
 		roots, err := x509.SystemCertPool()
 		if err != nil {
 			roots = x509.NewCertPool()
 		}
-		bundle, err := os.ReadFile(caBundleFile)
+		bundle, err := os.ReadFile(options.CABundleFile)
 		if err != nil {
 			return nil, fmt.Errorf("read CA bundle: %w", err)
 		}
@@ -367,8 +424,8 @@ func newHTTPClient(proxyURL, caBundleFile, certFile, keyFile string) (*http.Clie
 	}
 
 	// Client certificate and key, when the server requires mutual TLS.
-	if certFile != "" || keyFile != "" {
-		certificate, err := tls.LoadX509KeyPair(certFile, keyFile)
+	if options.ClientCertFile != "" || options.ClientKeyFile != "" {
+		certificate, err := tls.LoadX509KeyPair(options.ClientCertFile, options.ClientKeyFile)
 		if err != nil {
 			return nil, fmt.Errorf("load client certificate: %w", err)
 		}
@@ -386,20 +443,44 @@ func newHTTPClient(proxyURL, caBundleFile, certFile, keyFile string) (*http.Clie
 
 	return &http.Client{Transport: transport, Timeout: 60 * time.Second}, nil
 }
-```
 
-Use the client in the configuration before you create the API client:
+func main() {
+	token := os.Getenv("TE_TOKEN")
+	if token == "" {
+		log.Fatal("TE_TOKEN is required")
+	}
 
-```go
-httpClient, err := newHTTPClient(os.Getenv("TE_PROXY_URL"), os.Getenv("TE_CA_BUNDLE"), "", "")
-if err != nil {
-	log.Fatal(err)
+	httpClient, err := newHTTPClient(httpClientOptions{
+		ProxyURL:       os.Getenv("TE_PROXY_URL"),
+		CABundleFile:   os.Getenv("TE_CA_BUNDLE"),
+		ClientCertFile: os.Getenv("TE_CLIENT_CERT"),
+		ClientKeyFile:  os.Getenv("TE_CLIENT_KEY"),
+		TLSServerName:  os.Getenv("TE_TLS_SERVER_NAME"),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Set the custom client before creating the API client.
+	configuration := client.NewConfiguration().WithAuthToken(token)
+	configuration.HTTPClient = httpClient
+	apiClient := client.NewAPIClient(configuration)
+	agentsAPI := (*agents.CloudAndEnterpriseAgentsAPIService)(&apiClient.Common)
+
+	request := agentsAPI.GetAgents()
+	if aid := os.Getenv("TE_AID"); aid != "" {
+		request = request.Aid(aid)
+	}
+	result, response, err := request.Execute()
+	if err != nil {
+		if response != nil {
+			log.Fatalf("list agents failed with %s: %v", response.Status, err)
+		}
+		log.Fatalf("list agents failed before receiving a response: %v", err)
+	}
+	fmt.Printf("received %d agents\n", len(result.GetAgents()))
 }
-configuration := client.NewConfiguration().WithAuthToken(token)
-configuration.HTTPClient = httpClient
-apiClient := client.NewAPIClient(configuration)
 ```
-
 The settings work as follows:
 
 | Setting | Effect |
@@ -417,8 +498,11 @@ The settings work as follows:
 Certificate and host name verification are enabled by default and in the
 example above. Do not set `InsecureSkipVerify`: it turns verification off, so
 anyone who can intercept the connection can read your API token and data.
-Certificate errors are not retried. If you disable verification temporarily for
-local troubleshooting, never use that client in production:
+When the server certificate or host name cannot be verified, the request is not
+retried. When the server rejects your client certificate, the TLS handshake
+fails like a connection failure and is retried under the default policy. If you
+disable verification temporarily for local troubleshooting, never use that
+client in production:
 
 ```go
 tlsConfig.InsecureSkipVerify = true // UNSAFE: disables certificate and host name verification.
