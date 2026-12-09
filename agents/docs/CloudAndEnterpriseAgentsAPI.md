@@ -17,7 +17,12 @@ Method | HTTP request | Description
 
 Delete Enterprise Agent
 
+Deletes an Enterprise Agent.
 
+Important notes related to agent removal:
+* If an agent is deleted, the modification date for tests using that agent at the time it was deleted will be changed.
+* If a deleted agent is the final remaining agent on a test, then the test will be disabled when the agent is removed.
+* If an agent is removed, it must be re-initialized to use the same machine again in different context. Virtual Appliances can be updated using the Reset State button in the Advanced tab of the agent management interface. Users running packaged versions of Linux will need to remove /var/lib/te-agent/\*.sqlite in order to reinitialize an agent.
 
 ### Example
 
@@ -42,8 +47,9 @@ func main() {
 
 	r, err := api.DeleteAgent(agentId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudAndEnterpriseAgentsAPI.DeleteAgent``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudAndEnterpriseAgentsAPI.DeleteAgent`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -86,6 +92,9 @@ Name | Type | Description  | Notes
 
 Retrieve Cloud and Enterprise Agent
 
+Returns details for an agent, including assigned tests.
+
+For Enterprise Agents, this operation returns additional details, including utilization data, assigned accounts, a list of account groups the agent is assigned to, and utilization details.
 
 
 ### Example
@@ -94,6 +103,7 @@ Retrieve Cloud and Enterprise Agent
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -112,12 +122,13 @@ func main() {
 
 	resp, r, err := api.GetAgent(agentId).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudAndEnterpriseAgentsAPI.GetAgent``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudAndEnterpriseAgentsAPI.GetAgent`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAgent`: AgentDetails
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudAndEnterpriseAgentsAPI.GetAgent`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudAndEnterpriseAgentsAPI.GetAgent`: %v\n", string(respJSON))
 }
 ```
 
@@ -160,6 +171,9 @@ Name | Type | Description  | Notes
 
 List Cloud and Enterprise Agents
 
+List the Cloud and Enterprise Agents available to your account in ThousandEyes.
+
+If an agent is an Enterprise Agent, this operation returns the agent’s public and private IP addresses, as well as the public network where the agent is located.
 
 
 ### Example
@@ -168,6 +182,7 @@ List Cloud and Enterprise Agents
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -188,12 +203,13 @@ func main() {
 
 	resp, r, err := api.GetAgents().Aid(aid).Expand(expand).AgentTypes(agentTypes).Labels(labels).TagKeys(tagKeys).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudAndEnterpriseAgentsAPI.GetAgents``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudAndEnterpriseAgentsAPI.GetAgents`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAgents`: CloudEnterpriseAgents
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudAndEnterpriseAgentsAPI.GetAgents`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudAndEnterpriseAgentsAPI.GetAgents`: %v\n", string(respJSON))
 }
 ```
 
@@ -236,7 +252,22 @@ Name | Type | Description  | Notes
 
 Update Enterprise Agent
 
+Updates details for an Enterprise Agent. This operation can only be used for Enterprise Agents, and only for users in a role that permits modification of Enterprise Agents.
 
+Important notes related to agent modification on tests:
+* if an agent is removed from a test, the modification date for tests using that agent at the time it was removed will be changed.
+* If an agent is removed from an entire account group, then all tests using this agent in the removed account group will be updated to reflect the removed agent.
+* If a removed agent is the final remaining agent on a test, then the test will be disabled when the agent is removed.
+
+Users can update the following fields:
+* `agentName`: String representation of an agent. No two agents can have the same display name.
+* `enabled`: Boolean representation of agent state.
+* `accountGroups`: An array of account group ids. See `v7/account-groups` to pull a list of account IDs.
+* `tests`: An array of test Is. See `v7/tests` to retrieve a list tests available in the current account context.
+* `ipv6Policy`: Enum representation of the IP version policy.
+* `keepBrowserCache`: Boolean representation of the Keep browser cache state.
+* `targetForTests`: String representation of the target IP address or domain name. This represents the test destination when agent is acting as a test target in an agent-to-agent test.
+* `localResolutionPrefixes`: This array of strings represents the public IP ranges where the Enterprise Agent performs rDNS (Reverse DNS) lookups. The range should be in CIDR notation, such as `10.1.1.0/24`. Please note that a maximum of 5 prefixes is allowed. This only applies to Enterprise Agents and Enterprise Agent clusters.
 
 ### Example
 
@@ -244,6 +275,7 @@ Update Enterprise Agent
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -263,12 +295,13 @@ func main() {
 
 	resp, r, err := api.UpdateAgent(agentId).AgentRequest(agentRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudAndEnterpriseAgentsAPI.UpdateAgent``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudAndEnterpriseAgentsAPI.UpdateAgent`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateAgent`: AgentDetails
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudAndEnterpriseAgentsAPI.UpdateAgent`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudAndEnterpriseAgentsAPI.UpdateAgent`: %v\n", string(respJSON))
 }
 ```
 

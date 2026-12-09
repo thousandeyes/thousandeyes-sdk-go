@@ -18,7 +18,8 @@ Method | HTTP request | Description
 
 Create alert rule
 
-
+Creates a new alert rule in your account, using the provided POST data. This endpoint is limited to alert rules for Network & App Synthetics tests and Routing tests. The `Edit alert rules` permission is required to create an alert rule. The `optimization` field is system-generated and read-only; it is not included in create responses. Supplying `optimization` in the request body returns `400 Bad Request` with a field-level validation error stating that `optimization` is system-generated and read-only.
+Note: Assigning an alert rule to a test during creation requires the `Edit tests` permission.
 
 ### Example
 
@@ -26,6 +27,7 @@ Create alert rule
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -43,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateAlertRule().RuleDetailUpdate(ruleDetailUpdate).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AlertRulesAPI.CreateAlertRule``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AlertRulesAPI.CreateAlertRule`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateAlertRule`: Rule
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AlertRulesAPI.CreateAlertRule`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AlertRulesAPI.CreateAlertRule`: %v\n", string(respJSON))
 }
 ```
 
@@ -88,7 +91,7 @@ Name | Type | Description  | Notes
 
 Delete alert rule
 
-
+Deletes an alert rule from your account. Users must have both `Edit alert rules` and `Edit tests` permissions, especially if the rule is linked to any tests. Without these permissions, an error occurs. This endpoint is limited to alert rules for Network & App Synthetics tests and Routing tests.
 
 ### Example
 
@@ -113,8 +116,9 @@ func main() {
 
 	r, err := api.DeleteAlertRule(ruleId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AlertRulesAPI.DeleteAlertRule``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AlertRulesAPI.DeleteAlertRule`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -157,7 +161,7 @@ Name | Type | Description  | Notes
 
 Retrieve alert rule
 
-
+Returns detailed information about an alert rule using the `ruleId`. This endpoint is limited to alert rules for Network & App Synthetics tests and Routing tests. If the `ruleId` doesn’t exist or is inaccessible by your account, `404` is returned; the same response is used for both cases so callers cannot distinguish a missing rule from an inaccessible one. This is the only alert-rule response that includes optimization details. No optimization query parameter is required. For callers with the `View alert rules` permission, `optimization` is a singular, system-generated, read-only object when an authorized lookup finds an active optimization, or explicit `null` when the lookup completes and none exists. If optimization lookup is temporarily unavailable, the alert rule is still returned with `200` and `optimization` is omitted; omission must not be interpreted as no optimization. An optimization-service timeout or failure does not fail this request or produce `503`. Callers without the `View alert rules` permission receive `403`.
 
 ### Example
 
@@ -165,6 +169,7 @@ Retrieve alert rule
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -182,12 +187,13 @@ func main() {
 
 	resp, r, err := api.GetAlertRule(ruleId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AlertRulesAPI.GetAlertRule``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AlertRulesAPI.GetAlertRule`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAlertRule`: RuleDetail
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AlertRulesAPI.GetAlertRule`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AlertRulesAPI.GetAlertRule`: %v\n", string(respJSON))
 }
 ```
 
@@ -229,7 +235,7 @@ Name | Type | Description  | Notes
 
 List alert rules
 
-
+Returns a list of alert rules. Default rules for each test type are indicated with a boolean response (true or false); these default alert rules automatically apply to their respective test types. This endpoint is limited to alert rules for Network & App Synthetics tests and Routing tests. Each list row may include the response-only boolean `hasOptimization`. `true` means the authorized lookup completed and an active optimization exists. `false` means the lookup completed and no active optimization exists. If `hasOptimization` is omitted from a row, enrichment could not be completed and the absence must not be interpreted as `false`. Query `hasOptimization=true` returns only rows with an active optimization; `hasOptimization=false` returns only rows without one. Omitting the query parameter preserves the unfiltered list. When the query parameter is explicitly supplied and optimization data cannot be retrieved, the request returns `503` with `OPTIMIZATION_DATA_UNAVAILABLE`. Unfiltered requests remain `200` if enrichment is unavailable; affected rows omit `hasOptimization`. List rows do not include the full `optimization` object. Callers without the `View alert rules` permission receive `403`.
 
 ### Example
 
@@ -237,6 +243,7 @@ List alert rules
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -254,12 +261,13 @@ func main() {
 
 	resp, r, err := api.GetAlertsRules().Aid(aid).HasOptimization(hasOptimization).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AlertRulesAPI.GetAlertsRules``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AlertRulesAPI.GetAlertsRules`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAlertsRules`: Rules
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AlertRulesAPI.GetAlertsRules`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AlertRulesAPI.GetAlertsRules`: %v\n", string(respJSON))
 }
 ```
 
@@ -299,7 +307,8 @@ Name | Type | Description  | Notes
 
 Update alert rule
 
-
+Modifies an existing alert rule in your account, using the provided POST data. This endpoint is limited to alert rules for Network & App Synthetics tests and Routing tests. The `Edit alert rules` permission is required to modify an alert rule. The `optimization` field is system-generated and read-only; it is not included in update responses. Supplying `optimization` in the request body returns `400 Bad Request` with a field-level validation error stating that `optimization` is system-generated and read-only.
+Note: Assigning an alert rule to a test during creation requires the `Edit tests` permission.
 
 ### Example
 
@@ -307,6 +316,7 @@ Update alert rule
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -325,12 +335,13 @@ func main() {
 
 	resp, r, err := api.UpdateAlertRule(ruleId).RuleDetailUpdate(ruleDetailUpdate).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AlertRulesAPI.UpdateAlertRule``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AlertRulesAPI.UpdateAlertRule`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateAlertRule`: Rule
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AlertRulesAPI.UpdateAlertRule`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AlertRulesAPI.UpdateAlertRule`: %v\n", string(respJSON))
 }
 ```
 

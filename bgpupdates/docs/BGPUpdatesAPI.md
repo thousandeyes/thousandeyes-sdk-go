@@ -14,6 +14,9 @@ Method | HTTP request | Description
 
 List BGP updates
 
+Retrieves a paginated list of BGP updates for prefixes tracked by the account group.
+When the `prefixes` filter is omitted, updates are returned for all prefixes currently tracked by the account group.
+Use the returned pagination links to request subsequent pages.
 
 
 ### Example
@@ -22,6 +25,7 @@ List BGP updates
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -51,12 +55,13 @@ func main() {
 
 	resp, r, err := api.GetBgpUpdates().Aid(aid).Max(max).Cursor(cursor).Expand(expand).StartDate(startDate).EndDate(endDate).Prefixes(prefixes).OriginAses(originAses).AsPaths(asPaths).RpkiStatuses(rpkiStatuses).UpdateType(updateType).MonitorIds(monitorIds).Communities(communities).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BGPUpdatesAPI.GetBgpUpdates``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BGPUpdatesAPI.GetBgpUpdates`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetBgpUpdates`: BgpUpdates
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `BGPUpdatesAPI.GetBgpUpdates`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `BGPUpdatesAPI.GetBgpUpdates`: %v\n", string(respJSON))
 }
 ```
 

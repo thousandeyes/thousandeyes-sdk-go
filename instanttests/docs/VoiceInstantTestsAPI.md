@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Create voice instant test
 
-
+Creates and runs a voice instant test.
 
 ### Example
 
@@ -22,6 +22,7 @@ Create voice instant test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -40,12 +41,13 @@ func main() {
 
 	resp, r, err := api.CreateVoiceInstantTest().VoiceInstantTestRequest(voiceInstantTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoiceInstantTestsAPI.CreateVoiceInstantTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VoiceInstantTestsAPI.CreateVoiceInstantTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateVoiceInstantTest`: VoiceInstantTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `VoiceInstantTestsAPI.CreateVoiceInstantTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `VoiceInstantTestsAPI.CreateVoiceInstantTest`: %v\n", string(respJSON))
 }
 ```
 

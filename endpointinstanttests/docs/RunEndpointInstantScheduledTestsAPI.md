@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Run endpoint instant scheduled test
 
-
+Runs an existing endpoint instant scheduled test in ThousandEyes.
 
 ### Example
 
@@ -22,6 +22,7 @@ Run endpoint instant scheduled test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -39,12 +40,13 @@ func main() {
 
 	resp, r, err := api.RunEndpointScheduledInstantTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RunEndpointInstantScheduledTestsAPI.RunEndpointScheduledInstantTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RunEndpointInstantScheduledTestsAPI.RunEndpointScheduledInstantTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `RunEndpointScheduledInstantTest`: EndpointRunScheduledInstantTestResult
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `RunEndpointInstantScheduledTestsAPI.RunEndpointScheduledInstantTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `RunEndpointInstantScheduledTestsAPI.RunEndpointScheduledInstantTest`: %v\n", string(respJSON))
 }
 ```
 

@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create label
 
-
+Creates a new label.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create label
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -43,12 +44,13 @@ func main() {
 
 	resp, r, err := api.CreateEndpointLabel().Aid(aid).LabelRequest(labelRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentLabelsAPI.CreateEndpointLabel``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentLabelsAPI.CreateEndpointLabel`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateEndpointLabel`: LabelResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentLabelsAPI.CreateEndpointLabel`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentLabelsAPI.CreateEndpointLabel`: %v\n", string(respJSON))
 }
 ```
 
@@ -88,6 +90,7 @@ Name | Type | Description  | Notes
 
 Delete label
 
+Deletes the label from your account.
 
 
 ### Example
@@ -113,8 +116,9 @@ func main() {
 
 	r, err := api.DeleteEndpointLabel(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentLabelsAPI.DeleteEndpointLabel``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentLabelsAPI.DeleteEndpointLabel`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -157,7 +161,7 @@ Name | Type | Description  | Notes
 
 Retrieve label
 
-
+Returns a single label using its ID.
 
 ### Example
 
@@ -165,6 +169,7 @@ Retrieve label
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -183,12 +188,13 @@ func main() {
 
 	resp, r, err := api.GetEndpointLabel(id).Expand(expand).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentLabelsAPI.GetEndpointLabel``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentLabelsAPI.GetEndpointLabel`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetEndpointLabel`: LabelResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentLabelsAPI.GetEndpointLabel`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentLabelsAPI.GetEndpointLabel`: %v\n", string(respJSON))
 }
 ```
 
@@ -231,7 +237,7 @@ Name | Type | Description  | Notes
 
 List labels
 
-
+Returns a list of labels.
 
 ### Example
 
@@ -239,6 +245,7 @@ List labels
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -258,12 +265,13 @@ func main() {
 
 	resp, r, err := api.GetEndpointLabels().Max(max).Cursor(cursor).Expand(expand).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentLabelsAPI.GetEndpointLabels``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentLabelsAPI.GetEndpointLabels`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetEndpointLabels`: Labels
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentLabelsAPI.GetEndpointLabels`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentLabelsAPI.GetEndpointLabels`: %v\n", string(respJSON))
 }
 ```
 
@@ -305,7 +313,7 @@ Name | Type | Description  | Notes
 
 Update label
 
-
+Updates a label using its ID.
 
 ### Example
 
@@ -313,6 +321,7 @@ Update label
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -331,12 +340,13 @@ func main() {
 
 	resp, r, err := api.UpdateEndpointLabel(id).Aid(aid).Label(label).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentLabelsAPI.UpdateEndpointLabel``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentLabelsAPI.UpdateEndpointLabel`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateEndpointLabel`: LabelResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentLabelsAPI.UpdateEndpointLabel`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentLabelsAPI.UpdateEndpointLabel`: %v\n", string(respJSON))
 }
 ```
 

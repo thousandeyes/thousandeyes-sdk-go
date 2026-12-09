@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create Credential Vault operation
 
-
+Create a new Credential Vault operation.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create Credential Vault operation
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -43,12 +44,13 @@ func main() {
 
 	resp, r, err := api.CreateCredentialVaultOperation().CredentialVaultOperation(credentialVaultOperation).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CredentialVaultOperationsAPI.CreateCredentialVaultOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialVaultOperationsAPI.CreateCredentialVaultOperation`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateCredentialVaultOperation`: CredentialVaultOperation
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CredentialVaultOperationsAPI.CreateCredentialVaultOperation`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CredentialVaultOperationsAPI.CreateCredentialVaultOperation`: %v\n", string(respJSON))
 }
 ```
 
@@ -88,7 +90,7 @@ Name | Type | Description  | Notes
 
 Delete Credential Vault operation
 
-
+Delete a single Credential Vault operation by its ID. Note: This operation may disable affected objects (such as tests).
 
 ### Example
 
@@ -114,8 +116,9 @@ func main() {
 
 	r, err := api.DeleteCredentialVaultOperation(id).ConfirmDisabledObjects(confirmDisabledObjects).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CredentialVaultOperationsAPI.DeleteCredentialVaultOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialVaultOperationsAPI.DeleteCredentialVaultOperation`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get Credential Vault operation
 
-
+Retrieve a single Credential Vault operation by its ID.
 
 ### Example
 
@@ -167,6 +170,7 @@ Get Credential Vault operation
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -184,12 +188,13 @@ func main() {
 
 	resp, r, err := api.GetCredentialVaultOperation(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CredentialVaultOperationsAPI.GetCredentialVaultOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialVaultOperationsAPI.GetCredentialVaultOperation`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetCredentialVaultOperation`: CredentialVaultOperation
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CredentialVaultOperationsAPI.GetCredentialVaultOperation`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CredentialVaultOperationsAPI.GetCredentialVaultOperation`: %v\n", string(respJSON))
 }
 ```
 
@@ -231,7 +236,7 @@ Name | Type | Description  | Notes
 
 List Credential Vault operations
 
-
+Returns a list of Credential Vault operations in the specified account group. If no account group is specified, the user's default account group is used.
 
 ### Example
 
@@ -239,6 +244,7 @@ List Credential Vault operations
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -255,12 +261,13 @@ func main() {
 
 	resp, r, err := api.GetCredentialVaultOperations().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CredentialVaultOperationsAPI.GetCredentialVaultOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialVaultOperationsAPI.GetCredentialVaultOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetCredentialVaultOperations`: CredentialVaultOperations
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CredentialVaultOperationsAPI.GetCredentialVaultOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CredentialVaultOperationsAPI.GetCredentialVaultOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -299,7 +306,7 @@ Name | Type | Description  | Notes
 
 Update Credential Vault operation
 
-
+Update a single existing Credential Vault operation.
 
 ### Example
 
@@ -307,6 +314,7 @@ Update Credential Vault operation
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -325,12 +333,13 @@ func main() {
 
 	resp, r, err := api.UpdateCredentialVaultOperation(id).CredentialVaultOperation(credentialVaultOperation).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CredentialVaultOperationsAPI.UpdateCredentialVaultOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialVaultOperationsAPI.UpdateCredentialVaultOperation`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateCredentialVaultOperation`: CredentialVaultOperation
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CredentialVaultOperationsAPI.UpdateCredentialVaultOperation`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CredentialVaultOperationsAPI.UpdateCredentialVaultOperation`: %v\n", string(respJSON))
 }
 ```
 

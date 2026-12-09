@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 Get test version history
 
-
+Retrieve the version history of a specific test.
 
 ### Example
 
@@ -23,6 +23,7 @@ Get test version history
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -41,12 +42,13 @@ func main() {
 
 	resp, r, err := api.GetTestVersionHistory(testId).Aid(aid).Limit(limit).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TestsAPI.GetTestVersionHistory``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TestsAPI.GetTestVersionHistory`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestVersionHistory`: TestVersionHistoryResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TestsAPI.GetTestVersionHistory`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TestsAPI.GetTestVersionHistory`: %v\n", string(respJSON))
 }
 ```
 
@@ -89,6 +91,9 @@ Name | Type | Description  | Notes
 
 List configured tests
 
+Returns configured tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -97,6 +102,7 @@ List configured tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -113,12 +119,13 @@ func main() {
 
 	resp, r, err := api.GetTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TestsAPI.GetTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TestsAPI.GetTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTests`: Tests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TestsAPI.GetTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TestsAPI.GetTests`: %v\n", string(respJSON))
 }
 ```
 

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Create DNSSEC instant test
 
-
+Creates and runs a new DNSSEC instant test.
 
 ### Example
 
@@ -22,6 +22,7 @@ Create DNSSEC instant test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -40,12 +41,13 @@ func main() {
 
 	resp, r, err := api.CreateDnsSecInstantTest().DnsSecInstantTestRequest(dnsSecInstantTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECInstantTestsAPI.CreateDnsSecInstantTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECInstantTestsAPI.CreateDnsSecInstantTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateDnsSecInstantTest`: DnsSecInstantTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSSECInstantTestsAPI.CreateDnsSecInstantTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSSECInstantTestsAPI.CreateDnsSecInstantTest`: %v\n", string(respJSON))
 }
 ```
 

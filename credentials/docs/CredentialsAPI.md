@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create credential
 
-
+Creates a new credential for ThousandEyes transaction tests, based on properties provided in the request data. To create a new credential, you must have permission to update tests.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create credential
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -43,12 +44,13 @@ func main() {
 
 	resp, r, err := api.CreateCredential().CredentialRequest(credentialRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.CreateCredential``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.CreateCredential`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateCredential`: CredentialWithoutValue
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CredentialsAPI.CreateCredential`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CredentialsAPI.CreateCredential`: %v\n", string(respJSON))
 }
 ```
 
@@ -88,7 +90,7 @@ Name | Type | Description  | Notes
 
 Delete credential
 
-
+Deletes a ThousandEyes transaction test credential, using the request parameters. To delete a credential, you must have permission to update tests and access to the credential based on its default or provided account ID.
 
 ### Example
 
@@ -113,8 +115,9 @@ func main() {
 
 	r, err := api.DeleteCredential(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.DeleteCredential``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.DeleteCredential`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -157,7 +160,7 @@ Name | Type | Description  | Notes
 
 Retrieve credential
 
-
+Retrieves detailed information about a ThousandEyes transaction test credential. To access this information, you must have access to the credential based on its default or provided account ID.
 
 ### Example
 
@@ -165,6 +168,7 @@ Retrieve credential
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -182,12 +186,13 @@ func main() {
 
 	resp, r, err := api.GetCredential(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.GetCredential``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.GetCredential`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetCredential`: Credential
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CredentialsAPI.GetCredential`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CredentialsAPI.GetCredential`: %v\n", string(respJSON))
 }
 ```
 
@@ -229,7 +234,7 @@ Name | Type | Description  | Notes
 
 List credentials
 
-
+Retrieves a list of credentials configured in ThousandEyes. Users have access to the list of credentials based on the default settings or the specified account ID.
 
 ### Example
 
@@ -237,6 +242,7 @@ List credentials
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -253,12 +259,13 @@ func main() {
 
 	resp, r, err := api.GetCredentials().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.GetCredentials``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.GetCredentials`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetCredentials`: Credentials
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CredentialsAPI.GetCredentials`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CredentialsAPI.GetCredentials`: %v\n", string(respJSON))
 }
 ```
 
@@ -297,7 +304,7 @@ Name | Type | Description  | Notes
 
 Update credential
 
-
+Updates the credential for ThousandEyes transaction tests, based on properties provided in the request data. To update a credential, you must have permission to update tests and access to the credential based on its default or provided account ID.
 
 ### Example
 
@@ -305,6 +312,7 @@ Update credential
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -323,12 +331,13 @@ func main() {
 
 	resp, r, err := api.UpdateCredential(id).CredentialRequest(credentialRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.UpdateCredential``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.UpdateCredential`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateCredential`: CredentialWithoutValue
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CredentialsAPI.UpdateCredential`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CredentialsAPI.UpdateCredential`: %v\n", string(respJSON))
 }
 ```
 

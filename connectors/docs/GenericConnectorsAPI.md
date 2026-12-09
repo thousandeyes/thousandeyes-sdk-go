@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 Create connector
 
-
+Creates a new connector.
 
 ### Example
 
@@ -28,6 +28,7 @@ Create connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -45,12 +46,13 @@ func main() {
 
 	resp, r, err := api.CreateGenericConnector().GenericConnector(genericConnector).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.CreateGenericConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.CreateGenericConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateGenericConnector`: GenericConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.CreateGenericConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.CreateGenericConnector`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete connector
 
-
+Deletes the connector specified by ID.
 
 ### Example
 
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteGenericConnector(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.DeleteGenericConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.DeleteGenericConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Retrieve connector
 
-
+Retrieves details of a connector by its ID.
 
 ### Example
 
@@ -167,6 +170,7 @@ Retrieve connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -184,12 +188,13 @@ func main() {
 
 	resp, r, err := api.GetGenericConnector(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.GetGenericConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.GetGenericConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetGenericConnector`: GenericConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.GetGenericConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.GetGenericConnector`: %v\n", string(respJSON))
 }
 ```
 
@@ -231,7 +236,7 @@ Name | Type | Description  | Notes
 
 List connectors
 
-
+Returns a list of connectors in the specified account group. If no account group is specified, the user’s default account group is used.
 
 ### Example
 
@@ -239,6 +244,7 @@ List connectors
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -255,12 +261,13 @@ func main() {
 
 	resp, r, err := api.GetGenericConnectors().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.GetGenericConnectors``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.GetGenericConnectors`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetGenericConnectors`: GenericConnectors
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.GetGenericConnectors`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.GetGenericConnectors`: %v\n", string(respJSON))
 }
 ```
 
@@ -299,7 +306,7 @@ Name | Type | Description  | Notes
 
 List operation IDs for a connector
 
-
+Returns a list of operation IDs assigned to a connector.
 
 ### Example
 
@@ -307,6 +314,7 @@ List operation IDs for a connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -324,12 +332,13 @@ func main() {
 
 	resp, r, err := api.ListGenericConnectorOperations(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.ListGenericConnectorOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.ListGenericConnectorOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `ListGenericConnectorOperations`: Assignments
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.ListGenericConnectorOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.ListGenericConnectorOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -371,7 +380,7 @@ Name | Type | Description  | Notes
 
 Assign operations to a connector
 
-
+Assigns operations to a connector. This replaces any existing assignments.
 
 ### Example
 
@@ -379,6 +388,7 @@ Assign operations to a connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -397,12 +407,13 @@ func main() {
 
 	resp, r, err := api.SetGenericConnectorOperations(id).RequestBody(requestBody).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.SetGenericConnectorOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.SetGenericConnectorOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `SetGenericConnectorOperations`: Assignments
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.SetGenericConnectorOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.SetGenericConnectorOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -445,7 +456,7 @@ Name | Type | Description  | Notes
 
 Update connector
 
-
+Updates the connector specified by ID.
 
 ### Example
 
@@ -453,6 +464,7 @@ Update connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -471,12 +483,13 @@ func main() {
 
 	resp, r, err := api.UpdateGenericConnector(id).GenericConnector(genericConnector).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.UpdateGenericConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.UpdateGenericConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateGenericConnector`: GenericConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.UpdateGenericConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.UpdateGenericConnector`: %v\n", string(respJSON))
 }
 ```
 

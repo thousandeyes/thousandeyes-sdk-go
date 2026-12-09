@@ -51,6 +51,13 @@ CreateAWSFlowLogsMonitoringIntegration Create AWS flow logs monitoring integrati
 
 Creates a new AWS flow logs monitoring integration.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
+
 
  @return ApiCreateAWSFlowLogsMonitoringIntegrationRequest
 */
@@ -185,6 +192,13 @@ func (r ApiCreateAWSInventoryMonitoringIntegrationRequest) Execute() (*AwsMonito
 CreateAWSInventoryMonitoringIntegration Create AWS inventory monitoring integration
 
 Creates a new AWS inventory monitoring integration.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
 
 
  @return ApiCreateAWSInventoryMonitoringIntegrationRequest
@@ -321,6 +335,13 @@ CreateAzureFlowLogsMonitoringIntegration Create Azure flow logs monitoring integ
 
 Creates a new Azure flow logs monitoring integration.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
+
 
  @return ApiCreateAzureFlowLogsMonitoringIntegrationRequest
 */
@@ -456,6 +477,13 @@ CreateAzureInventoryMonitoringIntegration Create Azure inventory monitoring inte
 
 Creates a new Azure inventory monitoring integration.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
+
 
  @return ApiCreateAzureInventoryMonitoringIntegrationRequest
 */
@@ -586,6 +614,13 @@ DeleteAwsMonitoringIntegration Delete AWS integration
 
 Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
+
  @param integrationId The unique ID of the AWS or Azure inventory or flow logs monitoring integration.
  @return ApiDeleteAwsMonitoringIntegrationRequest
 */
@@ -702,6 +737,13 @@ DeleteAzureMonitoringIntegration Delete Azure integration
 
 Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
+
  @param integrationId The unique ID of the AWS or Azure inventory or flow logs monitoring integration.
  @return ApiDeleteAzureMonitoringIntegrationRequest
 */
@@ -816,6 +858,13 @@ func (r ApiGetAWSFlowlogsMonitoringIntegrationPoliciesRequest) Execute() (string
 GetAWSFlowlogsMonitoringIntegrationPolicies Get AWS flow logs monitoring IAM policies
 
 Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
 
 
  @return ApiGetAWSFlowlogsMonitoringIntegrationPoliciesRequest
@@ -933,6 +982,13 @@ GetAWSInventoryMonitoringIntegrationPolicies Get AWS inventory monitoring IAM po
 
 Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
+
 
  @return ApiGetAWSInventoryMonitoringIntegrationPoliciesRequest
 */
@@ -1049,6 +1105,13 @@ func (r ApiGetAWSMonitoringIntegrationRequest) Execute() (*AwsMonitoringIntegrat
 GetAWSMonitoringIntegration Get AWS integration
 
 Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
 
  @param integrationId The unique ID of the AWS or Azure inventory or flow logs monitoring integration.
  @return ApiGetAWSMonitoringIntegrationRequest
@@ -1172,6 +1235,13 @@ GetAllAWSMonitoringIntegrations List AWS integrations
 
 Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
+
 
  @return ApiGetAllAWSMonitoringIntegrationsRequest
 */
@@ -1291,6 +1361,13 @@ func (r ApiGetAllAzureMonitoringIntegrationsRequest) Execute() (*AzureMonitoring
 GetAllAzureMonitoringIntegrations List Azure integrations
 
 Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
 
 
  @return ApiGetAllAzureMonitoringIntegrationsRequest
@@ -1412,6 +1489,13 @@ func (r ApiGetAzureMonitoringIntegrationRequest) Execute() (*AzureMonitoringInte
 GetAzureMonitoringIntegration Get Azure integration
 
 Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
 
  @param integrationId The unique ID of the AWS or Azure inventory or flow logs monitoring integration.
  @return ApiGetAzureMonitoringIntegrationRequest
@@ -1541,6 +1625,13 @@ func (r ApiUpdateAzureFlowLogsMonitoringIntegrationRequest) Execute() (*AzureMon
 UpdateAzureFlowLogsMonitoringIntegration Update Azure flow logs monitoring integration
 
 Updates an existing Azure flow logs monitoring integration.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
 
  @param integrationId The unique ID of the AWS or Azure inventory or flow logs monitoring integration.
  @return ApiUpdateAzureFlowLogsMonitoringIntegrationRequest
@@ -1679,6 +1770,13 @@ func (r ApiUpdateAzureInventoryMonitoringIntegrationRequest) Execute() (*AzureMo
 UpdateAzureInventoryMonitoringIntegration Update Azure inventory monitoring integration
 
 Updates an existing Azure inventory monitoring integration.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
+
 
  @param integrationId The unique ID of the AWS or Azure inventory or flow logs monitoring integration.
  @return ApiUpdateAzureInventoryMonitoringIntegrationRequest

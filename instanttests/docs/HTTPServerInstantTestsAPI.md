@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Create HTTP server instant test
 
-
+Creates and runs a new HTTP server instant test.
 
 ### Example
 
@@ -22,6 +22,7 @@ Create HTTP server instant test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -40,12 +41,13 @@ func main() {
 
 	resp, r, err := api.CreateHttpServerInstantTest().HttpServerInstantTestRequest(httpServerInstantTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerInstantTestsAPI.CreateHttpServerInstantTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerInstantTestsAPI.CreateHttpServerInstantTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateHttpServerInstantTest`: HttpServerInstantTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerInstantTestsAPI.CreateHttpServerInstantTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerInstantTestsAPI.CreateHttpServerInstantTest`: %v\n", string(respJSON))
 }
 ```
 

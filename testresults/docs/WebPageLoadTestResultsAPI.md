@@ -15,6 +15,7 @@ Method | HTTP request | Description
 
 Get page load server test results by agent and round
 
+Returns test results for a given agent and round in [HAR (http archive)](http://www.softwareishard.com/blog/har-12-spec/) format. These results contain a list of components and their load times in a page load test, similar to the waterfall view for a page load test.
 
 
 ### Example
@@ -23,6 +24,7 @@ Get page load server test results by agent and round
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -42,12 +44,13 @@ func main() {
 
 	resp, r, err := api.GetTestPageLoadAgentRoundResults(testId, agentId, roundId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebPageLoadTestResultsAPI.GetTestPageLoadAgentRoundResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebPageLoadTestResultsAPI.GetTestPageLoadAgentRoundResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestPageLoadAgentRoundResults`: PageLoadDetailTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebPageLoadTestResultsAPI.GetTestPageLoadAgentRoundResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebPageLoadTestResultsAPI.GetTestPageLoadAgentRoundResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -89,6 +92,7 @@ Name | Type | Description  | Notes
 
 Get page load server test results
 
+Returns results for page load server tests with a focus on page load times and DOM for a web page.
 
 
 ### Example
@@ -97,6 +101,7 @@ Get page load server test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -119,12 +124,13 @@ func main() {
 
 	resp, r, err := api.GetTestPageLoadResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebPageLoadTestResultsAPI.GetTestPageLoadResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebPageLoadTestResultsAPI.GetTestPageLoadResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestPageLoadResults`: PageLoadTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebPageLoadTestResultsAPI.GetTestPageLoadResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebPageLoadTestResultsAPI.GetTestPageLoadResults`: %v\n", string(respJSON))
 }
 ```
 

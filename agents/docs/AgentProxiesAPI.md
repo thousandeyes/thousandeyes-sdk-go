@@ -14,6 +14,7 @@ Method | HTTP request | Description
 
 List Enterprise Agent Proxies
 
+List all enterprise agent proxies available under the account group.
 
 
 ### Example
@@ -22,6 +23,7 @@ List Enterprise Agent Proxies
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -38,12 +40,13 @@ func main() {
 
 	resp, r, err := api.GetAgentsProxies().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentProxiesAPI.GetAgentsProxies``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentProxiesAPI.GetAgentsProxies`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAgentsProxies`: AgentProxies
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AgentProxiesAPI.GetAgentsProxies`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AgentProxiesAPI.GetAgentsProxies`: %v\n", string(respJSON))
 }
 ```
 

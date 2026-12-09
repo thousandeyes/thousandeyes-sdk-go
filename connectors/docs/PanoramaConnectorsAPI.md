@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 Create Panorama connector
 
-
+Creates a new Panorama connector.
 
 ### Example
 
@@ -28,6 +28,7 @@ Create Panorama connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -45,12 +46,13 @@ func main() {
 
 	resp, r, err := api.CreatePanoramaConnector().PanoramaConnector(panoramaConnector).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.CreatePanoramaConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.CreatePanoramaConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreatePanoramaConnector`: PanoramaConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.CreatePanoramaConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.CreatePanoramaConnector`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete Panorama connector
 
-
+Deletes the Panorama connector specified by ID.
 
 ### Example
 
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeletePanoramaConnector(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.DeletePanoramaConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.DeletePanoramaConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Retrieve Panorama connector
 
-
+Retrieves details of a Panorama connector by its ID.
 
 ### Example
 
@@ -167,6 +170,7 @@ Retrieve Panorama connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -184,12 +188,13 @@ func main() {
 
 	resp, r, err := api.GetPanoramaConnector(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.GetPanoramaConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.GetPanoramaConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetPanoramaConnector`: PanoramaConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.GetPanoramaConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.GetPanoramaConnector`: %v\n", string(respJSON))
 }
 ```
 
@@ -231,7 +236,7 @@ Name | Type | Description  | Notes
 
 List operation IDs for Panorama connector
 
-
+Returns a list of operation IDs assigned to a Panorama connector.
 
 ### Example
 
@@ -239,6 +244,7 @@ List operation IDs for Panorama connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -256,12 +262,13 @@ func main() {
 
 	resp, r, err := api.GetPanoramaConnectorOperations(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.GetPanoramaConnectorOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.GetPanoramaConnectorOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetPanoramaConnectorOperations`: Assignments
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.GetPanoramaConnectorOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.GetPanoramaConnectorOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,7 +310,7 @@ Name | Type | Description  | Notes
 
 List Panorama connectors
 
-
+Returns a list of Panorama connectors in the specified account group. If no account group is specified, the user’s default account group is used.
 
 ### Example
 
@@ -311,6 +318,7 @@ List Panorama connectors
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -327,12 +335,13 @@ func main() {
 
 	resp, r, err := api.GetPanoramaConnectors().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.GetPanoramaConnectors``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.GetPanoramaConnectors`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetPanoramaConnectors`: PanoramaConnectors
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.GetPanoramaConnectors`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.GetPanoramaConnectors`: %v\n", string(respJSON))
 }
 ```
 
@@ -371,7 +380,7 @@ Name | Type | Description  | Notes
 
 Assign operations to Panorama connector
 
-
+Assigns operations to a Panorama connector. This replaces any existing assignments. Passing an empty array removes all operation assignments from the connector.
 
 ### Example
 
@@ -379,6 +388,7 @@ Assign operations to Panorama connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -397,12 +407,13 @@ func main() {
 
 	resp, r, err := api.SetPanoramaConnectorOperations(id).RequestBody(requestBody).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.SetPanoramaConnectorOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.SetPanoramaConnectorOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `SetPanoramaConnectorOperations`: Assignments
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.SetPanoramaConnectorOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.SetPanoramaConnectorOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -445,7 +456,7 @@ Name | Type | Description  | Notes
 
 Update Panorama connector
 
-
+Replaces the Panorama connector specified by ID. The request must include the complete connector configuration, including authentication credentials; existing credentials are not retained when authentication is omitted.
 
 ### Example
 
@@ -453,6 +464,7 @@ Update Panorama connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -471,12 +483,13 @@ func main() {
 
 	resp, r, err := api.UpdatePanoramaConnector(id).PanoramaConnector(panoramaConnector).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.UpdatePanoramaConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PanoramaConnectorsAPI.UpdatePanoramaConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdatePanoramaConnector`: PanoramaConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.UpdatePanoramaConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.UpdatePanoramaConnector`: %v\n", string(respJSON))
 }
 ```
 

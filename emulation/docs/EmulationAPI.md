@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 Create emulated device
 
-
+Creates a new device for emulation.
 
 ### Example
 
@@ -24,6 +24,7 @@ Create emulated device
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -41,12 +42,13 @@ func main() {
 
 	resp, r, err := api.CreateEmulatedDevice().EmulatedDevice(emulatedDevice).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EmulationAPI.CreateEmulatedDevice``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EmulationAPI.CreateEmulatedDevice`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateEmulatedDevice`: EmulatedDeviceResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EmulationAPI.CreateEmulatedDevice`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EmulationAPI.CreateEmulatedDevice`: %v\n", string(respJSON))
 }
 ```
 
@@ -86,7 +88,7 @@ Name | Type | Description  | Notes
 
 List emulated devices
 
-
+Retrieves a list of emulated devices available for browser tests.
 
 ### Example
 
@@ -94,6 +96,7 @@ List emulated devices
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -110,12 +113,13 @@ func main() {
 
 	resp, r, err := api.GetEmulatedDevices().Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EmulationAPI.GetEmulatedDevices``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EmulationAPI.GetEmulatedDevices`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetEmulatedDevices`: EmulatedDeviceResponses
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EmulationAPI.GetEmulatedDevices`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EmulationAPI.GetEmulatedDevices`: %v\n", string(respJSON))
 }
 ```
 
@@ -154,7 +158,7 @@ Name | Type | Description  | Notes
 
 List user-agents
 
-
+Retrieves a list of user-agent strings.
 
 ### Example
 
@@ -162,6 +166,7 @@ List user-agents
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -178,12 +183,13 @@ func main() {
 
 	resp, r, err := api.GetUserAgents().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EmulationAPI.GetUserAgents``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EmulationAPI.GetUserAgents`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetUserAgents`: UserAgents
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EmulationAPI.GetUserAgents`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EmulationAPI.GetUserAgents`: %v\n", string(respJSON))
 }
 ```
 

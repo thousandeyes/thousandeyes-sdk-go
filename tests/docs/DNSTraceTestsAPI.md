@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create DNS Trace test
 
-
+Creates a new DNS Trace test. This method requires Account Admin permissions. 
 
 ### Example
 
@@ -26,6 +26,7 @@ Create DNS Trace test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateDnsTraceTest().DnsTraceTestRequest(dnsTraceTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceTestsAPI.CreateDnsTraceTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceTestsAPI.CreateDnsTraceTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateDnsTraceTest`: DnsTraceTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSTraceTestsAPI.CreateDnsTraceTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSTraceTestsAPI.CreateDnsTraceTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete DNS Trace test
 
-
+Deletes the specified DNS Trace test. This method requires Account Admin permissions. 
 
 ### Example
 
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteDnsTraceTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceTestsAPI.DeleteDnsTraceTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceTestsAPI.DeleteDnsTraceTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get DNS Trace test
 
-
+Returns details for a DNS Trace test, including name, intervals, targets, alert rules and agents.
 
 ### Example
 
@@ -167,6 +170,7 @@ Get DNS Trace test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -186,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetDnsTraceTest(testId).Aid(aid).VersionId(versionId).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceTestsAPI.GetDnsTraceTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceTestsAPI.GetDnsTraceTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDnsTraceTest`: DnsTraceTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSTraceTestsAPI.GetDnsTraceTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSTraceTestsAPI.GetDnsTraceTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -235,6 +240,9 @@ Name | Type | Description  | Notes
 
 List DNS Trace tests
 
+Returns a list of all DNS Trace tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -243,6 +251,7 @@ List DNS Trace tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -259,12 +268,13 @@ func main() {
 
 	resp, r, err := api.GetDnsTraceTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceTestsAPI.GetDnsTraceTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceTestsAPI.GetDnsTraceTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDnsTraceTests`: DnsTraceTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSTraceTestsAPI.GetDnsTraceTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSTraceTestsAPI.GetDnsTraceTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,7 +313,8 @@ Name | Type | Description  | Notes
 
 Update DNS Trace test
 
-
+Updates a DNS Trace test. Shared tests have limited updating capabilities. Only account-specific configurations may be updated, namely: alert rules, alert suppression windows, labels, tags. This method requires Account Admin permissions.
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 ### Example
 
@@ -311,6 +322,7 @@ Update DNS Trace test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -330,12 +342,13 @@ func main() {
 
 	resp, r, err := api.UpdateDnsTraceTest(testId).DnsTraceTestRequest(dnsTraceTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceTestsAPI.UpdateDnsTraceTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceTestsAPI.UpdateDnsTraceTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateDnsTraceTest`: DnsTraceTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSTraceTestsAPI.UpdateDnsTraceTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSTraceTestsAPI.UpdateDnsTraceTest`: %v\n", string(respJSON))
 }
 ```
 

@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create Voice test
 
-
+Creates a new Voice test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create Voice test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateVoiceTest().VoiceTestRequest(voiceTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoiceTestsAPI.CreateVoiceTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VoiceTestsAPI.CreateVoiceTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateVoiceTest`: VoiceTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `VoiceTestsAPI.CreateVoiceTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `VoiceTestsAPI.CreateVoiceTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete Voice test
 
-
+Deletes the specified Voice test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteVoiceTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoiceTestsAPI.DeleteVoiceTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VoiceTestsAPI.DeleteVoiceTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get Voice test
 
-
+Returns details for a Voice test, including name, intervals, targets, alert rules and agents.
 
 ### Example
 
@@ -167,6 +170,7 @@ Get Voice test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -186,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetVoiceTest(testId).Aid(aid).VersionId(versionId).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoiceTestsAPI.GetVoiceTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VoiceTestsAPI.GetVoiceTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetVoiceTest`: VoiceTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `VoiceTestsAPI.GetVoiceTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `VoiceTestsAPI.GetVoiceTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -235,6 +240,9 @@ Name | Type | Description  | Notes
 
 List Voice tests
 
+Returns a list of Voice tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -243,6 +251,7 @@ List Voice tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -259,12 +268,13 @@ func main() {
 
 	resp, r, err := api.GetVoiceTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoiceTestsAPI.GetVoiceTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VoiceTestsAPI.GetVoiceTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetVoiceTests`: VoiceTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `VoiceTestsAPI.GetVoiceTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `VoiceTestsAPI.GetVoiceTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,7 +313,8 @@ Name | Type | Description  | Notes
 
 Update Voice test
 
-
+Updates a Voice test. Shared tests have limited updating capabilities. Only account-specific configurations may be updated, namely: alert rules, alert suppression windows, labels, tags. This method requires Account Admin permissions.
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 ### Example
 
@@ -311,6 +322,7 @@ Update Voice test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -330,12 +342,13 @@ func main() {
 
 	resp, r, err := api.UpdateVoiceTest(testId).VoiceTestRequest(voiceTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoiceTestsAPI.UpdateVoiceTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VoiceTestsAPI.UpdateVoiceTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateVoiceTest`: VoiceTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `VoiceTestsAPI.UpdateVoiceTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `VoiceTestsAPI.UpdateVoiceTest`: %v\n", string(respJSON))
 }
 ```
 

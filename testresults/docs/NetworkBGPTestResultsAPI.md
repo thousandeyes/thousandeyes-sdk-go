@@ -15,6 +15,7 @@ Method | HTTP request | Description
 
 Get BGP test results
 
+Returns a list of BGP monitors actively monitoring the destination's target prefix. This list includes information about the prefix, its associated AS Number, and provides details regarding reachability, path updates, and any changes in the path for the target network.
 
 
 ### Example
@@ -23,6 +24,7 @@ Get BGP test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -45,12 +47,13 @@ func main() {
 
 	resp, r, err := api.GetTestBgpResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `NetworkBGPTestResultsAPI.GetTestBgpResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkBGPTestResultsAPI.GetTestBgpResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestBgpResults`: BgpTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `NetworkBGPTestResultsAPI.GetTestBgpResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `NetworkBGPTestResultsAPI.GetTestBgpResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -96,6 +99,7 @@ Name | Type | Description  | Notes
 
 Get BGP route test results by prefix
 
+Returns an ordered list of networks crossed by a particular network prefix, including assigned monitors for the test and the paths taken to reach the destination. This is similar to revealing ASPath details found in a BGP Routing Information Base (rib) dump.
 
 
 ### Example
@@ -104,6 +108,7 @@ Get BGP route test results by prefix
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -123,12 +128,13 @@ func main() {
 
 	resp, r, err := api.GetTestBgpRoutesPrefixRoundResults(testId, prefixId, roundId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `NetworkBGPTestResultsAPI.GetTestBgpRoutesPrefixRoundResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkBGPTestResultsAPI.GetTestBgpRoutesPrefixRoundResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestBgpRoutesPrefixRoundResults`: BgpTestRouteInformationResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `NetworkBGPTestResultsAPI.GetTestBgpRoutesPrefixRoundResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `NetworkBGPTestResultsAPI.GetTestBgpRoutesPrefixRoundResults`: %v\n", string(respJSON))
 }
 ```
 

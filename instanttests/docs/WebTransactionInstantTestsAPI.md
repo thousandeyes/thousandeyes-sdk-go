@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Create web transactions instant test
 
-
+Creates and runs a new Web transactions instant test.
 
 ### Example
 
@@ -22,6 +22,7 @@ Create web transactions instant test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -40,12 +41,13 @@ func main() {
 
 	resp, r, err := api.CreateWebTransactionInstantTest().WebTransactionInstantTestRequest(webTransactionInstantTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionInstantTestsAPI.CreateWebTransactionInstantTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionInstantTestsAPI.CreateWebTransactionInstantTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateWebTransactionInstantTest`: WebTransactionInstantTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebTransactionInstantTestsAPI.CreateWebTransactionInstantTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebTransactionInstantTestsAPI.CreateWebTransactionInstantTest`: %v\n", string(respJSON))
 }
 ```
 

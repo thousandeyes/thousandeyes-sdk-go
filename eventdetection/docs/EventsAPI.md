@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 Retrieve event
 
-
+Returns detailed information about an event using its ID.
 
 ### Example
 
@@ -23,6 +23,7 @@ Retrieve event
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -40,12 +41,13 @@ func main() {
 
 	resp, r, err := api.GetEvent(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.GetEvent``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.GetEvent`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetEvent`: EventDetail
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EventsAPI.GetEvent`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EventsAPI.GetEvent`: %v\n", string(respJSON))
 }
 ```
 
@@ -87,7 +89,7 @@ Name | Type | Description  | Notes
 
 List events
 
-
+Retrieves a list of events within the specified time window. If no events are active during the specified time range, an empty response is returned.  **Note**: You must provide either a time window using the `window` parameter or specify `startDate` and `endDate`.
 
 ### Example
 
@@ -95,6 +97,7 @@ List events
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -118,12 +121,13 @@ func main() {
 
 	resp, r, err := api.GetEvents().Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Max(max).Cursor(cursor).Ongoing(ongoing).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.GetEvents``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.GetEvents`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetEvents`: Events
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EventsAPI.GetEvents`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EventsAPI.GetEvents`: %v\n", string(respJSON))
 }
 ```
 

@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create or update accout group quotas
 
-
+This operation assigns quota values to multiple account groups across multiple organizations. To use this endpoint, you need the `Edit organization and account group quotas` permission, which is a management-level permission. This operation follows a cumulative behavior––This means that the quotas are assigned to the designated account groups, and any previous assignments remain in place without any unassignment occurring.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create or update accout group quotas
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -42,12 +43,13 @@ func main() {
 
 	resp, r, err := api.AssignOrganizationsAccountGroupsQuotas().OrganizationsQuotasAssign(organizationsQuotasAssign).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `QuotasAPI.AssignOrganizationsAccountGroupsQuotas``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `QuotasAPI.AssignOrganizationsAccountGroupsQuotas`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `AssignOrganizationsAccountGroupsQuotas`: OrganizationsQuotasAssign
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `QuotasAPI.AssignOrganizationsAccountGroupsQuotas`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `QuotasAPI.AssignOrganizationsAccountGroupsQuotas`: %v\n", string(respJSON))
 }
 ```
 
@@ -86,7 +88,7 @@ Name | Type | Description  | Notes
 
 Create or update organizations quotas
 
-
+This operation recieves a list of organization quotas to create or update. If there's no specific `orgId` defined for a quota, it defaults to using the authenticated organization. To use this endpoint, you need the `Edit organization and account group quotas` permission, which is a management-level permission. This operation follows cumulative behavior––This means that the quotas are assigned to the specified organizations, and any previous assignments remain unchanged; no unassignments occur.
 
 ### Example
 
@@ -94,6 +96,7 @@ Create or update organizations quotas
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -110,12 +113,13 @@ func main() {
 
 	resp, r, err := api.AssignOrganizationsQuotas().QuotasAssignRequest(quotasAssignRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `QuotasAPI.AssignOrganizationsQuotas``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `QuotasAPI.AssignOrganizationsQuotas`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `AssignOrganizationsQuotas`: QuotasAssignResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `QuotasAPI.AssignOrganizationsQuotas`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `QuotasAPI.AssignOrganizationsQuotas`: %v\n", string(respJSON))
 }
 ```
 
@@ -154,7 +158,7 @@ Name | Type | Description  | Notes
 
 Get organization and account group usage quota
 
-
+This operation retrieves usage quotas for both organization and account groups. To use this endpoint, you need the `Edit organization and account group quotas` permission, which is a management-level permission. If a user has quota update permission in multiple organizations, the API returns data from all such organizations.
 
 ### Example
 
@@ -162,6 +166,7 @@ Get organization and account group usage quota
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -177,12 +182,13 @@ func main() {
 
 	resp, r, err := api.GetQuotas().Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `QuotasAPI.GetQuotas``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `QuotasAPI.GetQuotas`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetQuotas`: Quotas
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `QuotasAPI.GetQuotas`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `QuotasAPI.GetQuotas`: %v\n", string(respJSON))
 }
 ```
 
@@ -217,7 +223,7 @@ Other parameters are passed through a pointer to a ApiGetQuotasRequest struct vi
 
 Remove account group quotas from organizations
 
-
+This operation removes quotas from multiple account groups across multiple organizations. To use this endpoint, you need the `Edit organization and account group quotas` permission, which is a management-level permission.
 
 ### Example
 
@@ -241,8 +247,9 @@ func main() {
 
 	r, err := api.UnassignOrganizationsAccountGroupsQuotas().OrganizationsQuotasUnassign(organizationsQuotasUnassign).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `QuotasAPI.UnassignOrganizationsAccountGroupsQuotas``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `QuotasAPI.UnassignOrganizationsAccountGroupsQuotas`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -282,7 +289,7 @@ Name | Type | Description  | Notes
 
 Remove organization quotas
 
-
+This operation recieves a list of organization IDs to remove their current quota. To use this endpoint, you need the `Edit organization and account group quotas` permission, which is a management-level permission.
 
 ### Example
 
@@ -306,8 +313,9 @@ func main() {
 
 	r, err := api.UnassignOrganizationsQuotas().QuotasUnassign(quotasUnassign).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `QuotasAPI.UnassignOrganizationsQuotas``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `QuotasAPI.UnassignOrganizationsQuotas`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```

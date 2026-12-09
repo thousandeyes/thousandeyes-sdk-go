@@ -16,6 +16,7 @@ Method | HTTP request | Description
 
 Get network test results
 
+Returns network test results for every agent and round. If no window, start time, or end time is specified, data for the most recent round is returned. If a window or start time is specified, the results might include a round that started just before the specified start time.
 
 
 ### Example
@@ -24,6 +25,7 @@ Get network test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -47,12 +49,13 @@ func main() {
 
 	resp, r, err := api.GetTestNetworkResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Direction(direction).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `NetworkTestResultsAPI.GetTestNetworkResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkTestResultsAPI.GetTestNetworkResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestNetworkResults`: NetworkTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `NetworkTestResultsAPI.GetTestNetworkResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `NetworkTestResultsAPI.GetTestNetworkResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -99,6 +102,9 @@ Name | Type | Description  | Notes
 
 Get path visualization test results by agent and round
 
+Returns a summary of the path trace data collected during path visualization for a given agent and round. With each attempt, three tries are made to reach the destination. The entire path is displayed in order.
+
+Bidirectional agent-to-agent tests also support the `direction` parameter. For example, if agents A, B, and C are testing agent D bidirectionally, and you want results from the route from agent A to agent D, you can use the query `direction=to-target`. For results from agent D to agent A, you can use `direction=from-target`. To get both results for both routes, query without the direction parameter. The source will always be agent A and the destination will be agent D, but the direction field will indicate which trace direction you want test results from.
 
 
 ### Example
@@ -107,6 +113,7 @@ Get path visualization test results by agent and round
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -127,12 +134,13 @@ func main() {
 
 	resp, r, err := api.GetTestPathVisAgentRoundResults(testId, agentId, roundId).Aid(aid).Direction(direction).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `NetworkTestResultsAPI.GetTestPathVisAgentRoundResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkTestResultsAPI.GetTestPathVisAgentRoundResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestPathVisAgentRoundResults`: PathVisDetailTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `NetworkTestResultsAPI.GetTestPathVisAgentRoundResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `NetworkTestResultsAPI.GetTestPathVisAgentRoundResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -175,6 +183,9 @@ Name | Type | Description  | Notes
 
 Get path visualization network test results
 
+Returns a summary of the path trace data collected during path visualization for a given time range. With each attempt, three tries are made to reach the destination. The entire path is displayed in order. If you do not specify a window or a start and end date, data is displayed for the most recent testing round. 
+
+Bidirectional agent-to-agent tests also support the `direction` parameter. For example, if agents A, B, and C are testing agent D bidirectionally, and you want results from the route from agent A to agent D, you can use the query `direction=to-target`. For results from agent D to agent A, you can use `direction=from-target`. To get both results for both routes, query without the direction parameter. The source will always be agent A and the destination will be agent D, but the direction field will indicate which trace direction you want test results from.
 
 
 ### Example
@@ -183,6 +194,7 @@ Get path visualization network test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -206,12 +218,13 @@ func main() {
 
 	resp, r, err := api.GetTestPathVisResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Direction(direction).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `NetworkTestResultsAPI.GetTestPathVisResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkTestResultsAPI.GetTestPathVisResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestPathVisResults`: PathVisTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `NetworkTestResultsAPI.GetTestPathVisResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `NetworkTestResultsAPI.GetTestPathVisResults`: %v\n", string(respJSON))
 }
 ```
 

@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create webhook operation
 
-
+Creates a new webhook operation.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create webhook operation
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -43,12 +44,13 @@ func main() {
 
 	resp, r, err := api.CreateWebhookOperation().WebhookOperation(webhookOperation).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebhookOperationsAPI.CreateWebhookOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebhookOperationsAPI.CreateWebhookOperation`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateWebhookOperation`: WebhookOperation
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebhookOperationsAPI.CreateWebhookOperation`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebhookOperationsAPI.CreateWebhookOperation`: %v\n", string(respJSON))
 }
 ```
 
@@ -88,7 +90,7 @@ Name | Type | Description  | Notes
 
 Delete webhook operation
 
-
+Deletes the webhook operation specified by ID.
 
 ### Example
 
@@ -113,8 +115,9 @@ func main() {
 
 	r, err := api.DeleteWebhookOperation(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebhookOperationsAPI.DeleteWebhookOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebhookOperationsAPI.DeleteWebhookOperation`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -157,7 +160,7 @@ Name | Type | Description  | Notes
 
 Retrieve webhook operation
 
-
+Retrieves details of a webhook operation by its ID.
 
 ### Example
 
@@ -165,6 +168,7 @@ Retrieve webhook operation
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -182,12 +186,13 @@ func main() {
 
 	resp, r, err := api.GetWebhookOperation(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebhookOperationsAPI.GetWebhookOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebhookOperationsAPI.GetWebhookOperation`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetWebhookOperation`: WebhookOperation
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebhookOperationsAPI.GetWebhookOperation`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebhookOperationsAPI.GetWebhookOperation`: %v\n", string(respJSON))
 }
 ```
 
@@ -229,7 +234,7 @@ Name | Type | Description  | Notes
 
 List webhook operations
 
-
+Returns a list of webhook operations in the specified account group. If no account group is specified, the user’s default account group is used.
 
 ### Example
 
@@ -237,6 +242,7 @@ List webhook operations
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -253,12 +259,13 @@ func main() {
 
 	resp, r, err := api.GetWebhookOperations().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebhookOperationsAPI.GetWebhookOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebhookOperationsAPI.GetWebhookOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetWebhookOperations`: WebhookOperations
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebhookOperationsAPI.GetWebhookOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebhookOperationsAPI.GetWebhookOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -297,7 +304,7 @@ Name | Type | Description  | Notes
 
 Update webhook operation
 
-
+Updates the webhook operation specified by ID.
 
 ### Example
 
@@ -305,6 +312,7 @@ Update webhook operation
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -323,12 +331,13 @@ func main() {
 
 	resp, r, err := api.UpdateWebhookOperation(id).WebhookOperation(webhookOperation).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebhookOperationsAPI.UpdateWebhookOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebhookOperationsAPI.UpdateWebhookOperation`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateWebhookOperation`: WebhookOperation
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebhookOperationsAPI.UpdateWebhookOperation`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebhookOperationsAPI.UpdateWebhookOperation`: %v\n", string(respJSON))
 }
 ```
 

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 List endpoint real user tests
 
-
+Returns real user test domain monitoring profiles for endpoint agents.
 
 ### Example
 
@@ -22,6 +22,7 @@ List endpoint real user tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -38,12 +39,13 @@ func main() {
 
 	resp, r, err := api.GetEndpointRealUserTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EndpointRealUserTestsAPI.GetEndpointRealUserTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EndpointRealUserTestsAPI.GetEndpointRealUserTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetEndpointRealUserTests`: EndpointRealUserTestsResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EndpointRealUserTestsAPI.GetEndpointRealUserTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EndpointRealUserTestsAPI.GetEndpointRealUserTests`: %v\n", string(respJSON))
 }
 ```
 

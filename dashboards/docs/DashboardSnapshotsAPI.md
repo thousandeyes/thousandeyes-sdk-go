@@ -19,6 +19,7 @@ Method | HTTP request | Description
 
 Create dashboard snapshot
 
+Creates a new dashboard snapshot within your account group. The `Edit Snapshots` permission is required to use this endpoint.
 
 
 ### Example
@@ -27,6 +28,7 @@ Create dashboard snapshot
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +46,13 @@ func main() {
 
 	resp, r, err := api.CreateDashboardSnapshot().GenerateDashboardSnapshotRequest(generateDashboardSnapshotRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardSnapshotsAPI.CreateDashboardSnapshot``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardSnapshotsAPI.CreateDashboardSnapshot`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateDashboardSnapshot`: DashboardSnapshotResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardSnapshotsAPI.CreateDashboardSnapshot`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardSnapshotsAPI.CreateDashboardSnapshot`: %v\n", string(respJSON))
 }
 ```
 
@@ -89,6 +92,7 @@ Name | Type | Description  | Notes
 
 Delete dashboard snapshot
 
+Deletes a dashboard snapshot using the `snapshotId` provided in the request. Users with the `Edit reports for all users in account group` permission (Account Admin) can delete any dashboard snapshot.
 
 
 ### Example
@@ -114,8 +118,9 @@ func main() {
 
 	r, err := api.DeleteDashboardSnapshot(snapshotId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardSnapshotsAPI.DeleteDashboardSnapshot``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardSnapshotsAPI.DeleteDashboardSnapshot`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -158,7 +163,7 @@ Name | Type | Description  | Notes
 
 Retrieve dashboard snapshot
 
-
+This operation returns a list of widgets configured in dashboard snapshot configured in ThousandEyes. Seed this endpoint with a snapshotId found from the /dashboard-snapshots endpoint. This endpoint requires the `View Snapshots` permission be assigned to the role of the user accessing this endpoint. Returns a list of widgets configured within a dashboard snapshot. Use the `snapshotId` obtained from the `/dashboard-snapshots` endpoint. The `View Snapshots` permission is required to use this endpoint."
 
 ### Example
 
@@ -166,6 +171,7 @@ Retrieve dashboard snapshot
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -183,12 +189,13 @@ func main() {
 
 	resp, r, err := api.GetDashboardSnapshot(snapshotId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardSnapshotsAPI.GetDashboardSnapshot``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardSnapshotsAPI.GetDashboardSnapshot`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDashboardSnapshot`: ApiDashboardSnapshot
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardSnapshotsAPI.GetDashboardSnapshot`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardSnapshotsAPI.GetDashboardSnapshot`: %v\n", string(respJSON))
 }
 ```
 
@@ -230,6 +237,7 @@ Name | Type | Description  | Notes
 
 Retrieve dashboard snapshot data
 
+Returns actual metrics used in the generation of a dashboard snapshot.
 
 
 ### Example
@@ -238,6 +246,7 @@ Retrieve dashboard snapshot data
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -256,12 +265,13 @@ func main() {
 
 	resp, r, err := api.GetDashboardSnapshotWidgetData(snapshotId, widgetId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardSnapshotsAPI.GetDashboardSnapshotWidgetData``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardSnapshotsAPI.GetDashboardSnapshotWidgetData`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDashboardSnapshotWidgetData`: ApiWidgetDataSnapshotResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardSnapshotsAPI.GetDashboardSnapshotWidgetData`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardSnapshotsAPI.GetDashboardSnapshotWidgetData`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,6 +313,7 @@ Name | Type | Description  | Notes
 
 List dashboard snapshots
 
+Returns a list of dashboard snapshots within your account group. Use this data to identify a specific dashboard snapshot, which can be used in other endpoints to access aggregated data. The `View Snapshots` permission is required to use this endpoint."
 
 
 ### Example
@@ -311,6 +322,7 @@ List dashboard snapshots
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -329,12 +341,13 @@ func main() {
 
 	resp, r, err := api.GetDashboardSnapshots().Aid(aid).DashboardId(dashboardId).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardSnapshotsAPI.GetDashboardSnapshots``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardSnapshotsAPI.GetDashboardSnapshots`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDashboardSnapshots`: DashboardSnapshotsPage
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardSnapshotsAPI.GetDashboardSnapshots`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardSnapshotsAPI.GetDashboardSnapshots`: %v\n", string(respJSON))
 }
 ```
 
@@ -375,6 +388,7 @@ Name | Type | Description  | Notes
 
 Update snapshot expiration
 
+Updates the expiration date of a dashboard snapshot. The `Edit snapshots` permission is required to access this endpoint.
 
 
 ### Example
@@ -401,8 +415,9 @@ func main() {
 
 	r, err := api.UpdateDashboardSnapshotExpirationDate(snapshotId).UpdateSnapshotExpirationDateApiRequest(updateSnapshotExpirationDateApiRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardSnapshotsAPI.UpdateDashboardSnapshotExpirationDate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardSnapshotsAPI.UpdateDashboardSnapshotExpirationDate`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```

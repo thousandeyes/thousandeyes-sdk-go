@@ -18,6 +18,8 @@ Method | HTTP request | Description
 
 Create dashboard filter
 
+Creates a new dashboard filter in your account group. To create a filter,  you must have one of the following permissions:
+* `Edit dashboard templates for all users in account group` permission (Account Admin). * `Edit own dashboard templates` permission (Regular User).
 
 
 ### Example
@@ -26,6 +28,7 @@ Create dashboard filter
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -43,12 +46,13 @@ func main() {
 
 	resp, r, err := api.CreateDashboardFilter().ApiContextFilterRequest(apiContextFilterRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsFiltersAPI.CreateDashboardFilter``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsFiltersAPI.CreateDashboardFilter`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateDashboardFilter`: ApiContextFilterResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsFiltersAPI.CreateDashboardFilter`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsFiltersAPI.CreateDashboardFilter`: %v\n", string(respJSON))
 }
 ```
 
@@ -88,6 +92,14 @@ Name | Type | Description  | Notes
 
 Delete dashboard filter
 
+Deletes a dashboard filter using the `filterId` provided in the request.
+
+
+ **Note**:
+
+ * Users with the `Edit dashboard templates for all users in account group` permission (Account Admin) can delete any dashboard filter.
+
+ * Users with the `Edit own dashboard templates` permission (Regular User) can only delete the dashboard filters they have created themselves.
 
 
 ### Example
@@ -113,8 +125,9 @@ func main() {
 
 	r, err := api.DeleteDashboardFilter(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsFiltersAPI.DeleteDashboardFilter``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsFiltersAPI.DeleteDashboardFilter`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -157,6 +170,7 @@ Name | Type | Description  | Notes
 
 Get dashboard filter
 
+Returns a list of data source filters and their metadata within the dashboard filter.
 
 
 ### Example
@@ -165,6 +179,7 @@ Get dashboard filter
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -182,12 +197,13 @@ func main() {
 
 	resp, r, err := api.GetDashboardFilter(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsFiltersAPI.GetDashboardFilter``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsFiltersAPI.GetDashboardFilter`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDashboardFilter`: ApiContextFilterResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsFiltersAPI.GetDashboardFilter`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsFiltersAPI.GetDashboardFilter`: %v\n", string(respJSON))
 }
 ```
 
@@ -229,6 +245,7 @@ Name | Type | Description  | Notes
 
 List dashboard filters
 
+Returns a list of dashboard filters and its context within your account group.
 
 
 ### Example
@@ -237,6 +254,7 @@ List dashboard filters
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -254,12 +272,13 @@ func main() {
 
 	resp, r, err := api.GetDashboardsFilters().SearchPattern(searchPattern).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsFiltersAPI.GetDashboardsFilters``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsFiltersAPI.GetDashboardsFilters`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDashboardsFilters`: ApiContextFiltersResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsFiltersAPI.GetDashboardsFilters`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsFiltersAPI.GetDashboardsFilters`: %v\n", string(respJSON))
 }
 ```
 
@@ -299,6 +318,13 @@ Name | Type | Description  | Notes
 
 Update dashboard filter
 
+Updates an existing dashboard filter in your account group.
+                     
+ **Note**:
+ 
+ * Users with the `Edit dashboard templates for all users in account group` permission (Account Admin) can update any dashboard filter.
+ 
+ * Users with the `Edit own dashboard templates` permission (Regular User) can only update the dashboard filters they have created themselves.
 
 
 ### Example
@@ -307,6 +333,7 @@ Update dashboard filter
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -325,12 +352,13 @@ func main() {
 
 	resp, r, err := api.UpdateDashboardFilter(id).ApiContextFilterRequest(apiContextFilterRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsFiltersAPI.UpdateDashboardFilter``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsFiltersAPI.UpdateDashboardFilter`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateDashboardFilter`: ApiContextFilterResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsFiltersAPI.UpdateDashboardFilter`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsFiltersAPI.UpdateDashboardFilter`: %v\n", string(respJSON))
 }
 ```
 

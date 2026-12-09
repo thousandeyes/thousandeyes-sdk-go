@@ -14,6 +14,9 @@ Method | HTTP request | Description
 
 List Cloud agents with local problems
 
+Returns local problem intervals for Cloud Agents available to your account in ThousandEyes. FedRAMP Cloud Agents are not included. Local problems indicate agent-side impairment detected by ThousandEyes and do not indicate that a monitored target or service was down.
+
+If no time range is specified, this operation returns active local problems.
 
 
 ### Example
@@ -22,6 +25,7 @@ List Cloud agents with local problems
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -42,12 +46,13 @@ func main() {
 
 	resp, r, err := api.GetAgentsLocalProblems().Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `LocalProblemsAPI.GetAgentsLocalProblems``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `LocalProblemsAPI.GetAgentsLocalProblems`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAgentsLocalProblems`: LocalProblemAgentResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `LocalProblemsAPI.GetAgentsLocalProblems`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `LocalProblemsAPI.GetAgentsLocalProblems`: %v\n", string(respJSON))
 }
 ```
 

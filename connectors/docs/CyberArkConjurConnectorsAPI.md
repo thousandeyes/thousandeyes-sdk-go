@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 Create Conjur connector
 
-
+Creates a new CyberArk Conjur connector.
 
 ### Example
 
@@ -28,6 +28,7 @@ Create Conjur connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -45,12 +46,13 @@ func main() {
 
 	resp, r, err := api.CreateConjurConnector().ConjurConnector(conjurConnector).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.CreateConjurConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.CreateConjurConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateConjurConnector`: ConjurConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.CreateConjurConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.CreateConjurConnector`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete a Conjur connector
 
-
+Deleted the CyberArk Conjur connector specified by ID. Note: This operation may disable affected objects (such as tests).
 
 ### Example
 
@@ -116,8 +118,9 @@ func main() {
 
 	r, err := api.DeleteConjurConnector(id).ConfirmDisabledObjects(confirmDisabledObjects).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.DeleteConjurConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.DeleteConjurConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -161,7 +164,7 @@ Name | Type | Description  | Notes
 
 Retrieve a Conjur connector
 
-
+Retrieves details of a CyberArk Conjur connector by its ID.
 
 ### Example
 
@@ -169,6 +172,7 @@ Retrieve a Conjur connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -186,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetConjurConnector(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.GetConjurConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.GetConjurConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetConjurConnector`: ConjurConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.GetConjurConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.GetConjurConnector`: %v\n", string(respJSON))
 }
 ```
 
@@ -233,7 +238,7 @@ Name | Type | Description  | Notes
 
 List operation IDs for a Conjur connector
 
-
+Returns a list of operation IDs assigned to a CyberArk Conjur connector.
 
 ### Example
 
@@ -241,6 +246,7 @@ List operation IDs for a Conjur connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -258,12 +264,13 @@ func main() {
 
 	resp, r, err := api.GetConjurConnectorOperations(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.GetConjurConnectorOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.GetConjurConnectorOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetConjurConnectorOperations`: Assignments
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.GetConjurConnectorOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.GetConjurConnectorOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -305,7 +312,7 @@ Name | Type | Description  | Notes
 
 List Conjur connectors
 
-
+Returns a list of CyberArk Conjur connectors in the specified account group. If no account group is specified, the user’s default account group is used.
 
 ### Example
 
@@ -313,6 +320,7 @@ List Conjur connectors
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -329,12 +337,13 @@ func main() {
 
 	resp, r, err := api.GetConjurConnectors().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.GetConjurConnectors``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.GetConjurConnectors`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetConjurConnectors`: ConjurConnectors
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.GetConjurConnectors`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.GetConjurConnectors`: %v\n", string(respJSON))
 }
 ```
 
@@ -373,7 +382,7 @@ Name | Type | Description  | Notes
 
 Assign operations to a Conjur connector
 
-
+Assigns operations to a CyberArk Conjur connector. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if operations are changed.
 
 ### Example
 
@@ -381,6 +390,7 @@ Assign operations to a Conjur connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -400,12 +410,13 @@ func main() {
 
 	resp, r, err := api.SetConjurConnectorOperations(id).ConfirmDisabledObjects(confirmDisabledObjects).RequestBody(requestBody).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.SetConjurConnectorOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.SetConjurConnectorOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `SetConjurConnectorOperations`: Assignments
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.SetConjurConnectorOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.SetConjurConnectorOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -449,7 +460,7 @@ Name | Type | Description  | Notes
 
 Update a Conjur connector
 
-
+Updates the CyberArk Conjur connector specified by ID.
 
 ### Example
 
@@ -457,6 +468,7 @@ Update a Conjur connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -475,12 +487,13 @@ func main() {
 
 	resp, r, err := api.UpdateConjurConnector(id).ConjurConnector(conjurConnector).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.UpdateConjurConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CyberArkConjurConnectorsAPI.UpdateConjurConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateConjurConnector`: ConjurConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.UpdateConjurConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.UpdateConjurConnector`: %v\n", string(respJSON))
 }
 ```
 

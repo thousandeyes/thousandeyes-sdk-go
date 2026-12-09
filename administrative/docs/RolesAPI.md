@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create role
 
-
+Creates a new role.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create role
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -43,12 +44,13 @@ func main() {
 
 	resp, r, err := api.CreateRole().RoleRequestBody(roleRequestBody).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RolesAPI.CreateRole``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RolesAPI.CreateRole`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateRole`: RoleDetail
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `RolesAPI.CreateRole`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `RolesAPI.CreateRole`: %v\n", string(respJSON))
 }
 ```
 
@@ -88,7 +90,7 @@ Name | Type | Description  | Notes
 
 Delete role
 
-
+Deletes a role using its ID. The user needs appropriate permissions to successfully call this operation.
 
 ### Example
 
@@ -113,8 +115,9 @@ func main() {
 
 	r, err := api.DeleteRole(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RolesAPI.DeleteRole``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RolesAPI.DeleteRole`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -157,7 +160,7 @@ Name | Type | Description  | Notes
 
 Retrieve role
 
-
+Returns detailed information about a role using its ID.
 
 ### Example
 
@@ -165,6 +168,7 @@ Retrieve role
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -182,12 +186,13 @@ func main() {
 
 	resp, r, err := api.GetRole(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RolesAPI.GetRole``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RolesAPI.GetRole`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetRole`: RoleDetail
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `RolesAPI.GetRole`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `RolesAPI.GetRole`: %v\n", string(respJSON))
 }
 ```
 
@@ -229,7 +234,7 @@ Name | Type | Description  | Notes
 
 List roles
 
-
+Retrieves a list of defined roles visible to the current user.
 
 ### Example
 
@@ -237,6 +242,7 @@ List roles
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -253,12 +259,13 @@ func main() {
 
 	resp, r, err := api.GetRoles().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RolesAPI.GetRoles``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RolesAPI.GetRoles`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetRoles`: Roles
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `RolesAPI.GetRoles`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `RolesAPI.GetRoles`: %v\n", string(respJSON))
 }
 ```
 
@@ -297,7 +304,11 @@ Name | Type | Description  | Notes
 
 Update role
 
+Updates a user-defined role using its ID.
 
+When updating a role, the following applies: 
+* The full list of permissions must be sent, This operation does not support delta-based grant or revoking of permissions. 
+* Permission definitions and details can be obtained from the Permissions operation.
 
 ### Example
 
@@ -305,6 +316,7 @@ Update role
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -323,12 +335,13 @@ func main() {
 
 	resp, r, err := api.UpdateRole(id).RoleRequestBody(roleRequestBody).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RolesAPI.UpdateRole``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RolesAPI.UpdateRole`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateRole`: RoleDetail
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `RolesAPI.UpdateRole`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `RolesAPI.UpdateRole`: %v\n", string(respJSON))
 }
 ```
 

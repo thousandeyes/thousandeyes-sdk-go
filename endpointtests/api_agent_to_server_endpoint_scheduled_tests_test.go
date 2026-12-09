@@ -1249,7 +1249,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_UpdateAgentToServerEndpoi
 
 	var testId string = "584739201"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"server\" : \"www.example.com\",\n  \"protocol\" : \"icmp\",\n  \"port\" : 49153,\n  \"isEnabled\" : true,\n  \"interval\" : 60,\n  \"tcpProbeMode\" : \"auto\",\n  \"testName\" : \"Test name\"\n}")
+	requestBodyJSON := []byte("{\n  \"server\" : \"www.example.com\",\n  \"protocol\" : \"icmp\",\n  \"port\" : 49153,\n  \"agentSelectorType\" : \"agent-tags\",\n  \"isEnabled\" : true,\n  \"tagIds\" : [ \"tag-uuid-a\" ],\n  \"maxMachines\" : 25,\n  \"interval\" : 60,\n  \"tcpProbeMode\" : \"auto\",\n  \"testName\" : \"Test name\",\n  \"agents\" : [ \"0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1\" ]\n}")
 	var requestBody EndpointNetworkTestUpdate
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -1326,7 +1326,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_UpdateAgentToServerEndpoi
 
 	var testId string = "584739201"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"server\" : \"www.example.com\",\n  \"protocol\" : \"icmp\",\n  \"port\" : 49153,\n  \"isEnabled\" : true,\n  \"interval\" : 60,\n  \"tcpProbeMode\" : \"auto\",\n  \"testName\" : \"Test name\"\n}")
+	requestBodyJSON := []byte("{\n  \"server\" : \"www.example.com\",\n  \"protocol\" : \"icmp\",\n  \"port\" : 49153,\n  \"agentSelectorType\" : \"agent-tags\",\n  \"isEnabled\" : true,\n  \"tagIds\" : [ \"tag-uuid-a\" ],\n  \"maxMachines\" : 25,\n  \"interval\" : 60,\n  \"tcpProbeMode\" : \"auto\",\n  \"testName\" : \"Test name\",\n  \"agents\" : [ \"0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1\" ]\n}")
 	var requestBody EndpointNetworkTestUpdate
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)

@@ -19,6 +19,9 @@ Method | HTTP request | Description
 
 Bulk delete HTTP server endpoint scheduled tests
 
+Deletes multiple HTTP server endpoint scheduled tests in one all-or-nothing operation. Missing test IDs are ignored.
+
+Before any tests are deleted, all found tests are validated to ensure they belong to this test family and can be deleted by the caller or, for partner-owned tests, by the owning partner. If any validation check fails, no tests are deleted.
 
 
 ### Example
@@ -27,6 +30,7 @@ Bulk delete HTTP server endpoint scheduled tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +48,13 @@ func main() {
 
 	resp, r, err := api.BulkDeleteHttpServerEndpointScheduledTests().TestId(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestsAPI.BulkDeleteHttpServerEndpointScheduledTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestsAPI.BulkDeleteHttpServerEndpointScheduledTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `BulkDeleteHttpServerEndpointScheduledTests`: EndpointTestBulkDeleteResult
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestsAPI.BulkDeleteHttpServerEndpointScheduledTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestsAPI.BulkDeleteHttpServerEndpointScheduledTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -89,6 +94,8 @@ Name | Type | Description  | Notes
 
 Create HTTP server endpoint scheduled test
 
+Creates a new HTTP server endpoint test in ThousandEyes, using properties specified in the POST data.
+Please note that only users with Account Admin privileges have the authorization to create new tests; regular users are restricted from using POST-based methods.
 
 
 ### Example
@@ -97,6 +104,7 @@ Create HTTP server endpoint scheduled test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -114,12 +122,13 @@ func main() {
 
 	resp, r, err := api.CreateHttpServerEndpointScheduledTest().EndpointHttpServerTestRequest(endpointHttpServerTestRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestsAPI.CreateHttpServerEndpointScheduledTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestsAPI.CreateHttpServerEndpointScheduledTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateHttpServerEndpointScheduledTest`: EndpointHttpServerTest
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestsAPI.CreateHttpServerEndpointScheduledTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestsAPI.CreateHttpServerEndpointScheduledTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -159,7 +168,7 @@ Name | Type | Description  | Notes
 
 Delete HTTP server scheduled test
 
-
+Deletes an HTTP server endpoint scheduled test.
 
 ### Example
 
@@ -184,8 +193,9 @@ func main() {
 
 	r, err := api.DeleteHttpServerEndpointScheduledTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestsAPI.DeleteHttpServerEndpointScheduledTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestsAPI.DeleteHttpServerEndpointScheduledTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -228,7 +238,7 @@ Name | Type | Description  | Notes
 
 Retrieves HTTP server endpoint scheduled test
 
-
+Retrieves details of an HTTP Server endpoint scheduled test.
 
 ### Example
 
@@ -236,6 +246,7 @@ Retrieves HTTP server endpoint scheduled test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -253,12 +264,13 @@ func main() {
 
 	resp, r, err := api.GetHttpServerEndpointScheduledTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestsAPI.GetHttpServerEndpointScheduledTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestsAPI.GetHttpServerEndpointScheduledTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetHttpServerEndpointScheduledTest`: EndpointHttpServerTest
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestsAPI.GetHttpServerEndpointScheduledTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestsAPI.GetHttpServerEndpointScheduledTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -300,6 +312,9 @@ Name | Type | Description  | Notes
 
 List HTTP server endpoint scheduled tests
 
+Returns a list of agent to server endpoint scheduled tests configured in ThousandEyes. This list does not contain saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -308,6 +323,7 @@ List HTTP server endpoint scheduled tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -324,12 +340,13 @@ func main() {
 
 	resp, r, err := api.GetHttpServerEndpointScheduledTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestsAPI.GetHttpServerEndpointScheduledTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestsAPI.GetHttpServerEndpointScheduledTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetHttpServerEndpointScheduledTests`: EndpointHttpServerTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestsAPI.GetHttpServerEndpointScheduledTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestsAPI.GetHttpServerEndpointScheduledTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -368,7 +385,8 @@ Name | Type | Description  | Notes
 
 Update HTTP server endpoint scheduled test
 
-
+Updates an HTTP server scheduled test. Includes support for 
+enabling and disabling the test.
 
 ### Example
 
@@ -376,6 +394,7 @@ Update HTTP server endpoint scheduled test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -394,12 +413,13 @@ func main() {
 
 	resp, r, err := api.UpdateHttpServerEndpointScheduledTest(testId).EndpointHttpTestUpdate(endpointHttpTestUpdate).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestsAPI.UpdateHttpServerEndpointScheduledTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestsAPI.UpdateHttpServerEndpointScheduledTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateHttpServerEndpointScheduledTest`: EndpointHttpServerTest
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestsAPI.UpdateHttpServerEndpointScheduledTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestsAPI.UpdateHttpServerEndpointScheduledTest`: %v\n", string(respJSON))
 }
 ```
 

@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create HTTP Server test
 
-
+Creates a new HTTP Server test. This method requires Account Admin permissions. 
 
 ### Example
 
@@ -26,6 +26,7 @@ Create HTTP Server test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateHttpServerTest().HttpServerTestRequest(httpServerTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerTestsAPI.CreateHttpServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerTestsAPI.CreateHttpServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateHttpServerTest`: HttpServerTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerTestsAPI.CreateHttpServerTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerTestsAPI.CreateHttpServerTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete HTTP Server test
 
-
+Deletes the specified HTTP Server test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteHttpServerTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerTestsAPI.DeleteHttpServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerTestsAPI.DeleteHttpServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get HTTP Server test
 
-
+Returns details for a HTTP Server test, including name, intervals, targets, alert rules and agents.
 
 ### Example
 
@@ -167,6 +170,7 @@ Get HTTP Server test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -186,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetHttpServerTest(testId).Aid(aid).VersionId(versionId).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerTestsAPI.GetHttpServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerTestsAPI.GetHttpServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetHttpServerTest`: HttpServerTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerTestsAPI.GetHttpServerTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerTestsAPI.GetHttpServerTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -235,6 +240,9 @@ Name | Type | Description  | Notes
 
 List HTTP Server tests
 
+Returns a list of all HTTP Server tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -243,6 +251,7 @@ List HTTP Server tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -259,12 +268,13 @@ func main() {
 
 	resp, r, err := api.GetHttpServerTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerTestsAPI.GetHttpServerTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerTestsAPI.GetHttpServerTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetHttpServerTests`: HttpServerTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerTestsAPI.GetHttpServerTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerTestsAPI.GetHttpServerTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,7 +313,8 @@ Name | Type | Description  | Notes
 
 Update HTTP Server test
 
-
+Updates a HTTP Server test. Shared tests have limited updating capabilities. Only account-specific configurations may be updated, namely: alert rules, alert suppression windows, labels, tags. This method requires Account Admin permissions.
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 ### Example
 
@@ -311,6 +322,7 @@ Update HTTP Server test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -330,12 +342,13 @@ func main() {
 
 	resp, r, err := api.UpdateHttpServerTest(testId).HttpServerTestRequest(httpServerTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerTestsAPI.UpdateHttpServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerTestsAPI.UpdateHttpServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateHttpServerTest`: HttpServerTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerTestsAPI.UpdateHttpServerTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerTestsAPI.UpdateHttpServerTest`: %v\n", string(respJSON))
 }
 ```
 

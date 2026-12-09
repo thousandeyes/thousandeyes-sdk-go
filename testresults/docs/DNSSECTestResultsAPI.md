@@ -14,6 +14,7 @@ Method | HTTP request | Description
 
 Get DNSSEC test results
 
+Returns the keychain validity for a record on a domain secured using DNSSEC extensions.
 
 
 ### Example
@@ -22,6 +23,7 @@ Get DNSSEC test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -44,12 +46,13 @@ func main() {
 
 	resp, r, err := api.GetTestDnsSecResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECTestResultsAPI.GetTestDnsSecResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECTestResultsAPI.GetTestDnsSecResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestDnsSecResults`: DnssecTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSSECTestResultsAPI.GetTestDnsSecResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSSECTestResultsAPI.GetTestDnsSecResults`: %v\n", string(respJSON))
 }
 ```
 

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Create SIP server instant test
 
-
+Creates and runs a new SIP server instant test.
 
 ### Example
 
@@ -22,6 +22,7 @@ Create SIP server instant test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -40,12 +41,13 @@ func main() {
 
 	resp, r, err := api.CreateSipServerInstantTest().SipServerInstantTestRequest(sipServerInstantTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SIPServerInstantTestsAPI.CreateSipServerInstantTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SIPServerInstantTestsAPI.CreateSipServerInstantTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateSipServerInstantTest`: SipServerInstantTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `SIPServerInstantTestsAPI.CreateSipServerInstantTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `SIPServerInstantTestsAPI.CreateSipServerInstantTest`: %v\n", string(respJSON))
 }
 ```
 

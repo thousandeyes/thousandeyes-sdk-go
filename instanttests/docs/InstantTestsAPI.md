@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Run instant test
 
-
+Run an existing instant test.
 
 ### Example
 
@@ -39,8 +39,9 @@ func main() {
 
 	r, err := api.RunInstantTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `InstantTestsAPI.RunInstantTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `InstantTestsAPI.RunInstantTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```

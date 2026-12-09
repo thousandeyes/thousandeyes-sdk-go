@@ -14,6 +14,7 @@ Method | HTTP request | Description
 
 Retrieve RTP server test metrics
 
+Returns Voice RTP server test results. If no window, start time, or end time is specified, data for the most recent round is returned. If a window or start time is specified, the results might include a round that started just before the specified start time.
 
 
 ### Example
@@ -22,6 +23,7 @@ Retrieve RTP server test metrics
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -44,12 +46,13 @@ func main() {
 
 	resp, r, err := api.GetTestRtpServerResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoiceRTPServerTestResultsAPI.GetTestRtpServerResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VoiceRTPServerTestResultsAPI.GetTestRtpServerResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestRtpServerResults`: RtpStreamTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `VoiceRTPServerTestResultsAPI.GetTestRtpServerResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `VoiceRTPServerTestResultsAPI.GetTestRtpServerResults`: %v\n", string(respJSON))
 }
 ```
 

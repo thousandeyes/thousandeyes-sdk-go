@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create Web Transactions test
 
-
+Creates a new Web Transactions test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create Web Transactions test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateWebTransactionsTest().WebTransactionTestRequest(webTransactionTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionTestsAPI.CreateWebTransactionsTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionTestsAPI.CreateWebTransactionsTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateWebTransactionsTest`: WebTransactionTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebTransactionTestsAPI.CreateWebTransactionsTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebTransactionTestsAPI.CreateWebTransactionsTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete Web Transactions test
 
-
+Deletes the specified Web Transactions test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteWebTransactionsTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionTestsAPI.DeleteWebTransactionsTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionTestsAPI.DeleteWebTransactionsTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get Web Transactions test
 
-
+Returns details for a Web Transactions test, including name, intervals, targets, alert rules and agents.
 
 ### Example
 
@@ -167,6 +170,7 @@ Get Web Transactions test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -186,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetWebTransactionsTest(testId).Aid(aid).VersionId(versionId).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionTestsAPI.GetWebTransactionsTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionTestsAPI.GetWebTransactionsTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetWebTransactionsTest`: WebTransactionTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebTransactionTestsAPI.GetWebTransactionsTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebTransactionTestsAPI.GetWebTransactionsTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -235,6 +240,9 @@ Name | Type | Description  | Notes
 
 List Web Transactions tests
 
+Returns a list of all Web Transactions tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -243,6 +251,7 @@ List Web Transactions tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -259,12 +268,13 @@ func main() {
 
 	resp, r, err := api.GetWebTransactionsTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionTestsAPI.GetWebTransactionsTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionTestsAPI.GetWebTransactionsTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetWebTransactionsTests`: WebTransactionTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebTransactionTestsAPI.GetWebTransactionsTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebTransactionTestsAPI.GetWebTransactionsTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,7 +313,8 @@ Name | Type | Description  | Notes
 
 Update Web Transactions test
 
-
+Updates a Web Transactions test. Shared tests have limited updating capabilities. Only account-specific configurations may be updated, namely: alert rules, alert suppression windows, labels, tags. This method requires Account Admin permissions.
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 ### Example
 
@@ -311,6 +322,7 @@ Update Web Transactions test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -330,12 +342,13 @@ func main() {
 
 	resp, r, err := api.UpdateWebTransactionsTest(testId).WebTransactionTestRequest(webTransactionTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionTestsAPI.UpdateWebTransactionsTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionTestsAPI.UpdateWebTransactionsTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateWebTransactionsTest`: WebTransactionTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebTransactionTestsAPI.UpdateWebTransactionsTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebTransactionTestsAPI.UpdateWebTransactionsTest`: %v\n", string(respJSON))
 }
 ```
 

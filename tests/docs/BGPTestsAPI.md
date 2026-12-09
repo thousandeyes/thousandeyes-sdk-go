@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create BGP test
 
-
+Creates a new BGP test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create BGP test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateBgpTest().BgpTestRequest(bgpTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BGPTestsAPI.CreateBgpTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BGPTestsAPI.CreateBgpTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateBgpTest`: BgpTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `BGPTestsAPI.CreateBgpTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `BGPTestsAPI.CreateBgpTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete BGP test
 
-
+Deletes a BGP test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteBgpTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BGPTestsAPI.DeleteBgpTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BGPTestsAPI.DeleteBgpTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get BGP test
 
-
+Returns details for a BGP test, including name, intervals, targets, alert rules and agents.
 
 ### Example
 
@@ -167,6 +170,7 @@ Get BGP test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -185,12 +189,13 @@ func main() {
 
 	resp, r, err := api.GetBgpTest(testId).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BGPTestsAPI.GetBgpTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BGPTestsAPI.GetBgpTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetBgpTest`: BgpTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `BGPTestsAPI.GetBgpTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `BGPTestsAPI.GetBgpTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -233,6 +238,9 @@ Name | Type | Description  | Notes
 
 List BGP tests
 
+Returns a list of BGP tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -241,6 +249,7 @@ List BGP tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -257,12 +266,13 @@ func main() {
 
 	resp, r, err := api.GetBgpTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BGPTestsAPI.GetBgpTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BGPTestsAPI.GetBgpTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetBgpTests`: BgpTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `BGPTestsAPI.GetBgpTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `BGPTestsAPI.GetBgpTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -301,7 +311,8 @@ Name | Type | Description  | Notes
 
 Update BGP test
 
-
+Updates a BGP test. Shared tests have limited updating capabilities. Only account-specific configurations may be updated, namely: alert rules, alert suppression windows, labels, tags. This method requires Account Admin permissions.
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 ### Example
 
@@ -309,6 +320,7 @@ Update BGP test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -328,12 +340,13 @@ func main() {
 
 	resp, r, err := api.UpdateBgpTest(testId).UpdateBgpTestRequest(updateBgpTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BGPTestsAPI.UpdateBgpTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BGPTestsAPI.UpdateBgpTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateBgpTest`: BgpTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `BGPTestsAPI.UpdateBgpTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `BGPTestsAPI.UpdateBgpTest`: %v\n", string(respJSON))
 }
 ```
 

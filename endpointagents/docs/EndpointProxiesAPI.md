@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 List endpoint proxy settings
 
-
+Returns proxy settings for endpoint agents. Proxy passwords are never returned.
 
 ### Example
 
@@ -22,6 +22,7 @@ List endpoint proxy settings
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -38,12 +39,13 @@ func main() {
 
 	resp, r, err := api.GetEndpointProxies().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EndpointProxiesAPI.GetEndpointProxies``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EndpointProxiesAPI.GetEndpointProxies`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetEndpointProxies`: EndpointProxiesResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EndpointProxiesAPI.GetEndpointProxies`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EndpointProxiesAPI.GetEndpointProxies`: %v\n", string(respJSON))
 }
 ```
 

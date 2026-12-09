@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 List BGP monitors
 
-
+Retrieves a list of BGP monitors available to your account in ThousandEyes, including public and private feeds.
 
 ### Example
 
@@ -22,6 +22,7 @@ List BGP monitors
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -38,12 +39,13 @@ func main() {
 
 	resp, r, err := api.GetBgpMonitors().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BGPMonitorsAPI.GetBgpMonitors``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BGPMonitorsAPI.GetBgpMonitors`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetBgpMonitors`: Monitors
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `BGPMonitorsAPI.GetBgpMonitors`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `BGPMonitorsAPI.GetBgpMonitors`: %v\n", string(respJSON))
 }
 ```
 

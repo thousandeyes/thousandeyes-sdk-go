@@ -15,6 +15,7 @@ Method | HTTP request | Description
 
 Get API test results by agent and round
 
+Returns test results for API for a given agent and round.
 
 
 ### Example
@@ -23,6 +24,7 @@ Get API test results by agent and round
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -42,12 +44,13 @@ func main() {
 
 	resp, r, err := api.GetTestApiAgentRoundResults(testId, agentId, roundId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `APITestResultsAPI.GetTestApiAgentRoundResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `APITestResultsAPI.GetTestApiAgentRoundResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestApiAgentRoundResults`: ApiDetailTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `APITestResultsAPI.GetTestApiAgentRoundResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `APITestResultsAPI.GetTestApiAgentRoundResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -89,6 +92,7 @@ Name | Type | Description  | Notes
 
 Get API test results
 
+Returns test results for API. If no window, start time, or end time is specified, data for the most recent round is returned. If a window or start time is specified, the results might include a round that started just before the specified start time.
 
 
 ### Example
@@ -97,6 +101,7 @@ Get API test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -119,12 +124,13 @@ func main() {
 
 	resp, r, err := api.GetTestApiResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `APITestResultsAPI.GetTestApiResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `APITestResultsAPI.GetTestApiResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestApiResults`: ApiTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `APITestResultsAPI.GetTestApiResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `APITestResultsAPI.GetTestApiResults`: %v\n", string(respJSON))
 }
 ```
 
