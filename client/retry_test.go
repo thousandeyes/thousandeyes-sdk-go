@@ -1,11 +1,14 @@
 package client
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"io"
+	"log"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -164,8 +167,91 @@ func TestDisabledRetriesUseTheSuppliedClientAsIs(t *testing.T) {
 	if got := transport.trips.Load(); got != 1 {
 		t.Fatalf("custom transport round trips = %d, want 1", got)
 	}
-	if cfg.HTTPClient != custom || custom.Transport != transport {
-		t.Fatalf("supplied client or transport was replaced")
+	if custom.Transport != transport || custom.Timeout != 0 {
+		t.Fatalf("supplied client or its transport was modified")
+	}
+}
+
+// newRedirectServer redirects "/" to "/next" and counts the requests to each path.
+func newRedirectServer(t *testing.T) (server *httptest.Server, start, next *atomic.Int32) {
+	t.Helper()
+	start, next = &atomic.Int32{}, &atomic.Int32{}
+	server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/next" {
+			next.Add(1)
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+		start.Add(1)
+		http.Redirect(w, r, "/next", http.StatusFound)
+	}))
+	t.Cleanup(server.Close)
+	return server, start, next
+}
+
+func TestOnlyTheSuppliedClientDecidesOnRedirects(t *testing.T) {
+	for _, retry := range []*RetryConfig{nil, {Disabled: true}} {
+		name := "retries on"
+		if retry != nil {
+			name = "retries disabled"
+		}
+		t.Run(name+"/client that does not follow redirects", func(t *testing.T) {
+			server, start, next := newRedirectServer(t)
+			cfg := NewConfiguration()
+			cfg.HTTPClient = &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error {
+				return http.ErrUseLastResponse
+			}}
+			cfg.Retry = retry
+			apiClient := NewAPIClient(cfg)
+
+			response, err := call(t, apiClient, context.Background(), http.MethodGet, server.URL, "")
+
+			if err != nil || response.StatusCode != http.StatusFound {
+				t.Fatalf("CallAPI() = %v, %v, want the 302 response", response, err)
+			}
+			if start.Load() != 1 || next.Load() != 0 {
+				t.Fatalf("requests to / and /next = %d, %d, want 1, 0", start.Load(), next.Load())
+			}
+		})
+		t.Run(name+"/default client follows redirects once", func(t *testing.T) {
+			server, start, next := newRedirectServer(t)
+			cfg := NewConfiguration()
+			cfg.Retry = retry
+			apiClient := NewAPIClient(cfg)
+
+			response, err := call(t, apiClient, context.Background(), http.MethodGet, server.URL, "")
+
+			if err != nil || response.StatusCode != http.StatusOK {
+				t.Fatalf("CallAPI() = %v, %v, want the 200 response after the redirect", response, err)
+			}
+			if start.Load() != 1 || next.Load() != 1 {
+				t.Fatalf("requests to / and /next = %d, %d, want 1, 1", start.Load(), next.Load())
+			}
+		})
+	}
+}
+
+func TestRedirectErrorFromTheSuppliedClientIsReturnedQuietly(t *testing.T) {
+	server, _, next := newRedirectServer(t)
+	stopRedirect := errors.New("redirect refused")
+	cfg := NewConfiguration()
+	cfg.HTTPClient = &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return stopRedirect }}
+	cfg.Retry = &RetryConfig{Disabled: true}
+	apiClient := NewAPIClient(cfg)
+	var logged bytes.Buffer
+	log.SetOutput(&logged)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+
+	response, err := call(t, apiClient, context.Background(), http.MethodGet, server.URL, "")
+
+	if !errors.Is(err, stopRedirect) || response != nil {
+		t.Fatalf("CallAPI() = %v, %v, want no response and the redirect error", response, err)
+	}
+	if next.Load() != 0 {
+		t.Fatalf("requests to /next = %d, want 0", next.Load())
+	}
+	if logged.Len() != 0 {
+		t.Fatalf("unexpected log output: %q", logged.String())
 	}
 }
 
@@ -514,6 +600,187 @@ func TestReusingAConfigurationAppliesTheCurrentRetrySettings(t *testing.T) {
 	}
 	if custom.Transport != transport {
 		t.Fatalf("supplied client's transport was replaced")
+	}
+}
+
+func TestReusedConfigurationKeepsEachClientsRetryPolicy(t *testing.T) {
+	server := newAttemptServer(t, alwaysStatus(http.StatusServiceUnavailable, map[string]string{"Retry-After": "0"}))
+	retriesOn := &RetryConfig{MaxRetries: 4, WaitMin: time.Millisecond, WaitMax: 2 * time.Millisecond}
+	retriesOff := &RetryConfig{Disabled: true}
+
+	for _, test := range []struct {
+		name          string
+		first, second *RetryConfig
+	}{
+		{name: "retries off first, then on", first: retriesOff, second: retriesOn},
+		{name: "retries on first, then off", first: retriesOn, second: retriesOff},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			transport := &countingTransport{}
+			custom := &http.Client{Transport: transport}
+			cfg := NewConfiguration()
+			cfg.HTTPClient = custom
+			cfg.Retry = test.first
+			firstClient := NewAPIClient(cfg)
+			cfg.Retry = test.second
+			secondClient := NewAPIClient(cfg)
+
+			for _, client := range []struct {
+				name   string
+				client *APIClient
+				retry  *RetryConfig
+			}{
+				{name: "first client", client: firstClient, retry: test.first},
+				{name: "second client", client: secondClient, retry: test.second},
+			} {
+				before := transport.trips.Load()
+				response, err := call(t, client.client, context.Background(), http.MethodGet, server.URL, "")
+				attempts := transport.trips.Load() - before
+
+				if client.retry.Disabled {
+					if err != nil || response == nil || response.StatusCode != http.StatusServiceUnavailable || attempts != 1 {
+						t.Fatalf("%s (retries off): CallAPI() = %v, %v after %d attempts, want the 503 after 1 attempt",
+							client.name, response, err, attempts)
+					}
+					continue
+				}
+				if err == nil || attempts != 5 {
+					t.Fatalf("%s (retries on): CallAPI() error = %v after %d attempts, want retries exhausted after 5",
+						client.name, err, attempts)
+				}
+			}
+			if custom.Transport != transport {
+				t.Fatalf("the caller's client or transport was modified")
+			}
+		})
+	}
+}
+
+func TestCancellationDuringAZeroWaitDoesNotSendAnotherAttempt(t *testing.T) {
+	server := newAttemptServer(t, alwaysStatus(http.StatusServiceUnavailable, nil))
+
+	// The retry layer waits with a timer and watches the context at the same
+	// time. With a zero wait both are ready, so repeat the call to make sure the
+	// request is never sent again after a cancellation.
+	for i := 0; i < 50; i++ {
+		ctx, cancel := context.WithCancel(context.Background())
+		transport := &countingTransport{}
+		cfg := NewConfiguration()
+		cfg.HTTPClient = &http.Client{Transport: transport}
+		cfg.Retry = &RetryConfig{
+			Backoff: func(time.Duration, time.Duration, int, *http.Response) time.Duration {
+				cancel()
+				return 0
+			},
+		}
+		apiClient := NewAPIClient(cfg)
+
+		_, err := call(t, apiClient, ctx, http.MethodGet, server.URL, "")
+		cancel()
+
+		if !errors.Is(err, context.Canceled) {
+			t.Fatalf("run %d: CallAPI() error = %v, want context.Canceled", i+1, err)
+		}
+		if got := transport.trips.Load(); got != 1 {
+			t.Fatalf("run %d: transport calls = %d, want 1 (no attempt after cancellation during the wait)", i+1, got)
+		}
+	}
+}
+
+func TestFailureWithoutAResponseRetriesImmediately(t *testing.T) {
+	// Kept from the previous SDK behavior: without an HTTP response there is no
+	// server wait, and the default backoff returns zero instead of using
+	// WaitMin and WaitMax.
+	transport := &failingTransport{}
+	cfg := NewConfiguration()
+	cfg.HTTPClient = &http.Client{Transport: transport}
+	cfg.Retry = &RetryConfig{MaxRetries: 2, WaitMin: 300 * time.Millisecond, WaitMax: time.Second}
+	apiClient := NewAPIClient(cfg)
+
+	started := time.Now()
+	_, err := call(t, apiClient, context.Background(), http.MethodGet, "http://api.example.test/v7/agents", "")
+	elapsed := time.Since(started)
+
+	if err == nil || !strings.Contains(err.Error(), "connection reset") {
+		t.Fatalf("CallAPI() error = %v, want the connection error", err)
+	}
+	if got := transport.trips.Load(); got != 3 {
+		t.Fatalf("attempts = %d, want 3 (first attempt and 2 retries)", got)
+	}
+	if elapsed >= 300*time.Millisecond {
+		t.Fatalf("CallAPI() took %v, want retries without waiting WaitMin", elapsed)
+	}
+	if got := ThousandEyesBackoff(300*time.Millisecond, time.Second, 1, nil); got != 0 {
+		t.Fatalf("ThousandEyesBackoff(no response) = %v, want 0", got)
+	}
+}
+
+type failingTransport struct {
+	trips atomic.Int32
+}
+
+func (f *failingTransport) RoundTrip(*http.Request) (*http.Response, error) {
+	f.trips.Add(1)
+	return nil, errors.New("connection reset by peer")
+}
+
+func TestChangesToTheConfigurationAfterCreationStillApply(t *testing.T) {
+	// For example a refreshed token: on main the client kept the caller's
+	// configuration, so later changes such as AuthToken were used.
+	var gotAuthorization atomic.Value
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotAuthorization.Store(r.Header.Get("Authorization"))
+		w.WriteHeader(http.StatusOK)
+	}))
+	t.Cleanup(server.Close)
+	cfg := NewConfiguration().WithAuthToken("first-token")
+	apiClient := NewAPIClient(cfg)
+
+	cfg.AuthToken = "refreshed-token"
+	request, err := apiClient.PrepareRequest(server.URL, http.MethodGet, nil, map[string]string{}, nil, nil)
+	if err != nil {
+		t.Fatalf("PrepareRequest() error = %v", err)
+	}
+	response, err := apiClient.CallAPI(request)
+	if err != nil {
+		t.Fatalf("CallAPI() error = %v", err)
+	}
+	_ = response.Body.Close()
+
+	if got := gotAuthorization.Load(); got != "Bearer refreshed-token" {
+		t.Fatalf("Authorization = %v, want the refreshed token", got)
+	}
+}
+
+func TestReusingAnSDKClientDoesNotNestRetries(t *testing.T) {
+	server := newAttemptServer(t, alwaysStatus(http.StatusServiceUnavailable, map[string]string{"Retry-After": "0"}))
+
+	for _, test := range []struct {
+		name  string
+		build func(base *http.Client) *http.Client
+	}{
+		{name: "client from NewRetryAPIClient", build: NewRetryAPIClient},
+		{name: "client from another API client's configuration", build: func(base *http.Client) *http.Client {
+			other := NewConfiguration()
+			other.HTTPClient = base
+			return NewAPIClient(other).GetConfig().HTTPClient
+		}},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			transport := &countingTransport{}
+			cfg := NewConfiguration()
+			cfg.HTTPClient = test.build(&http.Client{Transport: transport})
+			apiClient := NewAPIClient(cfg)
+
+			_, err := call(t, apiClient, context.Background(), http.MethodGet, server.URL, "")
+
+			if err == nil {
+				t.Fatalf("CallAPI() error = nil, want retries exhausted")
+			}
+			if got := transport.trips.Load(); got != 5 {
+				t.Fatalf("attempts = %d, want 5 (one retry layer, not nested)", got)
+			}
+		})
 	}
 }
 

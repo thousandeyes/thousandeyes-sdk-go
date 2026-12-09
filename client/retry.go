@@ -66,39 +66,64 @@ func ThousandEyesBackoff(min, max time.Duration, attemptNum int, resp *http.Resp
 }
 
 // newSDKHTTPClient returns the HTTP client the SDK uses for its calls. It never
-// modifies httpClient or its transport. If httpClient is a retry client created
+// modifies httpClient or its transport. If httpClient is an HTTP client created
 // by the SDK, for example when a Configuration is reused, it is unwrapped first
-// so retry layers never nest.
-func newSDKHTTPClient(httpClient *http.Client, retry *RetryConfig) *http.Client {
-	base := unwrapSDKRetryClient(httpClient)
+// so retry layers never nest. owner is the API client that will use the result,
+// or nil.
+func newSDKHTTPClient(httpClient *http.Client, retry *RetryConfig, owner *APIClient) *http.Client {
+	base := unwrapSDKClient(httpClient)
+	transport := &sdkTransport{owner: owner, base: base}
 	if retry != nil && retry.Disabled {
-		if base != nil {
-			return base
+		if base == nil {
+			// Same pooled client the retry layer uses by default.
+			base = retryablehttp.NewClient().HTTPClient
 		}
-		// Same pooled client the retry layer uses by default.
-		return retryablehttp.NewClient().HTTPClient
+		transport.next = clientRoundTripper{base}
+	} else {
+		transport.next = &retryablehttp.RoundTripper{Client: newRetryableClient(base, retry)}
 	}
-	retryClient := newRetryableClient(base, retry)
-	return &http.Client{Transport: &sdkRetryTransport{
-		retry: &retryablehttp.RoundTripper{Client: retryClient},
-		base:  base,
-	}}
+	return &http.Client{Transport: transport, CheckRedirect: leaveRedirectsToTheSuppliedClient}
 }
 
-// sdkRetryTransport is the retry layer the SDK adds around the caller's client.
-// It remembers that client so the layer can be removed instead of nested.
-type sdkRetryTransport struct {
-	retry *retryablehttp.RoundTripper
+// leaveRedirectsToTheSuppliedClient stops the SDK's own client from following
+// redirects, so only the caller's client (or the default pooled client)
+// decides whether a redirect is followed.
+func leaveRedirectsToTheSuppliedClient(*http.Request, []*http.Request) error {
+	return http.ErrUseLastResponse
+}
+
+// sdkTransport marks an HTTP client created by the SDK. It remembers the
+// caller's client, so the SDK layer can be removed instead of nested, and the
+// API client it belongs to, so each API client keeps its own retry settings
+// when a Configuration is shared.
+type sdkTransport struct {
+	next  http.RoundTripper
 	base  *http.Client
+	owner *APIClient
 }
 
-func (t *sdkRetryTransport) RoundTrip(request *http.Request) (*http.Response, error) {
-	return t.retry.RoundTrip(request)
+func (t *sdkTransport) RoundTrip(request *http.Request) (*http.Response, error) {
+	return t.next.RoundTrip(request)
 }
 
-func unwrapSDKRetryClient(httpClient *http.Client) *http.Client {
+// clientRoundTripper sends each request once through an http.Client.
+type clientRoundTripper struct {
+	client *http.Client
+}
+
+func (c clientRoundTripper) RoundTrip(request *http.Request) (*http.Response, error) {
+	response, err := c.client.Do(request)
+	if err != nil {
+		// Do returns a response with an error only when CheckRedirect fails,
+		// and that response body is already closed.
+		return nil, err
+	}
+	return response, nil
+}
+
+func unwrapSDKClient(httpClient *http.Client) *http.Client {
 	if httpClient != nil {
-		if transport, ok := httpClient.Transport.(*sdkRetryTransport); ok {
+		if transport, ok := httpClient.Transport.(*sdkTransport); ok {
 			return transport.base
 		}
 	}
@@ -112,6 +137,7 @@ func newRetryableClient(httpClient *http.Client, retry *RetryConfig) *retryableh
 	retryClient.RetryWaitMax = DefaultRetryWaitMax
 	retryClient.CheckRetry = retryablehttp.DefaultRetryPolicy
 	retryClient.Backoff = thousandEyesBackoff
+	retryClient.PrepareRetry = stopIfContextDone
 	if httpClient != nil {
 		retryClient.HTTPClient = httpClient
 	}
@@ -146,6 +172,13 @@ func stopWhenContextDone(policy RetryPolicy) retryablehttp.CheckRetry {
 		}
 		return policy(ctx, resp, err)
 	}
+}
+
+// stopIfContextDone runs after each backoff wait, before the next attempt is
+// sent. The retry layer can finish a wait even when the context was canceled at
+// the same moment, so the context is checked again here.
+func stopIfContextDone(request *http.Request) error {
+	return request.Context().Err()
 }
 
 // WithRetry sets the SDK retry configuration.

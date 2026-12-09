@@ -32,8 +32,11 @@ var (
 
 // APIClient In most cases there should be only one, shared, APIClient.
 type APIClient struct {
-	cfg    *Configuration
-	Common Service // Reuse a single struct instead of allocating one for each service on the heap.
+	cfg *Configuration
+	// httpClient is the HTTP client created for this API client, with its own
+	// retry settings.
+	httpClient *http.Client
+	Common     Service // Reuse a single struct instead of allocating one for each service on the heap.
 }
 
 type Service struct {
@@ -43,21 +46,22 @@ type Service struct {
 // NewRetryAPIClient returns an HTTP client that wraps httpClient with the SDK
 // default retry behavior. httpClient is not modified.
 func NewRetryAPIClient(httpClient *http.Client) *http.Client {
-	return newSDKHTTPClient(httpClient, nil)
+	return newSDKHTTPClient(httpClient, nil, nil)
 }
 
 // NewAPIClient creates a new API client.
 // cfg.HTTPClient can be a custom http.Client for advanced features such as a
 // proxy, custom TLS settings or caching. cfg.Retry configures SDK retries.
-// NewAPIClient sets cfg.HTTPClient to the client the SDK uses, which wraps the
-// supplied client with the SDK retry layer unless retries are disabled. The
-// supplied client and its transport are never modified, and reusing cfg for
-// another client does not nest retry layers.
+// NewAPIClient sets cfg.HTTPClient to the HTTP client this API client uses,
+// which adds the SDK layer around the supplied client. The supplied client and
+// its transport are never modified. If cfg is reused for another API client,
+// each API client keeps the retry settings it was created with and retry layers
+// never nest.
 func NewAPIClient(cfg *Configuration) *APIClient {
-	cfg.HTTPClient = newSDKHTTPClient(cfg.HTTPClient, cfg.Retry)
-
 	c := new(APIClient)
 	c.cfg = cfg
+	c.httpClient = newSDKHTTPClient(cfg.HTTPClient, cfg.Retry, c)
+	cfg.HTTPClient = c.httpClient
 	c.Common.Client = c
 
 	return c
@@ -71,6 +75,20 @@ func (c *APIClient) GetConfig() *Configuration {
 	return c.cfg
 }
 
+// currentHTTPClient returns the HTTP client for the next call: the one in the
+// configuration, unless it was created by the SDK for another API client that
+// shares this configuration, in which case this client's own one is used.
+func (c *APIClient) currentHTTPClient() *http.Client {
+	httpClient := c.cfg.HTTPClient
+	if httpClient == nil {
+		return c.httpClient
+	}
+	if transport, ok := httpClient.Transport.(*sdkTransport); ok && transport.owner != nil && transport.owner != c {
+		return c.httpClient
+	}
+	return httpClient
+}
+
 // CallAPI do the request.
 func (c *APIClient) CallAPI(request *http.Request) (*http.Response, error) {
 	if c.cfg.Debug {
@@ -82,7 +100,7 @@ func (c *APIClient) CallAPI(request *http.Request) (*http.Response, error) {
 		}
 	}
 
-	resp, err := c.cfg.HTTPClient.Do(request)
+	resp, err := c.currentHTTPClient().Do(request)
 
 	if c.cfg.Debug && resp != nil {
 		dump, err := httputil.DumpResponse(resp, true)
