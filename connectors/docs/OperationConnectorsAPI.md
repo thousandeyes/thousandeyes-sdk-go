@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## GetOperationConnectors
 
-> Assignments GetOperationConnectors(type_, id).Aid(aid).Execute()
+> ConnectorAssignments GetOperationConnectors(type_, id).Aid(aid).Execute()
 
 Retrieve connectors assigned to an operation
 
@@ -44,7 +44,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `OperationConnectorsAPI.GetOperationConnectors``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetOperationConnectors`: Assignments
+	// response from `GetOperationConnectors`: ConnectorAssignments
 	json, _ := resp.MarshalJSON()
 	fmt.Fprintf(os.Stdout, "Response from `OperationConnectorsAPI.GetOperationConnectors`: %v\n", string(json))
 }
@@ -68,7 +68,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**ConnectorAssignments**](ConnectorAssignments.md)
 
 ### Authorization
 
@@ -84,7 +84,7 @@ Name | Type | Description  | Notes
 
 ## SetOperationConnectors
 
-> Assignments SetOperationConnectors(type_, id).RequestBody(requestBody).ConfirmDisabledObjects(confirmDisabledObjects).Aid(aid).Execute()
+> ConnectorAssignments SetOperationConnectors(type_, id).RequestBody(requestBody).ConfirmDisabledObjects(confirmDisabledObjects).Aid(aid).Execute()
 
 Assign connectors to an operation
 
@@ -119,7 +119,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `OperationConnectorsAPI.SetOperationConnectors``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetOperationConnectors`: Assignments
+	// response from `SetOperationConnectors`: ConnectorAssignments
 	json, _ := resp.MarshalJSON()
 	fmt.Fprintf(os.Stdout, "Response from `OperationConnectorsAPI.SetOperationConnectors`: %v\n", string(json))
 }
@@ -145,7 +145,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**ConnectorAssignments**](ConnectorAssignments.md)
 
 ### Authorization
 

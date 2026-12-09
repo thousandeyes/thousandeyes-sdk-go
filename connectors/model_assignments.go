@@ -19,6 +19,7 @@ var _ utils.MappedNullable = &Assignments{}
 
 // Assignments A list of assigned items.
 type Assignments struct {
+	// Deprecated
 	Items []string `json:"items,omitempty"`
 	Links *SelfLinks `json:"_links,omitempty"`
 }
@@ -41,6 +42,7 @@ func NewAssignmentsWithDefaults() *Assignments {
 }
 
 // GetItems returns the Items field value if set, zero value otherwise.
+// Deprecated
 func (o *Assignments) GetItems() []string {
 	if o == nil || utils.IsNil(o.Items) {
 		var ret []string
@@ -51,6 +53,7 @@ func (o *Assignments) GetItems() []string {
 
 // GetItemsOk returns a tuple with the Items field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *Assignments) GetItemsOk() ([]string, bool) {
 	if o == nil || utils.IsNil(o.Items) {
 		return nil, false
@@ -68,6 +71,7 @@ func (o *Assignments) HasItems() bool {
 }
 
 // SetItems gets a reference to the given []string and assigns it to the Items field.
+// Deprecated
 func (o *Assignments) SetItems(v []string) {
 	o.Items = v
 }

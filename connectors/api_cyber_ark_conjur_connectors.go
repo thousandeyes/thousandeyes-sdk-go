@@ -414,7 +414,7 @@ func (r ApiGetConjurConnectorOperationsRequest) Aid(aid string) ApiGetConjurConn
 	return r
 }
 
-func (r ApiGetConjurConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
+func (r ApiGetConjurConnectorOperationsRequest) Execute() (*OperationAssignments, *http.Response, error) {
 	return r.ApiService.GetConjurConnectorOperationsExecute(r)
 }
 
@@ -434,12 +434,12 @@ func (a *CyberArkConjurConnectorsAPIService) GetConjurConnectorOperations(id str
 }
 
 // Execute executes the request
-//  @return Assignments
-func (a *CyberArkConjurConnectorsAPIService) GetConjurConnectorOperationsExecute(r ApiGetConjurConnectorOperationsRequest) (*Assignments, *http.Response, error) {
+//  @return OperationAssignments
+func (a *CyberArkConjurConnectorsAPIService) GetConjurConnectorOperationsExecute(r ApiGetConjurConnectorOperationsRequest) (*OperationAssignments, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
-		localVarReturnValue  *Assignments
+		localVarReturnValue  *OperationAssignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL
@@ -671,7 +671,7 @@ func (r ApiSetConjurConnectorOperationsRequest) Aid(aid string) ApiSetConjurConn
 	return r
 }
 
-func (r ApiSetConjurConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
+func (r ApiSetConjurConnectorOperationsRequest) Execute() (*OperationAssignments, *http.Response, error) {
 	return r.ApiService.SetConjurConnectorOperationsExecute(r)
 }
 
@@ -691,12 +691,12 @@ func (a *CyberArkConjurConnectorsAPIService) SetConjurConnectorOperations(id str
 }
 
 // Execute executes the request
-//  @return Assignments
-func (a *CyberArkConjurConnectorsAPIService) SetConjurConnectorOperationsExecute(r ApiSetConjurConnectorOperationsRequest) (*Assignments, *http.Response, error) {
+//  @return OperationAssignments
+func (a *CyberArkConjurConnectorsAPIService) SetConjurConnectorOperationsExecute(r ApiSetConjurConnectorOperationsRequest) (*OperationAssignments, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
-		localVarReturnValue  *Assignments
+		localVarReturnValue  *OperationAssignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL

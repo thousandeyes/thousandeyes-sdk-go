@@ -295,7 +295,7 @@ Name | Type | Description  | Notes
 
 ## ListGenericConnectorOperations
 
-> Assignments ListGenericConnectorOperations(id).Aid(aid).Execute()
+> OperationAssignments ListGenericConnectorOperations(id).Aid(aid).Execute()
 
 List operation IDs for a connector
 
@@ -327,7 +327,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.ListGenericConnectorOperations``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListGenericConnectorOperations`: Assignments
+	// response from `ListGenericConnectorOperations`: OperationAssignments
 	json, _ := resp.MarshalJSON()
 	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.ListGenericConnectorOperations`: %v\n", string(json))
 }
@@ -351,7 +351,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 
@@ -367,7 +367,7 @@ Name | Type | Description  | Notes
 
 ## SetGenericConnectorOperations
 
-> Assignments SetGenericConnectorOperations(id).RequestBody(requestBody).Aid(aid).Execute()
+> OperationAssignments SetGenericConnectorOperations(id).RequestBody(requestBody).Aid(aid).Execute()
 
 Assign operations to a connector
 
@@ -400,7 +400,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `GenericConnectorsAPI.SetGenericConnectorOperations``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetGenericConnectorOperations`: Assignments
+	// response from `SetGenericConnectorOperations`: OperationAssignments
 	json, _ := resp.MarshalJSON()
 	fmt.Fprintf(os.Stdout, "Response from `GenericConnectorsAPI.SetGenericConnectorOperations`: %v\n", string(json))
 }
@@ -425,7 +425,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 

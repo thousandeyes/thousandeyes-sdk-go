@@ -38,7 +38,7 @@ func (r ApiGetOperationConnectorsRequest) Aid(aid string) ApiGetOperationConnect
 	return r
 }
 
-func (r ApiGetOperationConnectorsRequest) Execute() (*Assignments, *http.Response, error) {
+func (r ApiGetOperationConnectorsRequest) Execute() (*ConnectorAssignments, *http.Response, error) {
 	return r.ApiService.GetOperationConnectorsExecute(r)
 }
 
@@ -59,12 +59,12 @@ func (a *OperationConnectorsAPIService) GetOperationConnectors(type_ string , id
 }
 
 // Execute executes the request
-//  @return Assignments
-func (a *OperationConnectorsAPIService) GetOperationConnectorsExecute(r ApiGetOperationConnectorsRequest) (*Assignments, *http.Response, error) {
+//  @return ConnectorAssignments
+func (a *OperationConnectorsAPIService) GetOperationConnectorsExecute(r ApiGetOperationConnectorsRequest) (*ConnectorAssignments, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
-		localVarReturnValue  *Assignments
+		localVarReturnValue  *ConnectorAssignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL
@@ -178,7 +178,7 @@ func (r ApiSetOperationConnectorsRequest) Aid(aid string) ApiSetOperationConnect
 	return r
 }
 
-func (r ApiSetOperationConnectorsRequest) Execute() (*Assignments, *http.Response, error) {
+func (r ApiSetOperationConnectorsRequest) Execute() (*ConnectorAssignments, *http.Response, error) {
 	return r.ApiService.SetOperationConnectorsExecute(r)
 }
 
@@ -199,12 +199,12 @@ func (a *OperationConnectorsAPIService) SetOperationConnectors(type_ string , id
 }
 
 // Execute executes the request
-//  @return Assignments
-func (a *OperationConnectorsAPIService) SetOperationConnectorsExecute(r ApiSetOperationConnectorsRequest) (*Assignments, *http.Response, error) {
+//  @return ConnectorAssignments
+func (a *OperationConnectorsAPIService) SetOperationConnectorsExecute(r ApiSetOperationConnectorsRequest) (*ConnectorAssignments, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
-		localVarReturnValue  *Assignments
+		localVarReturnValue  *ConnectorAssignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL

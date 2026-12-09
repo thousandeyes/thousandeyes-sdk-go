@@ -404,7 +404,7 @@ func (r ApiGetPanoramaConnectorOperationsRequest) Aid(aid string) ApiGetPanorama
 	return r
 }
 
-func (r ApiGetPanoramaConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
+func (r ApiGetPanoramaConnectorOperationsRequest) Execute() (*OperationAssignments, *http.Response, error) {
 	return r.ApiService.GetPanoramaConnectorOperationsExecute(r)
 }
 
@@ -424,12 +424,12 @@ func (a *PanoramaConnectorsAPIService) GetPanoramaConnectorOperations(id string 
 }
 
 // Execute executes the request
-//  @return Assignments
-func (a *PanoramaConnectorsAPIService) GetPanoramaConnectorOperationsExecute(r ApiGetPanoramaConnectorOperationsRequest) (*Assignments, *http.Response, error) {
+//  @return OperationAssignments
+func (a *PanoramaConnectorsAPIService) GetPanoramaConnectorOperationsExecute(r ApiGetPanoramaConnectorOperationsRequest) (*OperationAssignments, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
-		localVarReturnValue  *Assignments
+		localVarReturnValue  *OperationAssignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL
@@ -654,7 +654,7 @@ func (r ApiSetPanoramaConnectorOperationsRequest) Aid(aid string) ApiSetPanorama
 	return r
 }
 
-func (r ApiSetPanoramaConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
+func (r ApiSetPanoramaConnectorOperationsRequest) Execute() (*OperationAssignments, *http.Response, error) {
 	return r.ApiService.SetPanoramaConnectorOperationsExecute(r)
 }
 
@@ -674,12 +674,12 @@ func (a *PanoramaConnectorsAPIService) SetPanoramaConnectorOperations(id string 
 }
 
 // Execute executes the request
-//  @return Assignments
-func (a *PanoramaConnectorsAPIService) SetPanoramaConnectorOperationsExecute(r ApiSetPanoramaConnectorOperationsRequest) (*Assignments, *http.Response, error) {
+//  @return OperationAssignments
+func (a *PanoramaConnectorsAPIService) SetPanoramaConnectorOperationsExecute(r ApiSetPanoramaConnectorOperationsRequest) (*OperationAssignments, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
-		localVarReturnValue  *Assignments
+		localVarReturnValue  *OperationAssignments
 	)
 
 	localBasePath := a.Client.GetConfig().ServerURL
