@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create Page Load test
 
-
+Creates a new Page Load test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create Page Load test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreatePageLoadTest().PageLoadTestRequest(pageLoadTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PageLoadTestsAPI.CreatePageLoadTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PageLoadTestsAPI.CreatePageLoadTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreatePageLoadTest`: PageLoadTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PageLoadTestsAPI.CreatePageLoadTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PageLoadTestsAPI.CreatePageLoadTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete Page Load test
 
-
+Deletes the specified Page Load test. This method requires Account Admin permissions. 
 
 ### Example
 
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeletePageLoadTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PageLoadTestsAPI.DeletePageLoadTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PageLoadTestsAPI.DeletePageLoadTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get Page Load test
 
-
+Returns details for a Page Load test, including name, intervals, targets, alert rules and agents.
 
 ### Example
 
@@ -167,6 +170,7 @@ Get Page Load test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -186,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetPageLoadTest(testId).Aid(aid).VersionId(versionId).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PageLoadTestsAPI.GetPageLoadTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PageLoadTestsAPI.GetPageLoadTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetPageLoadTest`: PageLoadTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PageLoadTestsAPI.GetPageLoadTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PageLoadTestsAPI.GetPageLoadTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -235,6 +240,9 @@ Name | Type | Description  | Notes
 
 List Page Load tests
 
+Returns a list of all Page Load tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -243,6 +251,7 @@ List Page Load tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -259,12 +268,13 @@ func main() {
 
 	resp, r, err := api.GetPageLoadTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PageLoadTestsAPI.GetPageLoadTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PageLoadTestsAPI.GetPageLoadTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetPageLoadTests`: PageLoadTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PageLoadTestsAPI.GetPageLoadTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PageLoadTestsAPI.GetPageLoadTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,7 +313,8 @@ Name | Type | Description  | Notes
 
 Update Page Load test
 
-
+Updates a Page Load test. Shared tests have limited updating capabilities. Only account-specific configurations may be updated, namely: alert rules, alert suppression windows, labels, tags. This method requires Account Admin permissions.
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 ### Example
 
@@ -311,6 +322,7 @@ Update Page Load test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -330,12 +342,13 @@ func main() {
 
 	resp, r, err := api.UpdatePageLoadTest(testId).PageLoadTestRequest(pageLoadTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PageLoadTestsAPI.UpdatePageLoadTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PageLoadTestsAPI.UpdatePageLoadTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdatePageLoadTest`: PageLoadTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PageLoadTestsAPI.UpdatePageLoadTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PageLoadTestsAPI.UpdatePageLoadTest`: %v\n", string(respJSON))
 }
 ```
 

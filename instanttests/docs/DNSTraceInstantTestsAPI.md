@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Create DNS trace instant test
 
-
+Creates and runs a new DNS trace instant test.
 
 ### Example
 
@@ -22,6 +22,7 @@ Create DNS trace instant test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -40,12 +41,13 @@ func main() {
 
 	resp, r, err := api.CreateDnsTraceInstantTest().DnsTraceInstantTestRequest(dnsTraceInstantTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceInstantTestsAPI.CreateDnsTraceInstantTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceInstantTestsAPI.CreateDnsTraceInstantTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateDnsTraceInstantTest`: DnsTraceInstantTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSTraceInstantTestsAPI.CreateDnsTraceInstantTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSTraceInstantTestsAPI.CreateDnsTraceInstantTest`: %v\n", string(respJSON))
 }
 ```
 

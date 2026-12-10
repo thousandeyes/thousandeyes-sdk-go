@@ -24,6 +24,11 @@ Method | HTTP request | Description
 
 Clone dashboard
 
+Creates a dashboard by cloning an existing dashboard. By default, the clone inherits the source dashboard's widgets, layout, default timespan, tags, and other supported settings. Values provided in the request override the corresponding source dashboard settings. Sharing settings are not inherited. If `title` is omitted, the API generates a unique title for the clone.
+
+**Note**:
+* Users with the `Edit dashboard templates for all users in account group` permission (Account Admin) can clone any dashboard they can view.
+* Users with the `Edit own dashboard templates` permission (Regular User) can clone dashboards they can view. The current user owns the cloned dashboard.
 
 
 ### Example
@@ -32,6 +37,7 @@ Clone dashboard
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -50,12 +56,13 @@ func main() {
 
 	resp, r, err := api.CloneDashboard(dashboardId).Aid(aid).CloneDashboardRequest(cloneDashboardRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.CloneDashboard``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.CloneDashboard`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CloneDashboard`: Dashboard
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.CloneDashboard`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.CloneDashboard`: %v\n", string(respJSON))
 }
 ```
 
@@ -98,6 +105,10 @@ Name | Type | Description  | Notes
 
 Create dashboard
 
+Creates a new dashboard in your account group. To create a dashboard,  you must have one of the following permissions:
+* `Edit dashboard templates for all users in account group` permission (Account Admin).
+
+* `Edit own dashboard templates` permission (Regular User).
 
 
 ### Example
@@ -106,6 +117,7 @@ Create dashboard
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -123,12 +135,13 @@ func main() {
 
 	resp, r, err := api.CreateDashboard().Dashboard(dashboard).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.CreateDashboard``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.CreateDashboard`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateDashboard`: Dashboard
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.CreateDashboard`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.CreateDashboard`: %v\n", string(respJSON))
 }
 ```
 
@@ -168,6 +181,11 @@ Name | Type | Description  | Notes
 
 Delete dashboard
 
+Deletes a dashboard using the `dashboardId` provided in the request.
+
+**Note**:
+* Users with the `Edit dashboard templates for all users in account group` permission (Account Admin) can delete any dashboard.
+* Users with the `Edit own dashboard templates` permission (Regular User) can only delete the dashboards they have created themselves.
 
 
 ### Example
@@ -193,8 +211,9 @@ func main() {
 
 	r, err := api.DeleteDashboard(dashboardId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.DeleteDashboard``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.DeleteDashboard`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -237,6 +256,7 @@ Name | Type | Description  | Notes
 
 Delete dashboard snapshot schedule
 
+Removes the snapshot schedule from a dashboard. Existing snapshots are not deleted.
 
 
 ### Example
@@ -262,8 +282,9 @@ func main() {
 
 	r, err := api.DeleteDashboardSchedule(dashboardId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.DeleteDashboardSchedule``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.DeleteDashboardSchedule`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -306,6 +327,7 @@ Name | Type | Description  | Notes
 
 Retrieve dashboard
 
+Returns a list of widgets within a dashboard, along with the dashboard's metadata.
 
 
 ### Example
@@ -314,6 +336,7 @@ Retrieve dashboard
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -331,12 +354,13 @@ func main() {
 
 	resp, r, err := api.GetDashboard(dashboardId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.GetDashboard``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.GetDashboard`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDashboard`: ApiDashboard
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.GetDashboard`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.GetDashboard`: %v\n", string(respJSON))
 }
 ```
 
@@ -378,6 +402,7 @@ Name | Type | Description  | Notes
 
 Retrieve dashboard widget data
 
+Returns the raw data displayed within a widget in the dashboard.
 
 
 ### Example
@@ -386,6 +411,7 @@ Retrieve dashboard widget data
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -412,12 +438,13 @@ func main() {
 
 	resp, r, err := api.GetDashboardWidgetData(dashboardId, widgetId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Max(max).Cursor(cursor).Sort(sort).Order(order).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.GetDashboardWidgetData``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.GetDashboardWidgetData`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDashboardWidgetData`: ApiWidgetDataResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.GetDashboardWidgetData`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.GetDashboardWidgetData`: %v\n", string(respJSON))
 }
 ```
 
@@ -466,6 +493,7 @@ Name | Type | Description  | Notes
 
 List dashboards
 
+Returns a list of dashboards and their settings within your account group.
 
 
 ### Example
@@ -474,6 +502,7 @@ List dashboards
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -490,12 +519,13 @@ func main() {
 
 	resp, r, err := api.GetDashboards().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.GetDashboards``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.GetDashboards`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDashboards`: []ApiDashboard
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.GetDashboards`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.GetDashboards`: %v\n", string(respJSON))
 }
 ```
 
@@ -534,6 +564,7 @@ Name | Type | Description  | Notes
 
 Retrieve individual card data from numbers widget
 
+Returns the raw data for an individual card within a numbers widget in the dashboard.
 
 
 ### Example
@@ -542,6 +573,7 @@ Retrieve individual card data from numbers widget
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -565,12 +597,13 @@ func main() {
 
 	resp, r, err := api.GetIndividualCardData(dashboardId, widgetId, cardId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.GetIndividualCardData``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.GetIndividualCardData`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetIndividualCardData`: ApiNumbersCardData
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.GetIndividualCardData`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.GetIndividualCardData`: %v\n", string(respJSON))
 }
 ```
 
@@ -615,6 +648,7 @@ Name | Type | Description  | Notes
 
 Retrieve individual column data from multi-metric table widget
 
+Returns the raw data for an individual column within a multi-metric table widget in the dashboard.
 
 
 ### Example
@@ -623,6 +657,7 @@ Retrieve individual column data from multi-metric table widget
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -646,12 +681,13 @@ func main() {
 
 	resp, r, err := api.GetIndividualColumnData(dashboardId, widgetId, columnId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.GetIndividualColumnData``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.GetIndividualColumnData`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetIndividualColumnData`: ApiMultiMetricColumnData
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.GetIndividualColumnData`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.GetIndividualColumnData`: %v\n", string(respJSON))
 }
 ```
 
@@ -696,6 +732,11 @@ Name | Type | Description  | Notes
 
 Update dashboard
 
+Updates an existing dashboard in your account group. 
+
+**Note**: 
+* Users with the `Edit dashboard templates for all users in account group` permission (Account Admin) can update any dashboard.
+* Users with the `Edit own dashboard templates` permission (Regular User) can only update the dashboards they have created themselves.
 
 
 ### Example
@@ -704,6 +745,7 @@ Update dashboard
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -722,12 +764,13 @@ func main() {
 
 	resp, r, err := api.UpdateDashboard(dashboardId).Dashboard(dashboard).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.UpdateDashboard``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.UpdateDashboard`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateDashboard`: Dashboard
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.UpdateDashboard`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.UpdateDashboard`: %v\n", string(respJSON))
 }
 ```
 
@@ -770,6 +813,7 @@ Name | Type | Description  | Notes
 
 Create or update dashboard snapshot schedule
 
+Creates or replaces the snapshot schedule for a dashboard. Set `repeat` to `NONE` to generate one snapshot at `startTime`. Other `repeat` values create recurring snapshots. Schedule settings control when snapshots are generated, the data time range included in each snapshot, and email delivery options.
 
 
 ### Example
@@ -778,6 +822,7 @@ Create or update dashboard snapshot schedule
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -796,12 +841,13 @@ func main() {
 
 	resp, r, err := api.UpdateDashboardSchedule(dashboardId).DashboardScheduleRequest(dashboardScheduleRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.UpdateDashboardSchedule``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardsAPI.UpdateDashboardSchedule`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateDashboardSchedule`: ApiDashboard
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.UpdateDashboardSchedule`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DashboardsAPI.UpdateDashboardSchedule`: %v\n", string(respJSON))
 }
 ```
 

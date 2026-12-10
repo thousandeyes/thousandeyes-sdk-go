@@ -42,6 +42,8 @@ type EndpointAgent struct {
 	LastSeen *time.Time `json:"lastSeen,omitempty"`
 	Status *Status `json:"status,omitempty"`
 	Deleted *bool `json:"deleted,omitempty"`
+	// Date and time when the agent was deleted. Omitted for active agents or when the deletion timestamp is unavailable. 
+	DeletedAt *time.Time `json:"deletedAt,omitempty"`
 	// Version of the agent software running.
 	Version *string `json:"version,omitempty"`
 	// The latest available version of the agent. This field is populated only if expand includes `targetVersion`.
@@ -632,6 +634,38 @@ func (o *EndpointAgent) HasDeleted() bool {
 // SetDeleted gets a reference to the given bool and assigns it to the Deleted field.
 func (o *EndpointAgent) SetDeleted(v bool) {
 	o.Deleted = &v
+}
+
+// GetDeletedAt returns the DeletedAt field value if set, zero value otherwise.
+func (o *EndpointAgent) GetDeletedAt() time.Time {
+	if o == nil || utils.IsNil(o.DeletedAt) {
+		var ret time.Time
+		return ret
+	}
+	return *o.DeletedAt
+}
+
+// GetDeletedAtOk returns a tuple with the DeletedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EndpointAgent) GetDeletedAtOk() (*time.Time, bool) {
+	if o == nil || utils.IsNil(o.DeletedAt) {
+		return nil, false
+	}
+	return o.DeletedAt, true
+}
+
+// HasDeletedAt returns a boolean if a field has been set.
+func (o *EndpointAgent) HasDeletedAt() bool {
+	if o != nil && !utils.IsNil(o.DeletedAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeletedAt gets a reference to the given time.Time and assigns it to the DeletedAt field.
+func (o *EndpointAgent) SetDeletedAt(v time.Time) {
+	o.DeletedAt = &v
 }
 
 // GetVersion returns the Version field value if set, zero value otherwise.
@@ -1363,6 +1397,9 @@ func (o EndpointAgent) ToMap() (map[string]interface{}, error) {
 	}
 	if !utils.IsNil(o.Deleted) {
 		toSerialize["deleted"] = o.Deleted
+	}
+	if !utils.IsNil(o.DeletedAt) {
+		toSerialize["deletedAt"] = o.DeletedAt
 	}
 	if !utils.IsNil(o.Version) {
 		toSerialize["version"] = o.Version

@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create DNS Server test
 
-
+Creates a new DNS Server test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create DNS Server test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateDnsServerTest().DnsServerTestRequest(dnsServerTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestsAPI.CreateDnsServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestsAPI.CreateDnsServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateDnsServerTest`: DnsServerTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSServerTestsAPI.CreateDnsServerTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSServerTestsAPI.CreateDnsServerTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete DNS Server test
 
-
+Deletes the specified DNS Server test. This method requires Account Admin permissions. 
 
 ### Example
 
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteDnsServerTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestsAPI.DeleteDnsServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestsAPI.DeleteDnsServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get DNS Server test
 
-
+Returns details for a DNS Server test, including name, intervals, targets, alert rules and agents.
 
 ### Example
 
@@ -167,6 +170,7 @@ Get DNS Server test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -186,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetDnsServerTest(testId).Aid(aid).VersionId(versionId).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestsAPI.GetDnsServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestsAPI.GetDnsServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDnsServerTest`: DnsServerTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSServerTestsAPI.GetDnsServerTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSServerTestsAPI.GetDnsServerTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -235,6 +240,9 @@ Name | Type | Description  | Notes
 
 List DNS Server tests
 
+Returns a list of all DNS Server tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -243,6 +251,7 @@ List DNS Server tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -259,12 +268,13 @@ func main() {
 
 	resp, r, err := api.GetDnsServerTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestsAPI.GetDnsServerTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestsAPI.GetDnsServerTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDnsServerTests`: DnsServerTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSServerTestsAPI.GetDnsServerTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSServerTestsAPI.GetDnsServerTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,7 +313,8 @@ Name | Type | Description  | Notes
 
 Update DNS Server test
 
-
+Updates a DNS Server test. Shared tests have limited updating capabilities. Only account-specific configurations may be updated, namely: alert rules, alert suppression windows, labels, tags. This method requires Account Admin permissions.
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 ### Example
 
@@ -311,6 +322,7 @@ Update DNS Server test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -330,12 +342,13 @@ func main() {
 
 	resp, r, err := api.UpdateDnsServerTest(testId).DnsServerTestRequest(dnsServerTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestsAPI.UpdateDnsServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestsAPI.UpdateDnsServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateDnsServerTest`: DnsServerTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSServerTestsAPI.UpdateDnsServerTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSServerTestsAPI.UpdateDnsServerTest`: %v\n", string(respJSON))
 }
 ```
 

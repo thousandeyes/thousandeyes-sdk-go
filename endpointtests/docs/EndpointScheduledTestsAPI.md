@@ -14,6 +14,9 @@ Method | HTTP request | Description
 
 List endpoint scheduled tests
 
+Returns a list of all endpoint scheduled tests configured in ThousandEyes. This list does not contain saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -22,6 +25,7 @@ List endpoint scheduled tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -38,12 +42,13 @@ func main() {
 
 	resp, r, err := api.GetEndpointScheduledTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EndpointScheduledTestsAPI.GetEndpointScheduledTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EndpointScheduledTestsAPI.GetEndpointScheduledTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetEndpointScheduledTests`: EndpointTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EndpointScheduledTestsAPI.GetEndpointScheduledTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EndpointScheduledTestsAPI.GetEndpointScheduledTests`: %v\n", string(respJSON))
 }
 ```
 

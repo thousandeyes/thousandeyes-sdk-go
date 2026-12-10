@@ -16,6 +16,7 @@ Method | HTTP request | Description
 
 Retrieve HTTP server scheduled test results
 
+Returns component-level (DNS, Connect, Wait and Receive) timing for the load of an object over HTTP.
 
 
 ### Example
@@ -24,6 +25,7 @@ Retrieve HTTP server scheduled test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -47,12 +49,13 @@ func main() {
 
 	resp, r, err := api.GetHttpServerScheduledTestResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestResultsAPI.GetHttpServerScheduledTestResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestResultsAPI.GetHttpServerScheduledTestResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetHttpServerScheduledTestResults`: HttpEndpointTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestResultsAPI.GetHttpServerScheduledTestResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestResultsAPI.GetHttpServerScheduledTestResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -99,6 +102,7 @@ Name | Type | Description  | Notes
 
 Filter HTTP server scheduled test results
 
+Returns component-level (DNS, Connect, Wait and Receive) timing for the load of an object over HTTP.
 
 
 ### Example
@@ -107,6 +111,7 @@ Filter HTTP server scheduled test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -131,12 +136,13 @@ func main() {
 
 	resp, r, err := api.GetMultiTestFilteredHttpServerScheduledTestResults().Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).UseAllPermittedAids(useAllPermittedAids).Expand(expand).HttpEndpointTestsDataRoundsSearch(httpEndpointTestsDataRoundsSearch).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestResultsAPI.GetMultiTestFilteredHttpServerScheduledTestResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestResultsAPI.GetMultiTestFilteredHttpServerScheduledTestResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetMultiTestFilteredHttpServerScheduledTestResults`: HttpMultiEndpointTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestResultsAPI.GetMultiTestFilteredHttpServerScheduledTestResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestResultsAPI.GetMultiTestFilteredHttpServerScheduledTestResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -182,6 +188,7 @@ Name | Type | Description  | Notes
 
 Filter HTTP server result for a scheduled test
 
+Returns component-level timings for an object load over HTTP. These include DNS, connect, wait, and receive times for a single scheduled test.
 
 
 ### Example
@@ -190,6 +197,7 @@ Filter HTTP server result for a scheduled test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -214,12 +222,13 @@ func main() {
 
 	resp, r, err := api.GetSingleTestFilteredHttpServerScheduledTestResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Expand(expand).HttpEndpointTestsDataRoundsSearch(httpEndpointTestsDataRoundsSearch).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestResultsAPI.GetSingleTestFilteredHttpServerScheduledTestResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HTTPServerEndpointScheduledTestResultsAPI.GetSingleTestFilteredHttpServerScheduledTestResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetSingleTestFilteredHttpServerScheduledTestResults`: HttpMultiEndpointTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestResultsAPI.GetSingleTestFilteredHttpServerScheduledTestResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `HTTPServerEndpointScheduledTestResultsAPI.GetSingleTestFilteredHttpServerScheduledTestResults`: %v\n", string(respJSON))
 }
 ```
 

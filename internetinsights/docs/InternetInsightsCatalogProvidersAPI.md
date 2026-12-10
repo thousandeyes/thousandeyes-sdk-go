@@ -15,6 +15,9 @@ Method | HTTP request | Description
 
 List catalog providers
 
+Returns a list of catalog providers using the specified filters. Returns high-level information about each catalog provider. For more details about a specific provider, call the Get a catalog provider endpoint.
+
+<b>Note:</b> Support for pagination will be added in the future.
 
 
 ### Example
@@ -23,6 +26,7 @@ List catalog providers
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -40,12 +44,13 @@ func main() {
 
 	resp, r, err := api.FilterCatalogProviders().ApiCatalogProviderFilter(apiCatalogProviderFilter).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `InternetInsightsCatalogProvidersAPI.FilterCatalogProviders``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `InternetInsightsCatalogProvidersAPI.FilterCatalogProviders`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `FilterCatalogProviders`: ApiCatalogProviderResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `InternetInsightsCatalogProvidersAPI.FilterCatalogProviders`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `InternetInsightsCatalogProvidersAPI.FilterCatalogProviders`: %v\n", string(respJSON))
 }
 ```
 
@@ -85,6 +90,7 @@ Name | Type | Description  | Notes
 
 Retrieve a catalog provider
 
+Returns the details of a catalog provider.
 
 
 ### Example
@@ -93,6 +99,7 @@ Retrieve a catalog provider
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -110,12 +117,13 @@ func main() {
 
 	resp, r, err := api.GetCatalogProvider(providerId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `InternetInsightsCatalogProvidersAPI.GetCatalogProvider``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `InternetInsightsCatalogProvidersAPI.GetCatalogProvider`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetCatalogProvider`: ApiCatalogProviderDetails
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `InternetInsightsCatalogProvidersAPI.GetCatalogProvider`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `InternetInsightsCatalogProvidersAPI.GetCatalogProvider`: %v\n", string(respJSON))
 }
 ```
 

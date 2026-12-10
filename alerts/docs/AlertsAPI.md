@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 Retrieve alert details
 
-
+Returns detailed information about an alert using its ID.
 
 ### Example
 
@@ -23,6 +23,7 @@ Retrieve alert details
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -40,12 +41,13 @@ func main() {
 
 	resp, r, err := api.GetAlert(alertId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AlertsAPI.GetAlert``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AlertsAPI.GetAlert`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAlert`: AlertDetail
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AlertsAPI.GetAlert`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AlertsAPI.GetAlert`: %v\n", string(respJSON))
 }
 ```
 
@@ -87,7 +89,10 @@ Name | Type | Description  | Notes
 
 List alerts
 
-
+Returns a list of alerts. Only active (triggered) alerts are returned by default.
+When no time filter is specified, only triggered alerts from the last 90 days are returned. To retrieve triggered alerts from a specific date range, specify `state=trigger` with `startDate` and `endDate`. Only use `window` for a lookback interval ending at the current request time.
+To retrieve cleared alerts, specify `clear` in the optional `state` parameter. Note that the `state` parameter only accepts a single value, so to get both active and cleared alerts within a time range, two separate requests are needed.
+Time filters (`window`, `startDate`, `endDate`) are applied differently depending on state: - For `state=trigger`: filters by when the alert started. - For `state=clear`: filters by when the alert cleared. - When state is not specified: returns cleared alerts within the time range plus any currently active alerts that started before the end of the range.
 
 ### Example
 
@@ -95,6 +100,7 @@ List alerts
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -118,12 +124,13 @@ func main() {
 
 	resp, r, err := api.GetAlerts().Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Max(max).Cursor(cursor).State(state).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AlertsAPI.GetAlerts``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AlertsAPI.GetAlerts`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAlerts`: Alerts
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AlertsAPI.GetAlerts`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AlertsAPI.GetAlerts`: %v\n", string(respJSON))
 }
 ```
 

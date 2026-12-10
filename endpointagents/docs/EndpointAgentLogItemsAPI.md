@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 List endpoint agent log items
 
-
+Returns paginated logs for an endpoint agent within the requested time range.
 
 ### Example
 
@@ -22,6 +22,7 @@ List endpoint agent log items
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -45,12 +46,13 @@ func main() {
 
 	resp, r, err := api.GetEndpointAgentLogItems(agentId).Aid(aid).Max(max).Cursor(cursor).Window(window).StartDate(startDate).EndDate(endDate).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentLogItemsAPI.GetEndpointAgentLogItems``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentLogItemsAPI.GetEndpointAgentLogItems`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetEndpointAgentLogItems`: EndpointAgentLogItemsResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentLogItemsAPI.GetEndpointAgentLogItems`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentLogItemsAPI.GetEndpointAgentLogItems`: %v\n", string(respJSON))
 }
 ```
 

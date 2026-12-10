@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create SIP Server test
 
-
+Creates a new SIP Server test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create SIP Server test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateSipServerTest().SipServerTestRequest(sipServerTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SIPServerTestsAPI.CreateSipServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SIPServerTestsAPI.CreateSipServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateSipServerTest`: SipServerTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `SIPServerTestsAPI.CreateSipServerTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `SIPServerTestsAPI.CreateSipServerTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete SIP Server test
 
-
+Deletes the specified SIP Server test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteSipServerTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SIPServerTestsAPI.DeleteSipServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SIPServerTestsAPI.DeleteSipServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get SIP Server test
 
-
+Returns details for a SIP Server test, including name, intervals, targets, alert rules and agents.
 
 ### Example
 
@@ -167,6 +170,7 @@ Get SIP Server test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -186,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetSipServerTest(testId).Aid(aid).VersionId(versionId).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SIPServerTestsAPI.GetSipServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SIPServerTestsAPI.GetSipServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetSipServerTest`: SipServerTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `SIPServerTestsAPI.GetSipServerTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `SIPServerTestsAPI.GetSipServerTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -235,6 +240,9 @@ Name | Type | Description  | Notes
 
 List SIP Server tests
 
+Returns a list of SIP Server tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -243,6 +251,7 @@ List SIP Server tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -259,12 +268,13 @@ func main() {
 
 	resp, r, err := api.GetSipServerTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SIPServerTestsAPI.GetSipServerTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SIPServerTestsAPI.GetSipServerTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetSipServerTests`: SipServerTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `SIPServerTestsAPI.GetSipServerTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `SIPServerTestsAPI.GetSipServerTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,7 +313,8 @@ Name | Type | Description  | Notes
 
 Update SIP Server test
 
-
+Updates a SIP Server test. Shared tests have limited updating capabilities. Only account-specific configurations may be updated, namely: alert rules, alert suppression windows, labels, tags. This method requires Account Admin permissions.
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 ### Example
 
@@ -311,6 +322,7 @@ Update SIP Server test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -330,12 +342,13 @@ func main() {
 
 	resp, r, err := api.UpdateSipServerTest(testId).SipServerTestRequest(sipServerTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SIPServerTestsAPI.UpdateSipServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SIPServerTestsAPI.UpdateSipServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateSipServerTest`: SipServerTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `SIPServerTestsAPI.UpdateSipServerTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `SIPServerTestsAPI.UpdateSipServerTest`: %v\n", string(respJSON))
 }
 ```
 

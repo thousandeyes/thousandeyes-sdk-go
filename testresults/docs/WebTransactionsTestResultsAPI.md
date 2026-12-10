@@ -17,6 +17,7 @@ Method | HTTP request | Description
 
 Get console logs test results by agent and round
 
+Returns console logs for the specified test, agent, and round ID.
 
 
 ### Example
@@ -25,6 +26,7 @@ Get console logs test results by agent and round
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +46,13 @@ func main() {
 
 	resp, r, err := api.GetTestConsoleLogsAgentRoundResults(testId, agentId, roundId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionsTestResultsAPI.GetTestConsoleLogsAgentRoundResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionsTestResultsAPI.GetTestConsoleLogsAgentRoundResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestConsoleLogsAgentRoundResults`: ConsoleLogsTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebTransactionsTestResultsAPI.GetTestConsoleLogsAgentRoundResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebTransactionsTestResultsAPI.GetTestConsoleLogsAgentRoundResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -91,6 +94,7 @@ Name | Type | Description  | Notes
 
 Get detailed web transactions test result by agent, round, and page
 
+Returns a page of web transaction test results for an agent and round.
 
 
 ### Example
@@ -99,6 +103,7 @@ Get detailed web transactions test result by agent, round, and page
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -119,12 +124,13 @@ func main() {
 
 	resp, r, err := api.GetTestWebTransactionAgentRoundPageResults(testId, agentId, roundId, pageId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionsTestResultsAPI.GetTestWebTransactionAgentRoundPageResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionsTestResultsAPI.GetTestWebTransactionAgentRoundPageResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestWebTransactionAgentRoundPageResults`: WebTransactionPageDetailTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebTransactionsTestResultsAPI.GetTestWebTransactionAgentRoundPageResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebTransactionsTestResultsAPI.GetTestWebTransactionAgentRoundPageResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -166,6 +172,7 @@ Name | Type | Description  | Notes
 
 Get web transactions test results by agent and round
 
+Returns test results for web transactions for a given agent and round.
 
 
 ### Example
@@ -174,6 +181,7 @@ Get web transactions test results by agent and round
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -193,12 +201,13 @@ func main() {
 
 	resp, r, err := api.GetTestWebTransactionAgentRoundResults(testId, agentId, roundId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionsTestResultsAPI.GetTestWebTransactionAgentRoundResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionsTestResultsAPI.GetTestWebTransactionAgentRoundResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestWebTransactionAgentRoundResults`: WebTransactionDetailTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebTransactionsTestResultsAPI.GetTestWebTransactionAgentRoundResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebTransactionsTestResultsAPI.GetTestWebTransactionAgentRoundResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -240,6 +249,7 @@ Name | Type | Description  | Notes
 
 Get web transactions test results
 
+Returns test results for web transactions. If no window, start time, or end time is specified, data for the most recent round is returned. If a window or start time is specified, the results might include a round that started just before the specified start time.
 
 
 ### Example
@@ -248,6 +258,7 @@ Get web transactions test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -270,12 +281,13 @@ func main() {
 
 	resp, r, err := api.GetTestWebTransactionResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionsTestResultsAPI.GetTestWebTransactionResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebTransactionsTestResultsAPI.GetTestWebTransactionResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestWebTransactionResults`: WebTransactionTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebTransactionsTestResultsAPI.GetTestWebTransactionResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebTransactionsTestResultsAPI.GetTestWebTransactionResults`: %v\n", string(respJSON))
 }
 ```
 

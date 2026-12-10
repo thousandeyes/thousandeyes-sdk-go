@@ -15,6 +15,9 @@ Method | HTTP request | Description
 
 Transfer endpoint agent
 
+Initiates the transfer of an agent from its current account, which must correspond to the provided aid, to the target account.
+
+**Note:** It is essential to ensure that the `aid` parameter matches the current account of the agent for this operation to succeed.
 
 
 ### Example
@@ -41,8 +44,9 @@ func main() {
 
 	r, err := api.TransferEndpointAgent(agentId).AgentTransferRequest(agentTransferRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentsTransferAPI.TransferEndpointAgent``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentsTransferAPI.TransferEndpointAgent`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -86,6 +90,17 @@ Name | Type | Description  | Notes
 
 Bulk transfer agents
 
+Initiates the transfer of multiple agents between accounts. The following conditions apply:
+
+* The requester must possess 'write' permissions for both the 'from' and 'to' accounts involved in each transfer.
+
+* Multiple transfers may involve a mix of different source and destination accounts.
+* For each transfer request, the 'from' account must match the current account of the respective agent.
+* Transfers are executed asynchronously.
+* Progress tracking is not intended, but users can monitor the progress by periodically polling the 'get agent' endpoint.
+* Each transfer request is individually validated and completed; this operation is not atomic, meaning transfers can succeed or fail individually.
+* The API response provides the status of each transfer request.
+* There are no performance concerns for this API; any number of agents can be transferred in bulk.
 
 
 ### Example
@@ -94,6 +109,7 @@ Bulk transfer agents
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -111,12 +127,13 @@ func main() {
 
 	resp, r, err := api.TransferEndpointAgents().Aid(aid).BulkAgentTransferRequest(bulkAgentTransferRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentsTransferAPI.TransferEndpointAgents``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EndpointAgentsTransferAPI.TransferEndpointAgents`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `TransferEndpointAgents`: BulkAgentTransferResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentsTransferAPI.TransferEndpointAgents`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `EndpointAgentsTransferAPI.TransferEndpointAgents`: %v\n", string(respJSON))
 }
 ```
 

@@ -16,6 +16,92 @@ Method | HTTP request | Description
 
 List network and application outages
 
+Returns a list of network and application outages using a filter object. Advanced Filter persistance is not currently supported.
+
+<b>Note:</b> Support for pagination will be added in the future.
+
+ ## Samples Queries with Different Filter Permutations
+
+ ### Window
+ ```
+ curl --location --request POST 'https://api.thousandeyes.com/v7/internet-insights/outages/filter'
+--header 'Authorization: Bearer $token
+--header 'Accept-Encoding: application/gzip'
+--header 'Content-Type: application/json'
+--data-raw '{
+  "window" : "1d"
+  }'
+```
+
+### Date Range
+```
+curl --location --request POST 'https://api.thousandeyes.com/v7/internet-insights/outages/filter'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+    "startDate": "2022-03-01T01:30:00Z",
+    "endDate"  : "2022-03-01T23:30:15Z"
+  }'
+```
+
+### Date Range with Scope
+```
+curl --location --request POST 'https://api.thousandeyes.com/v7/internet-insights/outages/filter'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+    "startDate": "2022-03-01T01:30:00Z",
+    "endDate"  : "2022-03-01T23:30:15Z",
+    "outageScope": "with-affected-test"
+  }'
+```
+### Date Range with Network
+```
+  curl --location --request POST 'https://api.thousandeyes.com/v7/internet-insights/outages/filter'
+  --header 'Authorization: Bearer $token'
+  --header 'Content-Type: application/json'
+  --data-raw '{
+      "startDate": "2022-03-01T01:30:00Z",
+      "endDate"  : "2022-03-01T23:30:15Z",
+      "interfaceNetwork":  ["Telianet"]
+    }'
+```
+
+### Date Range with Application
+```
+curl --location --request POST 'https://api.thousandeyes.com/v7/internet-insights/outages/filter'
+  --header 'Authorization: Bearer $token'
+  --header 'Content-Type: application/json'
+  --data-raw '{
+      "startDate": "2022-03-01T01:30:00Z",
+      "endDate"  : "2022-03-01T23:30:15Z",
+      "applicationName": ["Google"]
+  }'
+```
+### Date Range with Provider
+```
+curl --location --request POST 'https://api.thousandeyes.com/v7/internet-insights/outages/filter'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+      "startDate": "2022-03-01T01:30:00Z",
+      "endDate"  : "2022-03-01T23:30:15Z",
+      "providerName": ["Century Link", "Microsoft"]
+  }'
+
+```
+### Date Range with Application and Scope
+```
+curl --location --request POST 'https://api.thousandeyes.com/v7/internet-insights/outages/filter'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+    "startDate": "2022-03-01T01:30:00Z",
+    "endDate"  : "2022-03-01T23:30:15Z",
+    "outageScope": "all",
+    "applicationName": ["Google"]
+}'
+```
 
 
 ### Example
@@ -24,6 +110,7 @@ List network and application outages
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -41,12 +128,13 @@ func main() {
 
 	resp, r, err := api.FilterOutages().ApiOutageFilter(apiOutageFilter).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `InternetInsightsOutagesAPI.FilterOutages``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `InternetInsightsOutagesAPI.FilterOutages`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `FilterOutages`: ApiOutagesResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `InternetInsightsOutagesAPI.FilterOutages`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `InternetInsightsOutagesAPI.FilterOutages`: %v\n", string(respJSON))
 }
 ```
 
@@ -86,6 +174,7 @@ Name | Type | Description  | Notes
 
 Retrieve application outage
 
+Returns the details of an application outage.
 
 
 ### Example
@@ -94,6 +183,7 @@ Retrieve application outage
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -111,12 +201,13 @@ func main() {
 
 	resp, r, err := api.GetAppOutage(outageId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `InternetInsightsOutagesAPI.GetAppOutage``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `InternetInsightsOutagesAPI.GetAppOutage`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAppOutage`: ApiApplicationOutageDetails
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `InternetInsightsOutagesAPI.GetAppOutage`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `InternetInsightsOutagesAPI.GetAppOutage`: %v\n", string(respJSON))
 }
 ```
 
@@ -158,6 +249,7 @@ Name | Type | Description  | Notes
 
 Retrieve network outage
 
+Returns the details of a network outage.
 
 
 ### Example
@@ -166,6 +258,7 @@ Retrieve network outage
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -183,12 +276,13 @@ func main() {
 
 	resp, r, err := api.GetNetworkOutage(outageId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `InternetInsightsOutagesAPI.GetNetworkOutage``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `InternetInsightsOutagesAPI.GetNetworkOutage`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetNetworkOutage`: ApiNetworkOutageDetails
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `InternetInsightsOutagesAPI.GetNetworkOutage`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `InternetInsightsOutagesAPI.GetNetworkOutage`: %v\n", string(respJSON))
 }
 ```
 

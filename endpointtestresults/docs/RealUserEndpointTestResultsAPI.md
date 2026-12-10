@@ -18,6 +18,53 @@ Method | HTTP request | Description
 
 List endpoint real user tests networks
 
+Returns a list of all endpoint real user tests.
+Sessions from the last round are provided unless an explicit start and end is provided with `startDate`, `endDate` or `window` optional parameters.
+
+## Request body filters
+This endpoint supports complex filtering using the request body.
+It is important these filters remain unaltered when making use of pagination, otherwise the results will not be coherent with the original request.
+
+### Multiple filter fields
+When multiple filter fields are provided, a logical `AND` is applied between the filters.
+ ```
+curl --location --request POST 'https://api.thousandeyes.com/v7/endpoint/test-results/real-user-tests/networks/filter'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+   "searchFilters": {
+    "platform": [ "mac" ],
+    "domain": [ "thousandeyes.com" ]
+  }}'
+```
+
+### Filter field with multiple values
+When a filter field contains multiple values, a logical `OR` is applied between the filter values.
+ ```
+curl --location --request POST 'https://api.thousandeyes.com/v7/endpoint/test-results/real-user-tests/networks/filter'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+  "searchFilters": {
+    "networkId": [ "660b34109d12", "660b34109d15" ]
+  }}'
+```
+
+### Combination of request parameters and body filters
+```
+curl --location --request POST 'https://api.thousandeyes.com/v7/endpoint/test-results/real-user-tests/networks/filter?window=1w'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+  "searchFilters": {
+    "platform": [ "mac" ],
+    "domain": [ "thousandeyes.com" ],
+    "networkId": [ "660b34109d12", "660b34109d15" ]
+  }}'
+```
+
+Returns a `results` array of endpoint real user tests.
+Network sessions shown are from the latest round, or based on the time range specified.
 
 
 ### Example
@@ -26,6 +73,7 @@ List endpoint real user tests networks
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -48,12 +96,13 @@ func main() {
 
 	resp, r, err := api.FilterRealUserTestsNetworkResults().Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).RealUserEndpointTestResultsRequest(realUserEndpointTestResultsRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RealUserEndpointTestResultsAPI.FilterRealUserTestsNetworkResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RealUserEndpointTestResultsAPI.FilterRealUserTestsNetworkResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `FilterRealUserTestsNetworkResults`: RealUserEndpointTestNetworkResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `RealUserEndpointTestResultsAPI.FilterRealUserTestsNetworkResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `RealUserEndpointTestResultsAPI.FilterRealUserTestsNetworkResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -97,6 +146,55 @@ Name | Type | Description  | Notes
 
 List endpoint real user tests
 
+Returns a list of all endpoint real user tests.
+All results are provided, oldest to newest (according to a specified page index and size) unless an explicit start and end is provided with `startDate`, `endDate` or `window` optional parameters.
+
+## Request body filters
+This endpoint supports complex filtering using the request body.
+It is important these filters remain unaltered when making use of pagination, otherwise the results will not be coherent with the original request.
+
+### Multiple filter fields
+When multiple filter fields are provided, a logical `AND` is applied between the filters.
+ ```
+curl --location --request POST 'https://api.thousandeyes.com/v7/endpoint/test-results/real-user-tests/filter'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+  "searchFilters": {
+    "platform": [ "mac" ],
+    "domain": [ "thousandeyes.com" ]
+  }}'
+```
+
+### Filter field with multiple values
+When a filter field contains multiple values, a logical `OR` is applied between the filter values.
+ ```
+curl --location --request POST 'https://api.thousandeyes.com/v7/endpoint/test-results/real-user-tests/filter'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+    "searchFilters": {
+      "networkId": [ "660b34109d12", "660b34109d15" ]
+    }
+  }'
+```
+
+### Combination of request parameters and body filters
+```
+curl --location --request POST 'https://api.thousandeyes.com/v7/endpoint/test-results/real-user-tests/filter?window=1w'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+    "searchFilters": {
+      "platform": [ "mac" ],
+      "domain": [ "thousandeyes.com" ],
+      "networkId": [ "660b34109d12", "660b34109d15" ]
+    }
+  }'
+```
+
+Returns a `results` array of endpoint real user tests.
+Either the latest results, or based on the time range and body filters specified.
 
 
 ### Example
@@ -105,6 +203,7 @@ List endpoint real user tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -127,12 +226,13 @@ func main() {
 
 	resp, r, err := api.FilterRealUserTestsResults().Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).RealUserEndpointTestResultsRequest(realUserEndpointTestResultsRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RealUserEndpointTestResultsAPI.FilterRealUserTestsResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RealUserEndpointTestResultsAPI.FilterRealUserTestsResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `FilterRealUserTestsResults`: RealUserEndpointTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `RealUserEndpointTestResultsAPI.FilterRealUserTestsResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `RealUserEndpointTestResultsAPI.FilterRealUserTestsResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -176,6 +276,53 @@ Name | Type | Description  | Notes
 
 List endpoint real user tests visited pages
 
+Returns a list of all endpoint real user tests visited pages.
+Sessions from the last round are provided unless an explicit start and end is provided with `startDate`, `endDate` or `window` optional parameters.
+
+## Request body filters
+This endpoint supports complex filtering using the request body.
+It is important these filters remain unaltered when making use of pagination, otherwise the results will not be coherent with the original request.
+
+### Multiple filter fields
+When multiple filter fields are provided, a logical `AND` is applied between the filters.
+ ```
+curl --location --request POST 'https://api.thousandeyes.com/v7/endpoint/test-results/real-user-tests/pages/filter'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+  "searchFilters": {
+    "platform": [ "mac" ],
+    "domain": [ "thousandeyes.com" ]
+  }}'
+```
+
+### Filter field with multiple values
+When a filter field contains multiple values, a logical `OR` is applied between the filter values.
+ ```
+curl --location --request POST 'https://api.thousandeyes.com/v7/endpoint/test-results/real-user-tests/pages/filter'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+  "searchFilters": {
+    "networkId": [ "660b34109d12", "660b34109d15" ]
+  }}'
+```
+
+### Combination of request parameters and body filters
+```
+curl --location --request POST 'https://api.thousandeyes.com/v7/endpoint/test-results/real-user-tests/pages/filter?window=1w'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+  "searchFilters": {
+    "platform": [ "mac" ],
+    "domain": [ "thousandeyes.com" ],
+    "networkId": [ "660b34109d12", "660b34109d15" ]
+  }}'
+```
+
+Returns a `results` array of user loaded pages in an endpoint real user test.
+Pages shown are from the latest round, or based on the time range specified.
 
 
 ### Example
@@ -184,6 +331,7 @@ List endpoint real user tests visited pages
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -206,12 +354,13 @@ func main() {
 
 	resp, r, err := api.FilterRealUserTestsVisitedPagesResults().Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).RealUserEndpointTestResultRequestFilter(realUserEndpointTestResultRequestFilter).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RealUserEndpointTestResultsAPI.FilterRealUserTestsVisitedPagesResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RealUserEndpointTestResultsAPI.FilterRealUserTestsVisitedPagesResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `FilterRealUserTestsVisitedPagesResults`: RealUserEndpointTestPageResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `RealUserEndpointTestResultsAPI.FilterRealUserTestsVisitedPagesResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `RealUserEndpointTestResultsAPI.FilterRealUserTestsVisitedPagesResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -255,6 +404,16 @@ Name | Type | Description  | Notes
 
 Retrieve endpoint real user test page
 
+Returns details for endpoint real user test web page request.
+Provides complete waterfall information with all object requests.
+
+Sends back detailed endpoint real user test web page request.
+
+Returned object has a single field: `har` which is an HAR object according to the HTTP Archive 1.2 specifications.
+[You can read more about the specification](http://www.softwareishard.com/blog/har-12-spec/).
+
+In addition to standard fields, the object har includes a custom property `systemMetrics` which contain metrics about CPU and physical memory usage.
+Check `SystemMetrics` on schemas tab for more information.
 
 
 ### Example
@@ -263,6 +422,7 @@ Retrieve endpoint real user test page
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -281,12 +441,13 @@ func main() {
 
 	resp, r, err := api.GetRealUserTestPageResults(id, pageId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RealUserEndpointTestResultsAPI.GetRealUserTestPageResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RealUserEndpointTestResultsAPI.GetRealUserTestPageResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetRealUserTestPageResults`: RealUserEndpointTestPageDetailResult
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `RealUserEndpointTestResultsAPI.GetRealUserTestPageResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `RealUserEndpointTestResultsAPI.GetRealUserTestPageResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -328,6 +489,7 @@ Name | Type | Description  | Notes
 
 Retrieve endpoint real user test
 
+Provides details for an endpoint real user test. Returns a results array containing detailed information about endpoint real user tests."
 
 
 ### Example
@@ -336,6 +498,7 @@ Retrieve endpoint real user test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -353,12 +516,13 @@ func main() {
 
 	resp, r, err := api.GetRealUserTestResults(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RealUserEndpointTestResultsAPI.GetRealUserTestResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RealUserEndpointTestResultsAPI.GetRealUserTestResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetRealUserTestResults`: RealUserEndpointTestDetailResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `RealUserEndpointTestResultsAPI.GetRealUserTestResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `RealUserEndpointTestResultsAPI.GetRealUserTestResults`: %v\n", string(respJSON))
 }
 ```
 

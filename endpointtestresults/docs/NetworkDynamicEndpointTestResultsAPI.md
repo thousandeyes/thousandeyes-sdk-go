@@ -16,6 +16,7 @@ Method | HTTP request | Description
 
 Retrieve network dynamic test results
 
+Returns network metrics (`loss`, `latency`, `jitter` and `bandwidth`) from each endpoint agent, for each `roundId` in the requested window. When Time Frame is provided the rounds specific to the time frame is returned and the order is not pre-defined unless a user specifies the sort order in filter. When no time frame is provided the latest rounds are returned.
 
 
 ### Example
@@ -24,6 +25,7 @@ Retrieve network dynamic test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -48,12 +50,13 @@ func main() {
 
 	resp, r, err := api.FilterDynamicTestNetworkResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Expand(expand).DynamicEndpointTestsDataRoundSearch(dynamicEndpointTestsDataRoundSearch).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `NetworkDynamicEndpointTestResultsAPI.FilterDynamicTestNetworkResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkDynamicEndpointTestResultsAPI.FilterDynamicTestNetworkResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `FilterDynamicTestNetworkResults`: NetworkDynamicEndpointTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `NetworkDynamicEndpointTestResultsAPI.FilterDynamicTestNetworkResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `NetworkDynamicEndpointTestResultsAPI.FilterDynamicTestNetworkResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -101,6 +104,7 @@ Name | Type | Description  | Notes
 
 Retrieve path visualization network dynamic test results details
 
+Returns a hop-by-hop summary of the path trace data collected during path visualization. In each round, one path discovery attempt is made to reach the destination. The entire path is returned. A `roundId` must be specified.
 
 
 ### Example
@@ -109,6 +113,7 @@ Retrieve path visualization network dynamic test results details
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -128,12 +133,13 @@ func main() {
 
 	resp, r, err := api.GetDynamicTestPathVisAgentRoundResults(testId, agentId, roundId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `NetworkDynamicEndpointTestResultsAPI.GetDynamicTestPathVisAgentRoundResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkDynamicEndpointTestResultsAPI.GetDynamicTestPathVisAgentRoundResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDynamicTestPathVisAgentRoundResults`: PathVisDetailDynamicEndpointTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `NetworkDynamicEndpointTestResultsAPI.GetDynamicTestPathVisAgentRoundResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `NetworkDynamicEndpointTestResultsAPI.GetDynamicTestPathVisAgentRoundResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -175,6 +181,7 @@ Name | Type | Description  | Notes
 
 Retrieve path visualization network dynamic test results
 
+Returns a summary of the path visualization data collected from each endpoint agent to the destination. In each path visualization attempt, one attempt is made to reach the destination. Each set of data is summarized, based on response time, number of hops, and response time to the target. A time frame must be specified, or the most recent round within last 2 hours will be returned.
 
 
 ### Example
@@ -183,6 +190,7 @@ Retrieve path visualization network dynamic test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -205,12 +213,13 @@ func main() {
 
 	resp, r, err := api.GetDynamicTestPathVisResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `NetworkDynamicEndpointTestResultsAPI.GetDynamicTestPathVisResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkDynamicEndpointTestResultsAPI.GetDynamicTestPathVisResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDynamicTestPathVisResults`: PathVisDynamicEndpointTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `NetworkDynamicEndpointTestResultsAPI.GetDynamicTestPathVisResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `NetworkDynamicEndpointTestResultsAPI.GetDynamicTestPathVisResults`: %v\n", string(respJSON))
 }
 ```
 

@@ -14,7 +14,11 @@ Method | HTTP request | Description
 
 List activity log events
 
+Returns a list of activity log events in the current account group. 
 
+If `useAllPermittedAids=true` query parameter is passed and the user has permission `View activity log for all users in account group` the logs returned include events across all the account groups they belong to.
+
+For more information about changing the account group context, see [Account Context](https://developer.thousandeyes.com/v7/#/accountcontext).
 
 ### Example
 
@@ -22,6 +26,7 @@ List activity log events
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -44,12 +49,13 @@ func main() {
 
 	resp, r, err := api.GetUserEvents().Aid(aid).UseAllPermittedAids(useAllPermittedAids).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UserEventsAPI.GetUserEvents``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UserEventsAPI.GetUserEvents`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetUserEvents`: AuditUserEvents
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `UserEventsAPI.GetUserEvents`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `UserEventsAPI.GetUserEvents`: %v\n", string(respJSON))
 }
 ```
 

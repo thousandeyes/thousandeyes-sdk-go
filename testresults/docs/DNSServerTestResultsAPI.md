@@ -15,6 +15,7 @@ Method | HTTP request | Description
 
 Get DNS server test results by server
 
+Returns mappings for a DNS record and resolution time to the specified server, measured from the requesting agent's point of view. This is similar to dig @server.
 
 
 ### Example
@@ -23,6 +24,7 @@ Get DNS server test results by server
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -46,12 +48,13 @@ func main() {
 
 	resp, r, err := api.GetTestDnsServerResult(testId, serverId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestResultsAPI.GetTestDnsServerResult``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestResultsAPI.GetTestDnsServerResult`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestDnsServerResult`: DnsServerTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSServerTestResultsAPI.GetTestDnsServerResult`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSServerTestResultsAPI.GetTestDnsServerResult`: %v\n", string(respJSON))
 }
 ```
 
@@ -97,6 +100,7 @@ Name | Type | Description  | Notes
 
 Get DNS server test results
 
+Returns the mappings for a DNS record, along with the resolution time to each authoritative server, measured from the agent's point of view. Similar to dig @server.
 
 
 ### Example
@@ -105,6 +109,7 @@ Get DNS server test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -127,12 +132,13 @@ func main() {
 
 	resp, r, err := api.GetTestDnsServersResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestResultsAPI.GetTestDnsServersResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSServerTestResultsAPI.GetTestDnsServersResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestDnsServersResults`: DnsServerTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSServerTestResultsAPI.GetTestDnsServersResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSServerTestResultsAPI.GetTestDnsServersResults`: %v\n", string(respJSON))
 }
 ```
 

@@ -19,7 +19,9 @@ Method | HTTP request | Description
 
 Create tag
 
-
+Creates a new tag. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. Requests missing any of these permissions return `403`.
+ 
+ For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
 
 ### Example
 
@@ -27,6 +29,7 @@ Create tag
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +47,13 @@ func main() {
 
 	resp, r, err := api.CreateTag().Aid(aid).TagInfo(tagInfo).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.CreateTag``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.CreateTag`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateTag`: Tag
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TagsAPI.CreateTag`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TagsAPI.CreateTag`: %v\n", string(respJSON))
 }
 ```
 
@@ -89,7 +93,9 @@ Name | Type | Description  | Notes
 
 Create multiple tags
 
-
+Creates multiple tags. Note the response includes a `statuses` array. This array provides status information for each tag object, indexed 1:1 with the `tags` array.
+Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. A tag that fails this permission check is reported as a per-item `403` in the `errors` array, while the top-level status remains `207`. If the caller does not have permission to create tags, the request returns a top-level `403`.
+For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
 
 ### Example
 
@@ -97,6 +103,7 @@ Create multiple tags
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -114,12 +121,13 @@ func main() {
 
 	resp, r, err := api.CreateTags().Aid(aid).BulkTagResponse(bulkTagResponse).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.CreateTags``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.CreateTags`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateTags`: BulkTagResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TagsAPI.CreateTags`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TagsAPI.CreateTags`: %v\n", string(respJSON))
 }
 ```
 
@@ -159,7 +167,7 @@ Name | Type | Description  | Notes
 
 Delete tag
 
-
+Deletes a tag.
 
 ### Example
 
@@ -184,8 +192,9 @@ func main() {
 
 	r, err := api.DeleteTag(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.DeleteTag``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.DeleteTag`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -228,7 +237,7 @@ Name | Type | Description  | Notes
 
 Retrieve tag
 
-
+Retrieves a tag using its ID.
 
 ### Example
 
@@ -236,6 +245,7 @@ Retrieve tag
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -254,12 +264,13 @@ func main() {
 
 	resp, r, err := api.GetTag(id).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.GetTag``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.GetTag`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTag`: Tag
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TagsAPI.GetTag`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TagsAPI.GetTag`: %v\n", string(respJSON))
 }
 ```
 
@@ -302,7 +313,7 @@ Name | Type | Description  | Notes
 
 List tags
 
-
+This operation returns a list of tags in the specified account group (`aid`).
 
 ### Example
 
@@ -310,6 +321,7 @@ List tags
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -327,12 +339,13 @@ func main() {
 
 	resp, r, err := api.GetTags().Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.GetTags``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.GetTags`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTags`: Tags
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TagsAPI.GetTags`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TagsAPI.GetTags`: %v\n", string(respJSON))
 }
 ```
 
@@ -372,7 +385,8 @@ Name | Type | Description  | Notes
 
 Update tag
 
-
+Updates a tag. Updating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. Requests missing any of these permissions return `403`.
+For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
 
 ### Example
 
@@ -380,6 +394,7 @@ Update tag
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -398,12 +413,13 @@ func main() {
 
 	resp, r, err := api.UpdateTag(id).Aid(aid).TagInfo(tagInfo).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.UpdateTag``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.UpdateTag`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateTag`: Tag
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TagsAPI.UpdateTag`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TagsAPI.UpdateTag`: %v\n", string(respJSON))
 }
 ```
 

@@ -14,6 +14,11 @@ Method | HTTP request | Description
 
 Get HTTP server test results
 
+Returns results for requests made over HTTP. Components include DNS, Connect, Wait, Receive, and Fetch.
+
+When DNS server measurement data is available for a round, each result includes a `dnsServerMeasurement`
+object describing the DNS response used to resolve the target and any additional DNS responses observed
+during resolution.
 
 
 ### Example
@@ -22,6 +27,7 @@ Get HTTP server test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -45,12 +51,13 @@ func main() {
 
 	resp, r, err := api.GetTestHttpServerResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebHTTPServerTestResultsAPI.GetTestHttpServerResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WebHTTPServerTestResultsAPI.GetTestHttpServerResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestHttpServerResults`: HttpTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `WebHTTPServerTestResultsAPI.GetTestHttpServerResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `WebHTTPServerTestResultsAPI.GetTestHttpServerResults`: %v\n", string(respJSON))
 }
 ```
 

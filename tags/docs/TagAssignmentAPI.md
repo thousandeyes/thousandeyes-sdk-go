@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 Assign tag to multiple objects
 
-
+Assigns a static tag to one or more objects. This operation has cumulative behavior: The tag is statically assigned to the specified objects, and the previous assignments persist. No unassignment takes place. Note: This endpoint does not support dynamic tag assignment (for example, for `endpoint-agent` objects). See `Type` for more information about static vs. dynamic tags.
 
 ### Example
 
@@ -25,6 +25,7 @@ Assign tag to multiple objects
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -43,12 +44,13 @@ func main() {
 
 	resp, r, err := api.AssignTag(id).TagAssignment(tagAssignment).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TagAssignmentAPI.AssignTag``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TagAssignmentAPI.AssignTag`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `AssignTag`: BulkTagAssignment
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TagAssignmentAPI.AssignTag`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TagAssignmentAPI.AssignTag`: %v\n", string(respJSON))
 }
 ```
 
@@ -91,7 +93,7 @@ Name | Type | Description  | Notes
 
 Assign multiple tags to multiple objects
 
-
+Assigns the specified static tags to the specified objects. This operation has cumulative behavior: The tags are statically assigned to the specified objects, and the previous assignments persist. No unassignment takes place. Note: This endpoint does not support dynamic tag assignment (for example, for `endpoint-agent` objects). See `Type` for more information about static vs. dynamic tags.
 
 ### Example
 
@@ -99,6 +101,7 @@ Assign multiple tags to multiple objects
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -116,12 +119,13 @@ func main() {
 
 	resp, r, err := api.AssignTags().BulkTagAssignments(bulkTagAssignments).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TagAssignmentAPI.AssignTags``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TagAssignmentAPI.AssignTags`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `AssignTags`: BulkTagAssignments
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TagAssignmentAPI.AssignTags`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TagAssignmentAPI.AssignTags`: %v\n", string(respJSON))
 }
 ```
 
@@ -161,7 +165,7 @@ Name | Type | Description  | Notes
 
 Remove tag from multiple objects
 
-
+Removes a static tag from one or more objects. Note: This endpoint does not support dynamic tag assignment (for example, for `endpoint-agent` objects). See `Type` for more information about static vs. dynamic tags.
 
 ### Example
 
@@ -187,8 +191,9 @@ func main() {
 
 	r, err := api.UnassignTag(id).TagAssignment(tagAssignment).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TagAssignmentAPI.UnassignTag``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TagAssignmentAPI.UnassignTag`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -232,7 +237,7 @@ Name | Type | Description  | Notes
 
 Remove multiple tags from multiple objects
 
-
+Removes the specified static tags from one or more objects. Note: This endpoint does not support dynamic tag assignment (for example, for `endpoint-agent` objects). See `Type` for more information about static vs. dynamic tags.
 
 ### Example
 
@@ -240,6 +245,7 @@ Remove multiple tags from multiple objects
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -257,12 +263,13 @@ func main() {
 
 	resp, r, err := api.UnassignTags().BulkTagAssignments(bulkTagAssignments).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TagAssignmentAPI.UnassignTags``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TagAssignmentAPI.UnassignTags`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UnassignTags`: BulkTagAssignments
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TagAssignmentAPI.UnassignTags`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TagAssignmentAPI.UnassignTags`: %v\n", string(respJSON))
 }
 ```
 

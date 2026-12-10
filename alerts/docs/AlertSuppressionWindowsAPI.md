@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create alert suppression window
 
-
+Creates a new alert suppression window in ThousandEyes, using the  provided POST data. Only Account Admins can create alert suppression windows.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create alert suppression window
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateAlertSuppressionWindow().AlertSuppressionWindowRequest(alertSuppressionWindowRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AlertSuppressionWindowsAPI.CreateAlertSuppressionWindow``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AlertSuppressionWindowsAPI.CreateAlertSuppressionWindow`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateAlertSuppressionWindow`: AlertSuppressionWindowDetail
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AlertSuppressionWindowsAPI.CreateAlertSuppressionWindow`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AlertSuppressionWindowsAPI.CreateAlertSuppressionWindow`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete alert suppression window
 
-
+Deletes an alert suppression window.
 
 ### Example
 
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteAlertSuppressionWindow(windowId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AlertSuppressionWindowsAPI.DeleteAlertSuppressionWindow``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AlertSuppressionWindowsAPI.DeleteAlertSuppressionWindow`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Retrieve alert suppression window
 
-
+Returns detailed information about an alert suppression window configured in your account group.
 
 ### Example
 
@@ -167,6 +170,7 @@ Retrieve alert suppression window
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -185,12 +189,13 @@ func main() {
 
 	resp, r, err := api.GetAlertSuppressionWindow(windowId).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AlertSuppressionWindowsAPI.GetAlertSuppressionWindow``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AlertSuppressionWindowsAPI.GetAlertSuppressionWindow`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAlertSuppressionWindow`: AlertSuppressionWindowDetail
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AlertSuppressionWindowsAPI.GetAlertSuppressionWindow`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AlertSuppressionWindowsAPI.GetAlertSuppressionWindow`: %v\n", string(respJSON))
 }
 ```
 
@@ -233,7 +238,7 @@ Name | Type | Description  | Notes
 
 List alert suppression windows
 
-
+Returns a list of all alert suppression windows configured in your account group.
 
 ### Example
 
@@ -241,6 +246,7 @@ List alert suppression windows
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -257,12 +263,13 @@ func main() {
 
 	resp, r, err := api.GetAlertSuppressionWindows().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AlertSuppressionWindowsAPI.GetAlertSuppressionWindows``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AlertSuppressionWindowsAPI.GetAlertSuppressionWindows`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAlertSuppressionWindows`: AlertSuppressionWindows
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AlertSuppressionWindowsAPI.GetAlertSuppressionWindows`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AlertSuppressionWindowsAPI.GetAlertSuppressionWindows`: %v\n", string(respJSON))
 }
 ```
 
@@ -301,7 +308,7 @@ Name | Type | Description  | Notes
 
 Update alert suppression window
 
-
+Updates an alert suppression window in ThousandEyes, using the  provided POST data. Only Account Admins can update alert suppression windows.
 
 ### Example
 
@@ -309,6 +316,7 @@ Update alert suppression window
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -328,12 +336,13 @@ func main() {
 
 	resp, r, err := api.UpdateAlertSuppressionWindow(windowId).AlertSuppressionWindowRequest(alertSuppressionWindowRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AlertSuppressionWindowsAPI.UpdateAlertSuppressionWindow``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AlertSuppressionWindowsAPI.UpdateAlertSuppressionWindow`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateAlertSuppressionWindow`: AlertSuppressionWindowDetail
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AlertSuppressionWindowsAPI.UpdateAlertSuppressionWindow`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AlertSuppressionWindowsAPI.UpdateAlertSuppressionWindow`: %v\n", string(respJSON))
 }
 ```
 

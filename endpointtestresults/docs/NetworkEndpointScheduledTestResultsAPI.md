@@ -17,6 +17,8 @@ Method | HTTP request | Description
 
 Retrieve network scheduled test results
 
+Returns network metrics (loss, latency, and jitter) from each endpoint agent, for each roundId within the specified time window, as determined by search filters. If a time frame is provided, the rounds relevant to that time frame are returned, and the order is not predefined unless the user specifies a sort order in the filter.
+When no time frame is provided, the latest rounds are returned.
 
 
 ### Example
@@ -25,6 +27,7 @@ Retrieve network scheduled test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -49,12 +52,13 @@ func main() {
 
 	resp, r, err := api.FilterScheduledTestNetworkResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Expand(expand).EndpointTestsDataRoundsSearch(endpointTestsDataRoundsSearch).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `NetworkEndpointScheduledTestResultsAPI.FilterScheduledTestNetworkResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkEndpointScheduledTestResultsAPI.FilterScheduledTestNetworkResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `FilterScheduledTestNetworkResults`: NetworkEndpointTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `NetworkEndpointScheduledTestResultsAPI.FilterScheduledTestNetworkResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `NetworkEndpointScheduledTestResultsAPI.FilterScheduledTestNetworkResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -102,6 +106,8 @@ Name | Type | Description  | Notes
 
 Retrieve network scheduled test results from multiple tests
 
+Returns network metrics, including loss, latency, and jitter, for multiple test IDs obtained from each endpoint agent. It allows you to specify a time window using search filters to retrieve metrics for specific round IDs within that time frame. The default order of results is unspecified unless you include a sorting preference in the filter.
+When no time frame is provided, the API returns metrics for the most recent rounds. Access to all accounts associated with the specified test IDs is required to use this endpoint.
 
 
 ### Example
@@ -110,6 +116,7 @@ Retrieve network scheduled test results from multiple tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -135,12 +142,13 @@ func main() {
 
 	resp, r, err := api.FilterScheduledTestsNetworkResults().Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Max(max).Cursor(cursor).UseAllPermittedAids(useAllPermittedAids).Expand(expand).MultiTestIdEndpointTestsDataRoundsSearch(multiTestIdEndpointTestsDataRoundsSearch).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `NetworkEndpointScheduledTestResultsAPI.FilterScheduledTestsNetworkResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkEndpointScheduledTestResultsAPI.FilterScheduledTestsNetworkResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `FilterScheduledTestsNetworkResults`: MultiTestIdNetworkEndpointTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `NetworkEndpointScheduledTestResultsAPI.FilterScheduledTestsNetworkResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `NetworkEndpointScheduledTestResultsAPI.FilterScheduledTestsNetworkResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -187,6 +195,7 @@ Name | Type | Description  | Notes
 
 Retrieve path visualization network scheduled test results details
 
+Returns a hop-by-hop summary of the path trace data collected during path visualization. In each round, one path discovery attempt is made to reach the destination. The entire path is returned. A `roundId` must be specified.
 
 
 ### Example
@@ -195,6 +204,7 @@ Retrieve path visualization network scheduled test results details
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -214,12 +224,13 @@ func main() {
 
 	resp, r, err := api.GetScheduledTestPathVisAgentRoundResults(testId, agentId, roundId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `NetworkEndpointScheduledTestResultsAPI.GetScheduledTestPathVisAgentRoundResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkEndpointScheduledTestResultsAPI.GetScheduledTestPathVisAgentRoundResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetScheduledTestPathVisAgentRoundResults`: PathVisDetailEndpointTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `NetworkEndpointScheduledTestResultsAPI.GetScheduledTestPathVisAgentRoundResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `NetworkEndpointScheduledTestResultsAPI.GetScheduledTestPathVisAgentRoundResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -261,6 +272,7 @@ Name | Type | Description  | Notes
 
 Retrieve path visualization network scheduled test results
 
+Returns a summary of the path visualization data collected from each endpoint agent to the destination. In each path visualization attempt, one attempt is made to reach the destination. Each set of data is summarized, based on response time, number of hops, and response time to the target. A time frame must be specified, or the most recent round within last 2 hours is returned.
 
 
 ### Example
@@ -269,6 +281,7 @@ Retrieve path visualization network scheduled test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -291,12 +304,13 @@ func main() {
 
 	resp, r, err := api.GetScheduledTestPathVisResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `NetworkEndpointScheduledTestResultsAPI.GetScheduledTestPathVisResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkEndpointScheduledTestResultsAPI.GetScheduledTestPathVisResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetScheduledTestPathVisResults`: PathVisEndpointTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `NetworkEndpointScheduledTestResultsAPI.GetScheduledTestPathVisResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `NetworkEndpointScheduledTestResultsAPI.GetScheduledTestPathVisResults`: %v\n", string(respJSON))
 }
 ```
 

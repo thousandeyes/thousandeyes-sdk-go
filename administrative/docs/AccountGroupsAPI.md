@@ -18,7 +18,9 @@ Method | HTTP request | Description
 
 Create account group
 
+Creates a new account group. This operation requires the `Edit all account groups` permission.
 
+**Note:** Any user assigned to `All Account Groups` is automatically assigned to the new account group.
 
 ### Example
 
@@ -26,6 +28,7 @@ Create account group
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -43,12 +46,13 @@ func main() {
 
 	resp, r, err := api.CreateAccountGroup().AccountGroupRequest(accountGroupRequest).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AccountGroupsAPI.CreateAccountGroup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AccountGroupsAPI.CreateAccountGroup`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateAccountGroup`: CreatedAccountGroup
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AccountGroupsAPI.CreateAccountGroup`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AccountGroupsAPI.CreateAccountGroup`: %v\n", string(respJSON))
 }
 ```
 
@@ -88,7 +92,11 @@ Name | Type | Description  | Notes
 
 Delete account group
 
+Deletes an account group using its ID. This operation requires the following permissions:
 
+  * Assign management permissions
+  * Delete account
+  * Edit all account groups
 
 ### Example
 
@@ -112,8 +120,9 @@ func main() {
 
 	r, err := api.DeleteAccountGroup(id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AccountGroupsAPI.DeleteAccountGroup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AccountGroupsAPI.DeleteAccountGroup`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -155,7 +164,7 @@ Name | Type | Description  | Notes
 
 Retrieve account group
 
-
+Retrieves detailed information about an account group using its ID.  This operation requires the `View all account groups settings` permission.
 
 ### Example
 
@@ -163,6 +172,7 @@ Retrieve account group
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -180,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetAccountGroup(id).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AccountGroupsAPI.GetAccountGroup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AccountGroupsAPI.GetAccountGroup`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAccountGroup`: AccountGroupDetail
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AccountGroupsAPI.GetAccountGroup`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AccountGroupsAPI.GetAccountGroup`: %v\n", string(respJSON))
 }
 ```
 
@@ -227,7 +238,7 @@ Name | Type | Description  | Notes
 
 List account groups
 
-
+Retrieves a list of account groups available to the current user.
 
 ### Example
 
@@ -235,6 +246,7 @@ List account groups
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -250,12 +262,13 @@ func main() {
 
 	resp, r, err := api.GetAccountGroups().Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AccountGroupsAPI.GetAccountGroups``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AccountGroupsAPI.GetAccountGroups`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAccountGroups`: AccountGroups
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AccountGroupsAPI.GetAccountGroups`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AccountGroupsAPI.GetAccountGroups`: %v\n", string(respJSON))
 }
 ```
 
@@ -290,7 +303,7 @@ Other parameters are passed through a pointer to a ApiGetAccountGroupsRequest st
 
 Update account group
 
-
+Updates an account group using its ID. You can modify the account group’s name or the list of agents assigned to the account group.
 
 ### Example
 
@@ -298,6 +311,7 @@ Update account group
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -316,12 +330,13 @@ func main() {
 
 	resp, r, err := api.UpdateAccountGroup(id).AccountGroupRequest(accountGroupRequest).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AccountGroupsAPI.UpdateAccountGroup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AccountGroupsAPI.UpdateAccountGroup`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateAccountGroup`: AccountGroupDetail
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AccountGroupsAPI.UpdateAccountGroup`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AccountGroupsAPI.UpdateAccountGroup`: %v\n", string(respJSON))
 }
 ```
 

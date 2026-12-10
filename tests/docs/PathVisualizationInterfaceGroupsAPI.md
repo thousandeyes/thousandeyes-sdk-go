@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 Create interface group for path visualization
 
-
+Creates a new path visualization interface group.
 
 ### Example
 
@@ -25,6 +25,7 @@ Create interface group for path visualization
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -42,12 +43,13 @@ func main() {
 
 	resp, r, err := api.CreatePathVisInterfaceGroups().InterfaceGroup(interfaceGroup).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PathVisualizationInterfaceGroupsAPI.CreatePathVisInterfaceGroups``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PathVisualizationInterfaceGroupsAPI.CreatePathVisInterfaceGroups`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreatePathVisInterfaceGroups`: InterfaceGroup
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PathVisualizationInterfaceGroupsAPI.CreatePathVisInterfaceGroups`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PathVisualizationInterfaceGroupsAPI.CreatePathVisInterfaceGroups`: %v\n", string(respJSON))
 }
 ```
 
@@ -87,7 +89,7 @@ Name | Type | Description  | Notes
 
 Delete interface group
 
-
+Deletes a path visualization interface group.
 
 ### Example
 
@@ -112,8 +114,9 @@ func main() {
 
 	r, err := api.DeletePathVisInterfaceGroup(interfaceGroupId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PathVisualizationInterfaceGroupsAPI.DeletePathVisInterfaceGroup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PathVisualizationInterfaceGroupsAPI.DeletePathVisInterfaceGroup`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -156,7 +159,7 @@ Name | Type | Description  | Notes
 
 List interface groups for path visualization
 
-
+Returns a list of all path visualization interface groups. For more information about interface groups, see https://docs.thousandeyes.com/product-documentation/end-user-monitoring/viewing-data/endpoint-agent-views-reference#grouping.
 
 ### Example
 
@@ -164,6 +167,7 @@ List interface groups for path visualization
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -180,12 +184,13 @@ func main() {
 
 	resp, r, err := api.GetPathVisInterfaceGroups().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PathVisualizationInterfaceGroupsAPI.GetPathVisInterfaceGroups``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PathVisualizationInterfaceGroupsAPI.GetPathVisInterfaceGroups`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetPathVisInterfaceGroups`: InterfaceGroups
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PathVisualizationInterfaceGroupsAPI.GetPathVisInterfaceGroups`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PathVisualizationInterfaceGroupsAPI.GetPathVisInterfaceGroups`: %v\n", string(respJSON))
 }
 ```
 
@@ -224,7 +229,7 @@ Name | Type | Description  | Notes
 
 Update interface group
 
-
+Updates a path visualization interface group..
 
 ### Example
 
@@ -232,6 +237,7 @@ Update interface group
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -250,12 +256,13 @@ func main() {
 
 	resp, r, err := api.UpdatePathVisInterfaceGroup(interfaceGroupId).InterfaceGroup(interfaceGroup).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PathVisualizationInterfaceGroupsAPI.UpdatePathVisInterfaceGroup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PathVisualizationInterfaceGroupsAPI.UpdatePathVisInterfaceGroup`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdatePathVisInterfaceGroup`: InterfaceGroup
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `PathVisualizationInterfaceGroupsAPI.UpdatePathVisInterfaceGroup`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `PathVisualizationInterfaceGroupsAPI.UpdatePathVisInterfaceGroup`: %v\n", string(respJSON))
 }
 ```
 

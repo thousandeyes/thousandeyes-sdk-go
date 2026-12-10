@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create Agent to Agent test
 
-
+Creates a new Agent to Agent test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -26,6 +26,7 @@ Create Agent to Agent test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateAgentToAgentTest().AgentToAgentTestRequest(agentToAgentTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentToAgentTestsAPI.CreateAgentToAgentTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentToAgentTestsAPI.CreateAgentToAgentTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateAgentToAgentTest`: AgentToAgentTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AgentToAgentTestsAPI.CreateAgentToAgentTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AgentToAgentTestsAPI.CreateAgentToAgentTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete Agent to Agent test
 
-
+Deletes the specified Agent to Agent test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteAgentToAgentTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentToAgentTestsAPI.DeleteAgentToAgentTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentToAgentTestsAPI.DeleteAgentToAgentTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get Agent to Agent test
 
-
+Returns details for a Agent to Agent test, including name, intervals, targets, alert rules and agents.
 
 ### Example
 
@@ -167,6 +170,7 @@ Get Agent to Agent test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -186,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetAgentToAgentTest(testId).Aid(aid).VersionId(versionId).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentToAgentTestsAPI.GetAgentToAgentTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentToAgentTestsAPI.GetAgentToAgentTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAgentToAgentTest`: AgentToAgentTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AgentToAgentTestsAPI.GetAgentToAgentTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AgentToAgentTestsAPI.GetAgentToAgentTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -235,6 +240,9 @@ Name | Type | Description  | Notes
 
 List Agent to Agent tests
 
+Returns a list of Agent to Agent tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -243,6 +251,7 @@ List Agent to Agent tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -259,12 +268,13 @@ func main() {
 
 	resp, r, err := api.GetAgentToAgentTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentToAgentTestsAPI.GetAgentToAgentTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentToAgentTestsAPI.GetAgentToAgentTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAgentToAgentTests`: AgentToAgentTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AgentToAgentTestsAPI.GetAgentToAgentTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AgentToAgentTestsAPI.GetAgentToAgentTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,7 +313,7 @@ Name | Type | Description  | Notes
 
 Update Agent to Agent test
 
-
+Updates a Agent to Agent test. Shared tests have limited updating capabilities. Only account-specific configurations may be updated, namely: alert rules, alert suppression windows, labels, tags. This method requires Account Admin permissions.
 
 ### Example
 
@@ -311,6 +321,7 @@ Update Agent to Agent test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -330,12 +341,13 @@ func main() {
 
 	resp, r, err := api.UpdateAgentToAgentTest(testId).AgentToAgentTestRequest(agentToAgentTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentToAgentTestsAPI.UpdateAgentToAgentTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentToAgentTestsAPI.UpdateAgentToAgentTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateAgentToAgentTest`: AgentToAgentTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AgentToAgentTestsAPI.UpdateAgentToAgentTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AgentToAgentTestsAPI.UpdateAgentToAgentTest`: %v\n", string(respJSON))
 }
 ```
 

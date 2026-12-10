@@ -14,6 +14,7 @@ Method | HTTP request | Description
 
 Get SIP server test results
 
+Returns Voice SIP server test results. If no window, start time, or end time is specified, data for the most recent round is returned. If a window or start time is specified, the results might include a round that started just before the specified start time.
 
 
 ### Example
@@ -22,6 +23,7 @@ Get SIP server test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -44,12 +46,13 @@ func main() {
 
 	resp, r, err := api.GetTestSipServerResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoiceSIPServerTestResultsAPI.GetTestSipServerResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VoiceSIPServerTestResultsAPI.GetTestSipServerResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestSipServerResults`: SipServerTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `VoiceSIPServerTestResultsAPI.GetTestSipServerResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `VoiceSIPServerTestResultsAPI.GetTestSipServerResults`: %v\n", string(respJSON))
 }
 ```
 

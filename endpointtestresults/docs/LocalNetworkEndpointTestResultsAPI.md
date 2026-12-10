@@ -16,6 +16,57 @@ Method | HTTP request | Description
 
 List endpoint network topologies probes
 
+Returns a list of all endpoint local network topologies probes.
+All results are provided, oldest to newest (according to a specified page index and size) unless an explicit start and end is provided with `startDate`, `endDate` or `window` optional parameters.
+
+## Request body filters
+This endpoint supports complex filtering using the request body.
+It is important these filters remain unaltered when making use of pagination, otherwise the results will not be coherent with the original request.
+
+### Multiple filter fields
+When multiple filter fields are provided, a logical `AND` is applied between the filters.
+ ```
+curl --location --request POST 'https://api.thousandeyes.com/v7/endpoint/test-results/local-networks/topologies/filter'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+  "searchFilters": {
+    "platform": [ "mac" ],
+    "domain": [ "thousandeyes.com" ]
+  }}'
+```
+
+### Filter field with multiple values
+When a filter field contains multiple values, a logical `OR` is applied between the filter values.
+ ```
+curl --location --request POST 'https://api.thousandeyes.com/v7/endpoint/test-results/local-networks/topologies/filter'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+  "searchFilters": {
+    "networkId": [ "660b34109d12", "660b34109d15" ]
+  }}'
+```
+
+### Combination of request parameters and body filters
+```
+curl --location --request POST 'https://api.thousandeyes.com/v7/endpoint/test-results/local-networks/topologies/filter?window=12h'
+--header 'Authorization: Bearer $token'
+--header 'Content-Type: application/json'
+--data-raw '{
+  "searchFilters": {
+    "platform": [ "mac" ],
+    "domain": [ "thousandeyes.com" ],
+    "networkId": [ "660b34109d12", "660b34109d15" ]
+  }}'
+```
+
+### Warning
+Note that a maximum of 12h worth of data can be retrieved at once.
+If you need more, you need to make multiple requests.
+
+Returns a `results` array of network topology probes.
+Network topology probes shown are from the latest round, or based on the time range specified.
 
 
 ### Example
@@ -24,6 +75,7 @@ List endpoint network topologies probes
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
@@ -47,12 +99,13 @@ func main() {
 
 	resp, r, err := api.FilterLocalNetworksTestResultsTopologies().Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Expand(expand).EndpointNetworkTopologyResultRequest(endpointNetworkTopologyResultRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `LocalNetworkEndpointTestResultsAPI.FilterLocalNetworksTestResultsTopologies``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `LocalNetworkEndpointTestResultsAPI.FilterLocalNetworksTestResultsTopologies`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `FilterLocalNetworksTestResultsTopologies`: LocalNetworkTopologyResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `LocalNetworkEndpointTestResultsAPI.FilterLocalNetworksTestResultsTopologies`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `LocalNetworkEndpointTestResultsAPI.FilterLocalNetworksTestResultsTopologies`: %v\n", string(respJSON))
 }
 ```
 
@@ -97,6 +150,9 @@ Name | Type | Description  | Notes
 
 List local networks
 
+Returns a list of all the networks used by endpoint agents.
+
+Sends back a `localNetworks` array.
 
 
 ### Example
@@ -105,6 +161,7 @@ List local networks
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -121,12 +178,13 @@ func main() {
 
 	resp, r, err := api.GetLocalNetworksTestResults().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `LocalNetworkEndpointTestResultsAPI.GetLocalNetworksTestResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `LocalNetworkEndpointTestResultsAPI.GetLocalNetworksTestResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetLocalNetworksTestResults`: LocalNetworkResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `LocalNetworkEndpointTestResultsAPI.GetLocalNetworksTestResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `LocalNetworkEndpointTestResultsAPI.GetLocalNetworksTestResults`: %v\n", string(respJSON))
 }
 ```
 
@@ -165,6 +223,7 @@ Name | Type | Description  | Notes
 
 Retrieve endpoint local network topology
 
+Returns detailed data of a local network topology.
 
 
 ### Example
@@ -173,6 +232,7 @@ Retrieve endpoint local network topology
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -191,12 +251,13 @@ func main() {
 
 	resp, r, err := api.GetLocalNetworksTestResultsTopology(networkTopologyId).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `LocalNetworkEndpointTestResultsAPI.GetLocalNetworksTestResultsTopology``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `LocalNetworkEndpointTestResultsAPI.GetLocalNetworksTestResultsTopology`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetLocalNetworksTestResultsTopology`: LocalNetworkTopologyDetailResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `LocalNetworkEndpointTestResultsAPI.GetLocalNetworksTestResultsTopology`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `LocalNetworkEndpointTestResultsAPI.GetLocalNetworksTestResultsTopology`: %v\n", string(respJSON))
 }
 ```
 

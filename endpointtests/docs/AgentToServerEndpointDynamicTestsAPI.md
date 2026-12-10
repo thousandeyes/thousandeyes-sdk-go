@@ -19,6 +19,9 @@ Method | HTTP request | Description
 
 Bulk delete agent to server endpoint dynamic tests
 
+Deletes multiple agent to server endpoint dynamic tests in one all-or-nothing operation. Missing test IDs are ignored.
+
+Before any tests are deleted, all found tests are validated to ensure they belong to this test family and can be deleted by the caller or, for partner-owned tests, by the owning partner. If any validation check fails, no tests are deleted.
 
 
 ### Example
@@ -27,6 +30,7 @@ Bulk delete agent to server endpoint dynamic tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -44,12 +48,13 @@ func main() {
 
 	resp, r, err := api.BulkDeleteAgentToServerEndpointDynamicTests().TestId(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentToServerEndpointDynamicTestsAPI.BulkDeleteAgentToServerEndpointDynamicTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentToServerEndpointDynamicTestsAPI.BulkDeleteAgentToServerEndpointDynamicTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `BulkDeleteAgentToServerEndpointDynamicTests`: EndpointTestBulkDeleteResult
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AgentToServerEndpointDynamicTestsAPI.BulkDeleteAgentToServerEndpointDynamicTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AgentToServerEndpointDynamicTestsAPI.BulkDeleteAgentToServerEndpointDynamicTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -89,6 +94,8 @@ Name | Type | Description  | Notes
 
 Create endpoint dynamic test
 
+Create a new endpoint dynamic test in ThousandEyes using properties specified in the POST data.
+Please note that only Account Admins have the authorization to create new tests; regular users are restricted from using POST-based methods.
 
 
 ### Example
@@ -97,6 +104,7 @@ Create endpoint dynamic test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -114,12 +122,13 @@ func main() {
 
 	resp, r, err := api.CreateAgentToServerEndpointDynamicTest().DynamicTestRequest(dynamicTestRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentToServerEndpointDynamicTestsAPI.CreateAgentToServerEndpointDynamicTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentToServerEndpointDynamicTestsAPI.CreateAgentToServerEndpointDynamicTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateAgentToServerEndpointDynamicTest`: DynamicTest
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AgentToServerEndpointDynamicTestsAPI.CreateAgentToServerEndpointDynamicTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AgentToServerEndpointDynamicTestsAPI.CreateAgentToServerEndpointDynamicTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -159,7 +168,7 @@ Name | Type | Description  | Notes
 
 Delete agent to server dynamic test
 
-
+Deletes an agent to server endpoint dynamic test.
 
 ### Example
 
@@ -184,8 +193,9 @@ func main() {
 
 	r, err := api.DeleteAgentToServerEndpointDynamicTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentToServerEndpointDynamicTestsAPI.DeleteAgentToServerEndpointDynamicTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentToServerEndpointDynamicTestsAPI.DeleteAgentToServerEndpointDynamicTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -228,7 +238,7 @@ Name | Type | Description  | Notes
 
 Retrieve endpoint dynamic test
 
-
+Returns details of an endpoint dynamic test, including test type, name, intervals, targets.
 
 ### Example
 
@@ -236,6 +246,7 @@ Retrieve endpoint dynamic test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -253,12 +264,13 @@ func main() {
 
 	resp, r, err := api.GetAgentToServerEndpointDynamicTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentToServerEndpointDynamicTestsAPI.GetAgentToServerEndpointDynamicTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentToServerEndpointDynamicTestsAPI.GetAgentToServerEndpointDynamicTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAgentToServerEndpointDynamicTest`: DynamicTest
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AgentToServerEndpointDynamicTestsAPI.GetAgentToServerEndpointDynamicTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AgentToServerEndpointDynamicTestsAPI.GetAgentToServerEndpointDynamicTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -300,6 +312,9 @@ Name | Type | Description  | Notes
 
 List endpoint dynamic tests
 
+Returns a list of all endpoint dynamic tests configured in ThousandEyes. This list does not contain saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -308,6 +323,7 @@ List endpoint dynamic tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -324,12 +340,13 @@ func main() {
 
 	resp, r, err := api.GetAgentToServerEndpointDynamicTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentToServerEndpointDynamicTestsAPI.GetAgentToServerEndpointDynamicTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentToServerEndpointDynamicTestsAPI.GetAgentToServerEndpointDynamicTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAgentToServerEndpointDynamicTests`: DynamicTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AgentToServerEndpointDynamicTestsAPI.GetAgentToServerEndpointDynamicTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AgentToServerEndpointDynamicTestsAPI.GetAgentToServerEndpointDynamicTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -368,7 +385,8 @@ Name | Type | Description  | Notes
 
 Update agent to server dynamic test
 
-
+Updates an agent to server endpoint dynamic test. Includes support for 
+enabling and disabling the test.
 
 ### Example
 
@@ -376,6 +394,7 @@ Update agent to server dynamic test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -394,12 +413,13 @@ func main() {
 
 	resp, r, err := api.UpdateAgentToServerEndpointDynamicTest(testId).EndpointDynamicTestUpdate(endpointDynamicTestUpdate).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentToServerEndpointDynamicTestsAPI.UpdateAgentToServerEndpointDynamicTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentToServerEndpointDynamicTestsAPI.UpdateAgentToServerEndpointDynamicTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateAgentToServerEndpointDynamicTest`: DynamicTest
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AgentToServerEndpointDynamicTestsAPI.UpdateAgentToServerEndpointDynamicTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AgentToServerEndpointDynamicTestsAPI.UpdateAgentToServerEndpointDynamicTest`: %v\n", string(respJSON))
 }
 ```
 

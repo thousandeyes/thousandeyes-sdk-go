@@ -27,6 +27,13 @@ Method | HTTP request | Description
 
 Create AWS flow logs monitoring integration
 
+Creates a new AWS flow logs monitoring integration.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -35,6 +42,7 @@ Create AWS flow logs monitoring integration
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -52,12 +60,13 @@ func main() {
 
 	resp, r, err := api.CreateAWSFlowLogsMonitoringIntegration().AwsFlowLogsIntegrationRequest(awsFlowLogsIntegrationRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.CreateAWSFlowLogsMonitoringIntegration``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.CreateAWSFlowLogsMonitoringIntegration`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateAWSFlowLogsMonitoringIntegration`: AwsMonitoringIntegration
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.CreateAWSFlowLogsMonitoringIntegration`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.CreateAWSFlowLogsMonitoringIntegration`: %v\n", string(respJSON))
 }
 ```
 
@@ -97,6 +106,13 @@ Name | Type | Description  | Notes
 
 Create AWS inventory monitoring integration
 
+Creates a new AWS inventory monitoring integration.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -105,6 +121,7 @@ Create AWS inventory monitoring integration
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -122,12 +139,13 @@ func main() {
 
 	resp, r, err := api.CreateAWSInventoryMonitoringIntegration().AwsInventoryIntegrationRequest(awsInventoryIntegrationRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.CreateAWSInventoryMonitoringIntegration``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.CreateAWSInventoryMonitoringIntegration`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateAWSInventoryMonitoringIntegration`: AwsMonitoringIntegration
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.CreateAWSInventoryMonitoringIntegration`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.CreateAWSInventoryMonitoringIntegration`: %v\n", string(respJSON))
 }
 ```
 
@@ -167,6 +185,13 @@ Name | Type | Description  | Notes
 
 Create Azure flow logs monitoring integration
 
+Creates a new Azure flow logs monitoring integration.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -175,6 +200,7 @@ Create Azure flow logs monitoring integration
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -192,12 +218,13 @@ func main() {
 
 	resp, r, err := api.CreateAzureFlowLogsMonitoringIntegration().AzureFlowLogsIntegrationRequest(azureFlowLogsIntegrationRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.CreateAzureFlowLogsMonitoringIntegration``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.CreateAzureFlowLogsMonitoringIntegration`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateAzureFlowLogsMonitoringIntegration`: AzureMonitoringIntegration
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.CreateAzureFlowLogsMonitoringIntegration`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.CreateAzureFlowLogsMonitoringIntegration`: %v\n", string(respJSON))
 }
 ```
 
@@ -237,6 +264,13 @@ Name | Type | Description  | Notes
 
 Create Azure inventory monitoring integration
 
+Creates a new Azure inventory monitoring integration.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -245,6 +279,7 @@ Create Azure inventory monitoring integration
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -262,12 +297,13 @@ func main() {
 
 	resp, r, err := api.CreateAzureInventoryMonitoringIntegration().AzureInventoryIntegrationRequest(azureInventoryIntegrationRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.CreateAzureInventoryMonitoringIntegration``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.CreateAzureInventoryMonitoringIntegration`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateAzureInventoryMonitoringIntegration`: AzureMonitoringIntegration
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.CreateAzureInventoryMonitoringIntegration`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.CreateAzureInventoryMonitoringIntegration`: %v\n", string(respJSON))
 }
 ```
 
@@ -307,6 +343,13 @@ Name | Type | Description  | Notes
 
 Delete AWS integration
 
+Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -332,8 +375,9 @@ func main() {
 
 	r, err := api.DeleteAwsMonitoringIntegration(integrationId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.DeleteAwsMonitoringIntegration``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.DeleteAwsMonitoringIntegration`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -376,6 +420,13 @@ Name | Type | Description  | Notes
 
 Delete Azure integration
 
+Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -401,8 +452,9 @@ func main() {
 
 	r, err := api.DeleteAzureMonitoringIntegration(integrationId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.DeleteAzureMonitoringIntegration``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.DeleteAzureMonitoringIntegration`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -445,6 +497,13 @@ Name | Type | Description  | Notes
 
 Get AWS flow logs monitoring IAM policies
 
+Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -453,6 +512,7 @@ Get AWS flow logs monitoring IAM policies
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -469,12 +529,13 @@ func main() {
 
 	resp, r, err := api.GetAWSFlowlogsMonitoringIntegrationPolicies().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.GetAWSFlowlogsMonitoringIntegrationPolicies``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.GetAWSFlowlogsMonitoringIntegrationPolicies`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAWSFlowlogsMonitoringIntegrationPolicies`: string
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.GetAWSFlowlogsMonitoringIntegrationPolicies`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.GetAWSFlowlogsMonitoringIntegrationPolicies`: %v\n", string(respJSON))
 }
 ```
 
@@ -513,6 +574,13 @@ Name | Type | Description  | Notes
 
 Get AWS inventory monitoring IAM policies
 
+Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -521,6 +589,7 @@ Get AWS inventory monitoring IAM policies
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -537,12 +606,13 @@ func main() {
 
 	resp, r, err := api.GetAWSInventoryMonitoringIntegrationPolicies().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.GetAWSInventoryMonitoringIntegrationPolicies``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.GetAWSInventoryMonitoringIntegrationPolicies`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAWSInventoryMonitoringIntegrationPolicies`: string
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.GetAWSInventoryMonitoringIntegrationPolicies`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.GetAWSInventoryMonitoringIntegrationPolicies`: %v\n", string(respJSON))
 }
 ```
 
@@ -581,6 +651,13 @@ Name | Type | Description  | Notes
 
 Get AWS integration
 
+Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -589,6 +666,7 @@ Get AWS integration
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -606,12 +684,13 @@ func main() {
 
 	resp, r, err := api.GetAWSMonitoringIntegration(integrationId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.GetAWSMonitoringIntegration``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.GetAWSMonitoringIntegration`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAWSMonitoringIntegration`: AwsMonitoringIntegration
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.GetAWSMonitoringIntegration`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.GetAWSMonitoringIntegration`: %v\n", string(respJSON))
 }
 ```
 
@@ -653,6 +732,13 @@ Name | Type | Description  | Notes
 
 List AWS integrations
 
+Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -661,6 +747,7 @@ List AWS integrations
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -677,12 +764,13 @@ func main() {
 
 	resp, r, err := api.GetAllAWSMonitoringIntegrations().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.GetAllAWSMonitoringIntegrations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.GetAllAWSMonitoringIntegrations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAllAWSMonitoringIntegrations`: AwsMonitoringIntegrations
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.GetAllAWSMonitoringIntegrations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.GetAllAWSMonitoringIntegrations`: %v\n", string(respJSON))
 }
 ```
 
@@ -721,6 +809,13 @@ Name | Type | Description  | Notes
 
 List Azure integrations
 
+Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -729,6 +824,7 @@ List Azure integrations
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -745,12 +841,13 @@ func main() {
 
 	resp, r, err := api.GetAllAzureMonitoringIntegrations().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.GetAllAzureMonitoringIntegrations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.GetAllAzureMonitoringIntegrations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAllAzureMonitoringIntegrations`: AzureMonitoringIntegrations
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.GetAllAzureMonitoringIntegrations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.GetAllAzureMonitoringIntegrations`: %v\n", string(respJSON))
 }
 ```
 
@@ -789,6 +886,13 @@ Name | Type | Description  | Notes
 
 Get Azure integration
 
+Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -797,6 +901,7 @@ Get Azure integration
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -814,12 +919,13 @@ func main() {
 
 	resp, r, err := api.GetAzureMonitoringIntegration(integrationId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.GetAzureMonitoringIntegration``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.GetAzureMonitoringIntegration`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAzureMonitoringIntegration`: AzureMonitoringIntegration
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.GetAzureMonitoringIntegration`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.GetAzureMonitoringIntegration`: %v\n", string(respJSON))
 }
 ```
 
@@ -861,6 +967,13 @@ Name | Type | Description  | Notes
 
 Update Azure flow logs monitoring integration
 
+Updates an existing Azure flow logs monitoring integration.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -869,6 +982,7 @@ Update Azure flow logs monitoring integration
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -887,12 +1001,13 @@ func main() {
 
 	resp, r, err := api.UpdateAzureFlowLogsMonitoringIntegration(integrationId).AzureFlowLogsIntegrationRequest(azureFlowLogsIntegrationRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.UpdateAzureFlowLogsMonitoringIntegration``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.UpdateAzureFlowLogsMonitoringIntegration`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateAzureFlowLogsMonitoringIntegration`: AzureMonitoringIntegration
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.UpdateAzureFlowLogsMonitoringIntegration`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.UpdateAzureFlowLogsMonitoringIntegration`: %v\n", string(respJSON))
 }
 ```
 
@@ -935,6 +1050,13 @@ Name | Type | Description  | Notes
 
 Update Azure inventory monitoring integration
 
+Updates an existing Azure inventory monitoring integration.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 ### Example
@@ -943,6 +1065,7 @@ Update Azure inventory monitoring integration
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
@@ -961,12 +1084,13 @@ func main() {
 
 	resp, r, err := api.UpdateAzureInventoryMonitoringIntegration(integrationId).AzureInventoryIntegrationRequest(azureInventoryIntegrationRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.UpdateAzureInventoryMonitoringIntegration``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudInsightsIntegrationsAPI.UpdateAzureInventoryMonitoringIntegration`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateAzureInventoryMonitoringIntegration`: AzureMonitoringIntegration
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.UpdateAzureInventoryMonitoringIntegration`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudInsightsIntegrationsAPI.UpdateAzureInventoryMonitoringIntegration`: %v\n", string(respJSON))
 }
 ```
 
