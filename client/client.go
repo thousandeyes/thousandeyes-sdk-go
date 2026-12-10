@@ -77,13 +77,16 @@ func (c *APIClient) GetConfig() *Configuration {
 
 // currentHTTPClient returns the HTTP client for the next call: the one in the
 // configuration, unless it was created by the SDK for another API client that
-// shares this configuration, in which case this client's own one is used.
+// shares this configuration, in which case this client's own one is used. An
+// SDK client from another configuration that was put in deliberately is used
+// as-is.
 func (c *APIClient) currentHTTPClient() *http.Client {
 	httpClient := c.cfg.HTTPClient
 	if httpClient == nil {
 		return c.httpClient
 	}
-	if transport, ok := httpClient.Transport.(*sdkTransport); ok && transport.owner != nil && transport.owner != c {
+	if transport, ok := httpClient.Transport.(*sdkTransport); ok && transport.owner != nil &&
+		transport.owner != c && transport.owner.cfg == c.cfg {
 		return c.httpClient
 	}
 	return httpClient

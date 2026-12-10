@@ -580,6 +580,27 @@ func TestSameClientSwappedAfterCreationIsUsedAsIs(t *testing.T) {
 	}
 }
 
+func TestSDKClientFromAnotherConfigurationSwappedAfterCreationIsUsed(t *testing.T) {
+	server := newAttemptServer(t, alwaysStatus(http.StatusOK, nil))
+	otherTransport := &countingTransport{}
+	otherCfg := NewConfiguration()
+	otherCfg.HTTPClient = &http.Client{Transport: otherTransport}
+	otherClient := NewAPIClient(otherCfg)
+	ownTransport := &countingTransport{}
+	cfg := NewConfiguration()
+	cfg.HTTPClient = &http.Client{Transport: ownTransport}
+	apiClient := NewAPIClient(cfg)
+
+	apiClient.GetConfig().HTTPClient = otherClient.GetConfig().HTTPClient
+	response, err := call(t, apiClient, context.Background(), http.MethodGet, server.URL, "")
+
+	if err != nil || response.StatusCode != http.StatusOK {
+		t.Fatalf("CallAPI() = %v, %v, want 200", response, err)
+	}
+	if own, other := ownTransport.trips.Load(), otherTransport.trips.Load(); own != 0 || other != 1 {
+		t.Fatalf("round trips through the original client = %d and the swapped-in client = %d, want 0 and 1", own, other)
+	}
+}
 func TestReusingAConfigurationAppliesTheCurrentRetrySettings(t *testing.T) {
 	server := newAttemptServer(t, alwaysStatus(http.StatusServiceUnavailable, nil))
 	transport := &countingTransport{}
