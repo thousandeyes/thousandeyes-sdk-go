@@ -67,10 +67,15 @@ func ThousandEyesBackoff(min, max time.Duration, attemptNum int, resp *http.Resp
 
 // newSDKHTTPClient returns the HTTP client the SDK uses for its calls. It never
 // modifies httpClient or its transport. If httpClient is an HTTP client created
-// by the SDK, for example when a Configuration is reused, it is unwrapped first
-// so retry layers never nest. owner is the API client that will use the result,
-// or nil.
+// by the SDK, for example when a Configuration is reused, its retry layer is
+// replaced instead of nested, and settings changed on it, such as Timeout or
+// Jar, are kept. owner is the API client that will use the result, or nil.
 func newSDKHTTPClient(httpClient *http.Client, retry *RetryConfig, owner *APIClient) *http.Client {
+	sdkClient := &http.Client{CheckRedirect: leaveRedirectsToTheSuppliedClient}
+	if isSDKClient(httpClient) {
+		copied := *httpClient
+		sdkClient = &copied
+	}
 	base := unwrapSDKClient(httpClient)
 	transport := &sdkTransport{owner: owner, base: base}
 	if retry != nil && retry.Disabled {
@@ -82,7 +87,8 @@ func newSDKHTTPClient(httpClient *http.Client, retry *RetryConfig, owner *APICli
 	} else {
 		transport.next = &retryablehttp.RoundTripper{Client: newRetryableClient(base, retry)}
 	}
-	return &http.Client{Transport: transport, CheckRedirect: leaveRedirectsToTheSuppliedClient}
+	sdkClient.Transport = transport
+	return sdkClient
 }
 
 // leaveRedirectsToTheSuppliedClient stops the SDK's own client from following
@@ -121,11 +127,17 @@ func (c clientRoundTripper) RoundTrip(request *http.Request) (*http.Response, er
 	return response, nil
 }
 
+func isSDKClient(httpClient *http.Client) bool {
+	if httpClient == nil {
+		return false
+	}
+	_, ok := httpClient.Transport.(*sdkTransport)
+	return ok
+}
+
 func unwrapSDKClient(httpClient *http.Client) *http.Client {
-	if httpClient != nil {
-		if transport, ok := httpClient.Transport.(*sdkTransport); ok {
-			return transport.base
-		}
+	if isSDKClient(httpClient) {
+		return httpClient.Transport.(*sdkTransport).base
 	}
 	return httpClient
 }

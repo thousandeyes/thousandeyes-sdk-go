@@ -7,6 +7,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"net/http/cookiejar"
 	"net/http/httptest"
 	"os"
 	"strings"
@@ -781,6 +782,46 @@ func TestReusingAnSDKClientDoesNotNestRetries(t *testing.T) {
 				t.Fatalf("attempts = %d, want 5 (one retry layer, not nested)", got)
 			}
 		})
+	}
+}
+
+func TestReusingAConfigurationKeepsSettingsChangedOnTheSDKClient(t *testing.T) {
+	release := make(chan struct{})
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		select {
+		case <-release:
+		case <-r.Context().Done():
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	t.Cleanup(func() {
+		close(release)
+		server.Close()
+	})
+	jar, err := cookiejar.New(nil)
+	if err != nil {
+		t.Fatalf("cookiejar.New() error = %v", err)
+	}
+	cfg := NewConfiguration()
+	NewAPIClient(cfg)
+	cfg.HTTPClient.Timeout = 50 * time.Millisecond
+	cfg.HTTPClient.Jar = jar
+	secondClient := NewAPIClient(cfg)
+
+	if cfg.HTTPClient.Timeout != 50*time.Millisecond || cfg.HTTPClient.Jar != jar {
+		t.Fatalf("HTTPClient Timeout = %v, Jar kept = %t, want the settings changed on the SDK client to be kept",
+			cfg.HTTPClient.Timeout, cfg.HTTPClient.Jar == jar)
+	}
+	// The 3s context deadline only stops the test from hanging if the timeout is
+	// lost; the 50ms client timeout must end the call well before it.
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	started := time.Now()
+	_, err = call(t, secondClient, ctx, http.MethodGet, server.URL, "")
+
+	if err == nil || time.Since(started) > time.Second {
+		t.Fatalf("CallAPI() error = %v after %v, want the 50ms client timeout to stop the stalled call",
+			err, time.Since(started))
 	}
 }
 
