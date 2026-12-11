@@ -253,7 +253,7 @@ apiClient := client.NewAPIClient(configuration)
 | --- | --- | --- |
 | `Disabled` | `false` | Send each request once, without the SDK retry layer. `429` and `503` responses are returned to the caller. |
 | `MaxRetries` | `4` | Maximum number of retries after the first attempt. Zero uses the default; use `Disabled` to turn retries off. |
-| `WaitMin`, `WaitMax` | `1s`, `30s` | Bounds of the exponential backoff (rule 4 above). They do not apply to failures without a response, and they do not cap waits directed by the server. |
+| `WaitMin`, `WaitMax` | `1s`, `30s` | Bounds of the exponential backoff (rule 4 above). If `WaitMin` is greater than `WaitMax`, `WaitMin` is lowered to `WaitMax`. They do not apply to failures without a response, and they do not cap waits directed by the server. |
 | `CheckRetry` | `client.DefaultRetryPolicy` | Decides whether to retry. The default backoff still applies. |
 | `Backoff` | `client.ThousandEyesBackoff` | Decides how long to wait. Replaces all of the default backoff, including its header handling. |
 
@@ -299,18 +299,31 @@ To ignore `Retry-After` instead, delete that header in the same way.
 
 Retries stay enabled when you set `Configuration.HTTPClient`. The SDK sends each
 attempt through your client and does not modify the client or its transport.
-`NewAPIClient` sets `Configuration.HTTPClient` to the HTTP client it uses, which
-adds the SDK layer around yours. You can reuse the same configuration for
-several API clients, also with different `Retry` settings: each API client keeps
-the `Retry` settings it was created with, and the retry layer is never added
-twice. Other configuration fields, such as `AuthToken`, are shared by the API
-clients created from the configuration, so a refreshed token applies to all of
-them. If you replace `HTTPClient` through `GetConfig()` after creating the API
-client, requests go through the new client as-is, without SDK retries. The
-client's `Timeout` applies to each attempt, not to the whole call. With
-`Disabled: true`, each request is sent once through your client. Redirects are
-handled only by your client: if its `CheckRedirect` stops redirects, the SDK
-returns the 3xx response and does not follow it.
+The retry layer does not close your client's idle connections either, so you
+can share its connection pool with other code.
+
+`NewAPIClient` sets `Configuration.HTTPClient` to an HTTP client created by the
+SDK, which adds the SDK layer around yours. Every API client created from the
+same configuration sends through that HTTP client, so a change made through
+`GetConfig().HTTPClient`, such as a new `Timeout`, applies to all of them. Each
+API client keeps the `Retry` settings it was created with, and the retry layer
+is never added twice. Other configuration fields, such as `AuthToken`, are also
+shared, so a refreshed token applies to all of them. If you replace
+`HTTPClient` through `GetConfig()` with an `http.Client` that the SDK did not
+create, requests go through that client as-is, without SDK retries.
+
+Timeouts apply at two levels:
+
+- The `Timeout` of your own client applies to each attempt. A timed-out attempt
+  can be retried.
+- A `Timeout` set on the HTTP client the SDK puts in
+  `Configuration.HTTPClient` covers the whole call, including retries and the
+  waits between them, for every API client that uses the configuration. A
+  context deadline does the same for a single call.
+
+With `Disabled: true`, each request is sent once through your client.
+Redirects behave as in earlier versions: if your client's `CheckRedirect`
+returns `http.ErrUseLastResponse`, the SDK still follows the redirect.
 
 If your client or its transport also retries requests, the attempts multiply.
 For example, a transport that tries each request 3 times behind the SDK's 5
@@ -323,6 +336,12 @@ not each retry attempt. Separately, the retry layer writes a line to standard
 error for each request and each retry. The SDK does not provide request or
 response middleware. To observe every attempt, for example for metrics or
 tracing, wrap the transport of a custom HTTP client; it runs once per attempt.
+
+The transport of `Configuration.HTTPClient` is no longer a
+`*retryablehttp.RoundTripper`, so code that type-asserts it to set retry hooks
+such as `RequestLogHook` or `ResponseLogHook` no longer works. Use a custom
+transport as described above. Attempt-level hooks in the SDK are planned
+separately (CP-4719).
 
 ### Custom HTTP client: proxy, TLS, and timeouts
 
@@ -493,7 +512,7 @@ The settings work as follows:
 | `TLSHandshakeTimeout` | Time to complete the TLS handshake. |
 | `ResponseHeaderTimeout` | Time to wait for response headers after the request is sent. |
 | `IdleConnTimeout`, `MaxIdleConns`, `MaxIdleConnsPerHost` | How long and how many idle connections are kept for reuse. |
-| `http.Client.Timeout` | Limit for one attempt, including reading the response body. To limit the whole call, including retries and waits, use a context deadline. |
+| `http.Client.Timeout` | Limit for one attempt, including reading the response body. To limit the whole call, including retries and waits, use a context deadline or set `Timeout` on `Configuration.HTTPClient` after creating the API client. |
 
 Certificate and host name verification are enabled by default and in the
 example above. Do not set `InsecureSkipVerify`: it turns verification off, so

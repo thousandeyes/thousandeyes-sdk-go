@@ -3,6 +3,7 @@ package client
 import (
 	"context"
 	"net/http"
+	"net/url"
 	"time"
 
 	"github.com/hashicorp/go-retryablehttp"
@@ -36,8 +37,9 @@ type RetryConfig struct {
 	MaxRetries int
 	// WaitMin and WaitMax bound the exponential backoff used when the server
 	// does not direct the wait. Zero or a negative value uses
-	// DefaultRetryWaitMin and DefaultRetryWaitMax. Server-directed waits are
-	// not capped by WaitMax.
+	// DefaultRetryWaitMin and DefaultRetryWaitMax. If WaitMin is greater than
+	// WaitMax, WaitMin is lowered to WaitMax. Server-directed waits are not
+	// capped by WaitMax.
 	WaitMin time.Duration
 	WaitMax time.Duration
 	// CheckRetry replaces the decision of whether to retry. The default
@@ -65,54 +67,59 @@ func ThousandEyesBackoff(min, max time.Duration, attemptNum int, resp *http.Resp
 	return thousandEyesBackoff(min, max, attemptNum, resp)
 }
 
-// newSDKHTTPClient returns the HTTP client the SDK uses for its calls. It never
-// modifies httpClient or its transport. If httpClient is an HTTP client created
-// by the SDK, for example when a Configuration is reused, its retry layer is
-// replaced instead of nested, and settings changed on it, such as Timeout or
-// Jar, are kept. owner is the API client that will use the result, or nil.
-func newSDKHTTPClient(httpClient *http.Client, retry *RetryConfig, owner *APIClient) *http.Client {
-	sdkClient := &http.Client{CheckRedirect: leaveRedirectsToTheSuppliedClient}
+// newSDKHTTPClient returns a new HTTP client created by the SDK around
+// httpClient, with retries configured by retry for callers that are not an
+// API client from the same configuration. It never modifies httpClient or its
+// transport. If httpClient is itself an HTTP client created by the SDK, its
+// retry layer is replaced instead of nested, and settings changed on it, such
+// as Timeout or Jar, are kept.
+func newSDKHTTPClient(httpClient *http.Client, retry *RetryConfig) *http.Client {
+	sdkClient := &http.Client{}
 	if isSDKClient(httpClient) {
 		copied := *httpClient
 		sdkClient = &copied
 	}
 	base := unwrapSDKClient(httpClient)
-	transport := &sdkTransport{owner: owner, base: base}
+	sdkClient.Transport = &sdkTransport{base: base, defaultLayer: newRetryLayer(base, retry)}
+	return sdkClient
+}
+
+// newRetryLayer sends requests through base, with SDK retries unless retry
+// disables them. A nil base uses the SDK's own pooled client.
+func newRetryLayer(base *http.Client, retry *RetryConfig) http.RoundTripper {
 	if retry != nil && retry.Disabled {
 		if base == nil {
 			// Same pooled client the retry layer uses by default.
 			base = retryablehttp.NewClient().HTTPClient
 		}
-		transport.next = clientRoundTripper{base}
-	} else {
-		transport.next = &retryablehttp.RoundTripper{Client: newRetryableClient(base, retry)}
+		return clientRoundTripper{base}
 	}
-	sdkClient.Transport = transport
-	return sdkClient
+	return &retryablehttp.RoundTripper{Client: newRetryableClient(base, retry)}
 }
 
-// leaveRedirectsToTheSuppliedClient stops the SDK's own client from following
-// redirects, so only the caller's client (or the default pooled client)
-// decides whether a redirect is followed.
-func leaveRedirectsToTheSuppliedClient(*http.Request, []*http.Request) error {
-	return http.ErrUseLastResponse
-}
+// apiClientKey marks a request with the API client that sends it, so the
+// SDK's HTTP client can apply that API client's retry settings.
+type apiClientKey struct{}
 
-// sdkTransport marks an HTTP client created by the SDK. It remembers the
-// caller's client, so the SDK layer can be removed instead of nested, and the
-// API client it belongs to, so each API client keeps its own retry settings
-// when a Configuration is shared.
+// sdkTransport is the transport of an HTTP client created by the SDK. It
+// remembers the caller's client, so the SDK layer can be replaced instead of
+// nested. Every API client created from the same configuration sends through
+// it with its own retry settings; other callers get defaultLayer.
 type sdkTransport struct {
-	next  http.RoundTripper
-	base  *http.Client
-	owner *APIClient
+	base         *http.Client
+	defaultLayer http.RoundTripper
 }
 
 func (t *sdkTransport) RoundTrip(request *http.Request) (*http.Response, error) {
-	return t.next.RoundTrip(request)
+	if apiClient, ok := request.Context().Value(apiClientKey{}).(*APIClient); ok {
+		return apiClient.retryLayerFor(t).RoundTrip(request)
+	}
+	return t.defaultLayer.RoundTrip(request)
 }
 
-// clientRoundTripper sends each request once through an http.Client.
+// clientRoundTripper sends each request once through an http.Client. Used as
+// the transport of another http.Client, it keeps that client from closing the
+// supplied client's idle connections and from wrapping its errors twice.
 type clientRoundTripper struct {
 	client *http.Client
 }
@@ -122,9 +129,19 @@ func (c clientRoundTripper) RoundTrip(request *http.Request) (*http.Response, er
 	if err != nil {
 		// Do returns a response with an error only when CheckRedirect fails,
 		// and that response body is already closed.
+		if urlErr, ok := err.(*url.Error); ok {
+			// The calling http.Client wraps the error again.
+			return nil, urlErr.Err
+		}
 		return nil, err
 	}
 	return response, nil
+}
+
+// useLastResponse returns redirect responses to the retry layer unchanged.
+// The supplied client has already applied its own redirect policy.
+func useLastResponse(*http.Request, []*http.Request) error {
+	return http.ErrUseLastResponse
 }
 
 func isSDKClient(httpClient *http.Client) bool {
@@ -151,7 +168,12 @@ func newRetryableClient(httpClient *http.Client, retry *RetryConfig) *retryableh
 	retryClient.Backoff = thousandEyesBackoff
 	retryClient.PrepareRetry = stopIfContextDone
 	if httpClient != nil {
-		retryClient.HTTPClient = httpClient
+		// Wrap the supplied client so the retry layer's calls to
+		// CloseIdleConnections never close its connection pool.
+		retryClient.HTTPClient = &http.Client{
+			Transport:     clientRoundTripper{httpClient},
+			CheckRedirect: useLastResponse,
+		}
 	}
 	if retry == nil {
 		return retryClient
@@ -165,6 +187,9 @@ func newRetryableClient(httpClient *http.Client, retry *RetryConfig) *retryableh
 	}
 	if retry.WaitMax > 0 {
 		retryClient.RetryWaitMax = retry.WaitMax
+	}
+	if retryClient.RetryWaitMin > retryClient.RetryWaitMax {
+		retryClient.RetryWaitMin = retryClient.RetryWaitMax
 	}
 	if retry.CheckRetry != nil {
 		retryClient.CheckRetry = stopWhenContextDone(retry.CheckRetry)

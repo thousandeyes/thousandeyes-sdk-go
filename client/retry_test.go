@@ -15,6 +15,8 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"github.com/hashicorp/go-retryablehttp"
 )
 
 // attemptServer records every attempt the SDK sends and replies with the
@@ -190,31 +192,58 @@ func newRedirectServer(t *testing.T) (server *httptest.Server, start, next *atom
 	return server, start, next
 }
 
-func TestOnlyTheSuppliedClientDecidesOnRedirects(t *testing.T) {
+func TestRedirectsMatchMainWhenTheSuppliedClientStopsAtThem(t *testing.T) {
+	stopAtRedirects := func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	type result struct {
+		status      int
+		start, next int32
+	}
+	run := func(t *testing.T, send func(url string) (*http.Response, error)) result {
+		server, start, next := newRedirectServer(t)
+		response, err := send(server.URL)
+		if err != nil {
+			t.Fatalf("request error = %v", err)
+		}
+		_ = response.Body.Close()
+		return result{response.StatusCode, start.Load(), next.Load()}
+	}
+	// The HTTP client NewRetryAPIClient returned on main: retryablehttp's
+	// standard client around the supplied client.
+	mainRetry := retryablehttp.NewClient()
+	mainRetry.HTTPClient = &http.Client{CheckRedirect: stopAtRedirects}
+	mainRetry.CheckRetry = retryablehttp.DefaultRetryPolicy
+	mainRetry.Backoff = thousandEyesBackoff
+	want := run(t, func(url string) (*http.Response, error) { return mainRetry.StandardClient().Get(url) })
+
 	for _, retry := range []*RetryConfig{nil, {Disabled: true}} {
 		name := "retries on"
 		if retry != nil {
 			name = "retries disabled"
 		}
-		t.Run(name+"/client that does not follow redirects", func(t *testing.T) {
-			server, start, next := newRedirectServer(t)
+		t.Run(name, func(t *testing.T) {
 			cfg := NewConfiguration()
-			cfg.HTTPClient = &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error {
-				return http.ErrUseLastResponse
-			}}
+			cfg.HTTPClient = &http.Client{CheckRedirect: stopAtRedirects}
 			cfg.Retry = retry
 			apiClient := NewAPIClient(cfg)
 
-			response, err := call(t, apiClient, context.Background(), http.MethodGet, server.URL, "")
+			got := run(t, func(url string) (*http.Response, error) {
+				return call(t, apiClient, context.Background(), http.MethodGet, url, "")
+			})
 
-			if err != nil || response.StatusCode != http.StatusFound {
-				t.Fatalf("CallAPI() = %v, %v, want the 302 response", response, err)
-			}
-			if start.Load() != 1 || next.Load() != 0 {
-				t.Fatalf("requests to / and /next = %d, %d, want 1, 0", start.Load(), next.Load())
+			if got != want {
+				t.Fatalf("SDK result = %+v, want the same as main: %+v", got, want)
 			}
 		})
-		t.Run(name+"/default client follows redirects once", func(t *testing.T) {
+	}
+}
+
+func TestDefaultClientFollowsRedirectsOnce(t *testing.T) {
+	for _, retry := range []*RetryConfig{nil, {Disabled: true}} {
+		name := "retries on"
+		if retry != nil {
+			name = "retries disabled"
+		}
+		t.Run(name, func(t *testing.T) {
 			server, start, next := newRedirectServer(t)
 			cfg := NewConfiguration()
 			cfg.Retry = retry
@@ -825,10 +854,14 @@ func TestReusingAConfigurationKeepsSettingsChangedOnTheSDKClient(t *testing.T) {
 	}
 	cfg := NewConfiguration()
 	NewAPIClient(cfg)
+	sdkClient := cfg.HTTPClient
 	cfg.HTTPClient.Timeout = 50 * time.Millisecond
 	cfg.HTTPClient.Jar = jar
 	secondClient := NewAPIClient(cfg)
 
+	if cfg.HTTPClient != sdkClient {
+		t.Fatalf("NewAPIClient replaced the SDK HTTP client already in the configuration")
+	}
 	if cfg.HTTPClient.Timeout != 50*time.Millisecond || cfg.HTTPClient.Jar != jar {
 		t.Fatalf("HTTPClient Timeout = %v, Jar kept = %t, want the settings changed on the SDK client to be kept",
 			cfg.HTTPClient.Timeout, cfg.HTTPClient.Jar == jar)
@@ -852,5 +885,187 @@ func TestWithRetrySetsTheRetryConfiguration(t *testing.T) {
 
 	if cfg.Retry == nil || cfg.Retry.MaxRetries != 2 {
 		t.Fatalf("Retry = %+v, want MaxRetries 2", cfg.Retry)
+	}
+}
+
+// newStalledServer never answers until the client gives up on the request.
+func newStalledServer(t *testing.T) *httptest.Server {
+	t.Helper()
+	release := make(chan struct{})
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		select {
+		case <-release:
+		case <-r.Context().Done():
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	t.Cleanup(func() {
+		close(release)
+		server.Close()
+	})
+	return server
+}
+
+// callWithGuard calls the API client with a 3s context deadline, which only
+// stops the test from hanging if an expected client timeout does not apply.
+func callWithGuard(t *testing.T, apiClient *APIClient, url string) (time.Duration, error) {
+	t.Helper()
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	started := time.Now()
+	_, err := call(t, apiClient, ctx, http.MethodGet, url, "")
+	return time.Since(started), err
+}
+
+func TestTimeoutSetThroughGetConfigAppliesToEveryClientSharingTheConfiguration(t *testing.T) {
+	for _, test := range []struct {
+		name          string
+		first, second *RetryConfig
+	}{
+		{name: "retries on first, then off", first: nil, second: &RetryConfig{Disabled: true}},
+		{name: "retries off first, then on", first: &RetryConfig{Disabled: true}, second: nil},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			server := newStalledServer(t)
+			cfg := NewConfiguration()
+			cfg.Retry = test.first
+			first := NewAPIClient(cfg)
+			cfg.Retry = test.second
+			second := NewAPIClient(cfg)
+
+			first.GetConfig().HTTPClient.Timeout = 50 * time.Millisecond
+
+			for name, apiClient := range map[string]*APIClient{"first": first, "second": second} {
+				elapsed, err := callWithGuard(t, apiClient, server.URL)
+				if err == nil || elapsed > time.Second {
+					t.Fatalf("%s client: CallAPI() error = %v after %v, want the 50ms timeout set through GetConfig() to apply",
+						name, err, elapsed)
+				}
+			}
+		})
+	}
+}
+
+// poolTransport stands for a caller-owned transport whose connection pool is
+// shared with other code.
+type poolTransport struct {
+	closes atomic.Int32
+}
+
+func (p *poolTransport) RoundTrip(request *http.Request) (*http.Response, error) {
+	return http.DefaultTransport.RoundTrip(request)
+}
+
+func (p *poolTransport) CloseIdleConnections() {
+	p.closes.Add(1)
+}
+
+func TestRetriesDoNotCloseTheSuppliedClientsIdleConnections(t *testing.T) {
+	t.Run("retries exhausted", func(t *testing.T) {
+		server := newAttemptServer(t, alwaysStatus(http.StatusServiceUnavailable, map[string]string{"Retry-After": "0"}))
+		pool := &poolTransport{}
+		cfg := NewConfiguration()
+		cfg.HTTPClient = &http.Client{Transport: pool}
+		cfg.Retry = fastRetry(2)
+		apiClient := NewAPIClient(cfg)
+
+		_, err := call(t, apiClient, context.Background(), http.MethodGet, server.URL, "")
+
+		if err == nil || !strings.Contains(err.Error(), "giving up after 3 attempt(s)") {
+			t.Fatalf("CallAPI() error = %v, want retries exhausted after 3 attempts", err)
+		}
+		if got := pool.closes.Load(); got != 0 {
+			t.Fatalf("CloseIdleConnections calls on the supplied transport = %d, want 0", got)
+		}
+	})
+	t.Run("cancelled during a wait", func(t *testing.T) {
+		server := newAttemptServer(t, alwaysStatus(http.StatusServiceUnavailable, map[string]string{"Retry-After": "30"}))
+		pool := &poolTransport{}
+		cfg := NewConfiguration()
+		cfg.HTTPClient = &http.Client{Transport: pool}
+		apiClient := NewAPIClient(cfg)
+		ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
+		defer cancel()
+
+		_, err := call(t, apiClient, ctx, http.MethodGet, server.URL, "")
+
+		if !errors.Is(err, context.DeadlineExceeded) {
+			t.Fatalf("CallAPI() error = %v, want the context deadline", err)
+		}
+		if got := pool.closes.Load(); got != 0 {
+			t.Fatalf("CloseIdleConnections calls on the supplied transport = %d, want 0", got)
+		}
+	})
+}
+
+func TestSuppliedClientTimeoutAppliesToEachAttempt(t *testing.T) {
+	var attempts atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if attempts.Add(1) == 1 {
+			<-r.Context().Done()
+			return
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	t.Cleanup(server.Close)
+	cfg := NewConfiguration()
+	cfg.HTTPClient = &http.Client{Timeout: 100 * time.Millisecond}
+	cfg.Retry = fastRetry(2)
+	first := NewAPIClient(cfg)
+	second := NewAPIClient(cfg)
+
+	for name, apiClient := range map[string]*APIClient{"first": first, "second": second} {
+		attempts.Store(0)
+		response, err := call(t, apiClient, context.Background(), http.MethodGet, server.URL, "")
+
+		if err != nil || response.StatusCode != http.StatusOK {
+			t.Fatalf("%s client: CallAPI() = %v, %v, want 200 after the first attempt timed out", name, response, err)
+		}
+		if got := attempts.Load(); got != 2 {
+			t.Fatalf("%s client: attempts = %d, want 2 (the timeout ends one attempt, not the call)", name, got)
+		}
+	}
+}
+
+func TestTimeoutOnTheSDKClientCoversTheWholeCallIncludingWaits(t *testing.T) {
+	server := newAttemptServer(t, alwaysStatus(http.StatusServiceUnavailable, map[string]string{"Retry-After": "5"}))
+	cfg := NewConfiguration()
+	first := NewAPIClient(cfg)
+	second := NewAPIClient(cfg)
+	cfg.HTTPClient.Timeout = 300 * time.Millisecond
+
+	for name, apiClient := range map[string]*APIClient{"first": first, "second": second} {
+		before := server.attempts.Load()
+		elapsed, err := callWithGuard(t, apiClient, server.URL)
+
+		if err == nil || elapsed > 2*time.Second {
+			t.Fatalf("%s client: CallAPI() error = %v after %v, want the 300ms timeout to end the call during the 5s wait",
+				name, err, elapsed)
+		}
+		if got := server.attempts.Load() - before; got != 1 {
+			t.Fatalf("%s client: attempts = %d, want 1", name, got)
+		}
+	}
+}
+
+func TestWaitMinAboveWaitMaxIsClampedToWaitMax(t *testing.T) {
+	for _, test := range []struct {
+		name             string
+		retry            *RetryConfig
+		wantMin, wantMax time.Duration
+	}{
+		{name: "both set", retry: &RetryConfig{WaitMin: 5 * time.Millisecond, WaitMax: 2 * time.Millisecond},
+			wantMin: 2 * time.Millisecond, wantMax: 2 * time.Millisecond},
+		{name: "only WaitMin set, above the default WaitMax", retry: &RetryConfig{WaitMin: time.Minute},
+			wantMin: DefaultRetryWaitMax, wantMax: DefaultRetryWaitMax},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			retryClient := newRetryableClient(nil, test.retry)
+
+			if retryClient.RetryWaitMin != test.wantMin || retryClient.RetryWaitMax != test.wantMax {
+				t.Fatalf("wait bounds = %v, %v, want %v, %v",
+					retryClient.RetryWaitMin, retryClient.RetryWaitMax, test.wantMin, test.wantMax)
+			}
+		})
 	}
 }
