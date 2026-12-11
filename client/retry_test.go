@@ -631,6 +631,48 @@ func TestSDKClientFromAnotherConfigurationSwappedAfterCreationIsUsed(t *testing.
 		t.Fatalf("round trips through the original client = %d and the swapped-in client = %d, want 0 and 1", own, other)
 	}
 }
+
+func TestSDKClientFromAnotherConfigurationUsesTheCallingClientsRetrySettings(t *testing.T) {
+	for _, test := range []struct {
+		name                   string
+		calling, other         *RetryConfig
+		wantCalling, wantOther int32
+	}{
+		{name: "calling client retries off, other client retries on",
+			calling: &RetryConfig{Disabled: true}, other: fastRetry(3), wantCalling: 1, wantOther: 4},
+		{name: "calling client retries on, other client retries off",
+			calling: fastRetry(2), other: &RetryConfig{Disabled: true}, wantCalling: 3, wantOther: 1},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			server := newAttemptServer(t, alwaysStatus(http.StatusServiceUnavailable, map[string]string{"Retry-After": "0"}))
+			otherTransport := &countingTransport{}
+			otherCfg := NewConfiguration()
+			otherCfg.HTTPClient = &http.Client{Transport: otherTransport}
+			otherCfg.Retry = test.other
+			otherClient := NewAPIClient(otherCfg)
+			ownTransport := &countingTransport{}
+			cfg := NewConfiguration()
+			cfg.HTTPClient = &http.Client{Transport: ownTransport}
+			cfg.Retry = test.calling
+			apiClient := NewAPIClient(cfg)
+
+			apiClient.GetConfig().HTTPClient = otherClient.GetConfig().HTTPClient
+			_, _ = call(t, apiClient, context.Background(), http.MethodGet, server.URL, "")
+
+			if own, other := ownTransport.trips.Load(), otherTransport.trips.Load(); own != 0 || other != test.wantCalling {
+				t.Fatalf("calling client: round trips through its original client = %d and the swapped-in client = %d, want 0 and %d (its own retry settings)",
+					own, other, test.wantCalling)
+			}
+
+			before := otherTransport.trips.Load()
+			_, _ = call(t, otherClient, context.Background(), http.MethodGet, server.URL, "")
+
+			if got := otherTransport.trips.Load() - before; got != test.wantOther {
+				t.Fatalf("other client: attempts = %d, want %d (it keeps its own retry settings)", got, test.wantOther)
+			}
+		})
+	}
+}
 func TestReusingAConfigurationAppliesTheCurrentRetrySettings(t *testing.T) {
 	server := newAttemptServer(t, alwaysStatus(http.StatusServiceUnavailable, nil))
 	transport := &countingTransport{}

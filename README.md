@@ -310,7 +310,10 @@ API client keeps the `Retry` settings it was created with, and the retry layer
 is never added twice. Other configuration fields, such as `AuthToken`, are also
 shared, so a refreshed token applies to all of them. If you replace
 `HTTPClient` through `GetConfig()` with an `http.Client` that the SDK did not
-create, requests go through that client as-is, without SDK retries.
+create, requests go through that client as-is, without SDK retries. If you
+replace it with the `HTTPClient` of another configuration, which the SDK
+created, requests go through that client but use the retry settings of the API
+client that sends them, not those of the other configuration.
 
 Timeouts apply at two levels:
 

@@ -87,7 +87,9 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 // Caution: modifying the configuration while live can cause data races and potentially unwanted behavior.
 // Retry is read only when the client is created. HTTPClient is the HTTP client every API client created
 // from this configuration uses. Replacing it afterwards with an http.Client that was not created by the
-// SDK makes the client send requests through it as-is, without SDK retries.
+// SDK makes the client send requests through it as-is, without SDK retries. Replacing it with the
+// HTTPClient of another configuration sends requests through that client with this API client's own
+// retry settings.
 func (c *APIClient) GetConfig() *Configuration {
 	return c.cfg
 }
