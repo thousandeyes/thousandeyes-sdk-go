@@ -26,8 +26,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/agents"
 )
 
 func main() {
