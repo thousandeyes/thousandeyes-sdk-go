@@ -80,6 +80,11 @@ func newSDKHTTPClient(httpClient *http.Client, retry *RetryConfig) *http.Client 
 		sdkClient = &copied
 	}
 	base := unwrapSDKClient(httpClient)
+	if base == nil {
+		// One pooled client, so every API client sending through this SDK
+		// client shares its connections.
+		base = retryablehttp.NewClient().HTTPClient
+	}
 	sdkClient.Transport = &sdkTransport{base: base, defaultLayer: newRetryLayer(base, retry)}
 	return sdkClient
 }

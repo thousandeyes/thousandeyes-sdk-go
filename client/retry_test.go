@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"log"
+	"net"
 	"net/http"
 	"net/http/cookiejar"
 	"net/http/httptest"
@@ -1045,6 +1046,41 @@ func TestTimeoutOnTheSDKClientCoversTheWholeCallIncludingWaits(t *testing.T) {
 		if got := server.attempts.Load() - before; got != 1 {
 			t.Fatalf("%s client: attempts = %d, want 1", name, got)
 		}
+	}
+}
+
+func TestAPIClientsSharingAConfigurationShareTheDefaultConnectionPool(t *testing.T) {
+	var connections atomic.Int32
+	server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	server.Config.ConnState = func(_ net.Conn, state http.ConnState) {
+		if state == http.StateNew {
+			connections.Add(1)
+		}
+	}
+	server.Start()
+	t.Cleanup(server.Close)
+	cfg := NewConfiguration()
+	first := NewAPIClient(cfg)
+	cfg.Retry = &RetryConfig{Disabled: true}
+	second := NewAPIClient(cfg)
+
+	for name, apiClient := range map[string]*APIClient{"first": first, "second": second} {
+		request, err := http.NewRequest(http.MethodGet, server.URL, nil)
+		if err != nil {
+			t.Fatalf("http.NewRequest() error = %v", err)
+		}
+		response, err := apiClient.CallAPI(request)
+		if err != nil {
+			t.Fatalf("%s client: CallAPI() error = %v", name, err)
+		}
+		_, _ = io.Copy(io.Discard, response.Body)
+		_ = response.Body.Close()
+	}
+
+	if got := connections.Load(); got != 1 {
+		t.Fatalf("connections opened = %d, want 1 (both API clients reuse the same pooled connection)", got)
 	}
 }
 
