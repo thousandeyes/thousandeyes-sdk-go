@@ -7,8 +7,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v3/internal/error"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 )
 
 type problemDetails struct {
