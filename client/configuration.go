@@ -22,6 +22,7 @@ type Configuration struct {
 	AuthToken  string
 	HTTPClient *http.Client
 	Context    context.Context
+	Retry      *RetryConfig
 }
 
 // NewConfiguration returns a new Configuration object

@@ -2,6 +2,7 @@ package client
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -14,8 +15,7 @@ import (
 	"reflect"
 	"regexp"
 	"strings"
-
-	"github.com/hashicorp/go-retryablehttp"
+	"sync"
 )
 
 const sensitiveFieldPattern = `(?:password|secret(?:[_-]?key)?|api[_-]?key|` +
@@ -34,43 +34,86 @@ var (
 
 // APIClient In most cases there should be only one, shared, APIClient.
 type APIClient struct {
-	cfg    *Configuration
-	Common Service // Reuse a single struct instead of allocating one for each service on the heap.
+	cfg *Configuration
+	// httpClient is the SDK HTTP client in cfg when this API client was
+	// created. It is used if cfg.HTTPClient is set to nil later.
+	httpClient *http.Client
+	// retry holds the retry settings this API client was created with.
+	retry *RetryConfig
+	// retryLayer is this API client's retry layer for the SDK HTTP client it
+	// last sent through, so only the current one is kept.
+	retryLayerMu        sync.Mutex
+	retryLayerTransport *sdkTransport
+	retryLayer          http.RoundTripper
+	Common              Service // Reuse a single struct instead of allocating one for each service on the heap.
 }
 
 type Service struct {
 	Client *APIClient
 }
 
+// NewRetryAPIClient returns an HTTP client that wraps httpClient with the SDK
+// default retry behavior. httpClient is not modified.
 func NewRetryAPIClient(httpClient *http.Client) *http.Client {
-	retryClient := retryablehttp.NewClient()
-	retryClient.CheckRetry = retryablehttp.DefaultRetryPolicy
-	retryClient.Backoff = thousandEyesBackoff
-
-	if httpClient != nil {
-		retryClient.HTTPClient = httpClient
-	}
-
-	// Return the retry-enabled client
-	return retryClient.StandardClient()
+	return newSDKHTTPClient(httpClient, nil)
 }
 
 // NewAPIClient creates a new API client.
-// optionally a custom http.Client to allow for advanced features such as caching.
+// cfg.HTTPClient can be a custom http.Client for advanced features such as a
+// proxy, custom TLS settings or caching. cfg.Retry configures SDK retries.
+// Unless cfg.HTTPClient is already an HTTP client created by the SDK,
+// NewAPIClient sets it to one that adds the SDK layer around the supplied
+// client. The supplied client and its transport are never modified. Every API
+// client created from cfg sends through cfg.HTTPClient, so changes to it, such
+// as its Timeout, apply to all of them, while each API client keeps the retry
+// settings it was created with. Retry layers never nest.
 func NewAPIClient(cfg *Configuration) *APIClient {
-	cfg.HTTPClient = NewRetryAPIClient(cfg.HTTPClient)
-
 	c := new(APIClient)
 	c.cfg = cfg
+	if cfg.Retry != nil {
+		retry := *cfg.Retry
+		c.retry = &retry
+	}
+	if !isSDKClient(cfg.HTTPClient) {
+		cfg.HTTPClient = newSDKHTTPClient(cfg.HTTPClient, c.retry)
+	}
+	c.httpClient = cfg.HTTPClient
 	c.Common.Client = c
 
 	return c
 }
 
 // GetConfig Allow modification of underlying config for alternate implementations and testing
-// Caution: modifying the configuration while live can cause data races and potentially unwanted behavior
+// Caution: modifying the configuration while live can cause data races and potentially unwanted behavior.
+// Retry is read only when the client is created. HTTPClient is the HTTP client every API client created
+// from this configuration uses. Replacing it afterwards with an http.Client that was not created by the
+// SDK makes the client send requests through it as-is, without SDK retries. Replacing it with the
+// HTTPClient of another configuration sends requests through that client with this API client's own
+// retry settings.
 func (c *APIClient) GetConfig() *Configuration {
 	return c.cfg
+}
+
+// currentHTTPClient returns the HTTP client for the next call: the one in the
+// configuration, or the one this API client was created with if it is nil.
+func (c *APIClient) currentHTTPClient() *http.Client {
+	if c.cfg.HTTPClient == nil {
+		return c.httpClient
+	}
+	return c.cfg.HTTPClient
+}
+
+// retryLayerFor returns this API client's retry layer for an SDK HTTP client,
+// so the API client keeps its own retry settings whichever SDK HTTP client
+// its configuration holds.
+func (c *APIClient) retryLayerFor(transport *sdkTransport) http.RoundTripper {
+	c.retryLayerMu.Lock()
+	defer c.retryLayerMu.Unlock()
+	if c.retryLayerTransport != transport {
+		c.retryLayer = newRetryLayer(transport.base, c.retry)
+		c.retryLayerTransport = transport
+	}
+	return c.retryLayer
 }
 
 // CallAPI do the request.
@@ -84,7 +127,7 @@ func (c *APIClient) CallAPI(request *http.Request) (*http.Response, error) {
 		}
 	}
 
-	resp, err := c.cfg.HTTPClient.Do(request)
+	resp, err := c.currentHTTPClient().Do(request.WithContext(context.WithValue(request.Context(), apiClientKey{}, c)))
 
 	if c.cfg.Debug && resp != nil {
 		dump, err := httputil.DumpResponse(resp, true)
