@@ -1,4 +1,4 @@
-[![Go Reference](https://pkg.go.dev/badge/github.com/thousandeyes/thousandeyes-sdk-go/v3.svg)](https://pkg.go.dev/github.com/thousandeyes/thousandeyes-sdk-go/v3)
+[![Go Reference](https://pkg.go.dev/badge/github.com/thousandeyes/thousandeyes-sdk-go/v4.svg)](https://pkg.go.dev/github.com/thousandeyes/thousandeyes-sdk-go/v4)
 [![Release](https://img.shields.io/github/v/release/thousandeyes/thousandeyes-sdk-go?include_prereleases&sort=semver)](https://github.com/thousandeyes/thousandeyes-sdk-go/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 
@@ -11,8 +11,8 @@
 Each API domain is exposed as a separate package and uses the shared `client`
 package for authentication, configuration, HTTP execution, and retries.
 
-This project is maintained by the ThousandEyes team at Cisco. The v3 module
-uses Go semantic import versioning through the `/v3` module path. Pin an exact
+This project is maintained by the ThousandEyes team at Cisco. The v4 module
+uses Go semantic import versioning through the `/v4` module path. Pin an exact
 release when you need reproducible builds, and review the
 [release notes](https://github.com/thousandeyes/thousandeyes-sdk-go/releases)
 before upgrading.
@@ -26,19 +26,19 @@ as declared in [`go.mod`](./go.mod).
 
 ### Install the module
 
-Add the v3 module to your project:
+Add the v4 module to your project:
 
 ```sh
-go get github.com/thousandeyes/thousandeyes-sdk-go/v3@latest
+go get github.com/thousandeyes/thousandeyes-sdk-go/v4@latest
 ```
 
-For reproducible builds, replace `latest` with a specific v3 release tag.
+For reproducible builds, replace `latest` with a specific v4 release tag.
 Import the shared client and the package for the API domain you need:
 
 ```go
 import (
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/administrative"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/administrative"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 )
 ```
 
@@ -85,8 +85,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/administrative"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/administrative"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 )
 
 func main() {
@@ -131,14 +131,18 @@ debug logs as sensitive and review them before persisting or sharing them.
 Account-group context is optional and is set per request with `.Aid(aid)` on
 operations that support it. The example reads it from `TE_AID` when present.
 
-### Migrating from v2
+### Migrating from v2 or v3
 
-Version 3 is a generated API v7 client and is not a drop-in replacement for the
+Version 4 uses the `/v4` import path and removes the Streaming package.
+Endpoint test result and alert rule list models have also changed; update affected
+model types and accessors when migrating from v3.
+
+The generated API v7 client is not a drop-in replacement for the
 hand-written v2 API v6 client. Expect to update imports and API calls:
 
-| v2 | v3 |
+| v2 | v4 |
 | --- | --- |
-| Module path ends in `/v2` | Module path ends in `/v3` |
+| Module path ends in `/v2` | Module path ends in `/v4` |
 | One root `thousandeyes` package | Shared `client` plus one package per API domain |
 | Default endpoint is `https://api.thousandeyes.com/v6` | Default endpoint is `https://api.thousandeyes.com/v7` |
 | `thousandeyes.NewClient(&thousandeyes.ClientOptions{AuthToken: token, AccountID: aid})` | `client.NewAPIClient(client.NewConfiguration().WithAuthToken(token))` |

@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/bgpmonitors"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v3/internal/error"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/bgpmonitors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 )
 
 type roundTripFunc func(*http.Request) (*http.Response, error)

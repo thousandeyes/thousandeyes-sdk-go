@@ -3,7 +3,7 @@ package request
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/internal/utils"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/utils"
 	"net/url"
 	"reflect"
 	"strconv"
