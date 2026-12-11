@@ -21,7 +21,7 @@ For more information, please visit [https://developer.cisco.com/docs/thousandeye
 Install the generated SDK module:
 
 ```sh
-go get github.com/thousandeyes/thousandeyes-sdk-go/v3
+go get github.com/thousandeyes/thousandeyes-sdk-go/v4
 ```
 
 ## Enum Compatibility
@@ -31,8 +31,8 @@ The API may return enum values added after this SDK version was generated. In th
 Put the package under your project folder and add the following in import:
 
 ```go
-import "github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-import "github.com/thousandeyes/thousandeyes-sdk-go/v3/endpointinstanttests"
+import "github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+import "github.com/thousandeyes/thousandeyes-sdk-go/v4/endpointinstanttests"
 ```
 
 To use a proxy, set the environment variable `HTTP_PROXY`:

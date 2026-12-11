@@ -11,7 +11,7 @@ package internetinsights
 
 import (
 	"encoding/json"
-    "github.com/thousandeyes/thousandeyes-sdk-go/v3/internal/utils"
+    "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/utils"
 )
 
 // checks if the ApiOutageFilter type satisfies the MappedNullable interface at compile time
