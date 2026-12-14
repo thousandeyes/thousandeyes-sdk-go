@@ -13,6 +13,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/internal/utils"
+	"time"
 )
 
 // checks if the OpenTelemetryMetricV2Operation type satisfies the MappedNullable interface at compile time
@@ -27,7 +28,7 @@ type OpenTelemetryMetricV2Operation struct {
 	Links            *SelfLinks `json:"_links,omitempty"`
 	// The operation name, up to 255 characters after trimming.
 	Name string `json:"name"`
-	// Whether the operation is enabled. Unassigned operations do not export data.
+	// Whether the operation is enabled.
 	Enabled bool `json:"enabled"`
 	// The OpenTelemetry signal. Cannot be changed after creation.
 	Signal string `json:"signal"`
@@ -38,6 +39,10 @@ type OpenTelemetryMetricV2Operation struct {
 	Processors       NullableOpenTelemetryMetricV2Processors `json:"processors,omitempty"`
 	// The delivery status, independent of whether the operation is enabled.
 	Status *OperationStatus `json:"status,omitempty"`
+	// The last successful export time, or null if unavailable.
+	LastSuccess utils.NullableTime `json:"lastSuccess,omitempty"`
+	// The last failed export time, or null if unavailable.
+	LastFailure utils.NullableTime `json:"lastFailure,omitempty"`
 }
 
 type _OpenTelemetryMetricV2Operation OpenTelemetryMetricV2Operation
@@ -387,6 +392,92 @@ func (o *OpenTelemetryMetricV2Operation) SetStatus(v OperationStatus) {
 	o.Status = &v
 }
 
+// GetLastSuccess returns the LastSuccess field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OpenTelemetryMetricV2Operation) GetLastSuccess() time.Time {
+	if o == nil || utils.IsNil(o.LastSuccess.Get()) {
+		var ret time.Time
+		return ret
+	}
+	return *o.LastSuccess.Get()
+}
+
+// GetLastSuccessOk returns a tuple with the LastSuccess field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OpenTelemetryMetricV2Operation) GetLastSuccessOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LastSuccess.Get(), o.LastSuccess.IsSet()
+}
+
+// HasLastSuccess returns a boolean if a field has been set.
+func (o *OpenTelemetryMetricV2Operation) HasLastSuccess() bool {
+	if o != nil && o.LastSuccess.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastSuccess gets a reference to the given NullableTime and assigns it to the LastSuccess field.
+func (o *OpenTelemetryMetricV2Operation) SetLastSuccess(v time.Time) {
+	o.LastSuccess.Set(&v)
+}
+
+// SetLastSuccessNil sets the value for LastSuccess to be an explicit nil
+func (o *OpenTelemetryMetricV2Operation) SetLastSuccessNil() {
+	o.LastSuccess.Set(nil)
+}
+
+// UnsetLastSuccess ensures that no value is present for LastSuccess, not even an explicit nil
+func (o *OpenTelemetryMetricV2Operation) UnsetLastSuccess() {
+	o.LastSuccess.Unset()
+}
+
+// GetLastFailure returns the LastFailure field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OpenTelemetryMetricV2Operation) GetLastFailure() time.Time {
+	if o == nil || utils.IsNil(o.LastFailure.Get()) {
+		var ret time.Time
+		return ret
+	}
+	return *o.LastFailure.Get()
+}
+
+// GetLastFailureOk returns a tuple with the LastFailure field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OpenTelemetryMetricV2Operation) GetLastFailureOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LastFailure.Get(), o.LastFailure.IsSet()
+}
+
+// HasLastFailure returns a boolean if a field has been set.
+func (o *OpenTelemetryMetricV2Operation) HasLastFailure() bool {
+	if o != nil && o.LastFailure.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastFailure gets a reference to the given NullableTime and assigns it to the LastFailure field.
+func (o *OpenTelemetryMetricV2Operation) SetLastFailure(v time.Time) {
+	o.LastFailure.Set(&v)
+}
+
+// SetLastFailureNil sets the value for LastFailure to be an explicit nil
+func (o *OpenTelemetryMetricV2Operation) SetLastFailureNil() {
+	o.LastFailure.Set(nil)
+}
+
+// UnsetLastFailure ensures that no value is present for LastFailure, not even an explicit nil
+func (o *OpenTelemetryMetricV2Operation) UnsetLastFailure() {
+	o.LastFailure.Unset()
+}
+
 func (o OpenTelemetryMetricV2Operation) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -419,6 +510,12 @@ func (o OpenTelemetryMetricV2Operation) ToMap() (map[string]interface{}, error) 
 	}
 	if !utils.IsNil(o.Status) {
 		toSerialize["status"] = o.Status
+	}
+	if o.LastSuccess.IsSet() {
+		toSerialize["lastSuccess"] = o.LastSuccess.Get()
+	}
+	if o.LastFailure.IsSet() {
+		toSerialize["lastFailure"] = o.LastFailure.Get()
 	}
 	return toSerialize, nil
 }

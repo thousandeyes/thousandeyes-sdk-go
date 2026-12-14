@@ -14,35 +14,35 @@ import (
 	"github.com/thousandeyes/thousandeyes-sdk-go/v3/internal/utils"
 )
 
-// checks if the OpenTelemetrySelectors type satisfies the MappedNullable interface at compile time
-var _ utils.MappedNullable = &OpenTelemetrySelectors{}
+// checks if the OpenTelemetryMetricV2Selectors type satisfies the MappedNullable interface at compile time
+var _ utils.MappedNullable = &OpenTelemetryMetricV2Selectors{}
 
-// OpenTelemetrySelectors Selectors for the selected sources. test-result uses either test group, har/netpath use networkAppSyntheticsTests, and local-network uses endpointAgents. Nonempty selectors must apply to a selected source.
-type OpenTelemetrySelectors struct {
+// OpenTelemetryMetricV2Selectors Selectors for the selected sources. Omitted, null or empty groups and ID lists select no resources. Nonempty selectors must apply to a selected source.
+type OpenTelemetryMetricV2Selectors struct {
 	NetworkAppSyntheticsTests NullableOpenTelemetryTestSelectors          `json:"networkAppSyntheticsTests,omitempty"`
 	EndpointExperienceTests   NullableOpenTelemetryTestSelectors          `json:"endpointExperienceTests,omitempty"`
 	EndpointAgents            NullableOpenTelemetryEndpointAgentSelectors `json:"endpointAgents,omitempty"`
 }
 
-// NewOpenTelemetrySelectors instantiates a new OpenTelemetrySelectors object
+// NewOpenTelemetryMetricV2Selectors instantiates a new OpenTelemetryMetricV2Selectors object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOpenTelemetrySelectors() *OpenTelemetrySelectors {
-	this := OpenTelemetrySelectors{}
+func NewOpenTelemetryMetricV2Selectors() *OpenTelemetryMetricV2Selectors {
+	this := OpenTelemetryMetricV2Selectors{}
 	return &this
 }
 
-// NewOpenTelemetrySelectorsWithDefaults instantiates a new OpenTelemetrySelectors object
+// NewOpenTelemetryMetricV2SelectorsWithDefaults instantiates a new OpenTelemetryMetricV2Selectors object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewOpenTelemetrySelectorsWithDefaults() *OpenTelemetrySelectors {
-	this := OpenTelemetrySelectors{}
+func NewOpenTelemetryMetricV2SelectorsWithDefaults() *OpenTelemetryMetricV2Selectors {
+	this := OpenTelemetryMetricV2Selectors{}
 	return &this
 }
 
 // GetNetworkAppSyntheticsTests returns the NetworkAppSyntheticsTests field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OpenTelemetrySelectors) GetNetworkAppSyntheticsTests() OpenTelemetryTestSelectors {
+func (o *OpenTelemetryMetricV2Selectors) GetNetworkAppSyntheticsTests() OpenTelemetryTestSelectors {
 	if o == nil || utils.IsNil(o.NetworkAppSyntheticsTests.Get()) {
 		var ret OpenTelemetryTestSelectors
 		return ret
@@ -53,7 +53,7 @@ func (o *OpenTelemetrySelectors) GetNetworkAppSyntheticsTests() OpenTelemetryTes
 // GetNetworkAppSyntheticsTestsOk returns a tuple with the NetworkAppSyntheticsTests field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OpenTelemetrySelectors) GetNetworkAppSyntheticsTestsOk() (*OpenTelemetryTestSelectors, bool) {
+func (o *OpenTelemetryMetricV2Selectors) GetNetworkAppSyntheticsTestsOk() (*OpenTelemetryTestSelectors, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -61,7 +61,7 @@ func (o *OpenTelemetrySelectors) GetNetworkAppSyntheticsTestsOk() (*OpenTelemetr
 }
 
 // HasNetworkAppSyntheticsTests returns a boolean if a field has been set.
-func (o *OpenTelemetrySelectors) HasNetworkAppSyntheticsTests() bool {
+func (o *OpenTelemetryMetricV2Selectors) HasNetworkAppSyntheticsTests() bool {
 	if o != nil && o.NetworkAppSyntheticsTests.IsSet() {
 		return true
 	}
@@ -70,22 +70,22 @@ func (o *OpenTelemetrySelectors) HasNetworkAppSyntheticsTests() bool {
 }
 
 // SetNetworkAppSyntheticsTests gets a reference to the given NullableOpenTelemetryTestSelectors and assigns it to the NetworkAppSyntheticsTests field.
-func (o *OpenTelemetrySelectors) SetNetworkAppSyntheticsTests(v OpenTelemetryTestSelectors) {
+func (o *OpenTelemetryMetricV2Selectors) SetNetworkAppSyntheticsTests(v OpenTelemetryTestSelectors) {
 	o.NetworkAppSyntheticsTests.Set(&v)
 }
 
 // SetNetworkAppSyntheticsTestsNil sets the value for NetworkAppSyntheticsTests to be an explicit nil
-func (o *OpenTelemetrySelectors) SetNetworkAppSyntheticsTestsNil() {
+func (o *OpenTelemetryMetricV2Selectors) SetNetworkAppSyntheticsTestsNil() {
 	o.NetworkAppSyntheticsTests.Set(nil)
 }
 
 // UnsetNetworkAppSyntheticsTests ensures that no value is present for NetworkAppSyntheticsTests, not even an explicit nil
-func (o *OpenTelemetrySelectors) UnsetNetworkAppSyntheticsTests() {
+func (o *OpenTelemetryMetricV2Selectors) UnsetNetworkAppSyntheticsTests() {
 	o.NetworkAppSyntheticsTests.Unset()
 }
 
 // GetEndpointExperienceTests returns the EndpointExperienceTests field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OpenTelemetrySelectors) GetEndpointExperienceTests() OpenTelemetryTestSelectors {
+func (o *OpenTelemetryMetricV2Selectors) GetEndpointExperienceTests() OpenTelemetryTestSelectors {
 	if o == nil || utils.IsNil(o.EndpointExperienceTests.Get()) {
 		var ret OpenTelemetryTestSelectors
 		return ret
@@ -96,7 +96,7 @@ func (o *OpenTelemetrySelectors) GetEndpointExperienceTests() OpenTelemetryTestS
 // GetEndpointExperienceTestsOk returns a tuple with the EndpointExperienceTests field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OpenTelemetrySelectors) GetEndpointExperienceTestsOk() (*OpenTelemetryTestSelectors, bool) {
+func (o *OpenTelemetryMetricV2Selectors) GetEndpointExperienceTestsOk() (*OpenTelemetryTestSelectors, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -104,7 +104,7 @@ func (o *OpenTelemetrySelectors) GetEndpointExperienceTestsOk() (*OpenTelemetryT
 }
 
 // HasEndpointExperienceTests returns a boolean if a field has been set.
-func (o *OpenTelemetrySelectors) HasEndpointExperienceTests() bool {
+func (o *OpenTelemetryMetricV2Selectors) HasEndpointExperienceTests() bool {
 	if o != nil && o.EndpointExperienceTests.IsSet() {
 		return true
 	}
@@ -113,22 +113,22 @@ func (o *OpenTelemetrySelectors) HasEndpointExperienceTests() bool {
 }
 
 // SetEndpointExperienceTests gets a reference to the given NullableOpenTelemetryTestSelectors and assigns it to the EndpointExperienceTests field.
-func (o *OpenTelemetrySelectors) SetEndpointExperienceTests(v OpenTelemetryTestSelectors) {
+func (o *OpenTelemetryMetricV2Selectors) SetEndpointExperienceTests(v OpenTelemetryTestSelectors) {
 	o.EndpointExperienceTests.Set(&v)
 }
 
 // SetEndpointExperienceTestsNil sets the value for EndpointExperienceTests to be an explicit nil
-func (o *OpenTelemetrySelectors) SetEndpointExperienceTestsNil() {
+func (o *OpenTelemetryMetricV2Selectors) SetEndpointExperienceTestsNil() {
 	o.EndpointExperienceTests.Set(nil)
 }
 
 // UnsetEndpointExperienceTests ensures that no value is present for EndpointExperienceTests, not even an explicit nil
-func (o *OpenTelemetrySelectors) UnsetEndpointExperienceTests() {
+func (o *OpenTelemetryMetricV2Selectors) UnsetEndpointExperienceTests() {
 	o.EndpointExperienceTests.Unset()
 }
 
 // GetEndpointAgents returns the EndpointAgents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OpenTelemetrySelectors) GetEndpointAgents() OpenTelemetryEndpointAgentSelectors {
+func (o *OpenTelemetryMetricV2Selectors) GetEndpointAgents() OpenTelemetryEndpointAgentSelectors {
 	if o == nil || utils.IsNil(o.EndpointAgents.Get()) {
 		var ret OpenTelemetryEndpointAgentSelectors
 		return ret
@@ -139,7 +139,7 @@ func (o *OpenTelemetrySelectors) GetEndpointAgents() OpenTelemetryEndpointAgentS
 // GetEndpointAgentsOk returns a tuple with the EndpointAgents field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OpenTelemetrySelectors) GetEndpointAgentsOk() (*OpenTelemetryEndpointAgentSelectors, bool) {
+func (o *OpenTelemetryMetricV2Selectors) GetEndpointAgentsOk() (*OpenTelemetryEndpointAgentSelectors, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -147,7 +147,7 @@ func (o *OpenTelemetrySelectors) GetEndpointAgentsOk() (*OpenTelemetryEndpointAg
 }
 
 // HasEndpointAgents returns a boolean if a field has been set.
-func (o *OpenTelemetrySelectors) HasEndpointAgents() bool {
+func (o *OpenTelemetryMetricV2Selectors) HasEndpointAgents() bool {
 	if o != nil && o.EndpointAgents.IsSet() {
 		return true
 	}
@@ -156,21 +156,21 @@ func (o *OpenTelemetrySelectors) HasEndpointAgents() bool {
 }
 
 // SetEndpointAgents gets a reference to the given NullableOpenTelemetryEndpointAgentSelectors and assigns it to the EndpointAgents field.
-func (o *OpenTelemetrySelectors) SetEndpointAgents(v OpenTelemetryEndpointAgentSelectors) {
+func (o *OpenTelemetryMetricV2Selectors) SetEndpointAgents(v OpenTelemetryEndpointAgentSelectors) {
 	o.EndpointAgents.Set(&v)
 }
 
 // SetEndpointAgentsNil sets the value for EndpointAgents to be an explicit nil
-func (o *OpenTelemetrySelectors) SetEndpointAgentsNil() {
+func (o *OpenTelemetryMetricV2Selectors) SetEndpointAgentsNil() {
 	o.EndpointAgents.Set(nil)
 }
 
 // UnsetEndpointAgents ensures that no value is present for EndpointAgents, not even an explicit nil
-func (o *OpenTelemetrySelectors) UnsetEndpointAgents() {
+func (o *OpenTelemetryMetricV2Selectors) UnsetEndpointAgents() {
 	o.EndpointAgents.Unset()
 }
 
-func (o OpenTelemetrySelectors) MarshalJSON() ([]byte, error) {
+func (o OpenTelemetryMetricV2Selectors) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -178,7 +178,7 @@ func (o OpenTelemetrySelectors) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o OpenTelemetrySelectors) ToMap() (map[string]interface{}, error) {
+func (o OpenTelemetryMetricV2Selectors) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if o.NetworkAppSyntheticsTests.IsSet() {
 		toSerialize["networkAppSyntheticsTests"] = o.NetworkAppSyntheticsTests.Get()
@@ -192,38 +192,38 @@ func (o OpenTelemetrySelectors) ToMap() (map[string]interface{}, error) {
 	return toSerialize, nil
 }
 
-type NullableOpenTelemetrySelectors struct {
-	value *OpenTelemetrySelectors
+type NullableOpenTelemetryMetricV2Selectors struct {
+	value *OpenTelemetryMetricV2Selectors
 	isSet bool
 }
 
-func (v NullableOpenTelemetrySelectors) Get() *OpenTelemetrySelectors {
+func (v NullableOpenTelemetryMetricV2Selectors) Get() *OpenTelemetryMetricV2Selectors {
 	return v.value
 }
 
-func (v *NullableOpenTelemetrySelectors) Set(val *OpenTelemetrySelectors) {
+func (v *NullableOpenTelemetryMetricV2Selectors) Set(val *OpenTelemetryMetricV2Selectors) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableOpenTelemetrySelectors) IsSet() bool {
+func (v NullableOpenTelemetryMetricV2Selectors) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableOpenTelemetrySelectors) Unset() {
+func (v *NullableOpenTelemetryMetricV2Selectors) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableOpenTelemetrySelectors(val *OpenTelemetrySelectors) *NullableOpenTelemetrySelectors {
-	return &NullableOpenTelemetrySelectors{value: val, isSet: true}
+func NewNullableOpenTelemetryMetricV2Selectors(val *OpenTelemetryMetricV2Selectors) *NullableOpenTelemetryMetricV2Selectors {
+	return &NullableOpenTelemetryMetricV2Selectors{value: val, isSet: true}
 }
 
-func (v NullableOpenTelemetrySelectors) MarshalJSON() ([]byte, error) {
+func (v NullableOpenTelemetryMetricV2Selectors) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableOpenTelemetrySelectors) UnmarshalJSON(src []byte) error {
+func (v *NullableOpenTelemetryMetricV2Selectors) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -20,9 +20,9 @@ var _ utils.MappedNullable = &OpenTelemetryMetricV2Input{}
 
 // OpenTelemetryMetricV2Input The sources and selectors for the operation.
 type OpenTelemetryMetricV2Input struct {
-	// The sources to export. At least one source is required.
-	Sources   []OpenTelemetryMetricV2Source  `json:"sources"`
-	Selectors NullableOpenTelemetrySelectors `json:"selectors,omitempty"`
+	// The sources to export. At least one source is required. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result uses either test selector group; local-network uses endpointAgents. Selecting both with only test IDs exports no local-network data.
+	Sources   []OpenTelemetryMetricV2Source          `json:"sources"`
+	Selectors NullableOpenTelemetryMetricV2Selectors `json:"selectors,omitempty"`
 }
 
 type _OpenTelemetryMetricV2Input OpenTelemetryMetricV2Input
@@ -70,9 +70,9 @@ func (o *OpenTelemetryMetricV2Input) SetSources(v []OpenTelemetryMetricV2Source)
 }
 
 // GetSelectors returns the Selectors field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OpenTelemetryMetricV2Input) GetSelectors() OpenTelemetrySelectors {
+func (o *OpenTelemetryMetricV2Input) GetSelectors() OpenTelemetryMetricV2Selectors {
 	if o == nil || utils.IsNil(o.Selectors.Get()) {
-		var ret OpenTelemetrySelectors
+		var ret OpenTelemetryMetricV2Selectors
 		return ret
 	}
 	return *o.Selectors.Get()
@@ -81,7 +81,7 @@ func (o *OpenTelemetryMetricV2Input) GetSelectors() OpenTelemetrySelectors {
 // GetSelectorsOk returns a tuple with the Selectors field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OpenTelemetryMetricV2Input) GetSelectorsOk() (*OpenTelemetrySelectors, bool) {
+func (o *OpenTelemetryMetricV2Input) GetSelectorsOk() (*OpenTelemetryMetricV2Selectors, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -97,8 +97,8 @@ func (o *OpenTelemetryMetricV2Input) HasSelectors() bool {
 	return false
 }
 
-// SetSelectors gets a reference to the given NullableOpenTelemetrySelectors and assigns it to the Selectors field.
-func (o *OpenTelemetryMetricV2Input) SetSelectors(v OpenTelemetrySelectors) {
+// SetSelectors gets a reference to the given NullableOpenTelemetryMetricV2Selectors and assigns it to the Selectors field.
+func (o *OpenTelemetryMetricV2Input) SetSelectors(v OpenTelemetryMetricV2Selectors) {
 	o.Selectors.Set(&v)
 }
 

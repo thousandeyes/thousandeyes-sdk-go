@@ -20,9 +20,8 @@ var _ utils.MappedNullable = &OpenTelemetryLogV2Input{}
 
 // OpenTelemetryLogV2Input The sources and selectors for the operation.
 type OpenTelemetryLogV2Input struct {
-	// The sources to export. At least one source is required.
-	Sources   []OpenTelemetryLogV2Source     `json:"sources"`
-	Selectors NullableOpenTelemetrySelectors `json:"selectors,omitempty"`
+	// The sources to export. At least one source is required. activity-log uses account-group scope and does not use selectors. Exporting `activity-log` requires the *View activity log for all users in account group* permission (`AUDIT_USER_EVENTS_READ_ALL_USERS_IN_ACCOUNT`).
+	Sources []OpenTelemetryLogV2Source `json:"sources"`
 }
 
 type _OpenTelemetryLogV2Input OpenTelemetryLogV2Input
@@ -69,49 +68,6 @@ func (o *OpenTelemetryLogV2Input) SetSources(v []OpenTelemetryLogV2Source) {
 	o.Sources = v
 }
 
-// GetSelectors returns the Selectors field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OpenTelemetryLogV2Input) GetSelectors() OpenTelemetrySelectors {
-	if o == nil || utils.IsNil(o.Selectors.Get()) {
-		var ret OpenTelemetrySelectors
-		return ret
-	}
-	return *o.Selectors.Get()
-}
-
-// GetSelectorsOk returns a tuple with the Selectors field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OpenTelemetryLogV2Input) GetSelectorsOk() (*OpenTelemetrySelectors, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Selectors.Get(), o.Selectors.IsSet()
-}
-
-// HasSelectors returns a boolean if a field has been set.
-func (o *OpenTelemetryLogV2Input) HasSelectors() bool {
-	if o != nil && o.Selectors.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSelectors gets a reference to the given NullableOpenTelemetrySelectors and assigns it to the Selectors field.
-func (o *OpenTelemetryLogV2Input) SetSelectors(v OpenTelemetrySelectors) {
-	o.Selectors.Set(&v)
-}
-
-// SetSelectorsNil sets the value for Selectors to be an explicit nil
-func (o *OpenTelemetryLogV2Input) SetSelectorsNil() {
-	o.Selectors.Set(nil)
-}
-
-// UnsetSelectors ensures that no value is present for Selectors, not even an explicit nil
-func (o *OpenTelemetryLogV2Input) UnsetSelectors() {
-	o.Selectors.Unset()
-}
-
 func (o OpenTelemetryLogV2Input) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -123,9 +79,6 @@ func (o OpenTelemetryLogV2Input) MarshalJSON() ([]byte, error) {
 func (o OpenTelemetryLogV2Input) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["sources"] = o.Sources
-	if o.Selectors.IsSet() {
-		toSerialize["selectors"] = o.Selectors.Get()
-	}
 	return toSerialize, nil
 }
 

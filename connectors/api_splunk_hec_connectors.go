@@ -134,6 +134,10 @@ func (a *SplunkHECConnectorsAPIService) CreateSplunkHecConnectorExecute(r ApiCre
 			var v Error
 			return localVarReturnValue, localVarHTTPResponse, internalerror.DecodeError(a.Client.Decode, &v, localVarBody, localVarHTTPResponse)
 		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v Error
+			return localVarReturnValue, localVarHTTPResponse, internalerror.DecodeError(a.Client.Decode, &v, localVarBody, localVarHTTPResponse)
+		}
 		if localVarHTTPResponse.StatusCode == 500 {
 			var v Error
 			return localVarReturnValue, localVarHTTPResponse, internalerror.DecodeError(a.Client.Decode, &v, localVarBody, localVarHTTPResponse)
@@ -654,7 +658,7 @@ func (r ApiSetSplunkHecConnectorOperationsRequest) Execute() (*OperationAssignme
 /*
 SetSplunkHecConnectorOperations Replace assigned Operation
 
-Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
+Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
 	@param id The connector ID.
 	@return ApiSetSplunkHecConnectorOperationsRequest
@@ -881,6 +885,10 @@ func (a *SplunkHECConnectorsAPIService) UpdateSplunkHecConnectorExecute(r ApiUpd
 			return localVarReturnValue, localVarHTTPResponse, internalerror.DecodeError(a.Client.Decode, &v, localVarBody, localVarHTTPResponse)
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			return localVarReturnValue, localVarHTTPResponse, internalerror.DecodeError(a.Client.Decode, &v, localVarBody, localVarHTTPResponse)
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
 			var v Error
 			return localVarReturnValue, localVarHTTPResponse, internalerror.DecodeError(a.Client.Decode, &v, localVarBody, localVarHTTPResponse)
 		}

@@ -20,9 +20,9 @@ var _ utils.MappedNullable = &OpenTelemetryTraceV2Input{}
 
 // OpenTelemetryTraceV2Input The sources and selectors for the operation.
 type OpenTelemetryTraceV2Input struct {
-	// The sources to export. At least one source is required.
-	Sources   []OpenTelemetryTraceV2Source   `json:"sources"`
-	Selectors NullableOpenTelemetrySelectors `json:"selectors,omitempty"`
+	// The sources to export. At least one source is required. har and netpath use networkAppSyntheticsTests.
+	Sources   []OpenTelemetryTraceV2Source          `json:"sources"`
+	Selectors NullableOpenTelemetryTraceV2Selectors `json:"selectors,omitempty"`
 }
 
 type _OpenTelemetryTraceV2Input OpenTelemetryTraceV2Input
@@ -70,9 +70,9 @@ func (o *OpenTelemetryTraceV2Input) SetSources(v []OpenTelemetryTraceV2Source) {
 }
 
 // GetSelectors returns the Selectors field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OpenTelemetryTraceV2Input) GetSelectors() OpenTelemetrySelectors {
+func (o *OpenTelemetryTraceV2Input) GetSelectors() OpenTelemetryTraceV2Selectors {
 	if o == nil || utils.IsNil(o.Selectors.Get()) {
-		var ret OpenTelemetrySelectors
+		var ret OpenTelemetryTraceV2Selectors
 		return ret
 	}
 	return *o.Selectors.Get()
@@ -81,7 +81,7 @@ func (o *OpenTelemetryTraceV2Input) GetSelectors() OpenTelemetrySelectors {
 // GetSelectorsOk returns a tuple with the Selectors field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OpenTelemetryTraceV2Input) GetSelectorsOk() (*OpenTelemetrySelectors, bool) {
+func (o *OpenTelemetryTraceV2Input) GetSelectorsOk() (*OpenTelemetryTraceV2Selectors, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -97,8 +97,8 @@ func (o *OpenTelemetryTraceV2Input) HasSelectors() bool {
 	return false
 }
 
-// SetSelectors gets a reference to the given NullableOpenTelemetrySelectors and assigns it to the Selectors field.
-func (o *OpenTelemetryTraceV2Input) SetSelectors(v OpenTelemetrySelectors) {
+// SetSelectors gets a reference to the given NullableOpenTelemetryTraceV2Selectors and assigns it to the Selectors field.
+func (o *OpenTelemetryTraceV2Input) SetSelectors(v OpenTelemetryTraceV2Selectors) {
 	o.Selectors.Set(&v)
 }
 
