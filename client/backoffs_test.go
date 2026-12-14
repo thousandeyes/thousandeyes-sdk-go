@@ -223,6 +223,59 @@ func TestThousandEyesBackoff(t *testing.T) {
 			resp: response(http.StatusTooManyRequests, nil),
 			want: 4 * time.Second,
 		},
+		{
+			name: "Retry-After on 503 precedes both reset headers",
+			resp: response(http.StatusServiceUnavailable, map[string]string{
+				"Retry-After":                     "10",
+				"x-organization-rate-limit-reset": futureOrganization,
+				"x-instant-test-rate-limit-reset": futureInstant,
+			}),
+			want: 10 * time.Second,
+		},
+		{
+			name: "Retry-After on 429 precedes instant-test reset",
+			resp: response(http.StatusTooManyRequests, map[string]string{
+				"Retry-After":                     "10",
+				"x-instant-test-rate-limit-reset": futureInstant,
+			}),
+			want: 10 * time.Second,
+		},
+		{
+			name: "organization reset alone",
+			resp: response(http.StatusTooManyRequests, map[string]string{
+				"x-organization-rate-limit-reset": futureOrganization,
+			}),
+			want: 2 * time.Minute,
+		},
+		{
+			name: "instant-test reset alone",
+			resp: response(http.StatusTooManyRequests, map[string]string{
+				"x-instant-test-rate-limit-reset": futureInstant,
+			}),
+			want: time.Minute,
+		},
+		{
+			name: "organization reset precedes instant-test reset on 503",
+			resp: response(http.StatusServiceUnavailable, map[string]string{
+				"x-organization-rate-limit-reset": futureOrganization,
+				"x-instant-test-rate-limit-reset": futureInstant,
+			}),
+			want: 2 * time.Minute,
+		},
+		{
+			name: "past instant-test reset returns zero",
+			resp: response(http.StatusTooManyRequests, map[string]string{
+				"x-instant-test-rate-limit-reset": past,
+			}),
+			want: 0,
+		},
+		{
+			name: "server-directed reset wait exceeds the exponential maximum",
+			resp: response(http.StatusTooManyRequests, map[string]string{
+				"x-organization-rate-limit-reset": "1800000300",
+			}),
+			want: 5 * time.Minute,
+		},
 	}
 
 	for _, test := range tests {
