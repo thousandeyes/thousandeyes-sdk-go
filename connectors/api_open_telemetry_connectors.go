@@ -691,9 +691,6 @@ func (a *OpenTelemetryConnectorsAPIService) SetOpenTelemetryConnectorOperationsE
 	if r.requestBody == nil {
 		return localVarReturnValue, nil, internalerror.ReportError("requestBody is required and must be specified")
 	}
-	if len(*r.requestBody) < 0 {
-		return localVarReturnValue, nil, internalerror.ReportError("requestBody must have at least 0 elements")
-	}
 	if len(*r.requestBody) > 1 {
 		return localVarReturnValue, nil, internalerror.ReportError("requestBody must have less than 1 elements")
 	}
