@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create API test
 
-
+Creates a new API test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -26,10 +26,11 @@ Create API test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateApiTest().ApiTestRequest(apiTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `APITestsAPI.CreateApiTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `APITestsAPI.CreateApiTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateApiTest`: ApiTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `APITestsAPI.CreateApiTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `APITestsAPI.CreateApiTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete API test
 
-
+Deletes the specified API test. This method requires write permissions.
 
 ### Example
 
@@ -100,8 +102,8 @@ package main
 import (
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteApiTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `APITestsAPI.DeleteApiTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `APITestsAPI.DeleteApiTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get API test
 
-
+Returns details for a API test configuration. Please use `expand` parameter to access sub-resources such as alert rules and agents.
 
 ### Example
 
@@ -167,10 +170,11 @@ Get API test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -186,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetApiTest(testId).Aid(aid).VersionId(versionId).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `APITestsAPI.GetApiTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `APITestsAPI.GetApiTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetApiTest`: ApiTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `APITestsAPI.GetApiTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `APITestsAPI.GetApiTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -235,6 +240,9 @@ Name | Type | Description  | Notes
 
 List API tests
 
+Returns a list of all API tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -243,10 +251,11 @@ List API tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -259,12 +268,13 @@ func main() {
 
 	resp, r, err := api.GetApiTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `APITestsAPI.GetApiTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `APITestsAPI.GetApiTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetApiTests`: ApiTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `APITestsAPI.GetApiTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `APITestsAPI.GetApiTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,7 +313,8 @@ Name | Type | Description  | Notes
 
 Update API test
 
-
+Updates an API test. Shared tests have limited updating capabilities. Only account-specific configurations may be updated, namely: alert rules, alert suppression windows, labels, tags. This method requires write permissions.
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 ### Example
 
@@ -311,10 +322,11 @@ Update API test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -330,12 +342,13 @@ func main() {
 
 	resp, r, err := api.UpdateApiTest(testId).ApiTestRequest(apiTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `APITestsAPI.UpdateApiTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `APITestsAPI.UpdateApiTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateApiTest`: ApiTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `APITestsAPI.UpdateApiTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `APITestsAPI.UpdateApiTest`: %v\n", string(respJSON))
 }
 ```
 

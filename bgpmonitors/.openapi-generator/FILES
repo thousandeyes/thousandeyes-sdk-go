@@ -3,6 +3,13 @@ README.md
 api_bgp_monitors.go
 api_bgp_monitors_test.go
 docs/BGPMonitorsAPI.md
+docs/Error.md
+docs/Link.md
+docs/Monitor.md
+docs/MonitorType.md
+docs/Monitors.md
+docs/SelfLinks.md
+docs/UnauthorizedError.md
 model_error.go
 model_link.go
 model_monitor.go

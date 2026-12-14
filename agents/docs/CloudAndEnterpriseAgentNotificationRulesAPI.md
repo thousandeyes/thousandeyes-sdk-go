@@ -15,6 +15,7 @@ Method | HTTP request | Description
 
 Retrieve agent notification rule
 
+Returns details of an agent notification rule, including agents it is assigned to.
 
 
 ### Example
@@ -23,10 +24,11 @@ Retrieve agent notification rule
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/agents"
 )
 
 func main() {
@@ -40,12 +42,13 @@ func main() {
 
 	resp, r, err := api.GetAgentsNotificationRule(notificationRuleId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudAndEnterpriseAgentNotificationRulesAPI.GetAgentsNotificationRule``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudAndEnterpriseAgentNotificationRulesAPI.GetAgentsNotificationRule`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAgentsNotificationRule`: NotificationRuleDetail
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudAndEnterpriseAgentNotificationRulesAPI.GetAgentsNotificationRule`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudAndEnterpriseAgentNotificationRulesAPI.GetAgentsNotificationRule`: %v\n", string(respJSON))
 }
 ```
 
@@ -87,7 +90,7 @@ Name | Type | Description  | Notes
 
 List agent notification rules
 
-
+Returns a list of all agent notification rules configured under the account.
 
 ### Example
 
@@ -95,10 +98,11 @@ List agent notification rules
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/agents"
 )
 
 func main() {
@@ -111,12 +115,13 @@ func main() {
 
 	resp, r, err := api.GetAgentsNotificationRules().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CloudAndEnterpriseAgentNotificationRulesAPI.GetAgentsNotificationRules``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudAndEnterpriseAgentNotificationRulesAPI.GetAgentsNotificationRules`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetAgentsNotificationRules`: ListNotificationRulesResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `CloudAndEnterpriseAgentNotificationRulesAPI.GetAgentsNotificationRules`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `CloudAndEnterpriseAgentNotificationRulesAPI.GetAgentsNotificationRules`: %v\n", string(respJSON))
 }
 ```
 

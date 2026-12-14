@@ -2,7 +2,7 @@ package connectors
 
 import (
 	"encoding/json"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	"io"
 	"net/http"
 	"net/http/httptest"

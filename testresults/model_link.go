@@ -11,7 +11,7 @@ package testresults
 
 import (
 	"encoding/json"
-    "github.com/thousandeyes/thousandeyes-sdk-go/v3/internal/utils"
+    "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/utils"
 	"fmt"
 )
 

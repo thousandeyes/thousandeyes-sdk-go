@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Create agent-to-agent instant test
 
-
+Creates and runs a new agent-to-agent instant test.
 
 ### Example
 
@@ -22,10 +22,11 @@ Create agent-to-agent instant test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/instanttests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/instanttests"
 )
 
 func main() {
@@ -40,12 +41,13 @@ func main() {
 
 	resp, r, err := api.CreateAgentToAgentInstantTest().AgentToAgentInstantTestRequest(agentToAgentInstantTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentToAgentInstantTestsAPI.CreateAgentToAgentInstantTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentToAgentInstantTestsAPI.CreateAgentToAgentInstantTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateAgentToAgentInstantTest`: AgentToAgentInstantTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `AgentToAgentInstantTestsAPI.CreateAgentToAgentInstantTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `AgentToAgentInstantTestsAPI.CreateAgentToAgentInstantTest`: %v\n", string(respJSON))
 }
 ```
 

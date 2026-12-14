@@ -12,8 +12,18 @@ jobs:
   release-sdk:
     runs-on: ubuntu-latest
     steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.API_TEAM_AUTOMATION_CLIENT_ID }}
+          private-key: ${{ secrets.API_TEAM_AUTOMATION_PRIVATE_KEY }}
+          permission-contents: write
+
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Set up Go
         uses: actions/setup-go@v3

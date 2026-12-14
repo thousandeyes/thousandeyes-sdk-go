@@ -1,0 +1,57 @@
+# DashboardLayoutDetails
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**WidgetPositioning** | Pointer to [**[]WidgetPosition**](WidgetPosition.md) | List of widget positions within the layout. | [optional] 
+
+## Methods
+
+### NewDashboardLayoutDetails
+
+`func NewDashboardLayoutDetails() *DashboardLayoutDetails`
+
+NewDashboardLayoutDetails instantiates a new DashboardLayoutDetails object
+This constructor will assign default values to properties that have it defined,
+and makes sure properties required by API are set, but the set of arguments
+will change when the set of required properties is changed
+
+### NewDashboardLayoutDetailsWithDefaults
+
+`func NewDashboardLayoutDetailsWithDefaults() *DashboardLayoutDetails`
+
+NewDashboardLayoutDetailsWithDefaults instantiates a new DashboardLayoutDetails object
+This constructor will only assign default values to properties that have it defined,
+but it doesn't guarantee that properties required by API are set
+
+### GetWidgetPositioning
+
+`func (o *DashboardLayoutDetails) GetWidgetPositioning() []WidgetPosition`
+
+GetWidgetPositioning returns the WidgetPositioning field if non-nil, zero value otherwise.
+
+### GetWidgetPositioningOk
+
+`func (o *DashboardLayoutDetails) GetWidgetPositioningOk() ([]WidgetPosition, bool)`
+
+GetWidgetPositioningOk returns a tuple with the WidgetPositioning field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWidgetPositioning
+
+`func (o *DashboardLayoutDetails) SetWidgetPositioning(v []WidgetPosition)`
+
+SetWidgetPositioning sets WidgetPositioning field to given value.
+
+### HasWidgetPositioning
+
+`func (o *DashboardLayoutDetails) HasWidgetPositioning() bool`
+
+HasWidgetPositioning returns a boolean if a field has been set.
+
+
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

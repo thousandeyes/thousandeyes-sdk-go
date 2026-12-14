@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create DNSSEC test
 
-
+Creates a new DNSSEC test. This method requires Account Admin permissions. 
 
 ### Example
 
@@ -26,10 +26,11 @@ Create DNSSEC test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateDnsSecTest().DnsSecTestRequest(dnsSecTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECTestsAPI.CreateDnsSecTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECTestsAPI.CreateDnsSecTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateDnsSecTest`: DnsSecTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSSECTestsAPI.CreateDnsSecTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSSECTestsAPI.CreateDnsSecTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete DNSSEC test
 
-
+Deletes the specified DNSSEC test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -100,8 +102,8 @@ package main
 import (
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteDnsSecTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECTestsAPI.DeleteDnsSecTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECTestsAPI.DeleteDnsSecTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get DNSSEC test
 
-
+Returns details for a DNSSEC test, including name, intervals, targets, alert rules and agents.
 
 ### Example
 
@@ -167,10 +170,11 @@ Get DNSSEC test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -186,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetDnsSecTest(testId).Aid(aid).VersionId(versionId).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECTestsAPI.GetDnsSecTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECTestsAPI.GetDnsSecTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDnsSecTest`: DnsSecTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSSECTestsAPI.GetDnsSecTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSSECTestsAPI.GetDnsSecTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -235,6 +240,9 @@ Name | Type | Description  | Notes
 
 List DNSSEC tests
 
+Returns a list of all DNSSEC tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -243,10 +251,11 @@ List DNSSEC tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -259,12 +268,13 @@ func main() {
 
 	resp, r, err := api.GetDnsSecTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECTestsAPI.GetDnsSecTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECTestsAPI.GetDnsSecTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetDnsSecTests`: DnsSecTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSSECTestsAPI.GetDnsSecTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSSECTestsAPI.GetDnsSecTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,7 +313,8 @@ Name | Type | Description  | Notes
 
 Update DNSSEC test
 
-
+Updates a DNSSEC test. Shared tests have limited updating capabilities. Only account-specific configurations may be updated, namely: alert rules, alert suppression windows, labels, tags. This method requires Account Admin permissions.
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 ### Example
 
@@ -311,10 +322,11 @@ Update DNSSEC test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -330,12 +342,13 @@ func main() {
 
 	resp, r, err := api.UpdateDnsSecTest(testId).DnsSecTestRequest(dnsSecTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECTestsAPI.UpdateDnsSecTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSSECTestsAPI.UpdateDnsSecTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateDnsSecTest`: DnsSecTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSSECTestsAPI.UpdateDnsSecTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSSECTestsAPI.UpdateDnsSecTest`: %v\n", string(respJSON))
 }
 ```
 

@@ -20,7 +20,7 @@ For more information, please visit [https://developer.cisco.com/docs/thousandeye
 Install the generated SDK module:
 
 ```sh
-go get github.com/thousandeyes/thousandeyes-sdk-go/v3
+go get github.com/thousandeyes/thousandeyes-sdk-go/v4
 ```
 
 ## Enum Compatibility
@@ -30,8 +30,8 @@ The API may return enum values added after this SDK version was generated. In th
 Put the package under your project folder and add the following in import:
 
 ```go
-import "github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-import "github.com/thousandeyes/thousandeyes-sdk-go/v3/endpointagents"
+import "github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+import "github.com/thousandeyes/thousandeyes-sdk-go/v4/endpointagents"
 ```
 
 To use a proxy, set the environment variable `HTTP_PROXY`:
@@ -110,6 +110,7 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *EndpointAgentLogItemsAPI* | [**GetEndpointAgentLogItems**](docs/EndpointAgentLogItemsAPI.md#getendpointagentlogitems) | **Get** /endpoint/agents/{agentId}/logs | List endpoint agent log items
+*EndpointAgentsAPI* | [**BulkRestoreEndpointAgents**](docs/EndpointAgentsAPI.md#bulkrestoreendpointagents) | **Post** /endpoint/agents/restore/bulk | Bulk restore endpoint agents
 *EndpointAgentsAPI* | [**DeleteEndpointAgent**](docs/EndpointAgentsAPI.md#deleteendpointagent) | **Delete** /endpoint/agents/{agentId} | Delete endpoint agent
 *EndpointAgentsAPI* | [**DisableEndpointAgent**](docs/EndpointAgentsAPI.md#disableendpointagent) | **Post** /endpoint/agents/{agentId}/disable | Disable endpoint agent
 *EndpointAgentsAPI* | [**EnableEndpointAgent**](docs/EndpointAgentsAPI.md#enableendpointagent) | **Post** /endpoint/agents/{agentId}/enable | Enable endpoint agent

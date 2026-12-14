@@ -1,0 +1,915 @@
+# EnterpriseAgentDetail
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**IpAddresses** | Pointer to **[]string** | Array of private IP addresses. | [optional] [readonly] 
+**PublicIpAddresses** | Pointer to **[]string** | Array of public IP addresses. | [optional] [readonly] 
+**Network** | Pointer to **string** | Network (including ASN) of agent’s public IP. | [optional] [readonly] 
+**AgentId** | Pointer to **string** | Unique ID of the agent. | [optional] [readonly] 
+**AgentName** | Pointer to **string** | Name of the agent. | [optional] 
+**Location** | Pointer to **string** | Location of the agent. | [optional] [readonly] 
+**CountryId** | Pointer to **string** | 2-digit ISO country code | [optional] [readonly] 
+**Coordinates** | Pointer to [**Coordinates**](Coordinates.md) |  | [optional] 
+**NetworkProviderInfo** | Pointer to [**SimpleAgentAllOfNetworkProviderInfo**](SimpleAgentAllOfNetworkProviderInfo.md) |  | [optional] 
+**Enabled** | Pointer to **bool** | Flag indicating if the agent is enabled. | [optional] 
+**VerifySslCertificates** | Pointer to **bool** | Flag indicating if has normal SSL operations or  if instead it&#39;s set to ignore SSL errors on browserbot-based tests. | [optional] [readonly] 
+**Prefix** | Pointer to **string** | Prefix containing agents public IP address. | [optional] [readonly] 
+**TestIds** | Pointer to **[]int64** | List of test IDs assigned to the agent. | [optional] [readonly] 
+**Tests** | Pointer to [**[]SimpleTest**](SimpleTest.md) | List of tests. See &#x60;/tests&#x60; for more information. | [optional] 
+**ClusterMembers** | Pointer to [**[]ClusterMember**](ClusterMember.md) | If an enterprise agent is clustered, detailed information about each cluster member will be shown as array entries in the clusterMembers field. This field is not shown for Enterprise Agents in standalone mode, or for Cloud Agents. | [optional] [readonly] 
+**Utilization** | Pointer to **int32** | Shows overall utilization percentage (online Enterprise Agents and Enterprise Clusters only). | [optional] [readonly] 
+**AccountGroups** | Pointer to [**[]AccountGroup**](AccountGroup.md) | List of account groups. See /accounts-groups to pull a list of account IDs | [optional] 
+**Ipv6Policy** | Pointer to [**EnterpriseAgentIpv6Policy**](EnterpriseAgentIpv6Policy.md) |  | [optional] 
+**ErrorDetails** | Pointer to [**[]ErrorDetail**](ErrorDetail.md) | If an enterprise agent or a cluster member presents at least one error, the errors will be shown as an array of entries in the errorDetails field (Enterprise Agents and Enterprise Cluster members only) | [optional] [readonly] 
+**Hostname** | Pointer to **string** | Fully qualified domain name of the agent (Enterprise Agents only) | [optional] [readonly] 
+**LastSeen** | Pointer to **time.Time** | UTC last seen date (ISO date-time format). | [optional] [readonly] 
+**AgentState** | Pointer to [**EnterpriseAgentState**](EnterpriseAgentState.md) |  | [optional] 
+**KeepBrowserCache** | Pointer to **bool** | Flag indicating if the agent retains cache. | [optional] 
+**CreatedDate** | Pointer to **time.Time** | UTC Agent creation date (ISO date-time format). | [optional] [readonly] 
+**TargetForTests** | Pointer to **string** | Test target IP address. | [optional] 
+**SerialNumber** | Pointer to **string** | Serial number of an enterprise agent or cluster member device. This field is not available for Cloud Agents. | [optional] [readonly] 
+**LocalResolutionPrefixes** | Pointer to **[]string** | To perform rDNS lookups for public IP ranges, this field represents the public IP ranges. The range must be in CIDR notation; for example, 10.1.1.0/24. Maximum of 5 prefixes allowed (Enterprise Agents and Enterprise Agent clusters only). | [optional] 
+**InterfaceIpMapping** | Pointer to [**[]InterfaceIpMapping**](InterfaceIpMapping.md) |  | [optional] [readonly] 
+**NotificationRules** | Pointer to [**[]NotificationRules**](NotificationRules.md) | List of notification rule objects configured on agent | [optional] 
+**Labels** | Pointer to [**[]AgentLabel**](AgentLabel.md) | List of labels. See &#x60;/labels&#x60; for more information. | [optional] [readonly] 
+**Tags** | Pointer to [**[]AgentTag**](AgentTag.md) | List of tags. See &#x60;/tags&#x60; for more information. | [optional] [readonly] 
+**AgentType** | **string** | Enterprise agent type. | 
+**Links** | Pointer to [**SelfLinks**](SelfLinks.md) |  | [optional] 
+
+## Methods
+
+### NewEnterpriseAgentDetail
+
+`func NewEnterpriseAgentDetail(agentType string) *EnterpriseAgentDetail`
+
+NewEnterpriseAgentDetail instantiates a new EnterpriseAgentDetail object
+This constructor will assign default values to properties that have it defined,
+and makes sure properties required by API are set, but the set of arguments
+will change when the set of required properties is changed
+
+### NewEnterpriseAgentDetailWithDefaults
+
+`func NewEnterpriseAgentDetailWithDefaults() *EnterpriseAgentDetail`
+
+NewEnterpriseAgentDetailWithDefaults instantiates a new EnterpriseAgentDetail object
+This constructor will only assign default values to properties that have it defined,
+but it doesn't guarantee that properties required by API are set
+
+### GetIpAddresses
+
+`func (o *EnterpriseAgentDetail) GetIpAddresses() []string`
+
+GetIpAddresses returns the IpAddresses field if non-nil, zero value otherwise.
+
+### GetIpAddressesOk
+
+`func (o *EnterpriseAgentDetail) GetIpAddressesOk() ([]string, bool)`
+
+GetIpAddressesOk returns a tuple with the IpAddresses field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIpAddresses
+
+`func (o *EnterpriseAgentDetail) SetIpAddresses(v []string)`
+
+SetIpAddresses sets IpAddresses field to given value.
+
+### HasIpAddresses
+
+`func (o *EnterpriseAgentDetail) HasIpAddresses() bool`
+
+HasIpAddresses returns a boolean if a field has been set.
+
+
+### GetPublicIpAddresses
+
+`func (o *EnterpriseAgentDetail) GetPublicIpAddresses() []string`
+
+GetPublicIpAddresses returns the PublicIpAddresses field if non-nil, zero value otherwise.
+
+### GetPublicIpAddressesOk
+
+`func (o *EnterpriseAgentDetail) GetPublicIpAddressesOk() ([]string, bool)`
+
+GetPublicIpAddressesOk returns a tuple with the PublicIpAddresses field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPublicIpAddresses
+
+`func (o *EnterpriseAgentDetail) SetPublicIpAddresses(v []string)`
+
+SetPublicIpAddresses sets PublicIpAddresses field to given value.
+
+### HasPublicIpAddresses
+
+`func (o *EnterpriseAgentDetail) HasPublicIpAddresses() bool`
+
+HasPublicIpAddresses returns a boolean if a field has been set.
+
+
+### GetNetwork
+
+`func (o *EnterpriseAgentDetail) GetNetwork() string`
+
+GetNetwork returns the Network field if non-nil, zero value otherwise.
+
+### GetNetworkOk
+
+`func (o *EnterpriseAgentDetail) GetNetworkOk() (*string, bool)`
+
+GetNetworkOk returns a tuple with the Network field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNetwork
+
+`func (o *EnterpriseAgentDetail) SetNetwork(v string)`
+
+SetNetwork sets Network field to given value.
+
+### HasNetwork
+
+`func (o *EnterpriseAgentDetail) HasNetwork() bool`
+
+HasNetwork returns a boolean if a field has been set.
+
+
+### GetAgentId
+
+`func (o *EnterpriseAgentDetail) GetAgentId() string`
+
+GetAgentId returns the AgentId field if non-nil, zero value otherwise.
+
+### GetAgentIdOk
+
+`func (o *EnterpriseAgentDetail) GetAgentIdOk() (*string, bool)`
+
+GetAgentIdOk returns a tuple with the AgentId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAgentId
+
+`func (o *EnterpriseAgentDetail) SetAgentId(v string)`
+
+SetAgentId sets AgentId field to given value.
+
+### HasAgentId
+
+`func (o *EnterpriseAgentDetail) HasAgentId() bool`
+
+HasAgentId returns a boolean if a field has been set.
+
+
+### GetAgentName
+
+`func (o *EnterpriseAgentDetail) GetAgentName() string`
+
+GetAgentName returns the AgentName field if non-nil, zero value otherwise.
+
+### GetAgentNameOk
+
+`func (o *EnterpriseAgentDetail) GetAgentNameOk() (*string, bool)`
+
+GetAgentNameOk returns a tuple with the AgentName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAgentName
+
+`func (o *EnterpriseAgentDetail) SetAgentName(v string)`
+
+SetAgentName sets AgentName field to given value.
+
+### HasAgentName
+
+`func (o *EnterpriseAgentDetail) HasAgentName() bool`
+
+HasAgentName returns a boolean if a field has been set.
+
+
+### GetLocation
+
+`func (o *EnterpriseAgentDetail) GetLocation() string`
+
+GetLocation returns the Location field if non-nil, zero value otherwise.
+
+### GetLocationOk
+
+`func (o *EnterpriseAgentDetail) GetLocationOk() (*string, bool)`
+
+GetLocationOk returns a tuple with the Location field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocation
+
+`func (o *EnterpriseAgentDetail) SetLocation(v string)`
+
+SetLocation sets Location field to given value.
+
+### HasLocation
+
+`func (o *EnterpriseAgentDetail) HasLocation() bool`
+
+HasLocation returns a boolean if a field has been set.
+
+
+### GetCountryId
+
+`func (o *EnterpriseAgentDetail) GetCountryId() string`
+
+GetCountryId returns the CountryId field if non-nil, zero value otherwise.
+
+### GetCountryIdOk
+
+`func (o *EnterpriseAgentDetail) GetCountryIdOk() (*string, bool)`
+
+GetCountryIdOk returns a tuple with the CountryId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCountryId
+
+`func (o *EnterpriseAgentDetail) SetCountryId(v string)`
+
+SetCountryId sets CountryId field to given value.
+
+### HasCountryId
+
+`func (o *EnterpriseAgentDetail) HasCountryId() bool`
+
+HasCountryId returns a boolean if a field has been set.
+
+
+### GetCoordinates
+
+`func (o *EnterpriseAgentDetail) GetCoordinates() Coordinates`
+
+GetCoordinates returns the Coordinates field if non-nil, zero value otherwise.
+
+### GetCoordinatesOk
+
+`func (o *EnterpriseAgentDetail) GetCoordinatesOk() (*Coordinates, bool)`
+
+GetCoordinatesOk returns a tuple with the Coordinates field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoordinates
+
+`func (o *EnterpriseAgentDetail) SetCoordinates(v Coordinates)`
+
+SetCoordinates sets Coordinates field to given value.
+
+### HasCoordinates
+
+`func (o *EnterpriseAgentDetail) HasCoordinates() bool`
+
+HasCoordinates returns a boolean if a field has been set.
+
+
+### GetNetworkProviderInfo
+
+`func (o *EnterpriseAgentDetail) GetNetworkProviderInfo() SimpleAgentAllOfNetworkProviderInfo`
+
+GetNetworkProviderInfo returns the NetworkProviderInfo field if non-nil, zero value otherwise.
+
+### GetNetworkProviderInfoOk
+
+`func (o *EnterpriseAgentDetail) GetNetworkProviderInfoOk() (*SimpleAgentAllOfNetworkProviderInfo, bool)`
+
+GetNetworkProviderInfoOk returns a tuple with the NetworkProviderInfo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNetworkProviderInfo
+
+`func (o *EnterpriseAgentDetail) SetNetworkProviderInfo(v SimpleAgentAllOfNetworkProviderInfo)`
+
+SetNetworkProviderInfo sets NetworkProviderInfo field to given value.
+
+### HasNetworkProviderInfo
+
+`func (o *EnterpriseAgentDetail) HasNetworkProviderInfo() bool`
+
+HasNetworkProviderInfo returns a boolean if a field has been set.
+
+
+### GetEnabled
+
+`func (o *EnterpriseAgentDetail) GetEnabled() bool`
+
+GetEnabled returns the Enabled field if non-nil, zero value otherwise.
+
+### GetEnabledOk
+
+`func (o *EnterpriseAgentDetail) GetEnabledOk() (*bool, bool)`
+
+GetEnabledOk returns a tuple with the Enabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnabled
+
+`func (o *EnterpriseAgentDetail) SetEnabled(v bool)`
+
+SetEnabled sets Enabled field to given value.
+
+### HasEnabled
+
+`func (o *EnterpriseAgentDetail) HasEnabled() bool`
+
+HasEnabled returns a boolean if a field has been set.
+
+
+### GetVerifySslCertificates
+
+`func (o *EnterpriseAgentDetail) GetVerifySslCertificates() bool`
+
+GetVerifySslCertificates returns the VerifySslCertificates field if non-nil, zero value otherwise.
+
+### GetVerifySslCertificatesOk
+
+`func (o *EnterpriseAgentDetail) GetVerifySslCertificatesOk() (*bool, bool)`
+
+GetVerifySslCertificatesOk returns a tuple with the VerifySslCertificates field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVerifySslCertificates
+
+`func (o *EnterpriseAgentDetail) SetVerifySslCertificates(v bool)`
+
+SetVerifySslCertificates sets VerifySslCertificates field to given value.
+
+### HasVerifySslCertificates
+
+`func (o *EnterpriseAgentDetail) HasVerifySslCertificates() bool`
+
+HasVerifySslCertificates returns a boolean if a field has been set.
+
+
+### GetPrefix
+
+`func (o *EnterpriseAgentDetail) GetPrefix() string`
+
+GetPrefix returns the Prefix field if non-nil, zero value otherwise.
+
+### GetPrefixOk
+
+`func (o *EnterpriseAgentDetail) GetPrefixOk() (*string, bool)`
+
+GetPrefixOk returns a tuple with the Prefix field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrefix
+
+`func (o *EnterpriseAgentDetail) SetPrefix(v string)`
+
+SetPrefix sets Prefix field to given value.
+
+### HasPrefix
+
+`func (o *EnterpriseAgentDetail) HasPrefix() bool`
+
+HasPrefix returns a boolean if a field has been set.
+
+
+### GetTestIds
+
+`func (o *EnterpriseAgentDetail) GetTestIds() []int64`
+
+GetTestIds returns the TestIds field if non-nil, zero value otherwise.
+
+### GetTestIdsOk
+
+`func (o *EnterpriseAgentDetail) GetTestIdsOk() ([]int64, bool)`
+
+GetTestIdsOk returns a tuple with the TestIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTestIds
+
+`func (o *EnterpriseAgentDetail) SetTestIds(v []int64)`
+
+SetTestIds sets TestIds field to given value.
+
+### HasTestIds
+
+`func (o *EnterpriseAgentDetail) HasTestIds() bool`
+
+HasTestIds returns a boolean if a field has been set.
+
+
+### GetTests
+
+`func (o *EnterpriseAgentDetail) GetTests() []SimpleTest`
+
+GetTests returns the Tests field if non-nil, zero value otherwise.
+
+### GetTestsOk
+
+`func (o *EnterpriseAgentDetail) GetTestsOk() ([]SimpleTest, bool)`
+
+GetTestsOk returns a tuple with the Tests field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTests
+
+`func (o *EnterpriseAgentDetail) SetTests(v []SimpleTest)`
+
+SetTests sets Tests field to given value.
+
+### HasTests
+
+`func (o *EnterpriseAgentDetail) HasTests() bool`
+
+HasTests returns a boolean if a field has been set.
+
+
+### GetClusterMembers
+
+`func (o *EnterpriseAgentDetail) GetClusterMembers() []ClusterMember`
+
+GetClusterMembers returns the ClusterMembers field if non-nil, zero value otherwise.
+
+### GetClusterMembersOk
+
+`func (o *EnterpriseAgentDetail) GetClusterMembersOk() ([]ClusterMember, bool)`
+
+GetClusterMembersOk returns a tuple with the ClusterMembers field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusterMembers
+
+`func (o *EnterpriseAgentDetail) SetClusterMembers(v []ClusterMember)`
+
+SetClusterMembers sets ClusterMembers field to given value.
+
+### HasClusterMembers
+
+`func (o *EnterpriseAgentDetail) HasClusterMembers() bool`
+
+HasClusterMembers returns a boolean if a field has been set.
+
+
+### GetUtilization
+
+`func (o *EnterpriseAgentDetail) GetUtilization() int32`
+
+GetUtilization returns the Utilization field if non-nil, zero value otherwise.
+
+### GetUtilizationOk
+
+`func (o *EnterpriseAgentDetail) GetUtilizationOk() (*int32, bool)`
+
+GetUtilizationOk returns a tuple with the Utilization field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUtilization
+
+`func (o *EnterpriseAgentDetail) SetUtilization(v int32)`
+
+SetUtilization sets Utilization field to given value.
+
+### HasUtilization
+
+`func (o *EnterpriseAgentDetail) HasUtilization() bool`
+
+HasUtilization returns a boolean if a field has been set.
+
+
+### GetAccountGroups
+
+`func (o *EnterpriseAgentDetail) GetAccountGroups() []AccountGroup`
+
+GetAccountGroups returns the AccountGroups field if non-nil, zero value otherwise.
+
+### GetAccountGroupsOk
+
+`func (o *EnterpriseAgentDetail) GetAccountGroupsOk() ([]AccountGroup, bool)`
+
+GetAccountGroupsOk returns a tuple with the AccountGroups field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccountGroups
+
+`func (o *EnterpriseAgentDetail) SetAccountGroups(v []AccountGroup)`
+
+SetAccountGroups sets AccountGroups field to given value.
+
+### HasAccountGroups
+
+`func (o *EnterpriseAgentDetail) HasAccountGroups() bool`
+
+HasAccountGroups returns a boolean if a field has been set.
+
+
+### GetIpv6Policy
+
+`func (o *EnterpriseAgentDetail) GetIpv6Policy() EnterpriseAgentIpv6Policy`
+
+GetIpv6Policy returns the Ipv6Policy field if non-nil, zero value otherwise.
+
+### GetIpv6PolicyOk
+
+`func (o *EnterpriseAgentDetail) GetIpv6PolicyOk() (*EnterpriseAgentIpv6Policy, bool)`
+
+GetIpv6PolicyOk returns a tuple with the Ipv6Policy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIpv6Policy
+
+`func (o *EnterpriseAgentDetail) SetIpv6Policy(v EnterpriseAgentIpv6Policy)`
+
+SetIpv6Policy sets Ipv6Policy field to given value.
+
+### HasIpv6Policy
+
+`func (o *EnterpriseAgentDetail) HasIpv6Policy() bool`
+
+HasIpv6Policy returns a boolean if a field has been set.
+
+
+### GetErrorDetails
+
+`func (o *EnterpriseAgentDetail) GetErrorDetails() []ErrorDetail`
+
+GetErrorDetails returns the ErrorDetails field if non-nil, zero value otherwise.
+
+### GetErrorDetailsOk
+
+`func (o *EnterpriseAgentDetail) GetErrorDetailsOk() ([]ErrorDetail, bool)`
+
+GetErrorDetailsOk returns a tuple with the ErrorDetails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetErrorDetails
+
+`func (o *EnterpriseAgentDetail) SetErrorDetails(v []ErrorDetail)`
+
+SetErrorDetails sets ErrorDetails field to given value.
+
+### HasErrorDetails
+
+`func (o *EnterpriseAgentDetail) HasErrorDetails() bool`
+
+HasErrorDetails returns a boolean if a field has been set.
+
+
+### GetHostname
+
+`func (o *EnterpriseAgentDetail) GetHostname() string`
+
+GetHostname returns the Hostname field if non-nil, zero value otherwise.
+
+### GetHostnameOk
+
+`func (o *EnterpriseAgentDetail) GetHostnameOk() (*string, bool)`
+
+GetHostnameOk returns a tuple with the Hostname field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHostname
+
+`func (o *EnterpriseAgentDetail) SetHostname(v string)`
+
+SetHostname sets Hostname field to given value.
+
+### HasHostname
+
+`func (o *EnterpriseAgentDetail) HasHostname() bool`
+
+HasHostname returns a boolean if a field has been set.
+
+
+### GetLastSeen
+
+`func (o *EnterpriseAgentDetail) GetLastSeen() time.Time`
+
+GetLastSeen returns the LastSeen field if non-nil, zero value otherwise.
+
+### GetLastSeenOk
+
+`func (o *EnterpriseAgentDetail) GetLastSeenOk() (*time.Time, bool)`
+
+GetLastSeenOk returns a tuple with the LastSeen field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLastSeen
+
+`func (o *EnterpriseAgentDetail) SetLastSeen(v time.Time)`
+
+SetLastSeen sets LastSeen field to given value.
+
+### HasLastSeen
+
+`func (o *EnterpriseAgentDetail) HasLastSeen() bool`
+
+HasLastSeen returns a boolean if a field has been set.
+
+
+### GetAgentState
+
+`func (o *EnterpriseAgentDetail) GetAgentState() EnterpriseAgentState`
+
+GetAgentState returns the AgentState field if non-nil, zero value otherwise.
+
+### GetAgentStateOk
+
+`func (o *EnterpriseAgentDetail) GetAgentStateOk() (*EnterpriseAgentState, bool)`
+
+GetAgentStateOk returns a tuple with the AgentState field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAgentState
+
+`func (o *EnterpriseAgentDetail) SetAgentState(v EnterpriseAgentState)`
+
+SetAgentState sets AgentState field to given value.
+
+### HasAgentState
+
+`func (o *EnterpriseAgentDetail) HasAgentState() bool`
+
+HasAgentState returns a boolean if a field has been set.
+
+
+### GetKeepBrowserCache
+
+`func (o *EnterpriseAgentDetail) GetKeepBrowserCache() bool`
+
+GetKeepBrowserCache returns the KeepBrowserCache field if non-nil, zero value otherwise.
+
+### GetKeepBrowserCacheOk
+
+`func (o *EnterpriseAgentDetail) GetKeepBrowserCacheOk() (*bool, bool)`
+
+GetKeepBrowserCacheOk returns a tuple with the KeepBrowserCache field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKeepBrowserCache
+
+`func (o *EnterpriseAgentDetail) SetKeepBrowserCache(v bool)`
+
+SetKeepBrowserCache sets KeepBrowserCache field to given value.
+
+### HasKeepBrowserCache
+
+`func (o *EnterpriseAgentDetail) HasKeepBrowserCache() bool`
+
+HasKeepBrowserCache returns a boolean if a field has been set.
+
+
+### GetCreatedDate
+
+`func (o *EnterpriseAgentDetail) GetCreatedDate() time.Time`
+
+GetCreatedDate returns the CreatedDate field if non-nil, zero value otherwise.
+
+### GetCreatedDateOk
+
+`func (o *EnterpriseAgentDetail) GetCreatedDateOk() (*time.Time, bool)`
+
+GetCreatedDateOk returns a tuple with the CreatedDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCreatedDate
+
+`func (o *EnterpriseAgentDetail) SetCreatedDate(v time.Time)`
+
+SetCreatedDate sets CreatedDate field to given value.
+
+### HasCreatedDate
+
+`func (o *EnterpriseAgentDetail) HasCreatedDate() bool`
+
+HasCreatedDate returns a boolean if a field has been set.
+
+
+### GetTargetForTests
+
+`func (o *EnterpriseAgentDetail) GetTargetForTests() string`
+
+GetTargetForTests returns the TargetForTests field if non-nil, zero value otherwise.
+
+### GetTargetForTestsOk
+
+`func (o *EnterpriseAgentDetail) GetTargetForTestsOk() (*string, bool)`
+
+GetTargetForTestsOk returns a tuple with the TargetForTests field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTargetForTests
+
+`func (o *EnterpriseAgentDetail) SetTargetForTests(v string)`
+
+SetTargetForTests sets TargetForTests field to given value.
+
+### HasTargetForTests
+
+`func (o *EnterpriseAgentDetail) HasTargetForTests() bool`
+
+HasTargetForTests returns a boolean if a field has been set.
+
+
+### GetSerialNumber
+
+`func (o *EnterpriseAgentDetail) GetSerialNumber() string`
+
+GetSerialNumber returns the SerialNumber field if non-nil, zero value otherwise.
+
+### GetSerialNumberOk
+
+`func (o *EnterpriseAgentDetail) GetSerialNumberOk() (*string, bool)`
+
+GetSerialNumberOk returns a tuple with the SerialNumber field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSerialNumber
+
+`func (o *EnterpriseAgentDetail) SetSerialNumber(v string)`
+
+SetSerialNumber sets SerialNumber field to given value.
+
+### HasSerialNumber
+
+`func (o *EnterpriseAgentDetail) HasSerialNumber() bool`
+
+HasSerialNumber returns a boolean if a field has been set.
+
+
+### GetLocalResolutionPrefixes
+
+`func (o *EnterpriseAgentDetail) GetLocalResolutionPrefixes() []string`
+
+GetLocalResolutionPrefixes returns the LocalResolutionPrefixes field if non-nil, zero value otherwise.
+
+### GetLocalResolutionPrefixesOk
+
+`func (o *EnterpriseAgentDetail) GetLocalResolutionPrefixesOk() ([]string, bool)`
+
+GetLocalResolutionPrefixesOk returns a tuple with the LocalResolutionPrefixes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocalResolutionPrefixes
+
+`func (o *EnterpriseAgentDetail) SetLocalResolutionPrefixes(v []string)`
+
+SetLocalResolutionPrefixes sets LocalResolutionPrefixes field to given value.
+
+### HasLocalResolutionPrefixes
+
+`func (o *EnterpriseAgentDetail) HasLocalResolutionPrefixes() bool`
+
+HasLocalResolutionPrefixes returns a boolean if a field has been set.
+
+
+### GetInterfaceIpMapping
+
+`func (o *EnterpriseAgentDetail) GetInterfaceIpMapping() []InterfaceIpMapping`
+
+GetInterfaceIpMapping returns the InterfaceIpMapping field if non-nil, zero value otherwise.
+
+### GetInterfaceIpMappingOk
+
+`func (o *EnterpriseAgentDetail) GetInterfaceIpMappingOk() ([]InterfaceIpMapping, bool)`
+
+GetInterfaceIpMappingOk returns a tuple with the InterfaceIpMapping field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInterfaceIpMapping
+
+`func (o *EnterpriseAgentDetail) SetInterfaceIpMapping(v []InterfaceIpMapping)`
+
+SetInterfaceIpMapping sets InterfaceIpMapping field to given value.
+
+### HasInterfaceIpMapping
+
+`func (o *EnterpriseAgentDetail) HasInterfaceIpMapping() bool`
+
+HasInterfaceIpMapping returns a boolean if a field has been set.
+
+
+### GetNotificationRules
+
+`func (o *EnterpriseAgentDetail) GetNotificationRules() []NotificationRules`
+
+GetNotificationRules returns the NotificationRules field if non-nil, zero value otherwise.
+
+### GetNotificationRulesOk
+
+`func (o *EnterpriseAgentDetail) GetNotificationRulesOk() ([]NotificationRules, bool)`
+
+GetNotificationRulesOk returns a tuple with the NotificationRules field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNotificationRules
+
+`func (o *EnterpriseAgentDetail) SetNotificationRules(v []NotificationRules)`
+
+SetNotificationRules sets NotificationRules field to given value.
+
+### HasNotificationRules
+
+`func (o *EnterpriseAgentDetail) HasNotificationRules() bool`
+
+HasNotificationRules returns a boolean if a field has been set.
+
+
+### GetLabels
+
+`func (o *EnterpriseAgentDetail) GetLabels() []AgentLabel`
+
+GetLabels returns the Labels field if non-nil, zero value otherwise.
+
+### GetLabelsOk
+
+`func (o *EnterpriseAgentDetail) GetLabelsOk() ([]AgentLabel, bool)`
+
+GetLabelsOk returns a tuple with the Labels field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLabels
+
+`func (o *EnterpriseAgentDetail) SetLabels(v []AgentLabel)`
+
+SetLabels sets Labels field to given value.
+
+### HasLabels
+
+`func (o *EnterpriseAgentDetail) HasLabels() bool`
+
+HasLabels returns a boolean if a field has been set.
+
+
+### GetTags
+
+`func (o *EnterpriseAgentDetail) GetTags() []AgentTag`
+
+GetTags returns the Tags field if non-nil, zero value otherwise.
+
+### GetTagsOk
+
+`func (o *EnterpriseAgentDetail) GetTagsOk() ([]AgentTag, bool)`
+
+GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTags
+
+`func (o *EnterpriseAgentDetail) SetTags(v []AgentTag)`
+
+SetTags sets Tags field to given value.
+
+### HasTags
+
+`func (o *EnterpriseAgentDetail) HasTags() bool`
+
+HasTags returns a boolean if a field has been set.
+
+
+### GetAgentType
+
+`func (o *EnterpriseAgentDetail) GetAgentType() string`
+
+GetAgentType returns the AgentType field if non-nil, zero value otherwise.
+
+### GetAgentTypeOk
+
+`func (o *EnterpriseAgentDetail) GetAgentTypeOk() (*string, bool)`
+
+GetAgentTypeOk returns a tuple with the AgentType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAgentType
+
+`func (o *EnterpriseAgentDetail) SetAgentType(v string)`
+
+SetAgentType sets AgentType field to given value.
+
+
+### GetLinks
+
+`func (o *EnterpriseAgentDetail) GetLinks() SelfLinks`
+
+GetLinks returns the Links field if non-nil, zero value otherwise.
+
+### GetLinksOk
+
+`func (o *EnterpriseAgentDetail) GetLinksOk() (*SelfLinks, bool)`
+
+GetLinksOk returns a tuple with the Links field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLinks
+
+`func (o *EnterpriseAgentDetail) SetLinks(v SelfLinks)`
+
+SetLinks sets Links field to given value.
+
+### HasLinks
+
+`func (o *EnterpriseAgentDetail) HasLinks() bool`
+
+HasLinks returns a boolean if a field has been set.
+
+
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

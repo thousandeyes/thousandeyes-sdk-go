@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 )
 
 func TestAssociationReferences(t *testing.T) {

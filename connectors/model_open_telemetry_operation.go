@@ -12,7 +12,7 @@ package connectors
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/internal/utils"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/utils"
 )
 
 // OpenTelemetryOperation - An OpenTelemetry operation. Updates replace writable settings; omitted or null optional settings are reset. Unknown and read-only input properties are ignored. Partner-managed operations are read-only.

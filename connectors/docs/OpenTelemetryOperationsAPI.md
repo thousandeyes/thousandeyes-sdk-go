@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create OpenTelemetry Operation
 
-
+Creates an OpenTelemetry operation.
 
 ### Example
 
@@ -26,10 +26,11 @@ Create OpenTelemetry Operation
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -43,12 +44,13 @@ func main() {
 
 	resp, r, err := api.CreateOpenTelemetryOperation().OpenTelemetryOperation(openTelemetryOperation).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryOperationsAPI.CreateOpenTelemetryOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryOperationsAPI.CreateOpenTelemetryOperation`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateOpenTelemetryOperation`: OpenTelemetryOperation
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryOperationsAPI.CreateOpenTelemetryOperation`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryOperationsAPI.CreateOpenTelemetryOperation`: %v\n", string(respJSON))
 }
 ```
 
@@ -88,7 +90,7 @@ Name | Type | Description  | Notes
 
 Delete OpenTelemetry Operation
 
-
+Deletes the OpenTelemetry operation specified by ID. The associated connector is retained.
 
 ### Example
 
@@ -98,8 +100,8 @@ package main
 import (
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -113,8 +115,9 @@ func main() {
 
 	r, err := api.DeleteOpenTelemetryOperation(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryOperationsAPI.DeleteOpenTelemetryOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryOperationsAPI.DeleteOpenTelemetryOperation`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -157,7 +160,7 @@ Name | Type | Description  | Notes
 
 Retrieve OpenTelemetry Operation
 
-
+Returns the OpenTelemetry operation specified by ID.
 
 ### Example
 
@@ -165,10 +168,11 @@ Retrieve OpenTelemetry Operation
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -182,12 +186,13 @@ func main() {
 
 	resp, r, err := api.GetOpenTelemetryOperation(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryOperationsAPI.GetOpenTelemetryOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryOperationsAPI.GetOpenTelemetryOperation`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetOpenTelemetryOperation`: OpenTelemetryOperation
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryOperationsAPI.GetOpenTelemetryOperation`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryOperationsAPI.GetOpenTelemetryOperation`: %v\n", string(respJSON))
 }
 ```
 
@@ -229,7 +234,7 @@ Name | Type | Description  | Notes
 
 List OpenTelemetry Operations
 
-
+Returns all OpenTelemetry operations in the account group, including disabled and unassigned operations.
 
 ### Example
 
@@ -237,10 +242,11 @@ List OpenTelemetry Operations
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -253,12 +259,13 @@ func main() {
 
 	resp, r, err := api.GetOpenTelemetryOperations().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryOperationsAPI.GetOpenTelemetryOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryOperationsAPI.GetOpenTelemetryOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetOpenTelemetryOperations`: OpenTelemetryOperations
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryOperationsAPI.GetOpenTelemetryOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryOperationsAPI.GetOpenTelemetryOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -297,7 +304,7 @@ Name | Type | Description  | Notes
 
 Replace OpenTelemetry Operation
 
-
+Replaces the OpenTelemetry operation specified by ID. Omitted optional settings are reset.
 
 ### Example
 
@@ -305,10 +312,11 @@ Replace OpenTelemetry Operation
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -323,12 +331,13 @@ func main() {
 
 	resp, r, err := api.UpdateOpenTelemetryOperation(id).OpenTelemetryOperation(openTelemetryOperation).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryOperationsAPI.UpdateOpenTelemetryOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryOperationsAPI.UpdateOpenTelemetryOperation`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateOpenTelemetryOperation`: OpenTelemetryOperation
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryOperationsAPI.UpdateOpenTelemetryOperation`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryOperationsAPI.UpdateOpenTelemetryOperation`: %v\n", string(respJSON))
 }
 ```
 

@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create FTP Server test
 
-
+Creates a new FTP Server test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -26,10 +26,11 @@ Create FTP Server test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -44,12 +45,13 @@ func main() {
 
 	resp, r, err := api.CreateFtpServerTest().FtpServerTestRequest(ftpServerTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `FTPServerTestsAPI.CreateFtpServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `FTPServerTestsAPI.CreateFtpServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateFtpServerTest`: FtpServerTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `FTPServerTestsAPI.CreateFtpServerTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `FTPServerTestsAPI.CreateFtpServerTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete FTP Server test
 
-
+Deletes the specified FTP Server test. This method requires Account Admin permissions.
 
 ### Example
 
@@ -100,8 +102,8 @@ package main
 import (
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteFtpServerTest(testId).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `FTPServerTestsAPI.DeleteFtpServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `FTPServerTestsAPI.DeleteFtpServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get FTP Server test
 
-
+Returns details for a FTP Server test, including name, intervals, targets, alert rules and agents.
 
 ### Example
 
@@ -167,10 +170,11 @@ Get FTP Server test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -186,12 +190,13 @@ func main() {
 
 	resp, r, err := api.GetFtpServerTest(testId).Aid(aid).VersionId(versionId).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `FTPServerTestsAPI.GetFtpServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `FTPServerTestsAPI.GetFtpServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetFtpServerTest`: FtpServerTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `FTPServerTestsAPI.GetFtpServerTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `FTPServerTestsAPI.GetFtpServerTest`: %v\n", string(respJSON))
 }
 ```
 
@@ -235,6 +240,9 @@ Name | Type | Description  | Notes
 
 List FTP Server tests
 
+Returns a list of FTP Server tests and saved events.
+
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 
 ### Example
@@ -243,10 +251,11 @@ List FTP Server tests
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -259,12 +268,13 @@ func main() {
 
 	resp, r, err := api.GetFtpServerTests().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `FTPServerTestsAPI.GetFtpServerTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `FTPServerTestsAPI.GetFtpServerTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetFtpServerTests`: FtpServerTests
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `FTPServerTestsAPI.GetFtpServerTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `FTPServerTestsAPI.GetFtpServerTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -303,7 +313,8 @@ Name | Type | Description  | Notes
 
 Update FTP Server test
 
-
+Updates a FTP Server test. Shared tests have limited updating capabilities. Only account-specific configurations may be updated, namely: alert rules, alert suppression windows, labels, tags. This method requires Account Admin permissions.
+**Note**: **Saved Events** are now called **Private Snapshots** in the user interface. This change does not affect API.
 
 ### Example
 
@@ -311,10 +322,11 @@ Update FTP Server test
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/tests"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/tests"
 )
 
 func main() {
@@ -330,12 +342,13 @@ func main() {
 
 	resp, r, err := api.UpdateFtpServerTest(testId).FtpServerTestRequest(ftpServerTestRequest).Aid(aid).Expand(expand).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `FTPServerTestsAPI.UpdateFtpServerTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `FTPServerTestsAPI.UpdateFtpServerTest`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateFtpServerTest`: FtpServerTestResponse
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `FTPServerTestsAPI.UpdateFtpServerTest`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `FTPServerTestsAPI.UpdateFtpServerTest`: %v\n", string(respJSON))
 }
 ```
 

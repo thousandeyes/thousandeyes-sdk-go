@@ -8,7 +8,7 @@ import (
 
 // This sdkVersion will be updated by release.yaml
 // Do not modify this line manually
-var sdkVersion = "v3.0.0"
+var sdkVersion = "v4.1.2"
 
 func SDKVersion() string {
 	return sdkVersion
@@ -22,6 +22,7 @@ type Configuration struct {
 	AuthToken  string
 	HTTPClient *http.Client
 	Context    context.Context
+	Retry      *RetryConfig
 }
 
 // NewConfiguration returns a new Configuration object

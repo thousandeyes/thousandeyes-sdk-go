@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 Create OpenTelemetry Connector
 
-
+Creates a OpenTelemetry connector.
 
 ### Example
 
@@ -28,10 +28,11 @@ Create OpenTelemetry Connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -45,12 +46,13 @@ func main() {
 
 	resp, r, err := api.CreateOpenTelemetryConnector().OpenTelemetryConnector(openTelemetryConnector).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.CreateOpenTelemetryConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.CreateOpenTelemetryConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateOpenTelemetryConnector`: OpenTelemetryConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.CreateOpenTelemetryConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.CreateOpenTelemetryConnector`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete OpenTelemetry Connector
 
-
+Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
 
 ### Example
 
@@ -100,8 +102,8 @@ package main
 import (
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteOpenTelemetryConnector(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.DeleteOpenTelemetryConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.DeleteOpenTelemetryConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Retrieve OpenTelemetry Connector
 
-
+Returns the OpenTelemetry connector specified by ID.
 
 ### Example
 
@@ -167,10 +170,11 @@ Retrieve OpenTelemetry Connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -184,12 +188,13 @@ func main() {
 
 	resp, r, err := api.GetOpenTelemetryConnector(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.GetOpenTelemetryConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.GetOpenTelemetryConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetOpenTelemetryConnector`: OpenTelemetryConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.GetOpenTelemetryConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.GetOpenTelemetryConnector`: %v\n", string(respJSON))
 }
 ```
 
@@ -231,7 +236,7 @@ Name | Type | Description  | Notes
 
 List OpenTelemetry Connectors
 
-
+Returns a list of OpenTelemetry connectors.
 
 ### Example
 
@@ -239,10 +244,11 @@ List OpenTelemetry Connectors
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -255,12 +261,13 @@ func main() {
 
 	resp, r, err := api.GetOpenTelemetryConnectors().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.GetOpenTelemetryConnectors``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.GetOpenTelemetryConnectors`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetOpenTelemetryConnectors`: OpenTelemetryConnectors
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.GetOpenTelemetryConnectors`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.GetOpenTelemetryConnectors`: %v\n", string(respJSON))
 }
 ```
 
@@ -299,7 +306,7 @@ Name | Type | Description  | Notes
 
 List assigned Operation IDs
 
-
+Returns the IDs of operations assigned to the connector.
 
 ### Example
 
@@ -307,10 +314,11 @@ List assigned Operation IDs
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -324,12 +332,13 @@ func main() {
 
 	resp, r, err := api.ListOpenTelemetryConnectorOperations(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.ListOpenTelemetryConnectorOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.ListOpenTelemetryConnectorOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `ListOpenTelemetryConnectorOperations`: OperationAssignments
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.ListOpenTelemetryConnectorOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.ListOpenTelemetryConnectorOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -371,7 +380,7 @@ Name | Type | Description  | Notes
 
 Replace assigned Operation
 
-
+Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
 ### Example
 
@@ -379,10 +388,11 @@ Replace assigned Operation
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -397,12 +407,13 @@ func main() {
 
 	resp, r, err := api.SetOpenTelemetryConnectorOperations(id).RequestBody(requestBody).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.SetOpenTelemetryConnectorOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.SetOpenTelemetryConnectorOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `SetOpenTelemetryConnectorOperations`: OperationAssignments
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.SetOpenTelemetryConnectorOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.SetOpenTelemetryConnectorOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -445,7 +456,7 @@ Name | Type | Description  | Notes
 
 Update OpenTelemetry Connector
 
-
+Updates the OpenTelemetry connector specified by ID.
 
 ### Example
 
@@ -453,10 +464,11 @@ Update OpenTelemetry Connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -471,12 +483,13 @@ func main() {
 
 	resp, r, err := api.UpdateOpenTelemetryConnector(id).OpenTelemetryConnector(openTelemetryConnector).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.UpdateOpenTelemetryConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OpenTelemetryConnectorsAPI.UpdateOpenTelemetryConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateOpenTelemetryConnector`: OpenTelemetryConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.UpdateOpenTelemetryConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `OpenTelemetryConnectorsAPI.UpdateOpenTelemetryConnector`: %v\n", string(respJSON))
 }
 ```
 

@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 Create Splunk HEC Connector
 
-
+Creates a Splunk HEC connector.
 
 ### Example
 
@@ -28,10 +28,11 @@ Create Splunk HEC Connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -45,12 +46,13 @@ func main() {
 
 	resp, r, err := api.CreateSplunkHecConnector().SplunkHecConnector(splunkHecConnector).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.CreateSplunkHecConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.CreateSplunkHecConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `CreateSplunkHecConnector`: SplunkHecConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.CreateSplunkHecConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.CreateSplunkHecConnector`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 
 Delete Splunk HEC Connector
 
-
+Deletes the Splunk HEC connector specified by ID. The associated operation is retained.
 
 ### Example
 
@@ -100,8 +102,8 @@ package main
 import (
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -115,8 +117,9 @@ func main() {
 
 	r, err := api.DeleteSplunkHecConnector(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.DeleteSplunkHecConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.DeleteSplunkHecConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 }
 ```
@@ -159,7 +162,7 @@ Name | Type | Description  | Notes
 
 Retrieve Splunk HEC Connector
 
-
+Returns the Splunk HEC connector specified by ID.
 
 ### Example
 
@@ -167,10 +170,11 @@ Retrieve Splunk HEC Connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -184,12 +188,13 @@ func main() {
 
 	resp, r, err := api.GetSplunkHecConnector(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.GetSplunkHecConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.GetSplunkHecConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetSplunkHecConnector`: SplunkHecConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.GetSplunkHecConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.GetSplunkHecConnector`: %v\n", string(respJSON))
 }
 ```
 
@@ -231,7 +236,7 @@ Name | Type | Description  | Notes
 
 List Splunk HEC Connectors
 
-
+Returns a list of Splunk HEC connectors.
 
 ### Example
 
@@ -239,10 +244,11 @@ List Splunk HEC Connectors
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -255,12 +261,13 @@ func main() {
 
 	resp, r, err := api.GetSplunkHecConnectors().Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.GetSplunkHecConnectors``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.GetSplunkHecConnectors`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetSplunkHecConnectors`: SplunkHecConnectors
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.GetSplunkHecConnectors`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.GetSplunkHecConnectors`: %v\n", string(respJSON))
 }
 ```
 
@@ -299,7 +306,7 @@ Name | Type | Description  | Notes
 
 List assigned Operation IDs
 
-
+Returns the IDs of operations assigned to the connector.
 
 ### Example
 
@@ -307,10 +314,11 @@ List assigned Operation IDs
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -324,12 +332,13 @@ func main() {
 
 	resp, r, err := api.ListSplunkHecConnectorOperations(id).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.ListSplunkHecConnectorOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.ListSplunkHecConnectorOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `ListSplunkHecConnectorOperations`: OperationAssignments
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.ListSplunkHecConnectorOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.ListSplunkHecConnectorOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -371,7 +380,7 @@ Name | Type | Description  | Notes
 
 Replace assigned Operation
 
-
+Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
 ### Example
 
@@ -379,10 +388,11 @@ Replace assigned Operation
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -397,12 +407,13 @@ func main() {
 
 	resp, r, err := api.SetSplunkHecConnectorOperations(id).RequestBody(requestBody).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.SetSplunkHecConnectorOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.SetSplunkHecConnectorOperations`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `SetSplunkHecConnectorOperations`: OperationAssignments
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.SetSplunkHecConnectorOperations`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.SetSplunkHecConnectorOperations`: %v\n", string(respJSON))
 }
 ```
 
@@ -445,7 +456,7 @@ Name | Type | Description  | Notes
 
 Update Splunk HEC Connector
 
-
+Updates the Splunk HEC connector specified by ID.
 
 ### Example
 
@@ -453,10 +464,11 @@ Update Splunk HEC Connector
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/connectors"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/connectors"
 )
 
 func main() {
@@ -471,12 +483,13 @@ func main() {
 
 	resp, r, err := api.UpdateSplunkHecConnector(id).SplunkHecConnector(splunkHecConnector).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.UpdateSplunkHecConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SplunkHECConnectorsAPI.UpdateSplunkHecConnector`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UpdateSplunkHecConnector`: SplunkHecConnector
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.UpdateSplunkHecConnector`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `SplunkHECConnectorsAPI.UpdateSplunkHecConnector`: %v\n", string(respJSON))
 }
 ```
 

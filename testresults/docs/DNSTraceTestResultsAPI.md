@@ -14,6 +14,7 @@ Method | HTTP request | Description
 
 Get DNS trace test results
 
+Returns a DNS record from the requesting agent's point of view. This is similar to dig +trace.
 
 
 ### Example
@@ -22,11 +23,12 @@ Get DNS trace test results
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
     "time"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/testresults"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/testresults"
 )
 
 func main() {
@@ -44,12 +46,13 @@ func main() {
 
 	resp, r, err := api.GetTestDnsTraceResults(testId).Aid(aid).Window(window).StartDate(startDate).EndDate(endDate).Cursor(cursor).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceTestResultsAPI.GetTestDnsTraceResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DNSTraceTestResultsAPI.GetTestDnsTraceResults`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `GetTestDnsTraceResults`: DnsTraceTestResults
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `DNSTraceTestResultsAPI.GetTestDnsTraceResults`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `DNSTraceTestResultsAPI.GetTestDnsTraceResults`: %v\n", string(respJSON))
 }
 ```
 

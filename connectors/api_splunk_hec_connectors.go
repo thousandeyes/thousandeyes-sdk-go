@@ -11,9 +11,9 @@ package connectors
 
 import (
 	"bytes"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v3/internal/error"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/internal/request"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
 	"io"
 	"net/http"
 	"net/url"

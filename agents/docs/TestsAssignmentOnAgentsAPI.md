@@ -16,7 +16,17 @@ Method | HTTP request | Description
 
 Assign tests to an agent
 
+Assign tests to a specific Agent. Existing assigned tests are not removed.
 
+**Important notes:**
+
+  * The operation fails if the specified agent does not exist.
+
+  * If any provided test ID is invalid, the entire operation is canceled.
+
+  * Already assigned tests are ignored; other valid tests will be assigned.
+
+  * This operation does not overwrite existing assignments.
 
 ### Example
 
@@ -24,10 +34,11 @@ Assign tests to an agent
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/agents"
 )
 
 func main() {
@@ -42,12 +53,13 @@ func main() {
 
 	resp, r, err := api.AssignTests(agentId).AgentTestsAssignRequest(agentTestsAssignRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TestsAssignmentOnAgentsAPI.AssignTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TestsAssignmentOnAgentsAPI.AssignTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `AssignTests`: AgentDetails
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TestsAssignmentOnAgentsAPI.AssignTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TestsAssignmentOnAgentsAPI.AssignTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -90,7 +102,17 @@ Name | Type | Description  | Notes
 
 Overwrite tests assigned to an agent
 
+Replaces all tests assigned to a specific agent with the new set of test IDs provided.
 
+**Important notes:**
+
+  * The operation fails if the specified agent does not exist.
+
+  * If any test ID is invalid, the operation is canceled and no changes are made.
+
+  * Already assigned tests that are also in the request are ignored.
+
+  * Previously assigned tests not included in the request will be removed.
 
 ### Example
 
@@ -98,10 +120,11 @@ Overwrite tests assigned to an agent
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/agents"
 )
 
 func main() {
@@ -116,12 +139,13 @@ func main() {
 
 	resp, r, err := api.OverwriteTests(agentId).AgentTestsAssignRequest(agentTestsAssignRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TestsAssignmentOnAgentsAPI.OverwriteTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TestsAssignmentOnAgentsAPI.OverwriteTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `OverwriteTests`: AgentDetails
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TestsAssignmentOnAgentsAPI.OverwriteTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TestsAssignmentOnAgentsAPI.OverwriteTests`: %v\n", string(respJSON))
 }
 ```
 
@@ -164,7 +188,13 @@ Name | Type | Description  | Notes
 
 Unassign tests from an agent
 
+Unassigns the specified tests from a specific agent.
 
+**Important notes:**
+
+  * The operation fails if the specified agent does not exist.
+
+  * If any test ID is invalid, the operation is canceled and no changes are made.
 
 ### Example
 
@@ -172,10 +202,11 @@ Unassign tests from an agent
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v3/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v4/agents"
 )
 
 func main() {
@@ -190,12 +221,13 @@ func main() {
 
 	resp, r, err := api.UnassignTests(agentId).AgentTestsAssignRequest(agentTestsAssignRequest).Aid(aid).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TestsAssignmentOnAgentsAPI.UnassignTests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TestsAssignmentOnAgentsAPI.UnassignTests`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+		return
 	}
 	// response from `UnassignTests`: AgentDetails
-	json, _ := resp.MarshalJSON()
-	fmt.Fprintf(os.Stdout, "Response from `TestsAssignmentOnAgentsAPI.UnassignTests`: %v\n", string(json))
+	respJSON, _ := json.Marshal(resp)
+	fmt.Fprintf(os.Stdout, "Response from `TestsAssignmentOnAgentsAPI.UnassignTests`: %v\n", string(respJSON))
 }
 ```
 
