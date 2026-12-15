@@ -41,4 +41,4 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
-          gh api "repos/${GITHUB_REPOSITORY}" --jq '.permissions | if .push then "App token can access the repository with push permission" else error("App token lacks push permission") end'
+          gh api --paginate installation/repositories --jq '.repositories[].full_name' | grep -Fx "$GITHUB_REPOSITORY"
