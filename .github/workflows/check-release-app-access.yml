@@ -30,8 +30,15 @@ jobs:
           exit "$missing"
 
       - name: Create Contents-write app token
+        id: app-token
         uses: actions/create-github-app-token@v3
         with:
           client-id: ${{ vars.API_TEAM_AUTOMATION_CLIENT_ID }}
           private-key: ${{ secrets.API_TEAM_AUTOMATION_PRIVATE_KEY }}
           permission-contents: write
+
+      - name: Verify repository access
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}" --jq '.permissions | if .push then "App token can access the repository with push permission" else error("App token lacks push permission") end'
