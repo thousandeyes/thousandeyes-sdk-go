@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The unique ID of the resource. | [optional] [readonly]
 **LastModifiedDate** | Pointer to **int64** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
-**Links** | Pointer to [**SelfLinks**](SelfLinks.md) |  | [optional]
+**Links** | Pointer to [**SelfLinks**](SelfLinks.md) |  | [optional] [readonly]
 **Type** | [**OpenTelemetryConnectorType**](OpenTelemetryConnectorType.md) |  |
 **Name** | **string** |  |
 **Target** | **string** | The HTTPS ingestion URL. HTTP uses the complete URL without appending a path. gRPC requires a host and optional port, with no path. |

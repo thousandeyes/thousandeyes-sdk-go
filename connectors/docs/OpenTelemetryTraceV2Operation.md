@@ -6,12 +6,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The unique ID of the resource. | [optional] [readonly]
 **LastModifiedDate** | Pointer to **int64** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
-**Links** | Pointer to [**SelfLinks**](SelfLinks.md) |  | [optional]
+**Links** | Pointer to [**SelfLinks**](SelfLinks.md) |  | [optional] [readonly]
 **Name** | **string** | The operation name, up to 255 characters after trimming. |
 **Enabled** | **bool** | Whether the operation is enabled. |
 **Signal** | **string** | The OpenTelemetry signal. Cannot be changed after creation. |
 **DataModelVersion** | **string** | The data model version. Cannot be changed after creation. |
-**Type** | Pointer to [**OpenTelemetryOperationType**](OpenTelemetryOperationType.md) |  | [optional]
+**Type** | Pointer to [**OpenTelemetryOperationType**](OpenTelemetryOperationType.md) |  | [optional] [readonly]
 **Input** | [**OpenTelemetryTraceV2Input**](OpenTelemetryTraceV2Input.md) |  |
 **Processors** | Pointer to [**NullableOpenTelemetryTraceV2Processors**](OpenTelemetryTraceV2Processors.md) |  | [optional]
 **Status** | Pointer to [**OperationStatus**](OperationStatus.md) | The delivery status, independent of whether the operation is enabled. | [optional] [readonly]

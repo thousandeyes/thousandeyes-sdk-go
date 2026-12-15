@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The unique ID of the resource. | [optional] [readonly]
 **LastModifiedDate** | Pointer to **int64** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
-**Links** | Pointer to [**SelfLinks**](SelfLinks.md) |  | [optional]
+**Links** | Pointer to [**SelfLinks**](SelfLinks.md) |  | [optional] [readonly]
 **Type** | [**SplunkHecConnectorType**](SplunkHecConnectorType.md) |  |
 **Name** | **string** |  |
 **Target** | **string** | The HTTPS HEC ingestion URL. |
