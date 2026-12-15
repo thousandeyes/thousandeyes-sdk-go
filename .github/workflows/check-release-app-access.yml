@@ -1,0 +1,37 @@
+name: Check release app access
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check credentials are available
+        env:
+          CLIENT_ID: ${{ vars.API_TEAM_AUTOMATION_CLIENT_ID }}
+          PRIVATE_KEY: ${{ secrets.API_TEAM_AUTOMATION_PRIVATE_KEY }}
+        run: |
+          missing=0
+          if [ -n "$CLIENT_ID" ]; then
+            echo 'API_TEAM_AUTOMATION_CLIENT_ID is available'
+          else
+            echo 'API_TEAM_AUTOMATION_CLIENT_ID is missing'
+            missing=1
+          fi
+          if [ -n "$PRIVATE_KEY" ]; then
+            echo 'API_TEAM_AUTOMATION_PRIVATE_KEY is available'
+          else
+            echo 'API_TEAM_AUTOMATION_PRIVATE_KEY is missing'
+            missing=1
+          fi
+          exit "$missing"
+
+      - name: Create Contents-write app token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.API_TEAM_AUTOMATION_CLIENT_ID }}
+          private-key: ${{ secrets.API_TEAM_AUTOMATION_PRIVATE_KEY }}
+          permission-contents: write
