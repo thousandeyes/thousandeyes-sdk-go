@@ -11,6 +11,7 @@ package endpointtests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -30,6 +31,7 @@ type ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest struct {
 	ApiService *AgentToServerEndpointScheduledTestsAPIService
 	testId *[]string
 	aid *string
+	options client.CallOptions
 }
 
 // Endpoint test IDs to delete. Specify this parameter once for each test ID. The request must not contain more than the maximum number of tests supported by the operation. If the limit is exceeded, the &#x60;400 Bad Request&#x60; response includes the supported maximum in &#x60;maximumTestsSupported&#x60;.
@@ -46,6 +48,53 @@ func (r ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest) Aid(aid string)
 
 func (r ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest) Execute() (*EndpointTestBulkDeleteResult, *http.Response, error) {
 	return r.ApiService.BulkDeleteAgentToServerEndpointScheduledTestsExecute(r)
+}
+
+// ExecuteContext runs BulkDeleteAgentToServerEndpointScheduledTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest) ExecuteContext(ctx context.Context) (*EndpointTestBulkDeleteResult, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest) Options(opts client.CallOptions) ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest) WithContext(ctx context.Context) ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest) WithHeader(name, value string) ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest) WithHeaderValues(name string, values ...string) ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest) WithBearerToken(token string) ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest) WithContentType(contentType string) ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest) WithAccept(accept string) ApiBulkDeleteAgentToServerEndpointScheduledTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -119,11 +168,21 @@ func (a *AgentToServerEndpointScheduledTestsAPIService) BulkDeleteAgentToServerE
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -181,6 +240,7 @@ type ApiCreateAgentToServerEndpointScheduledTestRequest struct {
 	ApiService *AgentToServerEndpointScheduledTestsAPIService
 	endpointAgentToServerTestRequest *EndpointAgentToServerTestRequest
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiCreateAgentToServerEndpointScheduledTestRequest) EndpointAgentToServerTestRequest(endpointAgentToServerTestRequest EndpointAgentToServerTestRequest) ApiCreateAgentToServerEndpointScheduledTestRequest {
@@ -196,6 +256,53 @@ func (r ApiCreateAgentToServerEndpointScheduledTestRequest) Aid(aid string) ApiC
 
 func (r ApiCreateAgentToServerEndpointScheduledTestRequest) Execute() (*EndpointAgentToServerTest, *http.Response, error) {
 	return r.ApiService.CreateAgentToServerEndpointScheduledTestExecute(r)
+}
+
+// ExecuteContext runs CreateAgentToServerEndpointScheduledTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateAgentToServerEndpointScheduledTestRequest) ExecuteContext(ctx context.Context) (*EndpointAgentToServerTest, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateAgentToServerEndpointScheduledTestRequest) Options(opts client.CallOptions) ApiCreateAgentToServerEndpointScheduledTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateAgentToServerEndpointScheduledTestRequest) WithContext(ctx context.Context) ApiCreateAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateAgentToServerEndpointScheduledTestRequest) WithHeader(name, value string) ApiCreateAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateAgentToServerEndpointScheduledTestRequest) WithHeaderValues(name string, values ...string) ApiCreateAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateAgentToServerEndpointScheduledTestRequest) WithBearerToken(token string) ApiCreateAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateAgentToServerEndpointScheduledTestRequest) WithContentType(contentType string) ApiCreateAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateAgentToServerEndpointScheduledTestRequest) WithAccept(accept string) ApiCreateAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -254,6 +361,9 @@ func (a *AgentToServerEndpointScheduledTestsAPIService) CreateAgentToServerEndpo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.endpointAgentToServerTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -261,6 +371,13 @@ func (a *AgentToServerEndpointScheduledTestsAPIService) CreateAgentToServerEndpo
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -326,6 +443,7 @@ type ApiDeleteAgentToServerEndpointScheduledTestRequest struct {
 	ApiService *AgentToServerEndpointScheduledTestsAPIService
 	testId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -336,6 +454,53 @@ func (r ApiDeleteAgentToServerEndpointScheduledTestRequest) Aid(aid string) ApiD
 
 func (r ApiDeleteAgentToServerEndpointScheduledTestRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteAgentToServerEndpointScheduledTestExecute(r)
+}
+
+// ExecuteContext runs DeleteAgentToServerEndpointScheduledTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteAgentToServerEndpointScheduledTestRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteAgentToServerEndpointScheduledTestRequest) Options(opts client.CallOptions) ApiDeleteAgentToServerEndpointScheduledTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteAgentToServerEndpointScheduledTestRequest) WithContext(ctx context.Context) ApiDeleteAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteAgentToServerEndpointScheduledTestRequest) WithHeader(name, value string) ApiDeleteAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteAgentToServerEndpointScheduledTestRequest) WithHeaderValues(name string, values ...string) ApiDeleteAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteAgentToServerEndpointScheduledTestRequest) WithBearerToken(token string) ApiDeleteAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteAgentToServerEndpointScheduledTestRequest) WithContentType(contentType string) ApiDeleteAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteAgentToServerEndpointScheduledTestRequest) WithAccept(accept string) ApiDeleteAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -389,11 +554,21 @@ func (a *AgentToServerEndpointScheduledTestsAPIService) DeleteAgentToServerEndpo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -446,6 +621,7 @@ type ApiGetAgentToServerEndpointScheduledTestRequest struct {
 	ApiService *AgentToServerEndpointScheduledTestsAPIService
 	testId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -456,6 +632,53 @@ func (r ApiGetAgentToServerEndpointScheduledTestRequest) Aid(aid string) ApiGetA
 
 func (r ApiGetAgentToServerEndpointScheduledTestRequest) Execute() (*EndpointAgentToServerTest, *http.Response, error) {
 	return r.ApiService.GetAgentToServerEndpointScheduledTestExecute(r)
+}
+
+// ExecuteContext runs GetAgentToServerEndpointScheduledTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAgentToServerEndpointScheduledTestRequest) ExecuteContext(ctx context.Context) (*EndpointAgentToServerTest, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAgentToServerEndpointScheduledTestRequest) Options(opts client.CallOptions) ApiGetAgentToServerEndpointScheduledTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAgentToServerEndpointScheduledTestRequest) WithContext(ctx context.Context) ApiGetAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAgentToServerEndpointScheduledTestRequest) WithHeader(name, value string) ApiGetAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAgentToServerEndpointScheduledTestRequest) WithHeaderValues(name string, values ...string) ApiGetAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAgentToServerEndpointScheduledTestRequest) WithBearerToken(token string) ApiGetAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAgentToServerEndpointScheduledTestRequest) WithContentType(contentType string) ApiGetAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAgentToServerEndpointScheduledTestRequest) WithAccept(accept string) ApiGetAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -511,11 +734,21 @@ func (a *AgentToServerEndpointScheduledTestsAPIService) GetAgentToServerEndpoint
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -572,6 +805,7 @@ type ApiGetAgentToServerEndpointScheduledTestsRequest struct {
 
 	ApiService *AgentToServerEndpointScheduledTestsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -582,6 +816,53 @@ func (r ApiGetAgentToServerEndpointScheduledTestsRequest) Aid(aid string) ApiGet
 
 func (r ApiGetAgentToServerEndpointScheduledTestsRequest) Execute() (*EndpointAgentToServerTests, *http.Response, error) {
 	return r.ApiService.GetAgentToServerEndpointScheduledTestsExecute(r)
+}
+
+// ExecuteContext runs GetAgentToServerEndpointScheduledTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAgentToServerEndpointScheduledTestsRequest) ExecuteContext(ctx context.Context) (*EndpointAgentToServerTests, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAgentToServerEndpointScheduledTestsRequest) Options(opts client.CallOptions) ApiGetAgentToServerEndpointScheduledTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAgentToServerEndpointScheduledTestsRequest) WithContext(ctx context.Context) ApiGetAgentToServerEndpointScheduledTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAgentToServerEndpointScheduledTestsRequest) WithHeader(name, value string) ApiGetAgentToServerEndpointScheduledTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAgentToServerEndpointScheduledTestsRequest) WithHeaderValues(name string, values ...string) ApiGetAgentToServerEndpointScheduledTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAgentToServerEndpointScheduledTestsRequest) WithBearerToken(token string) ApiGetAgentToServerEndpointScheduledTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAgentToServerEndpointScheduledTestsRequest) WithContentType(contentType string) ApiGetAgentToServerEndpointScheduledTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAgentToServerEndpointScheduledTestsRequest) WithAccept(accept string) ApiGetAgentToServerEndpointScheduledTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -638,11 +919,21 @@ func (a *AgentToServerEndpointScheduledTestsAPIService) GetAgentToServerEndpoint
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -697,6 +988,7 @@ type ApiUpdateAgentToServerEndpointScheduledTestRequest struct {
 	testId string
 	endpointNetworkTestUpdate *EndpointNetworkTestUpdate
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUpdateAgentToServerEndpointScheduledTestRequest) EndpointNetworkTestUpdate(endpointNetworkTestUpdate EndpointNetworkTestUpdate) ApiUpdateAgentToServerEndpointScheduledTestRequest {
@@ -712,6 +1004,53 @@ func (r ApiUpdateAgentToServerEndpointScheduledTestRequest) Aid(aid string) ApiU
 
 func (r ApiUpdateAgentToServerEndpointScheduledTestRequest) Execute() (*EndpointAgentToServerTest, *http.Response, error) {
 	return r.ApiService.UpdateAgentToServerEndpointScheduledTestExecute(r)
+}
+
+// ExecuteContext runs UpdateAgentToServerEndpointScheduledTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateAgentToServerEndpointScheduledTestRequest) ExecuteContext(ctx context.Context) (*EndpointAgentToServerTest, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateAgentToServerEndpointScheduledTestRequest) Options(opts client.CallOptions) ApiUpdateAgentToServerEndpointScheduledTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateAgentToServerEndpointScheduledTestRequest) WithContext(ctx context.Context) ApiUpdateAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateAgentToServerEndpointScheduledTestRequest) WithHeader(name, value string) ApiUpdateAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateAgentToServerEndpointScheduledTestRequest) WithHeaderValues(name string, values ...string) ApiUpdateAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateAgentToServerEndpointScheduledTestRequest) WithBearerToken(token string) ApiUpdateAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateAgentToServerEndpointScheduledTestRequest) WithContentType(contentType string) ApiUpdateAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateAgentToServerEndpointScheduledTestRequest) WithAccept(accept string) ApiUpdateAgentToServerEndpointScheduledTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -771,6 +1110,9 @@ func (a *AgentToServerEndpointScheduledTestsAPIService) UpdateAgentToServerEndpo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.endpointNetworkTestUpdate
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -778,6 +1120,13 @@ func (a *AgentToServerEndpointScheduledTestsAPIService) UpdateAgentToServerEndpo
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

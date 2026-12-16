@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"log"
 	"net/http"
 	"net/http/httputil"
 	"net/url"
@@ -16,6 +15,7 @@ import (
 	"regexp"
 	"strings"
 	"sync"
+	"time"
 )
 
 const sensitiveFieldPattern = `(?:password|secret(?:[_-]?key)?|api[_-]?key|` +
@@ -45,6 +45,8 @@ type APIClient struct {
 	retryLayerMu        sync.Mutex
 	retryLayerTransport *sdkTransport
 	retryLayer          http.RoundTripper
+	mu                  sync.Mutex
+	middleware          []Middleware
 	Common              Service // Reuse a single struct instead of allocating one for each service on the heap.
 }
 
@@ -67,6 +69,8 @@ func NewRetryAPIClient(httpClient *http.Client) *http.Client {
 // client created from cfg sends through cfg.HTTPClient, so changes to it, such
 // as its Timeout, apply to all of them, while each API client keeps the retry
 // settings it was created with. Retry layers never nest.
+// Middleware registered on cfg is copied onto this client. Use adds hooks to
+// this client only.
 func NewAPIClient(cfg *Configuration) *APIClient {
 	c := new(APIClient)
 	c.cfg = cfg
@@ -78,6 +82,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 		cfg.HTTPClient = newSDKHTTPClient(cfg.HTTPClient, c.retry)
 	}
 	c.httpClient = cfg.HTTPClient
+	c.middleware = cfg.middlewareSnapshot()
 	c.Common.Client = c
 
 	return c
@@ -87,7 +92,8 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 // Caution: modifying the configuration while live can cause data races and potentially unwanted behavior.
 // Retry is read only when the client is created. HTTPClient is the HTTP client every API client created
 // from this configuration uses. Replacing it afterwards with an http.Client that was not created by the
-// SDK makes the client send requests through it as-is, without SDK retries. Replacing it with the
+// SDK sends requests through that client once, without SDK retries. Middleware
+// registered on this API client still runs once. Replacing it with the
 // HTTPClient of another configuration sends requests through that client with this API client's own
 // retry settings.
 func (c *APIClient) GetConfig() *Configuration {
@@ -116,27 +122,160 @@ func (c *APIClient) retryLayerFor(transport *sdkTransport) http.RoundTripper {
 	return c.retryLayer
 }
 
-// CallAPI do the request.
+// needsReplayableBody is true only when this call can run more than one
+// attempt. A disabled retry config, or a replaced non-SDK HTTP client, sends
+// the body once, so the request is not buffered first.
+func (c *APIClient) needsReplayableBody(httpClient *http.Client) bool {
+	if c.retry != nil && c.retry.Disabled {
+		return false
+	}
+	return isSDKClient(httpClient)
+}
+
+// replayBufferTimeout is the duration used only for the replay-buffer read.
+// The SDK wrapper Timeout wins when it is greater than 0. When that Timeout
+// is 0, a Timeout on the caller-supplied inner client still bounds the
+// buffer. Neither value is copied onto the other client.
+func replayBufferTimeout(httpClient *http.Client) time.Duration {
+	if httpClient != nil && httpClient.Timeout > 0 {
+		return httpClient.Timeout
+	}
+	if base := unwrapSDKClient(httpClient); base != nil && base.Timeout > 0 {
+		return base.Timeout
+	}
+	return 0
+}
+
+// replayBufferContext applies client Timeout to the replay-buffer read when
+// Timeout is greater than 0 and parent has no earlier deadline. Timeout 0
+// leaves parent unchanged.
+func replayBufferContext(parent context.Context, timeout time.Duration) (context.Context, context.CancelFunc) {
+	if timeout <= 0 {
+		return parent, nil
+	}
+	if parent == nil {
+		parent = context.Background()
+	}
+	if deadline, ok := parent.Deadline(); ok && !deadline.After(time.Now().Add(timeout)) {
+		return parent, nil
+	}
+	return context.WithTimeout(parent, timeout)
+}
+
+// CallAPI executes one logical API call.
+// SDK retries, when enabled, run inside the HTTP client created by NewAPIClient.
+// Middleware runs once per attempt from that retry layer, on a header clone, and
+// does not run again when that attempt follows a redirect. The SDK HTTP client
+// does not follow a redirect the supplied client already finished. A
+// caller-supplied client that replaces the SDK client is used once, still with
+// middleware, and without the SDK retry layer. Transport and redirect errors
+// from that client are the *url.Error values its Do method returns. When Debug
+// is on, a failed response-body read for the dump is returned instead of a
+// successful call with partial bytes. When retries are disabled, or the
+// active HTTP client is not an SDK client, CallAPI does not buffer a
+// one-shot request body before the attempt, so a canceled context or that
+// client's Timeout can fail the call without waiting on an unread pipe.
+// When retries are enabled, a Timeout greater than 0 on the active SDK
+// client also bounds that buffer read if the request context has no
+// earlier deadline. If that Timeout is 0, a Timeout on the caller-supplied
+// inner client still bounds the buffer read. That Timeout is not copied
+// onto the SDK wrapper. A wrapper Timeout used for buffering is kept on
+// the outgoing request until the response body is closed or reaches EOF,
+// matching http.Client.Timeout. Failed calls cancel that context immediately.
 func (c *APIClient) CallAPI(request *http.Request) (*http.Response, error) {
-	if c.cfg.Debug {
-		dump, err := dumpRedactedRequest(request)
+	if request == nil {
+		return nil, errors.New("client: request is nil")
+	}
+	httpClient := c.currentHTTPClient()
+	ctx := request.Context()
+	var cancel context.CancelFunc
+	if c.needsReplayableBody(httpClient) {
+		bufCtx, bufCancel := replayBufferContext(request.Context(), replayBufferTimeout(httpClient))
+		err := ensureReplayable(request, bufCtx)
+		// A Timeout on the SDK wrapper covers buffering, Do, and the
+		// response body. A Timeout only on the supplied inner client stays
+		// per-attempt, so that buffer deadline is not kept on the outgoing
+		// request.
+		if httpClient.Timeout > 0 {
+			ctx = bufCtx
+			cancel = bufCancel
+		} else if bufCancel != nil {
+			bufCancel()
+		}
 		if err != nil {
-			log.Printf("failed to dump request for debug logging: %v", err)
-		} else {
-			log.Printf("\n%s\n", string(dump))
+			if cancel != nil {
+				cancel()
+			}
+			return nil, err
 		}
 	}
-
-	resp, err := c.currentHTTPClient().Do(request.WithContext(context.WithValue(request.Context(), apiClientKey{}, c)))
-
-	if c.cfg.Debug && resp != nil {
-		dump, err := httputil.DumpResponse(resp, true)
-		if err != nil {
-			return resp, err
-		}
-		log.Printf("\n%s\n", string(redactSensitiveData(dump)))
+	if c.cfg != nil && c.cfg.Debug {
+		c.logRequest(request)
 	}
 
+	logicalBody := request.Body
+	if request.GetBody != nil && !skipBody(logicalBody) {
+		// Each attempt reads a new body through GetBody. Keep the caller's
+		// body unread so it can be closed exactly once when the call returns.
+		request.Body = nil
+		defer closeReader(logicalBody)
+	}
+
+	outgoing := request.WithContext(context.WithValue(ctx, apiClientKey{}, c))
+	var resp *http.Response
+	var err error
+	if isSDKClient(httpClient) {
+		resp, err = httpClient.Do(outgoing)
+	} else {
+		resp, err = clientRoundTripper{client: httpClient}.RoundTrip(outgoing)
+	}
+	if c.cfg != nil && c.cfg.Debug {
+		if dumpErr := c.logResponse(resp); dumpErr != nil {
+			if err == nil {
+				err = dumpErr
+			} else {
+				err = errors.Join(err, dumpErr)
+			}
+		}
+	}
+	return attachTimeoutCancel(resp, err, cancel)
+}
+
+// cancelOnClose keeps a Timeout context alive until the caller finishes the
+// response body. Generated Execute methods read the body after CallAPI returns.
+type cancelOnClose struct {
+	body   io.ReadCloser
+	cancel context.CancelFunc
+	once   sync.Once
+}
+
+func (c *cancelOnClose) Read(p []byte) (int, error) {
+	n, err := c.body.Read(p)
+	if err != nil {
+		c.once.Do(c.cancel)
+	}
+	return n, err
+}
+
+func (c *cancelOnClose) Close() error {
+	err := c.body.Close()
+	c.once.Do(c.cancel)
+	return err
+}
+
+func (c *cancelOnClose) Unwrap() io.ReadCloser {
+	return c.body
+}
+
+func attachTimeoutCancel(resp *http.Response, err error, cancel context.CancelFunc) (*http.Response, error) {
+	if cancel == nil {
+		return resp, err
+	}
+	if err != nil || resp == nil || skipBody(resp.Body) {
+		cancel()
+		return resp, err
+	}
+	resp.Body = &cancelOnClose{body: resp.Body, cancel: cancel}
 	return resp, err
 }
 
@@ -187,12 +326,25 @@ func (c *APIClient) PrepareRequest(
 
 	var body *bytes.Buffer
 
+	// One canonical key per header. Mixed-case Authorization must not survive
+	// as a second map entry that Header.Get and Header.Del cannot see.
+	headerParams = canonicalHeaderParams(headerParams)
+
 	// Detect postBody type and post.
 	if postBody != nil {
-		contentType := headerParams["Content-Type"]
+		contentType := ""
+		if headerParams != nil {
+			contentType = headerParams["Content-Type"]
+		}
 		if contentType == "" {
 			contentType = detectContentType(postBody)
+			if headerParams == nil {
+				headerParams = map[string]string{}
+			}
 			headerParams["Content-Type"] = contentType
+		}
+		if err = rejectUnencodableBody(postBody, contentType); err != nil {
+			return nil, err
 		}
 
 		body, err = setBody(postBody, contentType)
@@ -244,9 +396,9 @@ func (c *APIClient) PrepareRequest(
 
 	// add header parameters, if any
 	if len(headerParams) > 0 {
-		headers := http.Header{}
+		headers := make(http.Header)
 		for h, v := range headerParams {
-			headers[h] = []string{v}
+			headers.Set(h, v)
 		}
 		localVarRequest.Header = headers
 	}
@@ -254,9 +406,10 @@ func (c *APIClient) PrepareRequest(
 	// Add the user agent to the request.
 	localVarRequest.Header.Add("User-Agent", c.cfg.BuildUserAgent())
 
-	// Bearer Authentication
-	if c.cfg.AuthToken != "" {
-		localVarRequest.Header.Add("Authorization", "Bearer "+c.cfg.AuthToken)
+	// Bearer Authentication. A header already set by the caller is left unchanged
+	// so per-call authorization is not duplicated with the configured token.
+	if c.cfg.AuthToken != "" && localVarRequest.Header.Get("Authorization") == "" {
+		localVarRequest.Header.Set("Authorization", "Bearer "+c.cfg.AuthToken)
 	}
 
 	if c.cfg.Context != nil {
@@ -345,6 +498,17 @@ func setBody(body interface{}, contentType string) (bodyBuf *bytes.Buffer, err e
 		return nil, err
 	}
 	return bodyBuf, nil
+}
+
+func canonicalHeaderParams(headerParams map[string]string) map[string]string {
+	if len(headerParams) == 0 {
+		return headerParams
+	}
+	canonical := make(map[string]string, len(headerParams))
+	for key, value := range headerParams {
+		canonical[http.CanonicalHeaderKey(key)] = value
+	}
+	return canonical
 }
 
 // detectContentType method is used to figure out `Request.Body` content type for request header

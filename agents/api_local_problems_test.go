@@ -29,7 +29,7 @@ func TestLocalProblemsAPIService_GetAgentsLocalProblems(t *testing.T) {
 	var window string = "12h"
 	var startDate time.Time
 	var endDate time.Time
-	responseBodyJSON := []byte("{\n  \"endDate\" : \"2022-07-18T22:00:54Z\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"localProblems\" : [ {\n    \"duration\" : 480,\n    \"agent\" : {\n      \"agentId\" : \"281474976710706\",\n      \"agentName\" : \"thousandeyes-stg-va-254\",\n      \"location\" : \"San Francisco Bay Area\",\n      \"countryId\" : \"US\"\n    },\n    \"endDate\" : \"2026-05-18T03:22:00Z\",\n    \"active\" : false,\n    \"startDate\" : \"2026-05-18T03:14:00Z\"\n  }, {\n    \"duration\" : 480,\n    \"agent\" : {\n      \"agentId\" : \"281474976710706\",\n      \"agentName\" : \"thousandeyes-stg-va-254\",\n      \"location\" : \"San Francisco Bay Area\",\n      \"countryId\" : \"US\"\n    },\n    \"endDate\" : \"2026-05-18T03:22:00Z\",\n    \"active\" : false,\n    \"startDate\" : \"2026-05-18T03:14:00Z\"\n  } ],\n  \"startDate\" : \"2022-07-17T22:00:54Z\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"endDate\" : \"2022-07-18T22:00:54Z\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"localProblems\" : [ {\r\n    \"duration\" : 480,\r\n    \"agent\" : {\r\n      \"agentId\" : \"281474976710706\",\r\n      \"agentName\" : \"thousandeyes-stg-va-254\",\r\n      \"location\" : \"San Francisco Bay Area\",\r\n      \"countryId\" : \"US\"\r\n    },\r\n    \"endDate\" : \"2026-05-18T03:22:00Z\",\r\n    \"active\" : false,\r\n    \"startDate\" : \"2026-05-18T03:14:00Z\"\r\n  }, {\r\n    \"duration\" : 480,\r\n    \"agent\" : {\r\n      \"agentId\" : \"281474976710706\",\r\n      \"agentName\" : \"thousandeyes-stg-va-254\",\r\n      \"location\" : \"San Francisco Bay Area\",\r\n      \"countryId\" : \"US\"\r\n    },\r\n    \"endDate\" : \"2026-05-18T03:22:00Z\",\r\n    \"active\" : false,\r\n    \"startDate\" : \"2026-05-18T03:14:00Z\"\r\n  } ],\r\n  \"startDate\" : \"2022-07-17T22:00:54Z\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse LocalProblemAgentResults
@@ -184,7 +184,7 @@ func TestLocalProblemsAPIService_GetAgentsLocalProblems_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -200,7 +200,7 @@ func TestLocalProblemsAPIService_GetAgentsLocalProblems_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -216,7 +216,7 @@ func TestLocalProblemsAPIService_GetAgentsLocalProblems_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -232,7 +232,7 @@ func TestLocalProblemsAPIService_GetAgentsLocalProblems_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -248,7 +248,7 @@ func TestLocalProblemsAPIService_GetAgentsLocalProblems_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -264,7 +264,7 @@ func TestLocalProblemsAPIService_GetAgentsLocalProblems_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -280,7 +280,7 @@ func TestLocalProblemsAPIService_GetAgentsLocalProblems_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

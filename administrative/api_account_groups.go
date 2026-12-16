@@ -11,6 +11,7 @@ package administrative
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -29,6 +30,7 @@ type ApiCreateAccountGroupRequest struct {
 	ApiService *AccountGroupsAPIService
 	accountGroupRequest *AccountGroupRequest
 	expand *[]ExpandAccountGroupOptions
+	options client.CallOptions
 }
 
 func (r ApiCreateAccountGroupRequest) AccountGroupRequest(accountGroupRequest AccountGroupRequest) ApiCreateAccountGroupRequest {
@@ -44,6 +46,53 @@ func (r ApiCreateAccountGroupRequest) Expand(expand []ExpandAccountGroupOptions)
 
 func (r ApiCreateAccountGroupRequest) Execute() (*CreatedAccountGroup, *http.Response, error) {
 	return r.ApiService.CreateAccountGroupExecute(r)
+}
+
+// ExecuteContext runs CreateAccountGroup with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateAccountGroupRequest) ExecuteContext(ctx context.Context) (*CreatedAccountGroup, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateAccountGroupRequest) Options(opts client.CallOptions) ApiCreateAccountGroupRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateAccountGroupRequest) WithContext(ctx context.Context) ApiCreateAccountGroupRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateAccountGroupRequest) WithHeader(name, value string) ApiCreateAccountGroupRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateAccountGroupRequest) WithHeaderValues(name string, values ...string) ApiCreateAccountGroupRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateAccountGroupRequest) WithBearerToken(token string) ApiCreateAccountGroupRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateAccountGroupRequest) WithContentType(contentType string) ApiCreateAccountGroupRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateAccountGroupRequest) WithAccept(accept string) ApiCreateAccountGroupRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -102,6 +151,9 @@ func (a *AccountGroupsAPIService) CreateAccountGroupExecute(r ApiCreateAccountGr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.accountGroupRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -109,6 +161,13 @@ func (a *AccountGroupsAPIService) CreateAccountGroupExecute(r ApiCreateAccountGr
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -165,10 +224,58 @@ type ApiDeleteAccountGroupRequest struct {
 
 	ApiService *AccountGroupsAPIService
 	id string
+	options client.CallOptions
 }
 
 func (r ApiDeleteAccountGroupRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteAccountGroupExecute(r)
+}
+
+// ExecuteContext runs DeleteAccountGroup with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteAccountGroupRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteAccountGroupRequest) Options(opts client.CallOptions) ApiDeleteAccountGroupRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteAccountGroupRequest) WithContext(ctx context.Context) ApiDeleteAccountGroupRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteAccountGroupRequest) WithHeader(name, value string) ApiDeleteAccountGroupRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteAccountGroupRequest) WithHeaderValues(name string, values ...string) ApiDeleteAccountGroupRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteAccountGroupRequest) WithBearerToken(token string) ApiDeleteAccountGroupRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteAccountGroupRequest) WithContentType(contentType string) ApiDeleteAccountGroupRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteAccountGroupRequest) WithAccept(accept string) ApiDeleteAccountGroupRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -223,11 +330,21 @@ func (a *AccountGroupsAPIService) DeleteAccountGroupExecute(r ApiDeleteAccountGr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -276,6 +393,7 @@ type ApiGetAccountGroupRequest struct {
 	ApiService *AccountGroupsAPIService
 	id string
 	expand *[]ExpandAccountGroupOptions
+	options client.CallOptions
 }
 
 // Optional parameter that specifies whether or not account group related resources should be expanded. By default, no expansion takes place if the query parameter is not passed. For example, to expand the &#x60;users&#x60; resource, pass the &#x60;?expand&#x3D;user&#x60; query.
@@ -286,6 +404,53 @@ func (r ApiGetAccountGroupRequest) Expand(expand []ExpandAccountGroupOptions) Ap
 
 func (r ApiGetAccountGroupRequest) Execute() (*AccountGroupDetail, *http.Response, error) {
 	return r.ApiService.GetAccountGroupExecute(r)
+}
+
+// ExecuteContext runs GetAccountGroup with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAccountGroupRequest) ExecuteContext(ctx context.Context) (*AccountGroupDetail, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAccountGroupRequest) Options(opts client.CallOptions) ApiGetAccountGroupRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAccountGroupRequest) WithContext(ctx context.Context) ApiGetAccountGroupRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAccountGroupRequest) WithHeader(name, value string) ApiGetAccountGroupRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAccountGroupRequest) WithHeaderValues(name string, values ...string) ApiGetAccountGroupRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAccountGroupRequest) WithBearerToken(token string) ApiGetAccountGroupRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAccountGroupRequest) WithContentType(contentType string) ApiGetAccountGroupRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAccountGroupRequest) WithAccept(accept string) ApiGetAccountGroupRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -341,11 +506,21 @@ func (a *AccountGroupsAPIService) GetAccountGroupExecute(r ApiGetAccountGroupReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -401,10 +576,58 @@ func (a *AccountGroupsAPIService) GetAccountGroupExecute(r ApiGetAccountGroupReq
 type ApiGetAccountGroupsRequest struct {
 
 	ApiService *AccountGroupsAPIService
+	options client.CallOptions
 }
 
 func (r ApiGetAccountGroupsRequest) Execute() (*AccountGroups, *http.Response, error) {
 	return r.ApiService.GetAccountGroupsExecute(r)
+}
+
+// ExecuteContext runs GetAccountGroups with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAccountGroupsRequest) ExecuteContext(ctx context.Context) (*AccountGroups, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAccountGroupsRequest) Options(opts client.CallOptions) ApiGetAccountGroupsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAccountGroupsRequest) WithContext(ctx context.Context) ApiGetAccountGroupsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAccountGroupsRequest) WithHeader(name, value string) ApiGetAccountGroupsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAccountGroupsRequest) WithHeaderValues(name string, values ...string) ApiGetAccountGroupsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAccountGroupsRequest) WithBearerToken(token string) ApiGetAccountGroupsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAccountGroupsRequest) WithContentType(contentType string) ApiGetAccountGroupsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAccountGroupsRequest) WithAccept(accept string) ApiGetAccountGroupsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -455,11 +678,21 @@ func (a *AccountGroupsAPIService) GetAccountGroupsExecute(r ApiGetAccountGroupsR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -518,6 +751,7 @@ type ApiUpdateAccountGroupRequest struct {
 	id string
 	accountGroupRequest *AccountGroupRequest
 	expand *[]ExpandAccountGroupOptions
+	options client.CallOptions
 }
 
 func (r ApiUpdateAccountGroupRequest) AccountGroupRequest(accountGroupRequest AccountGroupRequest) ApiUpdateAccountGroupRequest {
@@ -533,6 +767,53 @@ func (r ApiUpdateAccountGroupRequest) Expand(expand []ExpandAccountGroupOptions)
 
 func (r ApiUpdateAccountGroupRequest) Execute() (*AccountGroupDetail, *http.Response, error) {
 	return r.ApiService.UpdateAccountGroupExecute(r)
+}
+
+// ExecuteContext runs UpdateAccountGroup with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateAccountGroupRequest) ExecuteContext(ctx context.Context) (*AccountGroupDetail, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateAccountGroupRequest) Options(opts client.CallOptions) ApiUpdateAccountGroupRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateAccountGroupRequest) WithContext(ctx context.Context) ApiUpdateAccountGroupRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateAccountGroupRequest) WithHeader(name, value string) ApiUpdateAccountGroupRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateAccountGroupRequest) WithHeaderValues(name string, values ...string) ApiUpdateAccountGroupRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateAccountGroupRequest) WithBearerToken(token string) ApiUpdateAccountGroupRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateAccountGroupRequest) WithContentType(contentType string) ApiUpdateAccountGroupRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateAccountGroupRequest) WithAccept(accept string) ApiUpdateAccountGroupRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -591,6 +872,9 @@ func (a *AccountGroupsAPIService) UpdateAccountGroupExecute(r ApiUpdateAccountGr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.accountGroupRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -598,6 +882,13 @@ func (a *AccountGroupsAPIService) UpdateAccountGroupExecute(r ApiUpdateAccountGr
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

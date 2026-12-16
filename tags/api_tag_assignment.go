@@ -11,6 +11,7 @@ package tags
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -30,6 +31,7 @@ type ApiAssignTagRequest struct {
 	id string
 	tagAssignment *TagAssignment
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiAssignTagRequest) TagAssignment(tagAssignment TagAssignment) ApiAssignTagRequest {
@@ -45,6 +47,53 @@ func (r ApiAssignTagRequest) Aid(aid string) ApiAssignTagRequest {
 
 func (r ApiAssignTagRequest) Execute() (*BulkTagAssignment, *http.Response, error) {
 	return r.ApiService.AssignTagExecute(r)
+}
+
+// ExecuteContext runs AssignTag with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiAssignTagRequest) ExecuteContext(ctx context.Context) (*BulkTagAssignment, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiAssignTagRequest) Options(opts client.CallOptions) ApiAssignTagRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiAssignTagRequest) WithContext(ctx context.Context) ApiAssignTagRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiAssignTagRequest) WithHeader(name, value string) ApiAssignTagRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiAssignTagRequest) WithHeaderValues(name string, values ...string) ApiAssignTagRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiAssignTagRequest) WithBearerToken(token string) ApiAssignTagRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiAssignTagRequest) WithContentType(contentType string) ApiAssignTagRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiAssignTagRequest) WithAccept(accept string) ApiAssignTagRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -103,6 +152,9 @@ func (a *TagAssignmentAPIService) AssignTagExecute(r ApiAssignTagRequest) (*Bulk
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.tagAssignment
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -110,6 +162,13 @@ func (a *TagAssignmentAPIService) AssignTagExecute(r ApiAssignTagRequest) (*Bulk
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -163,6 +222,7 @@ type ApiAssignTagsRequest struct {
 	ApiService *TagAssignmentAPIService
 	bulkTagAssignments *BulkTagAssignments
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiAssignTagsRequest) BulkTagAssignments(bulkTagAssignments BulkTagAssignments) ApiAssignTagsRequest {
@@ -178,6 +238,53 @@ func (r ApiAssignTagsRequest) Aid(aid string) ApiAssignTagsRequest {
 
 func (r ApiAssignTagsRequest) Execute() (*BulkTagAssignments, *http.Response, error) {
 	return r.ApiService.AssignTagsExecute(r)
+}
+
+// ExecuteContext runs AssignTags with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiAssignTagsRequest) ExecuteContext(ctx context.Context) (*BulkTagAssignments, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiAssignTagsRequest) Options(opts client.CallOptions) ApiAssignTagsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiAssignTagsRequest) WithContext(ctx context.Context) ApiAssignTagsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiAssignTagsRequest) WithHeader(name, value string) ApiAssignTagsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiAssignTagsRequest) WithHeaderValues(name string, values ...string) ApiAssignTagsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiAssignTagsRequest) WithBearerToken(token string) ApiAssignTagsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiAssignTagsRequest) WithContentType(contentType string) ApiAssignTagsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiAssignTagsRequest) WithAccept(accept string) ApiAssignTagsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -234,6 +341,9 @@ func (a *TagAssignmentAPIService) AssignTagsExecute(r ApiAssignTagsRequest) (*Bu
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.bulkTagAssignments
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -241,6 +351,13 @@ func (a *TagAssignmentAPIService) AssignTagsExecute(r ApiAssignTagsRequest) (*Bu
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -295,6 +412,7 @@ type ApiUnassignTagRequest struct {
 	id string
 	tagAssignment *TagAssignment
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUnassignTagRequest) TagAssignment(tagAssignment TagAssignment) ApiUnassignTagRequest {
@@ -310,6 +428,53 @@ func (r ApiUnassignTagRequest) Aid(aid string) ApiUnassignTagRequest {
 
 func (r ApiUnassignTagRequest) Execute() (*http.Response, error) {
 	return r.ApiService.UnassignTagExecute(r)
+}
+
+// ExecuteContext runs UnassignTag with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUnassignTagRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUnassignTagRequest) Options(opts client.CallOptions) ApiUnassignTagRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUnassignTagRequest) WithContext(ctx context.Context) ApiUnassignTagRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUnassignTagRequest) WithHeader(name, value string) ApiUnassignTagRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUnassignTagRequest) WithHeaderValues(name string, values ...string) ApiUnassignTagRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUnassignTagRequest) WithBearerToken(token string) ApiUnassignTagRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUnassignTagRequest) WithContentType(contentType string) ApiUnassignTagRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUnassignTagRequest) WithAccept(accept string) ApiUnassignTagRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -366,6 +531,9 @@ func (a *TagAssignmentAPIService) UnassignTagExecute(r ApiUnassignTagRequest) (*
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.tagAssignment
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -373,6 +541,13 @@ func (a *TagAssignmentAPIService) UnassignTagExecute(r ApiUnassignTagRequest) (*
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -417,6 +592,7 @@ type ApiUnassignTagsRequest struct {
 	ApiService *TagAssignmentAPIService
 	bulkTagAssignments *BulkTagAssignments
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUnassignTagsRequest) BulkTagAssignments(bulkTagAssignments BulkTagAssignments) ApiUnassignTagsRequest {
@@ -432,6 +608,53 @@ func (r ApiUnassignTagsRequest) Aid(aid string) ApiUnassignTagsRequest {
 
 func (r ApiUnassignTagsRequest) Execute() (*BulkTagAssignments, *http.Response, error) {
 	return r.ApiService.UnassignTagsExecute(r)
+}
+
+// ExecuteContext runs UnassignTags with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUnassignTagsRequest) ExecuteContext(ctx context.Context) (*BulkTagAssignments, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUnassignTagsRequest) Options(opts client.CallOptions) ApiUnassignTagsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUnassignTagsRequest) WithContext(ctx context.Context) ApiUnassignTagsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUnassignTagsRequest) WithHeader(name, value string) ApiUnassignTagsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUnassignTagsRequest) WithHeaderValues(name string, values ...string) ApiUnassignTagsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUnassignTagsRequest) WithBearerToken(token string) ApiUnassignTagsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUnassignTagsRequest) WithContentType(contentType string) ApiUnassignTagsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUnassignTagsRequest) WithAccept(accept string) ApiUnassignTagsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -488,6 +711,9 @@ func (a *TagAssignmentAPIService) UnassignTagsExecute(r ApiUnassignTagsRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.bulkTagAssignments
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -495,6 +721,13 @@ func (a *TagAssignmentAPIService) UnassignTagsExecute(r ApiUnassignTagsRequest) 
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

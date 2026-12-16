@@ -11,6 +11,7 @@ package instanttests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -29,6 +30,7 @@ type ApiCreateDnsTraceInstantTestRequest struct {
 	dnsTraceInstantTestRequest *DnsTraceInstantTestRequest
 	aid *string
 	expand *[]ExpandInstantTestOptions
+	options client.CallOptions
 }
 
 func (r ApiCreateDnsTraceInstantTestRequest) DnsTraceInstantTestRequest(dnsTraceInstantTestRequest DnsTraceInstantTestRequest) ApiCreateDnsTraceInstantTestRequest {
@@ -50,6 +52,53 @@ func (r ApiCreateDnsTraceInstantTestRequest) Expand(expand []ExpandInstantTestOp
 
 func (r ApiCreateDnsTraceInstantTestRequest) Execute() (*DnsTraceInstantTestResponse, *http.Response, error) {
 	return r.ApiService.CreateDnsTraceInstantTestExecute(r)
+}
+
+// ExecuteContext runs CreateDnsTraceInstantTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateDnsTraceInstantTestRequest) ExecuteContext(ctx context.Context) (*DnsTraceInstantTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateDnsTraceInstantTestRequest) Options(opts client.CallOptions) ApiCreateDnsTraceInstantTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateDnsTraceInstantTestRequest) WithContext(ctx context.Context) ApiCreateDnsTraceInstantTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateDnsTraceInstantTestRequest) WithHeader(name, value string) ApiCreateDnsTraceInstantTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateDnsTraceInstantTestRequest) WithHeaderValues(name string, values ...string) ApiCreateDnsTraceInstantTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateDnsTraceInstantTestRequest) WithBearerToken(token string) ApiCreateDnsTraceInstantTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateDnsTraceInstantTestRequest) WithContentType(contentType string) ApiCreateDnsTraceInstantTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateDnsTraceInstantTestRequest) WithAccept(accept string) ApiCreateDnsTraceInstantTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -109,6 +158,9 @@ func (a *DNSTraceInstantTestsAPIService) CreateDnsTraceInstantTestExecute(r ApiC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.dnsTraceInstantTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -116,6 +168,13 @@ func (a *DNSTraceInstantTestsAPIService) CreateDnsTraceInstantTestExecute(r ApiC
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

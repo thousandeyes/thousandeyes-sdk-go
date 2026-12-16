@@ -29,12 +29,12 @@ func TestDNSTraceTestsAPIService_CreateDnsTraceTest(t *testing.T) {
 
 	var aid string = "1234"
 	var expand []ExpandTestOptions
-	requestBodyJSON := []byte("{\n  \"dnsQueryClass\" : \"in\",\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"savedEvent\" : true,\n  \"alertRules\" : [ \"344753\", \"212697\" ],\n  \"description\" : \"ThousandEyes Test\",\n  \"dnsTransportProtocol\" : \"udp\",\n  \"type\" : \"dns-trace\",\n  \"enabled\" : true,\n  \"labels\" : [ \"9842\", \"1283\" ],\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\n  \"agents\" : [ {\n    \"agentId\" : \"125\"\n  } ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"randomizedStartTime\" : false,\n  \"domain\" : \"www.thousandeyes.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"interval\" : 60,\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"dnsQueryClass\" : \"in\",\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"savedEvent\" : true,\r\n  \"alertRules\" : [ \"344753\", \"212697\" ],\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"dnsTransportProtocol\" : \"udp\",\r\n  \"type\" : \"dns-trace\",\r\n  \"enabled\" : true,\r\n  \"labels\" : [ \"9842\", \"1283\" ],\r\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\r\n  \"agents\" : [ {\r\n    \"agentId\" : \"125\"\r\n  } ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"randomizedStartTime\" : false,\r\n  \"domain\" : \"www.thousandeyes.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"interval\" : 60,\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\"\r\n}")
 	var requestBody DnsTraceTestRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"dnsQueryClass\" : \"in\",\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"alertRules\" : [ {\n    \"severity\" : \"major\",\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\n    \"alertType\" : \"http-server\",\n    \"roundsViolatingMode\" : \"exact\",\n    \"sensitivityLevel\" : \"medium\",\n    \"roundsViolatingOutOf\" : 5,\n    \"roundsViolatingRequired\" : 2,\n    \"isDefault\" : true,\n    \"minimumSourcesPct\" : 99,\n    \"ruleName\" : \"The End of the Internet\",\n    \"minimumSources\" : 10,\n    \"ruleId\" : \"127094\",\n    \"direction\" : \"to-target\"\n  }, {\n    \"severity\" : \"major\",\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\n    \"alertType\" : \"http-server\",\n    \"roundsViolatingMode\" : \"exact\",\n    \"sensitivityLevel\" : \"medium\",\n    \"roundsViolatingOutOf\" : 5,\n    \"roundsViolatingRequired\" : 2,\n    \"isDefault\" : true,\n    \"minimumSourcesPct\" : 99,\n    \"ruleName\" : \"The End of the Internet\",\n    \"minimumSources\" : 10,\n    \"ruleId\" : \"127094\",\n    \"direction\" : \"to-target\"\n  } ],\n  \"savedEvent\" : true,\n  \"description\" : \"ThousandEyes Test\",\n  \"dnsTransportProtocol\" : \"udp\",\n  \"type\" : \"dns-trace\",\n  \"enabled\" : true,\n  \"labels\" : [ {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  }, {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  } ],\n  \"tags\" : [ {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  }, {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  } ],\n  \"agents\" : [ {\n    \"agentId\" : \"281474976710706\",\n    \"agentType\" : \"enterprise-cluster\",\n    \"prefix\" : \"99.128.0.0/11\",\n    \"coordinates\" : {\n      \"latitude\" : 37.77493,\n      \"longitude\" : -122.41942\n    },\n    \"agentName\" : \"thousandeyes-stg-va-254\",\n    \"sourceIpAddress\" : \"1.1.1.1\",\n    \"networkProviderInfo\" : {\n      \"asn\" : 7018,\n      \"name\" : \"AT&T Services, Inc.\",\n      \"type\" : \"isp\"\n    },\n    \"countryId\" : \"US\",\n    \"enabled\" : true,\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n    \"location\" : \"San Francisco Bay Area\",\n    \"verifySslCertificates\" : true\n  }, {\n    \"agentId\" : \"281474976710706\",\n    \"agentType\" : \"enterprise-cluster\",\n    \"prefix\" : \"99.128.0.0/11\",\n    \"coordinates\" : {\n      \"latitude\" : 37.77493,\n      \"longitude\" : -122.41942\n    },\n    \"agentName\" : \"thousandeyes-stg-va-254\",\n    \"sourceIpAddress\" : \"1.1.1.1\",\n    \"networkProviderInfo\" : {\n      \"asn\" : 7018,\n      \"name\" : \"AT&T Services, Inc.\",\n      \"type\" : \"isp\"\n    },\n    \"countryId\" : \"US\",\n    \"enabled\" : true,\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n    \"location\" : \"San Francisco Bay Area\",\n    \"verifySslCertificates\" : true\n  } ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"randomizedStartTime\" : false,\n  \"domain\" : \"www.thousandeyes.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"interval\" : 60,\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ {\n    \"name\" : \"Account name\",\n    \"aid\" : \"1234\"\n  }, {\n    \"name\" : \"Account name\",\n    \"aid\" : \"1234\"\n  } ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"dnsQueryClass\" : \"in\",\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"alertRules\" : [ {\r\n    \"severity\" : \"major\",\r\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\r\n    \"alertType\" : \"http-server\",\r\n    \"roundsViolatingMode\" : \"exact\",\r\n    \"sensitivityLevel\" : \"medium\",\r\n    \"roundsViolatingOutOf\" : 5,\r\n    \"roundsViolatingRequired\" : 2,\r\n    \"isDefault\" : true,\r\n    \"minimumSourcesPct\" : 99,\r\n    \"ruleName\" : \"The End of the Internet\",\r\n    \"minimumSources\" : 10,\r\n    \"ruleId\" : \"127094\",\r\n    \"direction\" : \"to-target\"\r\n  }, {\r\n    \"severity\" : \"major\",\r\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\r\n    \"alertType\" : \"http-server\",\r\n    \"roundsViolatingMode\" : \"exact\",\r\n    \"sensitivityLevel\" : \"medium\",\r\n    \"roundsViolatingOutOf\" : 5,\r\n    \"roundsViolatingRequired\" : 2,\r\n    \"isDefault\" : true,\r\n    \"minimumSourcesPct\" : 99,\r\n    \"ruleName\" : \"The End of the Internet\",\r\n    \"minimumSources\" : 10,\r\n    \"ruleId\" : \"127094\",\r\n    \"direction\" : \"to-target\"\r\n  } ],\r\n  \"savedEvent\" : true,\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"dnsTransportProtocol\" : \"udp\",\r\n  \"type\" : \"dns-trace\",\r\n  \"enabled\" : true,\r\n  \"labels\" : [ {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  }, {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  } ],\r\n  \"tags\" : [ {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  }, {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  } ],\r\n  \"agents\" : [ {\r\n    \"agentId\" : \"281474976710706\",\r\n    \"agentType\" : \"enterprise-cluster\",\r\n    \"prefix\" : \"99.128.0.0/11\",\r\n    \"coordinates\" : {\r\n      \"latitude\" : 37.77493,\r\n      \"longitude\" : -122.41942\r\n    },\r\n    \"agentName\" : \"thousandeyes-stg-va-254\",\r\n    \"sourceIpAddress\" : \"1.1.1.1\",\r\n    \"networkProviderInfo\" : {\r\n      \"asn\" : 7018,\r\n      \"name\" : \"AT&T Services, Inc.\",\r\n      \"type\" : \"isp\"\r\n    },\r\n    \"countryId\" : \"US\",\r\n    \"enabled\" : true,\r\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\r\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\r\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\r\n    \"location\" : \"San Francisco Bay Area\",\r\n    \"verifySslCertificates\" : true\r\n  }, {\r\n    \"agentId\" : \"281474976710706\",\r\n    \"agentType\" : \"enterprise-cluster\",\r\n    \"prefix\" : \"99.128.0.0/11\",\r\n    \"coordinates\" : {\r\n      \"latitude\" : 37.77493,\r\n      \"longitude\" : -122.41942\r\n    },\r\n    \"agentName\" : \"thousandeyes-stg-va-254\",\r\n    \"sourceIpAddress\" : \"1.1.1.1\",\r\n    \"networkProviderInfo\" : {\r\n      \"asn\" : 7018,\r\n      \"name\" : \"AT&T Services, Inc.\",\r\n      \"type\" : \"isp\"\r\n    },\r\n    \"countryId\" : \"US\",\r\n    \"enabled\" : true,\r\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\r\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\r\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\r\n    \"location\" : \"San Francisco Bay Area\",\r\n    \"verifySslCertificates\" : true\r\n  } ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"randomizedStartTime\" : false,\r\n  \"domain\" : \"www.thousandeyes.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"interval\" : 60,\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ {\r\n    \"name\" : \"Account name\",\r\n    \"aid\" : \"1234\"\r\n  }, {\r\n    \"name\" : \"Account name\",\r\n    \"aid\" : \"1234\"\r\n  } ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\"\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse DnsTraceTestResponse
@@ -105,7 +105,7 @@ func TestDNSTraceTestsAPIService_CreateDnsTraceTest_Errors(t *testing.T) {
 
 	var aid string = "1234"
 	var expand []ExpandTestOptions
-	requestBodyJSON := []byte("{\n  \"dnsQueryClass\" : \"in\",\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"savedEvent\" : true,\n  \"alertRules\" : [ \"344753\", \"212697\" ],\n  \"description\" : \"ThousandEyes Test\",\n  \"dnsTransportProtocol\" : \"udp\",\n  \"type\" : \"dns-trace\",\n  \"enabled\" : true,\n  \"labels\" : [ \"9842\", \"1283\" ],\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\n  \"agents\" : [ {\n    \"agentId\" : \"125\"\n  } ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"randomizedStartTime\" : false,\n  \"domain\" : \"www.thousandeyes.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"interval\" : 60,\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"dnsQueryClass\" : \"in\",\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"savedEvent\" : true,\r\n  \"alertRules\" : [ \"344753\", \"212697\" ],\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"dnsTransportProtocol\" : \"udp\",\r\n  \"type\" : \"dns-trace\",\r\n  \"enabled\" : true,\r\n  \"labels\" : [ \"9842\", \"1283\" ],\r\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\r\n  \"agents\" : [ {\r\n    \"agentId\" : \"125\"\r\n  } ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"randomizedStartTime\" : false,\r\n  \"domain\" : \"www.thousandeyes.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"interval\" : 60,\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\"\r\n}")
 	var requestBody DnsTraceTestRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -200,7 +200,7 @@ func TestDNSTraceTestsAPIService_CreateDnsTraceTest_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -216,7 +216,7 @@ func TestDNSTraceTestsAPIService_CreateDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -232,7 +232,7 @@ func TestDNSTraceTestsAPIService_CreateDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -248,7 +248,7 @@ func TestDNSTraceTestsAPIService_CreateDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -264,7 +264,7 @@ func TestDNSTraceTestsAPIService_CreateDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -280,7 +280,7 @@ func TestDNSTraceTestsAPIService_CreateDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -296,7 +296,7 @@ func TestDNSTraceTestsAPIService_CreateDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -442,7 +442,7 @@ func TestDNSTraceTestsAPIService_DeleteDnsTraceTest_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -458,7 +458,7 @@ func TestDNSTraceTestsAPIService_DeleteDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -474,7 +474,7 @@ func TestDNSTraceTestsAPIService_DeleteDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -490,7 +490,7 @@ func TestDNSTraceTestsAPIService_DeleteDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -506,7 +506,7 @@ func TestDNSTraceTestsAPIService_DeleteDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -522,7 +522,7 @@ func TestDNSTraceTestsAPIService_DeleteDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -545,7 +545,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTest(t *testing.T) {
 	var aid string = "1234"
 	var versionId string = "1234"
 	var expand []ExpandTestOptions
-	responseBodyJSON := []byte("{\n  \"dnsQueryClass\" : \"in\",\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"alertRules\" : [ {\n    \"severity\" : \"major\",\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\n    \"alertType\" : \"http-server\",\n    \"roundsViolatingMode\" : \"exact\",\n    \"sensitivityLevel\" : \"medium\",\n    \"roundsViolatingOutOf\" : 5,\n    \"roundsViolatingRequired\" : 2,\n    \"isDefault\" : true,\n    \"minimumSourcesPct\" : 99,\n    \"ruleName\" : \"The End of the Internet\",\n    \"minimumSources\" : 10,\n    \"ruleId\" : \"127094\",\n    \"direction\" : \"to-target\"\n  }, {\n    \"severity\" : \"major\",\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\n    \"alertType\" : \"http-server\",\n    \"roundsViolatingMode\" : \"exact\",\n    \"sensitivityLevel\" : \"medium\",\n    \"roundsViolatingOutOf\" : 5,\n    \"roundsViolatingRequired\" : 2,\n    \"isDefault\" : true,\n    \"minimumSourcesPct\" : 99,\n    \"ruleName\" : \"The End of the Internet\",\n    \"minimumSources\" : 10,\n    \"ruleId\" : \"127094\",\n    \"direction\" : \"to-target\"\n  } ],\n  \"savedEvent\" : true,\n  \"description\" : \"ThousandEyes Test\",\n  \"dnsTransportProtocol\" : \"udp\",\n  \"type\" : \"dns-trace\",\n  \"enabled\" : true,\n  \"labels\" : [ {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  }, {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  } ],\n  \"tags\" : [ {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  }, {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  } ],\n  \"agents\" : [ {\n    \"agentId\" : \"281474976710706\",\n    \"agentType\" : \"enterprise-cluster\",\n    \"prefix\" : \"99.128.0.0/11\",\n    \"coordinates\" : {\n      \"latitude\" : 37.77493,\n      \"longitude\" : -122.41942\n    },\n    \"agentName\" : \"thousandeyes-stg-va-254\",\n    \"sourceIpAddress\" : \"1.1.1.1\",\n    \"networkProviderInfo\" : {\n      \"asn\" : 7018,\n      \"name\" : \"AT&T Services, Inc.\",\n      \"type\" : \"isp\"\n    },\n    \"countryId\" : \"US\",\n    \"enabled\" : true,\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n    \"location\" : \"San Francisco Bay Area\",\n    \"verifySslCertificates\" : true\n  }, {\n    \"agentId\" : \"281474976710706\",\n    \"agentType\" : \"enterprise-cluster\",\n    \"prefix\" : \"99.128.0.0/11\",\n    \"coordinates\" : {\n      \"latitude\" : 37.77493,\n      \"longitude\" : -122.41942\n    },\n    \"agentName\" : \"thousandeyes-stg-va-254\",\n    \"sourceIpAddress\" : \"1.1.1.1\",\n    \"networkProviderInfo\" : {\n      \"asn\" : 7018,\n      \"name\" : \"AT&T Services, Inc.\",\n      \"type\" : \"isp\"\n    },\n    \"countryId\" : \"US\",\n    \"enabled\" : true,\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n    \"location\" : \"San Francisco Bay Area\",\n    \"verifySslCertificates\" : true\n  } ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"randomizedStartTime\" : false,\n  \"domain\" : \"www.thousandeyes.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"interval\" : 60,\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ {\n    \"name\" : \"Account name\",\n    \"aid\" : \"1234\"\n  }, {\n    \"name\" : \"Account name\",\n    \"aid\" : \"1234\"\n  } ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"dnsQueryClass\" : \"in\",\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"alertRules\" : [ {\r\n    \"severity\" : \"major\",\r\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\r\n    \"alertType\" : \"http-server\",\r\n    \"roundsViolatingMode\" : \"exact\",\r\n    \"sensitivityLevel\" : \"medium\",\r\n    \"roundsViolatingOutOf\" : 5,\r\n    \"roundsViolatingRequired\" : 2,\r\n    \"isDefault\" : true,\r\n    \"minimumSourcesPct\" : 99,\r\n    \"ruleName\" : \"The End of the Internet\",\r\n    \"minimumSources\" : 10,\r\n    \"ruleId\" : \"127094\",\r\n    \"direction\" : \"to-target\"\r\n  }, {\r\n    \"severity\" : \"major\",\r\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\r\n    \"alertType\" : \"http-server\",\r\n    \"roundsViolatingMode\" : \"exact\",\r\n    \"sensitivityLevel\" : \"medium\",\r\n    \"roundsViolatingOutOf\" : 5,\r\n    \"roundsViolatingRequired\" : 2,\r\n    \"isDefault\" : true,\r\n    \"minimumSourcesPct\" : 99,\r\n    \"ruleName\" : \"The End of the Internet\",\r\n    \"minimumSources\" : 10,\r\n    \"ruleId\" : \"127094\",\r\n    \"direction\" : \"to-target\"\r\n  } ],\r\n  \"savedEvent\" : true,\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"dnsTransportProtocol\" : \"udp\",\r\n  \"type\" : \"dns-trace\",\r\n  \"enabled\" : true,\r\n  \"labels\" : [ {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  }, {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  } ],\r\n  \"tags\" : [ {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  }, {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  } ],\r\n  \"agents\" : [ {\r\n    \"agentId\" : \"281474976710706\",\r\n    \"agentType\" : \"enterprise-cluster\",\r\n    \"prefix\" : \"99.128.0.0/11\",\r\n    \"coordinates\" : {\r\n      \"latitude\" : 37.77493,\r\n      \"longitude\" : -122.41942\r\n    },\r\n    \"agentName\" : \"thousandeyes-stg-va-254\",\r\n    \"sourceIpAddress\" : \"1.1.1.1\",\r\n    \"networkProviderInfo\" : {\r\n      \"asn\" : 7018,\r\n      \"name\" : \"AT&T Services, Inc.\",\r\n      \"type\" : \"isp\"\r\n    },\r\n    \"countryId\" : \"US\",\r\n    \"enabled\" : true,\r\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\r\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\r\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\r\n    \"location\" : \"San Francisco Bay Area\",\r\n    \"verifySslCertificates\" : true\r\n  }, {\r\n    \"agentId\" : \"281474976710706\",\r\n    \"agentType\" : \"enterprise-cluster\",\r\n    \"prefix\" : \"99.128.0.0/11\",\r\n    \"coordinates\" : {\r\n      \"latitude\" : 37.77493,\r\n      \"longitude\" : -122.41942\r\n    },\r\n    \"agentName\" : \"thousandeyes-stg-va-254\",\r\n    \"sourceIpAddress\" : \"1.1.1.1\",\r\n    \"networkProviderInfo\" : {\r\n      \"asn\" : 7018,\r\n      \"name\" : \"AT&T Services, Inc.\",\r\n      \"type\" : \"isp\"\r\n    },\r\n    \"countryId\" : \"US\",\r\n    \"enabled\" : true,\r\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\r\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\r\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\r\n    \"location\" : \"San Francisco Bay Area\",\r\n    \"verifySslCertificates\" : true\r\n  } ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"randomizedStartTime\" : false,\r\n  \"domain\" : \"www.thousandeyes.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"interval\" : 60,\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ {\r\n    \"name\" : \"Account name\",\r\n    \"aid\" : \"1234\"\r\n  }, {\r\n    \"name\" : \"Account name\",\r\n    \"aid\" : \"1234\"\r\n  } ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse DnsTraceTestResponse
@@ -690,7 +690,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTest_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -706,7 +706,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -722,7 +722,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -738,7 +738,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -754,7 +754,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -770,7 +770,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -790,7 +790,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTests(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"tests\" : [ {\n    \"dnsQueryClass\" : \"in\",\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"dnsTransportProtocol\" : \"udp\",\n    \"type\" : \"dns-trace\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"randomizedStartTime\" : false,\n    \"domain\" : \"www.thousandeyes.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  }, {\n    \"dnsQueryClass\" : \"in\",\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"dnsTransportProtocol\" : \"udp\",\n    \"type\" : \"dns-trace\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"randomizedStartTime\" : false,\n    \"domain\" : \"www.thousandeyes.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  }\n}")
+	responseBodyJSON := []byte("{\r\n  \"tests\" : [ {\r\n    \"dnsQueryClass\" : \"in\",\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"dnsTransportProtocol\" : \"udp\",\r\n    \"type\" : \"dns-trace\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"randomizedStartTime\" : false,\r\n    \"domain\" : \"www.thousandeyes.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  }, {\r\n    \"dnsQueryClass\" : \"in\",\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"dnsTransportProtocol\" : \"udp\",\r\n    \"type\" : \"dns-trace\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"randomizedStartTime\" : false,\r\n    \"domain\" : \"www.thousandeyes.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  }\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse DnsTraceTests
@@ -924,7 +924,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTests_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -940,7 +940,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTests_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -956,7 +956,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTests_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -972,7 +972,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTests_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -988,7 +988,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTests_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1004,7 +1004,7 @@ func TestDNSTraceTestsAPIService_GetDnsTraceTests_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -1026,12 +1026,12 @@ func TestDNSTraceTestsAPIService_UpdateDnsTraceTest(t *testing.T) {
 	var testId string = "202701"
 	var aid string = "1234"
 	var expand []ExpandTestOptions
-	requestBodyJSON := []byte("{\n  \"dnsQueryClass\" : \"in\",\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"savedEvent\" : true,\n  \"alertRules\" : [ \"344753\", \"212697\" ],\n  \"description\" : \"ThousandEyes Test\",\n  \"dnsTransportProtocol\" : \"udp\",\n  \"type\" : \"dns-trace\",\n  \"enabled\" : true,\n  \"labels\" : [ \"9842\", \"1283\" ],\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\n  \"agents\" : [ {\n    \"agentId\" : \"125\"\n  } ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"randomizedStartTime\" : false,\n  \"domain\" : \"www.thousandeyes.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"interval\" : 60,\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"dnsQueryClass\" : \"in\",\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"savedEvent\" : true,\r\n  \"alertRules\" : [ \"344753\", \"212697\" ],\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"dnsTransportProtocol\" : \"udp\",\r\n  \"type\" : \"dns-trace\",\r\n  \"enabled\" : true,\r\n  \"labels\" : [ \"9842\", \"1283\" ],\r\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\r\n  \"agents\" : [ {\r\n    \"agentId\" : \"125\"\r\n  } ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"randomizedStartTime\" : false,\r\n  \"domain\" : \"www.thousandeyes.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"interval\" : 60,\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\"\r\n}")
 	var requestBody DnsTraceTestRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"dnsQueryClass\" : \"in\",\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"alertRules\" : [ {\n    \"severity\" : \"major\",\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\n    \"alertType\" : \"http-server\",\n    \"roundsViolatingMode\" : \"exact\",\n    \"sensitivityLevel\" : \"medium\",\n    \"roundsViolatingOutOf\" : 5,\n    \"roundsViolatingRequired\" : 2,\n    \"isDefault\" : true,\n    \"minimumSourcesPct\" : 99,\n    \"ruleName\" : \"The End of the Internet\",\n    \"minimumSources\" : 10,\n    \"ruleId\" : \"127094\",\n    \"direction\" : \"to-target\"\n  }, {\n    \"severity\" : \"major\",\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\n    \"alertType\" : \"http-server\",\n    \"roundsViolatingMode\" : \"exact\",\n    \"sensitivityLevel\" : \"medium\",\n    \"roundsViolatingOutOf\" : 5,\n    \"roundsViolatingRequired\" : 2,\n    \"isDefault\" : true,\n    \"minimumSourcesPct\" : 99,\n    \"ruleName\" : \"The End of the Internet\",\n    \"minimumSources\" : 10,\n    \"ruleId\" : \"127094\",\n    \"direction\" : \"to-target\"\n  } ],\n  \"savedEvent\" : true,\n  \"description\" : \"ThousandEyes Test\",\n  \"dnsTransportProtocol\" : \"udp\",\n  \"type\" : \"dns-trace\",\n  \"enabled\" : true,\n  \"labels\" : [ {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  }, {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  } ],\n  \"tags\" : [ {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  }, {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  } ],\n  \"agents\" : [ {\n    \"agentId\" : \"281474976710706\",\n    \"agentType\" : \"enterprise-cluster\",\n    \"prefix\" : \"99.128.0.0/11\",\n    \"coordinates\" : {\n      \"latitude\" : 37.77493,\n      \"longitude\" : -122.41942\n    },\n    \"agentName\" : \"thousandeyes-stg-va-254\",\n    \"sourceIpAddress\" : \"1.1.1.1\",\n    \"networkProviderInfo\" : {\n      \"asn\" : 7018,\n      \"name\" : \"AT&T Services, Inc.\",\n      \"type\" : \"isp\"\n    },\n    \"countryId\" : \"US\",\n    \"enabled\" : true,\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n    \"location\" : \"San Francisco Bay Area\",\n    \"verifySslCertificates\" : true\n  }, {\n    \"agentId\" : \"281474976710706\",\n    \"agentType\" : \"enterprise-cluster\",\n    \"prefix\" : \"99.128.0.0/11\",\n    \"coordinates\" : {\n      \"latitude\" : 37.77493,\n      \"longitude\" : -122.41942\n    },\n    \"agentName\" : \"thousandeyes-stg-va-254\",\n    \"sourceIpAddress\" : \"1.1.1.1\",\n    \"networkProviderInfo\" : {\n      \"asn\" : 7018,\n      \"name\" : \"AT&T Services, Inc.\",\n      \"type\" : \"isp\"\n    },\n    \"countryId\" : \"US\",\n    \"enabled\" : true,\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n    \"location\" : \"San Francisco Bay Area\",\n    \"verifySslCertificates\" : true\n  } ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"randomizedStartTime\" : false,\n  \"domain\" : \"www.thousandeyes.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"interval\" : 60,\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ {\n    \"name\" : \"Account name\",\n    \"aid\" : \"1234\"\n  }, {\n    \"name\" : \"Account name\",\n    \"aid\" : \"1234\"\n  } ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"dnsQueryClass\" : \"in\",\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"alertRules\" : [ {\r\n    \"severity\" : \"major\",\r\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\r\n    \"alertType\" : \"http-server\",\r\n    \"roundsViolatingMode\" : \"exact\",\r\n    \"sensitivityLevel\" : \"medium\",\r\n    \"roundsViolatingOutOf\" : 5,\r\n    \"roundsViolatingRequired\" : 2,\r\n    \"isDefault\" : true,\r\n    \"minimumSourcesPct\" : 99,\r\n    \"ruleName\" : \"The End of the Internet\",\r\n    \"minimumSources\" : 10,\r\n    \"ruleId\" : \"127094\",\r\n    \"direction\" : \"to-target\"\r\n  }, {\r\n    \"severity\" : \"major\",\r\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\r\n    \"alertType\" : \"http-server\",\r\n    \"roundsViolatingMode\" : \"exact\",\r\n    \"sensitivityLevel\" : \"medium\",\r\n    \"roundsViolatingOutOf\" : 5,\r\n    \"roundsViolatingRequired\" : 2,\r\n    \"isDefault\" : true,\r\n    \"minimumSourcesPct\" : 99,\r\n    \"ruleName\" : \"The End of the Internet\",\r\n    \"minimumSources\" : 10,\r\n    \"ruleId\" : \"127094\",\r\n    \"direction\" : \"to-target\"\r\n  } ],\r\n  \"savedEvent\" : true,\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"dnsTransportProtocol\" : \"udp\",\r\n  \"type\" : \"dns-trace\",\r\n  \"enabled\" : true,\r\n  \"labels\" : [ {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  }, {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  } ],\r\n  \"tags\" : [ {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  }, {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  } ],\r\n  \"agents\" : [ {\r\n    \"agentId\" : \"281474976710706\",\r\n    \"agentType\" : \"enterprise-cluster\",\r\n    \"prefix\" : \"99.128.0.0/11\",\r\n    \"coordinates\" : {\r\n      \"latitude\" : 37.77493,\r\n      \"longitude\" : -122.41942\r\n    },\r\n    \"agentName\" : \"thousandeyes-stg-va-254\",\r\n    \"sourceIpAddress\" : \"1.1.1.1\",\r\n    \"networkProviderInfo\" : {\r\n      \"asn\" : 7018,\r\n      \"name\" : \"AT&T Services, Inc.\",\r\n      \"type\" : \"isp\"\r\n    },\r\n    \"countryId\" : \"US\",\r\n    \"enabled\" : true,\r\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\r\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\r\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\r\n    \"location\" : \"San Francisco Bay Area\",\r\n    \"verifySslCertificates\" : true\r\n  }, {\r\n    \"agentId\" : \"281474976710706\",\r\n    \"agentType\" : \"enterprise-cluster\",\r\n    \"prefix\" : \"99.128.0.0/11\",\r\n    \"coordinates\" : {\r\n      \"latitude\" : 37.77493,\r\n      \"longitude\" : -122.41942\r\n    },\r\n    \"agentName\" : \"thousandeyes-stg-va-254\",\r\n    \"sourceIpAddress\" : \"1.1.1.1\",\r\n    \"networkProviderInfo\" : {\r\n      \"asn\" : 7018,\r\n      \"name\" : \"AT&T Services, Inc.\",\r\n      \"type\" : \"isp\"\r\n    },\r\n    \"countryId\" : \"US\",\r\n    \"enabled\" : true,\r\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\r\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\r\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\r\n    \"location\" : \"San Francisco Bay Area\",\r\n    \"verifySslCertificates\" : true\r\n  } ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"randomizedStartTime\" : false,\r\n  \"domain\" : \"www.thousandeyes.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"interval\" : 60,\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ {\r\n    \"name\" : \"Account name\",\r\n    \"aid\" : \"1234\"\r\n  }, {\r\n    \"name\" : \"Account name\",\r\n    \"aid\" : \"1234\"\r\n  } ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse DnsTraceTestResponse
@@ -1104,7 +1104,7 @@ func TestDNSTraceTestsAPIService_UpdateDnsTraceTest_Errors(t *testing.T) {
 	var testId string = "202701"
 	var aid string = "1234"
 	var expand []ExpandTestOptions
-	requestBodyJSON := []byte("{\n  \"dnsQueryClass\" : \"in\",\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"savedEvent\" : true,\n  \"alertRules\" : [ \"344753\", \"212697\" ],\n  \"description\" : \"ThousandEyes Test\",\n  \"dnsTransportProtocol\" : \"udp\",\n  \"type\" : \"dns-trace\",\n  \"enabled\" : true,\n  \"labels\" : [ \"9842\", \"1283\" ],\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\n  \"agents\" : [ {\n    \"agentId\" : \"125\"\n  } ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"randomizedStartTime\" : false,\n  \"domain\" : \"www.thousandeyes.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"interval\" : 60,\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"dnsQueryClass\" : \"in\",\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"savedEvent\" : true,\r\n  \"alertRules\" : [ \"344753\", \"212697\" ],\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"dnsTransportProtocol\" : \"udp\",\r\n  \"type\" : \"dns-trace\",\r\n  \"enabled\" : true,\r\n  \"labels\" : [ \"9842\", \"1283\" ],\r\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\r\n  \"agents\" : [ {\r\n    \"agentId\" : \"125\"\r\n  } ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"randomizedStartTime\" : false,\r\n  \"domain\" : \"www.thousandeyes.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"interval\" : 60,\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\"\r\n}")
 	var requestBody DnsTraceTestRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -1200,7 +1200,7 @@ func TestDNSTraceTestsAPIService_UpdateDnsTraceTest_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -1216,7 +1216,7 @@ func TestDNSTraceTestsAPIService_UpdateDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1232,7 +1232,7 @@ func TestDNSTraceTestsAPIService_UpdateDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1248,7 +1248,7 @@ func TestDNSTraceTestsAPIService_UpdateDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1264,7 +1264,7 @@ func TestDNSTraceTestsAPIService_UpdateDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1280,7 +1280,7 @@ func TestDNSTraceTestsAPIService_UpdateDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1296,7 +1296,7 @@ func TestDNSTraceTestsAPIService_UpdateDnsTraceTest_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

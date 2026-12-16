@@ -11,6 +11,7 @@ package tests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -29,6 +30,7 @@ type ApiCreatePathVisInterfaceGroupsRequest struct {
 	ApiService *PathVisualizationInterfaceGroupsAPIService
 	interfaceGroup *InterfaceGroup
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiCreatePathVisInterfaceGroupsRequest) InterfaceGroup(interfaceGroup InterfaceGroup) ApiCreatePathVisInterfaceGroupsRequest {
@@ -44,6 +46,53 @@ func (r ApiCreatePathVisInterfaceGroupsRequest) Aid(aid string) ApiCreatePathVis
 
 func (r ApiCreatePathVisInterfaceGroupsRequest) Execute() (*InterfaceGroup, *http.Response, error) {
 	return r.ApiService.CreatePathVisInterfaceGroupsExecute(r)
+}
+
+// ExecuteContext runs CreatePathVisInterfaceGroups with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreatePathVisInterfaceGroupsRequest) ExecuteContext(ctx context.Context) (*InterfaceGroup, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreatePathVisInterfaceGroupsRequest) Options(opts client.CallOptions) ApiCreatePathVisInterfaceGroupsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreatePathVisInterfaceGroupsRequest) WithContext(ctx context.Context) ApiCreatePathVisInterfaceGroupsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreatePathVisInterfaceGroupsRequest) WithHeader(name, value string) ApiCreatePathVisInterfaceGroupsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreatePathVisInterfaceGroupsRequest) WithHeaderValues(name string, values ...string) ApiCreatePathVisInterfaceGroupsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreatePathVisInterfaceGroupsRequest) WithBearerToken(token string) ApiCreatePathVisInterfaceGroupsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreatePathVisInterfaceGroupsRequest) WithContentType(contentType string) ApiCreatePathVisInterfaceGroupsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreatePathVisInterfaceGroupsRequest) WithAccept(accept string) ApiCreatePathVisInterfaceGroupsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -100,6 +149,9 @@ func (a *PathVisualizationInterfaceGroupsAPIService) CreatePathVisInterfaceGroup
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.interfaceGroup
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -107,6 +159,13 @@ func (a *PathVisualizationInterfaceGroupsAPIService) CreatePathVisInterfaceGroup
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -168,6 +227,7 @@ type ApiDeletePathVisInterfaceGroupRequest struct {
 	ApiService *PathVisualizationInterfaceGroupsAPIService
 	interfaceGroupId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -178,6 +238,53 @@ func (r ApiDeletePathVisInterfaceGroupRequest) Aid(aid string) ApiDeletePathVisI
 
 func (r ApiDeletePathVisInterfaceGroupRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeletePathVisInterfaceGroupExecute(r)
+}
+
+// ExecuteContext runs DeletePathVisInterfaceGroup with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeletePathVisInterfaceGroupRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeletePathVisInterfaceGroupRequest) Options(opts client.CallOptions) ApiDeletePathVisInterfaceGroupRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeletePathVisInterfaceGroupRequest) WithContext(ctx context.Context) ApiDeletePathVisInterfaceGroupRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeletePathVisInterfaceGroupRequest) WithHeader(name, value string) ApiDeletePathVisInterfaceGroupRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeletePathVisInterfaceGroupRequest) WithHeaderValues(name string, values ...string) ApiDeletePathVisInterfaceGroupRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeletePathVisInterfaceGroupRequest) WithBearerToken(token string) ApiDeletePathVisInterfaceGroupRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeletePathVisInterfaceGroupRequest) WithContentType(contentType string) ApiDeletePathVisInterfaceGroupRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeletePathVisInterfaceGroupRequest) WithAccept(accept string) ApiDeletePathVisInterfaceGroupRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -231,11 +338,21 @@ func (a *PathVisualizationInterfaceGroupsAPIService) DeletePathVisInterfaceGroup
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -283,6 +400,7 @@ type ApiGetPathVisInterfaceGroupsRequest struct {
 
 	ApiService *PathVisualizationInterfaceGroupsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -293,6 +411,53 @@ func (r ApiGetPathVisInterfaceGroupsRequest) Aid(aid string) ApiGetPathVisInterf
 
 func (r ApiGetPathVisInterfaceGroupsRequest) Execute() (*InterfaceGroups, *http.Response, error) {
 	return r.ApiService.GetPathVisInterfaceGroupsExecute(r)
+}
+
+// ExecuteContext runs GetPathVisInterfaceGroups with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetPathVisInterfaceGroupsRequest) ExecuteContext(ctx context.Context) (*InterfaceGroups, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetPathVisInterfaceGroupsRequest) Options(opts client.CallOptions) ApiGetPathVisInterfaceGroupsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetPathVisInterfaceGroupsRequest) WithContext(ctx context.Context) ApiGetPathVisInterfaceGroupsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetPathVisInterfaceGroupsRequest) WithHeader(name, value string) ApiGetPathVisInterfaceGroupsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetPathVisInterfaceGroupsRequest) WithHeaderValues(name string, values ...string) ApiGetPathVisInterfaceGroupsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetPathVisInterfaceGroupsRequest) WithBearerToken(token string) ApiGetPathVisInterfaceGroupsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetPathVisInterfaceGroupsRequest) WithContentType(contentType string) ApiGetPathVisInterfaceGroupsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetPathVisInterfaceGroupsRequest) WithAccept(accept string) ApiGetPathVisInterfaceGroupsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -346,11 +511,21 @@ func (a *PathVisualizationInterfaceGroupsAPIService) GetPathVisInterfaceGroupsEx
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -409,6 +584,7 @@ type ApiUpdatePathVisInterfaceGroupRequest struct {
 	interfaceGroupId string
 	interfaceGroup *InterfaceGroup
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUpdatePathVisInterfaceGroupRequest) InterfaceGroup(interfaceGroup InterfaceGroup) ApiUpdatePathVisInterfaceGroupRequest {
@@ -424,6 +600,53 @@ func (r ApiUpdatePathVisInterfaceGroupRequest) Aid(aid string) ApiUpdatePathVisI
 
 func (r ApiUpdatePathVisInterfaceGroupRequest) Execute() (*InterfaceGroup, *http.Response, error) {
 	return r.ApiService.UpdatePathVisInterfaceGroupExecute(r)
+}
+
+// ExecuteContext runs UpdatePathVisInterfaceGroup with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdatePathVisInterfaceGroupRequest) ExecuteContext(ctx context.Context) (*InterfaceGroup, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdatePathVisInterfaceGroupRequest) Options(opts client.CallOptions) ApiUpdatePathVisInterfaceGroupRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdatePathVisInterfaceGroupRequest) WithContext(ctx context.Context) ApiUpdatePathVisInterfaceGroupRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdatePathVisInterfaceGroupRequest) WithHeader(name, value string) ApiUpdatePathVisInterfaceGroupRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdatePathVisInterfaceGroupRequest) WithHeaderValues(name string, values ...string) ApiUpdatePathVisInterfaceGroupRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdatePathVisInterfaceGroupRequest) WithBearerToken(token string) ApiUpdatePathVisInterfaceGroupRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdatePathVisInterfaceGroupRequest) WithContentType(contentType string) ApiUpdatePathVisInterfaceGroupRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdatePathVisInterfaceGroupRequest) WithAccept(accept string) ApiUpdatePathVisInterfaceGroupRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -482,6 +705,9 @@ func (a *PathVisualizationInterfaceGroupsAPIService) UpdatePathVisInterfaceGroup
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.interfaceGroup
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -489,6 +715,13 @@ func (a *PathVisualizationInterfaceGroupsAPIService) UpdatePathVisInterfaceGroup
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

@@ -148,7 +148,7 @@ func TestThousandEyesBackoff(t *testing.T) {
 		{
 			name: "Retry-After HTTP-date",
 			resp: response(http.StatusTooManyRequests, map[string]string{
-				"Retry-After": now.Add(90 * time.Second).Format(http.TimeFormat),
+				"Retry-After": now.UTC().Add(90 * time.Second).Format(http.TimeFormat),
 			}),
 			want: 90 * time.Second,
 		},

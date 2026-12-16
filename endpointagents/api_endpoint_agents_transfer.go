@@ -11,6 +11,7 @@ package endpointagents
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -30,6 +31,7 @@ type ApiTransferEndpointAgentRequest struct {
 	agentId string
 	agentTransferRequest *AgentTransferRequest
 	aid *string
+	options client.CallOptions
 }
 
 // The request to move an agent between accounts.
@@ -46,6 +48,53 @@ func (r ApiTransferEndpointAgentRequest) Aid(aid string) ApiTransferEndpointAgen
 
 func (r ApiTransferEndpointAgentRequest) Execute() (*http.Response, error) {
 	return r.ApiService.TransferEndpointAgentExecute(r)
+}
+
+// ExecuteContext runs TransferEndpointAgent with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiTransferEndpointAgentRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiTransferEndpointAgentRequest) Options(opts client.CallOptions) ApiTransferEndpointAgentRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiTransferEndpointAgentRequest) WithContext(ctx context.Context) ApiTransferEndpointAgentRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiTransferEndpointAgentRequest) WithHeader(name, value string) ApiTransferEndpointAgentRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiTransferEndpointAgentRequest) WithHeaderValues(name string, values ...string) ApiTransferEndpointAgentRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiTransferEndpointAgentRequest) WithBearerToken(token string) ApiTransferEndpointAgentRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiTransferEndpointAgentRequest) WithContentType(contentType string) ApiTransferEndpointAgentRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiTransferEndpointAgentRequest) WithAccept(accept string) ApiTransferEndpointAgentRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -105,6 +154,9 @@ func (a *EndpointAgentsTransferAPIService) TransferEndpointAgentExecute(r ApiTra
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.agentTransferRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -112,6 +164,13 @@ func (a *EndpointAgentsTransferAPIService) TransferEndpointAgentExecute(r ApiTra
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -152,6 +211,7 @@ type ApiTransferEndpointAgentsRequest struct {
 	ApiService *EndpointAgentsTransferAPIService
 	aid *string
 	bulkAgentTransferRequest *BulkAgentTransferRequest
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -168,6 +228,53 @@ func (r ApiTransferEndpointAgentsRequest) BulkAgentTransferRequest(bulkAgentTran
 
 func (r ApiTransferEndpointAgentsRequest) Execute() (*BulkAgentTransferResponse, *http.Response, error) {
 	return r.ApiService.TransferEndpointAgentsExecute(r)
+}
+
+// ExecuteContext runs TransferEndpointAgents with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiTransferEndpointAgentsRequest) ExecuteContext(ctx context.Context) (*BulkAgentTransferResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiTransferEndpointAgentsRequest) Options(opts client.CallOptions) ApiTransferEndpointAgentsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiTransferEndpointAgentsRequest) WithContext(ctx context.Context) ApiTransferEndpointAgentsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiTransferEndpointAgentsRequest) WithHeader(name, value string) ApiTransferEndpointAgentsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiTransferEndpointAgentsRequest) WithHeaderValues(name string, values ...string) ApiTransferEndpointAgentsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiTransferEndpointAgentsRequest) WithBearerToken(token string) ApiTransferEndpointAgentsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiTransferEndpointAgentsRequest) WithContentType(contentType string) ApiTransferEndpointAgentsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiTransferEndpointAgentsRequest) WithAccept(accept string) ApiTransferEndpointAgentsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -232,6 +339,9 @@ func (a *EndpointAgentsTransferAPIService) TransferEndpointAgentsExecute(r ApiTr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.bulkAgentTransferRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -239,6 +349,13 @@ func (a *EndpointAgentsTransferAPIService) TransferEndpointAgentsExecute(r ApiTr
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

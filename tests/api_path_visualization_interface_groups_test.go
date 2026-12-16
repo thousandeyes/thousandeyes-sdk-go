@@ -28,12 +28,12 @@ func TestPathVisualizationInterfaceGroupsAPIService_CreatePathVisInterfaceGroups
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"groupName\" : \"PathVis Interface Group\",\n  \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\n  \"groupId\" : \"281474976710706\",\n  \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\n  \"aid\" : \"1234\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"groupName\" : \"PathVis Interface Group\",\r\n  \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\r\n  \"groupId\" : \"281474976710706\",\r\n  \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\r\n  \"aid\" : \"1234\"\r\n}")
 	var requestBody InterfaceGroup
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"groupName\" : \"PathVis Interface Group\",\n  \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\n  \"groupId\" : \"281474976710706\",\n  \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\n  \"aid\" : \"1234\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"groupName\" : \"PathVis Interface Group\",\r\n  \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\r\n  \"groupId\" : \"281474976710706\",\r\n  \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\r\n  \"aid\" : \"1234\"\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse InterfaceGroup
@@ -103,7 +103,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_CreatePathVisInterfaceGroups
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"groupName\" : \"PathVis Interface Group\",\n  \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\n  \"groupId\" : \"281474976710706\",\n  \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\n  \"aid\" : \"1234\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"groupName\" : \"PathVis Interface Group\",\r\n  \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\r\n  \"groupId\" : \"281474976710706\",\r\n  \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\r\n  \"aid\" : \"1234\"\r\n}")
 	var requestBody InterfaceGroup
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -198,7 +198,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_CreatePathVisInterfaceGroups
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -214,7 +214,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_CreatePathVisInterfaceGroups
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -230,7 +230,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_CreatePathVisInterfaceGroups
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -246,7 +246,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_CreatePathVisInterfaceGroups
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -262,7 +262,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_CreatePathVisInterfaceGroups
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -278,7 +278,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_CreatePathVisInterfaceGroups
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -294,7 +294,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_CreatePathVisInterfaceGroups
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -440,7 +440,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_DeletePathVisInterfaceGroup_
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -456,7 +456,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_DeletePathVisInterfaceGroup_
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -472,7 +472,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_DeletePathVisInterfaceGroup_
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -488,7 +488,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_DeletePathVisInterfaceGroup_
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -504,7 +504,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_DeletePathVisInterfaceGroup_
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -520,7 +520,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_DeletePathVisInterfaceGroup_
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -540,7 +540,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_GetPathVisInterfaceGroups(t 
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"pathVisInterfaceGroups\" : [ {\n    \"groupName\" : \"PathVis Interface Group\",\n    \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\n    \"groupId\" : \"281474976710706\",\n    \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\n    \"aid\" : \"1234\"\n  }, {\n    \"groupName\" : \"PathVis Interface Group\",\n    \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\n    \"groupId\" : \"281474976710706\",\n    \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\n    \"aid\" : \"1234\"\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  }\n}")
+	responseBodyJSON := []byte("{\r\n  \"pathVisInterfaceGroups\" : [ {\r\n    \"groupName\" : \"PathVis Interface Group\",\r\n    \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\r\n    \"groupId\" : \"281474976710706\",\r\n    \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\r\n    \"aid\" : \"1234\"\r\n  }, {\r\n    \"groupName\" : \"PathVis Interface Group\",\r\n    \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\r\n    \"groupId\" : \"281474976710706\",\r\n    \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\r\n    \"aid\" : \"1234\"\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  }\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse InterfaceGroups
@@ -674,7 +674,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_GetPathVisInterfaceGroups_Er
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -690,7 +690,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_GetPathVisInterfaceGroups_Er
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -706,7 +706,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_GetPathVisInterfaceGroups_Er
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -722,7 +722,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_GetPathVisInterfaceGroups_Er
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -738,7 +738,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_GetPathVisInterfaceGroups_Er
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -754,7 +754,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_GetPathVisInterfaceGroups_Er
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -775,12 +775,12 @@ func TestPathVisualizationInterfaceGroupsAPIService_UpdatePathVisInterfaceGroup(
 
 	var interfaceGroupId string = "281474976710706"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"groupName\" : \"PathVis Interface Group\",\n  \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\n  \"groupId\" : \"281474976710706\",\n  \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\n  \"aid\" : \"1234\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"groupName\" : \"PathVis Interface Group\",\r\n  \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\r\n  \"groupId\" : \"281474976710706\",\r\n  \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\r\n  \"aid\" : \"1234\"\r\n}")
 	var requestBody InterfaceGroup
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"groupName\" : \"PathVis Interface Group\",\n  \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\n  \"groupId\" : \"281474976710706\",\n  \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\n  \"aid\" : \"1234\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"groupName\" : \"PathVis Interface Group\",\r\n  \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\r\n  \"groupId\" : \"281474976710706\",\r\n  \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\r\n  \"aid\" : \"1234\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse InterfaceGroup
@@ -852,7 +852,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_UpdatePathVisInterfaceGroup_
 
 	var interfaceGroupId string = "281474976710706"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"groupName\" : \"PathVis Interface Group\",\n  \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\n  \"groupId\" : \"281474976710706\",\n  \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\n  \"aid\" : \"1234\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"groupName\" : \"PathVis Interface Group\",\r\n  \"rdnsRegexes\" : [ \"aggr403b-1.iad3.rackspace.net\", \"aggr403c-1.iad3.rackspace.net\" ],\r\n  \"groupId\" : \"281474976710706\",\r\n  \"ipAddresses\" : [ \"1.1.1.1\", \"8.8.8.8\" ],\r\n  \"aid\" : \"1234\"\r\n}")
 	var requestBody InterfaceGroup
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -948,7 +948,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_UpdatePathVisInterfaceGroup_
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -964,7 +964,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_UpdatePathVisInterfaceGroup_
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -980,7 +980,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_UpdatePathVisInterfaceGroup_
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -996,7 +996,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_UpdatePathVisInterfaceGroup_
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1012,7 +1012,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_UpdatePathVisInterfaceGroup_
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1028,7 +1028,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_UpdatePathVisInterfaceGroup_
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1044,7 +1044,7 @@ func TestPathVisualizationInterfaceGroupsAPIService_UpdatePathVisInterfaceGroup_
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

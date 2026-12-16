@@ -11,6 +11,7 @@ package alerts
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -29,6 +30,7 @@ type ApiCreateAlertRuleRequest struct {
 	ApiService *AlertRulesAPIService
 	ruleDetailUpdate *RuleDetailUpdate
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiCreateAlertRuleRequest) RuleDetailUpdate(ruleDetailUpdate RuleDetailUpdate) ApiCreateAlertRuleRequest {
@@ -44,6 +46,53 @@ func (r ApiCreateAlertRuleRequest) Aid(aid string) ApiCreateAlertRuleRequest {
 
 func (r ApiCreateAlertRuleRequest) Execute() (*Rule, *http.Response, error) {
 	return r.ApiService.CreateAlertRuleExecute(r)
+}
+
+// ExecuteContext runs CreateAlertRule with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateAlertRuleRequest) ExecuteContext(ctx context.Context) (*Rule, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateAlertRuleRequest) Options(opts client.CallOptions) ApiCreateAlertRuleRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateAlertRuleRequest) WithContext(ctx context.Context) ApiCreateAlertRuleRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateAlertRuleRequest) WithHeader(name, value string) ApiCreateAlertRuleRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateAlertRuleRequest) WithHeaderValues(name string, values ...string) ApiCreateAlertRuleRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateAlertRuleRequest) WithBearerToken(token string) ApiCreateAlertRuleRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateAlertRuleRequest) WithContentType(contentType string) ApiCreateAlertRuleRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateAlertRuleRequest) WithAccept(accept string) ApiCreateAlertRuleRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -101,6 +150,9 @@ func (a *AlertRulesAPIService) CreateAlertRuleExecute(r ApiCreateAlertRuleReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.ruleDetailUpdate
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -108,6 +160,13 @@ func (a *AlertRulesAPIService) CreateAlertRuleExecute(r ApiCreateAlertRuleReques
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -165,6 +224,7 @@ type ApiDeleteAlertRuleRequest struct {
 	ApiService *AlertRulesAPIService
 	ruleId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -175,6 +235,53 @@ func (r ApiDeleteAlertRuleRequest) Aid(aid string) ApiDeleteAlertRuleRequest {
 
 func (r ApiDeleteAlertRuleRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteAlertRuleExecute(r)
+}
+
+// ExecuteContext runs DeleteAlertRule with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteAlertRuleRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteAlertRuleRequest) Options(opts client.CallOptions) ApiDeleteAlertRuleRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteAlertRuleRequest) WithContext(ctx context.Context) ApiDeleteAlertRuleRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteAlertRuleRequest) WithHeader(name, value string) ApiDeleteAlertRuleRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteAlertRuleRequest) WithHeaderValues(name string, values ...string) ApiDeleteAlertRuleRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteAlertRuleRequest) WithBearerToken(token string) ApiDeleteAlertRuleRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteAlertRuleRequest) WithContentType(contentType string) ApiDeleteAlertRuleRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteAlertRuleRequest) WithAccept(accept string) ApiDeleteAlertRuleRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -228,11 +335,21 @@ func (a *AlertRulesAPIService) DeleteAlertRuleExecute(r ApiDeleteAlertRuleReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -281,6 +398,7 @@ type ApiGetAlertRuleRequest struct {
 	ApiService *AlertRulesAPIService
 	ruleId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -291,6 +409,53 @@ func (r ApiGetAlertRuleRequest) Aid(aid string) ApiGetAlertRuleRequest {
 
 func (r ApiGetAlertRuleRequest) Execute() (*RuleDetail, *http.Response, error) {
 	return r.ApiService.GetAlertRuleExecute(r)
+}
+
+// ExecuteContext runs GetAlertRule with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAlertRuleRequest) ExecuteContext(ctx context.Context) (*RuleDetail, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAlertRuleRequest) Options(opts client.CallOptions) ApiGetAlertRuleRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAlertRuleRequest) WithContext(ctx context.Context) ApiGetAlertRuleRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAlertRuleRequest) WithHeader(name, value string) ApiGetAlertRuleRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAlertRuleRequest) WithHeaderValues(name string, values ...string) ApiGetAlertRuleRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAlertRuleRequest) WithBearerToken(token string) ApiGetAlertRuleRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAlertRuleRequest) WithContentType(contentType string) ApiGetAlertRuleRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAlertRuleRequest) WithAccept(accept string) ApiGetAlertRuleRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -346,11 +511,21 @@ func (a *AlertRulesAPIService) GetAlertRuleExecute(r ApiGetAlertRuleRequest) (*R
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -404,6 +579,7 @@ type ApiGetAlertsRulesRequest struct {
 	ApiService *AlertRulesAPIService
 	aid *string
 	hasOptimization *bool
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -420,6 +596,53 @@ func (r ApiGetAlertsRulesRequest) HasOptimization(hasOptimization bool) ApiGetAl
 
 func (r ApiGetAlertsRulesRequest) Execute() (*Rules, *http.Response, error) {
 	return r.ApiService.GetAlertsRulesExecute(r)
+}
+
+// ExecuteContext runs GetAlertsRules with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAlertsRulesRequest) ExecuteContext(ctx context.Context) (*Rules, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAlertsRulesRequest) Options(opts client.CallOptions) ApiGetAlertsRulesRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAlertsRulesRequest) WithContext(ctx context.Context) ApiGetAlertsRulesRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAlertsRulesRequest) WithHeader(name, value string) ApiGetAlertsRulesRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAlertsRulesRequest) WithHeaderValues(name string, values ...string) ApiGetAlertsRulesRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAlertsRulesRequest) WithBearerToken(token string) ApiGetAlertsRulesRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAlertsRulesRequest) WithContentType(contentType string) ApiGetAlertsRulesRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAlertsRulesRequest) WithAccept(accept string) ApiGetAlertsRulesRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -476,11 +699,21 @@ func (a *AlertRulesAPIService) GetAlertsRulesExecute(r ApiGetAlertsRulesRequest)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -539,6 +772,7 @@ type ApiUpdateAlertRuleRequest struct {
 	ruleId string
 	ruleDetailUpdate *RuleDetailUpdate
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUpdateAlertRuleRequest) RuleDetailUpdate(ruleDetailUpdate RuleDetailUpdate) ApiUpdateAlertRuleRequest {
@@ -554,6 +788,53 @@ func (r ApiUpdateAlertRuleRequest) Aid(aid string) ApiUpdateAlertRuleRequest {
 
 func (r ApiUpdateAlertRuleRequest) Execute() (*Rule, *http.Response, error) {
 	return r.ApiService.UpdateAlertRuleExecute(r)
+}
+
+// ExecuteContext runs UpdateAlertRule with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateAlertRuleRequest) ExecuteContext(ctx context.Context) (*Rule, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateAlertRuleRequest) Options(opts client.CallOptions) ApiUpdateAlertRuleRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateAlertRuleRequest) WithContext(ctx context.Context) ApiUpdateAlertRuleRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateAlertRuleRequest) WithHeader(name, value string) ApiUpdateAlertRuleRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateAlertRuleRequest) WithHeaderValues(name string, values ...string) ApiUpdateAlertRuleRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateAlertRuleRequest) WithBearerToken(token string) ApiUpdateAlertRuleRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateAlertRuleRequest) WithContentType(contentType string) ApiUpdateAlertRuleRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateAlertRuleRequest) WithAccept(accept string) ApiUpdateAlertRuleRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -613,6 +894,9 @@ func (a *AlertRulesAPIService) UpdateAlertRuleExecute(r ApiUpdateAlertRuleReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.ruleDetailUpdate
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -620,6 +904,13 @@ func (a *AlertRulesAPIService) UpdateAlertRuleExecute(r ApiUpdateAlertRuleReques
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

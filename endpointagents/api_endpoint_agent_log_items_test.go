@@ -35,7 +35,7 @@ func TestEndpointAgentLogItemsAPIService_GetEndpointAgentLogItems(t *testing.T) 
 	var window string = "12h"
 	var startDate time.Time
 	var endDate time.Time
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"next\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"logs\" : [ {\n    \"wifiLogItem\" : {\n      \"bssidFrom\" : \"00:11:22:33:44:54\",\n      \"bssid\" : \"00:11:22:33:44:55\",\n      \"failure\" : {\n        \"code\" : 4,\n        \"context\" : \"WPA authentication failed\",\n        \"type\" : \"auth\"\n      },\n      \"logItemType\" : \"wifi-connect\",\n      \"channel\" : \"36\",\n      \"physicalMode\" : \"802.11ac\",\n      \"physicalModeFrom\" : \"802.11n\",\n      \"ssid\" : \"CorpWiFi\",\n      \"channelFrom\" : \"11\"\n    },\n    \"agentLogItemType\" : \"wifi\",\n    \"onlineOfflineLogItem\" : {\n      \"logItemType\" : \"online\"\n    },\n    \"id\" : \"8d23f1b7-74ef-4e0c-925c-58601fc0662d\",\n    \"vpnLogItem\" : {\n      \"logItemType\" : \"vpn-connect\",\n      \"vpnServerName\" : \"vpn-us-west\",\n      \"vpnType\" : \"cisco-anyconnect\",\n      \"vpnServerAddress\" : \"192.0.2.10\"\n    },\n    \"stateChangesLogItem\" : {\n      \"logItemType\" : \"enabled\"\n    },\n    \"timestampMs\" : 1709240000000\n  }, {\n    \"wifiLogItem\" : {\n      \"bssidFrom\" : \"00:11:22:33:44:54\",\n      \"bssid\" : \"00:11:22:33:44:55\",\n      \"failure\" : {\n        \"code\" : 4,\n        \"context\" : \"WPA authentication failed\",\n        \"type\" : \"auth\"\n      },\n      \"logItemType\" : \"wifi-connect\",\n      \"channel\" : \"36\",\n      \"physicalMode\" : \"802.11ac\",\n      \"physicalModeFrom\" : \"802.11n\",\n      \"ssid\" : \"CorpWiFi\",\n      \"channelFrom\" : \"11\"\n    },\n    \"agentLogItemType\" : \"wifi\",\n    \"onlineOfflineLogItem\" : {\n      \"logItemType\" : \"online\"\n    },\n    \"id\" : \"8d23f1b7-74ef-4e0c-925c-58601fc0662d\",\n    \"vpnLogItem\" : {\n      \"logItemType\" : \"vpn-connect\",\n      \"vpnServerName\" : \"vpn-us-west\",\n      \"vpnType\" : \"cisco-anyconnect\",\n      \"vpnServerAddress\" : \"192.0.2.10\"\n    },\n    \"stateChangesLogItem\" : {\n      \"logItemType\" : \"enabled\"\n    },\n    \"timestampMs\" : 1709240000000\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"next\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    },\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"logs\" : [ {\r\n    \"wifiLogItem\" : {\r\n      \"bssidFrom\" : \"00:11:22:33:44:54\",\r\n      \"bssid\" : \"00:11:22:33:44:55\",\r\n      \"failure\" : {\r\n        \"code\" : 4,\r\n        \"context\" : \"WPA authentication failed\",\r\n        \"type\" : \"auth\"\r\n      },\r\n      \"logItemType\" : \"wifi-connect\",\r\n      \"channel\" : \"36\",\r\n      \"physicalMode\" : \"802.11ac\",\r\n      \"physicalModeFrom\" : \"802.11n\",\r\n      \"ssid\" : \"CorpWiFi\",\r\n      \"channelFrom\" : \"11\"\r\n    },\r\n    \"agentLogItemType\" : \"wifi\",\r\n    \"onlineOfflineLogItem\" : {\r\n      \"logItemType\" : \"online\"\r\n    },\r\n    \"id\" : \"8d23f1b7-74ef-4e0c-925c-58601fc0662d\",\r\n    \"vpnLogItem\" : {\r\n      \"logItemType\" : \"vpn-connect\",\r\n      \"vpnServerName\" : \"vpn-us-west\",\r\n      \"vpnType\" : \"cisco-anyconnect\",\r\n      \"vpnServerAddress\" : \"192.0.2.10\"\r\n    },\r\n    \"stateChangesLogItem\" : {\r\n      \"logItemType\" : \"enabled\"\r\n    },\r\n    \"timestampMs\" : 1709240000000\r\n  }, {\r\n    \"wifiLogItem\" : {\r\n      \"bssidFrom\" : \"00:11:22:33:44:54\",\r\n      \"bssid\" : \"00:11:22:33:44:55\",\r\n      \"failure\" : {\r\n        \"code\" : 4,\r\n        \"context\" : \"WPA authentication failed\",\r\n        \"type\" : \"auth\"\r\n      },\r\n      \"logItemType\" : \"wifi-connect\",\r\n      \"channel\" : \"36\",\r\n      \"physicalMode\" : \"802.11ac\",\r\n      \"physicalModeFrom\" : \"802.11n\",\r\n      \"ssid\" : \"CorpWiFi\",\r\n      \"channelFrom\" : \"11\"\r\n    },\r\n    \"agentLogItemType\" : \"wifi\",\r\n    \"onlineOfflineLogItem\" : {\r\n      \"logItemType\" : \"online\"\r\n    },\r\n    \"id\" : \"8d23f1b7-74ef-4e0c-925c-58601fc0662d\",\r\n    \"vpnLogItem\" : {\r\n      \"logItemType\" : \"vpn-connect\",\r\n      \"vpnServerName\" : \"vpn-us-west\",\r\n      \"vpnType\" : \"cisco-anyconnect\",\r\n      \"vpnServerAddress\" : \"192.0.2.10\"\r\n    },\r\n    \"stateChangesLogItem\" : {\r\n      \"logItemType\" : \"enabled\"\r\n    },\r\n    \"timestampMs\" : 1709240000000\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse EndpointAgentLogItemsResponse
@@ -207,7 +207,7 @@ func TestEndpointAgentLogItemsAPIService_GetEndpointAgentLogItems_Errors(t *test
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -223,7 +223,7 @@ func TestEndpointAgentLogItemsAPIService_GetEndpointAgentLogItems_Errors(t *test
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -239,7 +239,7 @@ func TestEndpointAgentLogItemsAPIService_GetEndpointAgentLogItems_Errors(t *test
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -255,7 +255,7 @@ func TestEndpointAgentLogItemsAPIService_GetEndpointAgentLogItems_Errors(t *test
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -271,7 +271,7 @@ func TestEndpointAgentLogItemsAPIService_GetEndpointAgentLogItems_Errors(t *test
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -287,7 +287,7 @@ func TestEndpointAgentLogItemsAPIService_GetEndpointAgentLogItems_Errors(t *test
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

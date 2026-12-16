@@ -29,12 +29,12 @@ func TestTestsAssignmentOnAgentsAPIService_AssignTests(t *testing.T) {
 
 	var agentId string = "281474976710706"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"testIds\" : [ \"281474976710706\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"testIds\" : [ \"281474976710706\" ]\r\n}")
 	var requestBody AgentTestsAssignRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"agentId\" : \"281474976710706\",\n  \"agentType\" : \"cloud\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"prefix\" : \"99.128.0.0/11\",\n  \"coordinates\" : {\n    \"latitude\" : 37.77493,\n    \"longitude\" : -122.41942\n  },\n  \"agentName\" : \"thousandeyes-stg-va-254\",\n  \"networkProviderInfo\" : {\n    \"asn\" : 7018,\n    \"name\" : \"AT&T Services, Inc.\",\n    \"type\" : \"isp\"\n  },\n  \"countryId\" : \"US\",\n  \"enabled\" : true,\n  \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n  \"labels\" : [ {\n    \"labelId\" : \"11\",\n    \"name\" : \"Label name\"\n  }, {\n    \"labelId\" : \"11\",\n    \"name\" : \"Label name\"\n  } ],\n  \"tags\" : [ {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  }, {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  } ],\n  \"tests\" : [ {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  }, {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  } ],\n  \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n  \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n  \"location\" : \"San Francisco Bay Area\",\n  \"verifySslCertificates\" : true\n}")
+	responseBodyJSON := []byte("{\r\n  \"agentId\" : \"281474976710706\",\r\n  \"agentType\" : \"cloud\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"prefix\" : \"99.128.0.0/11\",\r\n  \"coordinates\" : {\r\n    \"latitude\" : 37.77493,\r\n    \"longitude\" : -122.41942\r\n  },\r\n  \"agentName\" : \"thousandeyes-stg-va-254\",\r\n  \"networkProviderInfo\" : {\r\n    \"asn\" : 7018,\r\n    \"name\" : \"AT&T Services, Inc.\",\r\n    \"type\" : \"isp\"\r\n  },\r\n  \"countryId\" : \"US\",\r\n  \"enabled\" : true,\r\n  \"network\" : \"AT&T Services, Inc. (AS 7018)\",\r\n  \"labels\" : [ {\r\n    \"labelId\" : \"11\",\r\n    \"name\" : \"Label name\"\r\n  }, {\r\n    \"labelId\" : \"11\",\r\n    \"name\" : \"Label name\"\r\n  } ],\r\n  \"tags\" : [ {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  }, {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  } ],\r\n  \"tests\" : [ {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  }, {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  } ],\r\n  \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\r\n  \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\r\n  \"location\" : \"San Francisco Bay Area\",\r\n  \"verifySslCertificates\" : true\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AgentDetails
@@ -106,7 +106,7 @@ func TestTestsAssignmentOnAgentsAPIService_AssignTests_Errors(t *testing.T) {
 
 	var agentId string = "281474976710706"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"testIds\" : [ \"281474976710706\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"testIds\" : [ \"281474976710706\" ]\r\n}")
 	var requestBody AgentTestsAssignRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -202,7 +202,7 @@ func TestTestsAssignmentOnAgentsAPIService_AssignTests_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -218,7 +218,7 @@ func TestTestsAssignmentOnAgentsAPIService_AssignTests_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -234,7 +234,7 @@ func TestTestsAssignmentOnAgentsAPIService_AssignTests_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -250,7 +250,7 @@ func TestTestsAssignmentOnAgentsAPIService_AssignTests_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -266,7 +266,7 @@ func TestTestsAssignmentOnAgentsAPIService_AssignTests_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -282,7 +282,7 @@ func TestTestsAssignmentOnAgentsAPIService_AssignTests_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -298,7 +298,7 @@ func TestTestsAssignmentOnAgentsAPIService_AssignTests_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -319,12 +319,12 @@ func TestTestsAssignmentOnAgentsAPIService_OverwriteTests(t *testing.T) {
 
 	var agentId string = "281474976710706"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"testIds\" : [ \"281474976710706\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"testIds\" : [ \"281474976710706\" ]\r\n}")
 	var requestBody AgentTestsAssignRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"agentId\" : \"281474976710706\",\n  \"agentType\" : \"cloud\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"prefix\" : \"99.128.0.0/11\",\n  \"coordinates\" : {\n    \"latitude\" : 37.77493,\n    \"longitude\" : -122.41942\n  },\n  \"agentName\" : \"thousandeyes-stg-va-254\",\n  \"networkProviderInfo\" : {\n    \"asn\" : 7018,\n    \"name\" : \"AT&T Services, Inc.\",\n    \"type\" : \"isp\"\n  },\n  \"countryId\" : \"US\",\n  \"enabled\" : true,\n  \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n  \"labels\" : [ {\n    \"labelId\" : \"11\",\n    \"name\" : \"Label name\"\n  }, {\n    \"labelId\" : \"11\",\n    \"name\" : \"Label name\"\n  } ],\n  \"tags\" : [ {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  }, {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  } ],\n  \"tests\" : [ {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  }, {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  } ],\n  \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n  \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n  \"location\" : \"San Francisco Bay Area\",\n  \"verifySslCertificates\" : true\n}")
+	responseBodyJSON := []byte("{\r\n  \"agentId\" : \"281474976710706\",\r\n  \"agentType\" : \"cloud\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"prefix\" : \"99.128.0.0/11\",\r\n  \"coordinates\" : {\r\n    \"latitude\" : 37.77493,\r\n    \"longitude\" : -122.41942\r\n  },\r\n  \"agentName\" : \"thousandeyes-stg-va-254\",\r\n  \"networkProviderInfo\" : {\r\n    \"asn\" : 7018,\r\n    \"name\" : \"AT&T Services, Inc.\",\r\n    \"type\" : \"isp\"\r\n  },\r\n  \"countryId\" : \"US\",\r\n  \"enabled\" : true,\r\n  \"network\" : \"AT&T Services, Inc. (AS 7018)\",\r\n  \"labels\" : [ {\r\n    \"labelId\" : \"11\",\r\n    \"name\" : \"Label name\"\r\n  }, {\r\n    \"labelId\" : \"11\",\r\n    \"name\" : \"Label name\"\r\n  } ],\r\n  \"tags\" : [ {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  }, {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  } ],\r\n  \"tests\" : [ {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  }, {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  } ],\r\n  \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\r\n  \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\r\n  \"location\" : \"San Francisco Bay Area\",\r\n  \"verifySslCertificates\" : true\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AgentDetails
@@ -396,7 +396,7 @@ func TestTestsAssignmentOnAgentsAPIService_OverwriteTests_Errors(t *testing.T) {
 
 	var agentId string = "281474976710706"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"testIds\" : [ \"281474976710706\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"testIds\" : [ \"281474976710706\" ]\r\n}")
 	var requestBody AgentTestsAssignRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -492,7 +492,7 @@ func TestTestsAssignmentOnAgentsAPIService_OverwriteTests_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -508,7 +508,7 @@ func TestTestsAssignmentOnAgentsAPIService_OverwriteTests_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -524,7 +524,7 @@ func TestTestsAssignmentOnAgentsAPIService_OverwriteTests_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -540,7 +540,7 @@ func TestTestsAssignmentOnAgentsAPIService_OverwriteTests_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -556,7 +556,7 @@ func TestTestsAssignmentOnAgentsAPIService_OverwriteTests_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -572,7 +572,7 @@ func TestTestsAssignmentOnAgentsAPIService_OverwriteTests_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -588,7 +588,7 @@ func TestTestsAssignmentOnAgentsAPIService_OverwriteTests_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -609,12 +609,12 @@ func TestTestsAssignmentOnAgentsAPIService_UnassignTests(t *testing.T) {
 
 	var agentId string = "281474976710706"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"testIds\" : [ \"281474976710706\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"testIds\" : [ \"281474976710706\" ]\r\n}")
 	var requestBody AgentTestsAssignRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"agentId\" : \"281474976710706\",\n  \"agentType\" : \"cloud\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"prefix\" : \"99.128.0.0/11\",\n  \"coordinates\" : {\n    \"latitude\" : 37.77493,\n    \"longitude\" : -122.41942\n  },\n  \"agentName\" : \"thousandeyes-stg-va-254\",\n  \"networkProviderInfo\" : {\n    \"asn\" : 7018,\n    \"name\" : \"AT&T Services, Inc.\",\n    \"type\" : \"isp\"\n  },\n  \"countryId\" : \"US\",\n  \"enabled\" : true,\n  \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n  \"labels\" : [ {\n    \"labelId\" : \"11\",\n    \"name\" : \"Label name\"\n  }, {\n    \"labelId\" : \"11\",\n    \"name\" : \"Label name\"\n  } ],\n  \"tags\" : [ {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  }, {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  } ],\n  \"tests\" : [ {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  }, {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  } ],\n  \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n  \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n  \"location\" : \"San Francisco Bay Area\",\n  \"verifySslCertificates\" : true\n}")
+	responseBodyJSON := []byte("{\r\n  \"agentId\" : \"281474976710706\",\r\n  \"agentType\" : \"cloud\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"prefix\" : \"99.128.0.0/11\",\r\n  \"coordinates\" : {\r\n    \"latitude\" : 37.77493,\r\n    \"longitude\" : -122.41942\r\n  },\r\n  \"agentName\" : \"thousandeyes-stg-va-254\",\r\n  \"networkProviderInfo\" : {\r\n    \"asn\" : 7018,\r\n    \"name\" : \"AT&T Services, Inc.\",\r\n    \"type\" : \"isp\"\r\n  },\r\n  \"countryId\" : \"US\",\r\n  \"enabled\" : true,\r\n  \"network\" : \"AT&T Services, Inc. (AS 7018)\",\r\n  \"labels\" : [ {\r\n    \"labelId\" : \"11\",\r\n    \"name\" : \"Label name\"\r\n  }, {\r\n    \"labelId\" : \"11\",\r\n    \"name\" : \"Label name\"\r\n  } ],\r\n  \"tags\" : [ {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  }, {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  } ],\r\n  \"tests\" : [ {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  }, {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  } ],\r\n  \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\r\n  \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\r\n  \"location\" : \"San Francisco Bay Area\",\r\n  \"verifySslCertificates\" : true\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AgentDetails
@@ -686,7 +686,7 @@ func TestTestsAssignmentOnAgentsAPIService_UnassignTests_Errors(t *testing.T) {
 
 	var agentId string = "281474976710706"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"testIds\" : [ \"281474976710706\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"testIds\" : [ \"281474976710706\" ]\r\n}")
 	var requestBody AgentTestsAssignRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -782,7 +782,7 @@ func TestTestsAssignmentOnAgentsAPIService_UnassignTests_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -798,7 +798,7 @@ func TestTestsAssignmentOnAgentsAPIService_UnassignTests_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -814,7 +814,7 @@ func TestTestsAssignmentOnAgentsAPIService_UnassignTests_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -830,7 +830,7 @@ func TestTestsAssignmentOnAgentsAPIService_UnassignTests_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -846,7 +846,7 @@ func TestTestsAssignmentOnAgentsAPIService_UnassignTests_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -862,7 +862,7 @@ func TestTestsAssignmentOnAgentsAPIService_UnassignTests_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -878,7 +878,7 @@ func TestTestsAssignmentOnAgentsAPIService_UnassignTests_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

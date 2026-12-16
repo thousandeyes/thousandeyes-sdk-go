@@ -33,7 +33,7 @@ type ApiGetEnterpriseAgentsUnitsUsageRequest struct {
 	startDate *time.Time
 	endDate *time.Time
 	cursor *string
-	ctx context.Context
+	options client.CallOptions
 }
 
 // Use with the &#x60;endDate&#x60; parameter. Include the complete time (hours, minutes, and seconds) in UTC time zone, following the ISO 8601 date-time format. See the example for reference. Please note that this parameter can&#39;t be used with &#x60;window&#x60;.
@@ -58,9 +58,51 @@ func (r ApiGetEnterpriseAgentsUnitsUsageRequest) Execute() (*EnterpriseAgentsUsa
 	return r.ApiService.GetEnterpriseAgentsUnitsUsageExecute(r)
 }
 
+// ExecuteContext runs GetEnterpriseAgentsUnitsUsage with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetEnterpriseAgentsUnitsUsageRequest) ExecuteContext(ctx context.Context) (*EnterpriseAgentsUsage, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetEnterpriseAgentsUnitsUsageRequest) Options(opts client.CallOptions) ApiGetEnterpriseAgentsUnitsUsageRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetEnterpriseAgentsUnitsUsageRequest) WithContext(ctx context.Context) ApiGetEnterpriseAgentsUnitsUsageRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetEnterpriseAgentsUnitsUsageRequest) WithHeader(name, value string) ApiGetEnterpriseAgentsUnitsUsageRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetEnterpriseAgentsUnitsUsageRequest) WithHeaderValues(name string, values ...string) ApiGetEnterpriseAgentsUnitsUsageRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetEnterpriseAgentsUnitsUsageRequest) WithBearerToken(token string) ApiGetEnterpriseAgentsUnitsUsageRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetEnterpriseAgentsUnitsUsageRequest) WithContentType(contentType string) ApiGetEnterpriseAgentsUnitsUsageRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetEnterpriseAgentsUnitsUsageRequest) WithAccept(accept string) ApiGetEnterpriseAgentsUnitsUsageRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetEnterpriseAgentsUnitsUsageRequest) Paginated() *pagination.Pager[EnterpriseAgentsUsage] {
@@ -156,13 +198,20 @@ func (a *UsageAPIService) GetEnterpriseAgentsUnitsUsageExecute(r ApiGetEnterpris
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -223,7 +272,7 @@ type ApiGetTestsUnitsUsageRequest struct {
 	startDate *time.Time
 	endDate *time.Time
 	cursor *string
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -254,9 +303,51 @@ func (r ApiGetTestsUnitsUsageRequest) Execute() (*TestsUsage, *http.Response, er
 	return r.ApiService.GetTestsUnitsUsageExecute(r)
 }
 
+// ExecuteContext runs GetTestsUnitsUsage with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetTestsUnitsUsageRequest) ExecuteContext(ctx context.Context) (*TestsUsage, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetTestsUnitsUsageRequest) Options(opts client.CallOptions) ApiGetTestsUnitsUsageRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetTestsUnitsUsageRequest) WithContext(ctx context.Context) ApiGetTestsUnitsUsageRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetTestsUnitsUsageRequest) WithHeader(name, value string) ApiGetTestsUnitsUsageRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetTestsUnitsUsageRequest) WithHeaderValues(name string, values ...string) ApiGetTestsUnitsUsageRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetTestsUnitsUsageRequest) WithBearerToken(token string) ApiGetTestsUnitsUsageRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetTestsUnitsUsageRequest) WithContentType(contentType string) ApiGetTestsUnitsUsageRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetTestsUnitsUsageRequest) WithAccept(accept string) ApiGetTestsUnitsUsageRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetTestsUnitsUsageRequest) Paginated() *pagination.Pager[TestsUsage] {
@@ -355,13 +446,20 @@ func (a *UsageAPIService) GetTestsUnitsUsageExecute(r ApiGetTestsUnitsUsageReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -420,6 +518,7 @@ type ApiGetUsageRequest struct {
 	ApiService *UsageAPIService
 	aid *string
 	expand *[]ExpandUsageOptions
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -436,6 +535,53 @@ func (r ApiGetUsageRequest) Expand(expand []ExpandUsageOptions) ApiGetUsageReque
 
 func (r ApiGetUsageRequest) Execute() (*Usage, *http.Response, error) {
 	return r.ApiService.GetUsageExecute(r)
+}
+
+// ExecuteContext runs GetUsage with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetUsageRequest) ExecuteContext(ctx context.Context) (*Usage, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetUsageRequest) Options(opts client.CallOptions) ApiGetUsageRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetUsageRequest) WithContext(ctx context.Context) ApiGetUsageRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetUsageRequest) WithHeader(name, value string) ApiGetUsageRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetUsageRequest) WithHeaderValues(name string, values ...string) ApiGetUsageRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetUsageRequest) WithBearerToken(token string) ApiGetUsageRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetUsageRequest) WithContentType(contentType string) ApiGetUsageRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetUsageRequest) WithAccept(accept string) ApiGetUsageRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -493,11 +639,21 @@ func (a *UsageAPIService) GetUsageExecute(r ApiGetUsageRequest) (*Usage, *http.R
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

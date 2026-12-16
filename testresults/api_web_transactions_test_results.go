@@ -35,6 +35,7 @@ type ApiGetTestConsoleLogsAgentRoundResultsRequest struct {
 	agentId string
 	roundId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -45,6 +46,53 @@ func (r ApiGetTestConsoleLogsAgentRoundResultsRequest) Aid(aid string) ApiGetTes
 
 func (r ApiGetTestConsoleLogsAgentRoundResultsRequest) Execute() (*ConsoleLogsTestResults, *http.Response, error) {
 	return r.ApiService.GetTestConsoleLogsAgentRoundResultsExecute(r)
+}
+
+// ExecuteContext runs GetTestConsoleLogsAgentRoundResults with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetTestConsoleLogsAgentRoundResultsRequest) ExecuteContext(ctx context.Context) (*ConsoleLogsTestResults, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetTestConsoleLogsAgentRoundResultsRequest) Options(opts client.CallOptions) ApiGetTestConsoleLogsAgentRoundResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetTestConsoleLogsAgentRoundResultsRequest) WithContext(ctx context.Context) ApiGetTestConsoleLogsAgentRoundResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetTestConsoleLogsAgentRoundResultsRequest) WithHeader(name, value string) ApiGetTestConsoleLogsAgentRoundResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetTestConsoleLogsAgentRoundResultsRequest) WithHeaderValues(name string, values ...string) ApiGetTestConsoleLogsAgentRoundResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetTestConsoleLogsAgentRoundResultsRequest) WithBearerToken(token string) ApiGetTestConsoleLogsAgentRoundResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetTestConsoleLogsAgentRoundResultsRequest) WithContentType(contentType string) ApiGetTestConsoleLogsAgentRoundResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetTestConsoleLogsAgentRoundResultsRequest) WithAccept(accept string) ApiGetTestConsoleLogsAgentRoundResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -105,11 +153,21 @@ func (a *WebTransactionsTestResultsAPIService) GetTestConsoleLogsAgentRoundResul
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -174,6 +232,7 @@ type ApiGetTestWebTransactionAgentRoundPageResultsRequest struct {
 	roundId string
 	pageId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -184,6 +243,53 @@ func (r ApiGetTestWebTransactionAgentRoundPageResultsRequest) Aid(aid string) Ap
 
 func (r ApiGetTestWebTransactionAgentRoundPageResultsRequest) Execute() (*WebTransactionPageDetailTestResults, *http.Response, error) {
 	return r.ApiService.GetTestWebTransactionAgentRoundPageResultsExecute(r)
+}
+
+// ExecuteContext runs GetTestWebTransactionAgentRoundPageResults with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetTestWebTransactionAgentRoundPageResultsRequest) ExecuteContext(ctx context.Context) (*WebTransactionPageDetailTestResults, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetTestWebTransactionAgentRoundPageResultsRequest) Options(opts client.CallOptions) ApiGetTestWebTransactionAgentRoundPageResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetTestWebTransactionAgentRoundPageResultsRequest) WithContext(ctx context.Context) ApiGetTestWebTransactionAgentRoundPageResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetTestWebTransactionAgentRoundPageResultsRequest) WithHeader(name, value string) ApiGetTestWebTransactionAgentRoundPageResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetTestWebTransactionAgentRoundPageResultsRequest) WithHeaderValues(name string, values ...string) ApiGetTestWebTransactionAgentRoundPageResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetTestWebTransactionAgentRoundPageResultsRequest) WithBearerToken(token string) ApiGetTestWebTransactionAgentRoundPageResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetTestWebTransactionAgentRoundPageResultsRequest) WithContentType(contentType string) ApiGetTestWebTransactionAgentRoundPageResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetTestWebTransactionAgentRoundPageResultsRequest) WithAccept(accept string) ApiGetTestWebTransactionAgentRoundPageResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -246,11 +352,21 @@ func (a *WebTransactionsTestResultsAPIService) GetTestWebTransactionAgentRoundPa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -314,6 +430,7 @@ type ApiGetTestWebTransactionAgentRoundResultsRequest struct {
 	agentId string
 	roundId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -324,6 +441,53 @@ func (r ApiGetTestWebTransactionAgentRoundResultsRequest) Aid(aid string) ApiGet
 
 func (r ApiGetTestWebTransactionAgentRoundResultsRequest) Execute() (*WebTransactionDetailTestResults, *http.Response, error) {
 	return r.ApiService.GetTestWebTransactionAgentRoundResultsExecute(r)
+}
+
+// ExecuteContext runs GetTestWebTransactionAgentRoundResults with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetTestWebTransactionAgentRoundResultsRequest) ExecuteContext(ctx context.Context) (*WebTransactionDetailTestResults, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetTestWebTransactionAgentRoundResultsRequest) Options(opts client.CallOptions) ApiGetTestWebTransactionAgentRoundResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetTestWebTransactionAgentRoundResultsRequest) WithContext(ctx context.Context) ApiGetTestWebTransactionAgentRoundResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetTestWebTransactionAgentRoundResultsRequest) WithHeader(name, value string) ApiGetTestWebTransactionAgentRoundResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetTestWebTransactionAgentRoundResultsRequest) WithHeaderValues(name string, values ...string) ApiGetTestWebTransactionAgentRoundResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetTestWebTransactionAgentRoundResultsRequest) WithBearerToken(token string) ApiGetTestWebTransactionAgentRoundResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetTestWebTransactionAgentRoundResultsRequest) WithContentType(contentType string) ApiGetTestWebTransactionAgentRoundResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetTestWebTransactionAgentRoundResultsRequest) WithAccept(accept string) ApiGetTestWebTransactionAgentRoundResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -384,11 +548,21 @@ func (a *WebTransactionsTestResultsAPIService) GetTestWebTransactionAgentRoundRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -454,7 +628,7 @@ type ApiGetTestWebTransactionResultsRequest struct {
 	startDate *time.Time
 	endDate *time.Time
 	cursor *string
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -491,9 +665,51 @@ func (r ApiGetTestWebTransactionResultsRequest) Execute() (*WebTransactionTestRe
 	return r.ApiService.GetTestWebTransactionResultsExecute(r)
 }
 
+// ExecuteContext runs GetTestWebTransactionResults with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetTestWebTransactionResultsRequest) ExecuteContext(ctx context.Context) (*WebTransactionTestResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetTestWebTransactionResultsRequest) Options(opts client.CallOptions) ApiGetTestWebTransactionResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetTestWebTransactionResultsRequest) WithContext(ctx context.Context) ApiGetTestWebTransactionResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetTestWebTransactionResultsRequest) WithHeader(name, value string) ApiGetTestWebTransactionResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetTestWebTransactionResultsRequest) WithHeaderValues(name string, values ...string) ApiGetTestWebTransactionResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetTestWebTransactionResultsRequest) WithBearerToken(token string) ApiGetTestWebTransactionResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetTestWebTransactionResultsRequest) WithContentType(contentType string) ApiGetTestWebTransactionResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetTestWebTransactionResultsRequest) WithAccept(accept string) ApiGetTestWebTransactionResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetTestWebTransactionResultsRequest) Paginated() *pagination.Pager[WebTransactionTestResults] {
@@ -597,13 +813,20 @@ func (a *WebTransactionsTestResultsAPIService) GetTestWebTransactionResultsExecu
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {

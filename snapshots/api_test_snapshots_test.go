@@ -29,12 +29,12 @@ func TestTestSnapshotsAPIService_CreateTestSnapshot(t *testing.T) {
 
 	var testId string = "202701"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"endDate\" : \"2023-06-06T01:00:00Z\",\n  \"displayName\" : \"Snapshot created through API\",\n  \"isPublic\" : false,\n  \"startDate\" : \"2023-06-06T00:00:00Z\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"endDate\" : \"2023-06-06T01:00:00Z\",\r\n  \"displayName\" : \"Snapshot created through API\",\r\n  \"isPublic\" : false,\r\n  \"startDate\" : \"2023-06-06T00:00:00Z\"\r\n}")
 	var requestBody SnapshotRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"shareDate\" : \"2023-06-06T00:00:00Z\",\n  \"uid\" : \"281474976810911\",\n  \"test\" : {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  },\n  \"_links\" : {\n    \"appLink\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"startRoundId\" : 1538784000,\n  \"displayName\" : \"Snapshot created through API\",\n  \"endRoundId\" : 1538787600,\n  \"testId\" : \"281474976710801\",\n  \"extraParams\" : \"params\",\n  \"id\" : \"wdiac\",\n  \"roundId\" : 1538784000,\n  \"sourceTestId\" : \"281474976710706\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"shareDate\" : \"2023-06-06T00:00:00Z\",\r\n  \"uid\" : \"281474976810911\",\r\n  \"test\" : {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  },\r\n  \"_links\" : {\r\n    \"appLink\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    },\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"startRoundId\" : 1538784000,\r\n  \"displayName\" : \"Snapshot created through API\",\r\n  \"endRoundId\" : 1538787600,\r\n  \"testId\" : \"281474976710801\",\r\n  \"extraParams\" : \"params\",\r\n  \"id\" : \"wdiac\",\r\n  \"roundId\" : 1538784000,\r\n  \"sourceTestId\" : \"281474976710706\"\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse SnapshotResponse
@@ -106,7 +106,7 @@ func TestTestSnapshotsAPIService_CreateTestSnapshot_Errors(t *testing.T) {
 
 	var testId string = "202701"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"endDate\" : \"2023-06-06T01:00:00Z\",\n  \"displayName\" : \"Snapshot created through API\",\n  \"isPublic\" : false,\n  \"startDate\" : \"2023-06-06T00:00:00Z\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"endDate\" : \"2023-06-06T01:00:00Z\",\r\n  \"displayName\" : \"Snapshot created through API\",\r\n  \"isPublic\" : false,\r\n  \"startDate\" : \"2023-06-06T00:00:00Z\"\r\n}")
 	var requestBody SnapshotRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -202,7 +202,7 @@ func TestTestSnapshotsAPIService_CreateTestSnapshot_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -218,7 +218,7 @@ func TestTestSnapshotsAPIService_CreateTestSnapshot_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -234,7 +234,7 @@ func TestTestSnapshotsAPIService_CreateTestSnapshot_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -250,7 +250,7 @@ func TestTestSnapshotsAPIService_CreateTestSnapshot_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -266,7 +266,7 @@ func TestTestSnapshotsAPIService_CreateTestSnapshot_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -282,7 +282,7 @@ func TestTestSnapshotsAPIService_CreateTestSnapshot_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -298,7 +298,7 @@ func TestTestSnapshotsAPIService_CreateTestSnapshot_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

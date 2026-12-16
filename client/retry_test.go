@@ -16,8 +16,6 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
-
-	"github.com/hashicorp/go-retryablehttp"
 )
 
 // attemptServer records every attempt the SDK sends and replies with the
@@ -193,46 +191,30 @@ func newRedirectServer(t *testing.T) (server *httptest.Server, start, next *atom
 	return server, start, next
 }
 
-func TestRedirectsMatchMainWhenTheSuppliedClientStopsAtThem(t *testing.T) {
+func TestRedirectsStopWhenTheSuppliedClientStopsAtThem(t *testing.T) {
 	stopAtRedirects := func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
-	type result struct {
-		status      int
-		start, next int32
-	}
-	run := func(t *testing.T, send func(url string) (*http.Response, error)) result {
-		server, start, next := newRedirectServer(t)
-		response, err := send(server.URL)
-		if err != nil {
-			t.Fatalf("request error = %v", err)
-		}
-		_ = response.Body.Close()
-		return result{response.StatusCode, start.Load(), next.Load()}
-	}
-	// The HTTP client NewRetryAPIClient returned on main: retryablehttp's
-	// standard client around the supplied client.
-	mainRetry := retryablehttp.NewClient()
-	mainRetry.HTTPClient = &http.Client{CheckRedirect: stopAtRedirects}
-	mainRetry.CheckRetry = retryablehttp.DefaultRetryPolicy
-	mainRetry.Backoff = thousandEyesBackoff
-	want := run(t, func(url string) (*http.Response, error) { return mainRetry.StandardClient().Get(url) })
-
 	for _, retry := range []*RetryConfig{nil, {Disabled: true}} {
 		name := "retries on"
 		if retry != nil {
 			name = "retries disabled"
 		}
 		t.Run(name, func(t *testing.T) {
+			server, start, next := newRedirectServer(t)
 			cfg := NewConfiguration()
 			cfg.HTTPClient = &http.Client{CheckRedirect: stopAtRedirects}
 			cfg.Retry = retry
 			apiClient := NewAPIClient(cfg)
 
-			got := run(t, func(url string) (*http.Response, error) {
-				return call(t, apiClient, context.Background(), http.MethodGet, url, "")
-			})
-
-			if got != want {
-				t.Fatalf("SDK result = %+v, want the same as main: %+v", got, want)
+			response, err := call(t, apiClient, context.Background(), http.MethodGet, server.URL, "")
+			if err != nil {
+				t.Fatalf("request error = %v", err)
+			}
+			_ = response.Body.Close()
+			if response.StatusCode != http.StatusFound {
+				t.Fatalf("status = %d, want %d", response.StatusCode, http.StatusFound)
+			}
+			if start.Load() != 1 || next.Load() != 0 {
+				t.Fatalf("requests to / and /next = %d, %d, want 1, 0", start.Load(), next.Load())
 			}
 		})
 	}

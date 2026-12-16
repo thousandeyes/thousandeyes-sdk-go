@@ -29,7 +29,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_BulkDeleteAgentToServerEn
 
 	var testId []string = []string{"4503599627370497", "4503599627370498"}
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"deletedTestIds\" : [ \"281474976710706\", \"281474976710707\" ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"deletedTestIds\" : [ \"281474976710706\", \"281474976710707\" ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse EndpointTestBulkDeleteResult
@@ -164,7 +164,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_BulkDeleteAgentToServerEn
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"maximumTestsSupported\" : 200,\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"maximumTestsSupported\" : 200,\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel EndpointTestBulkDeleteValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -180,7 +180,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_BulkDeleteAgentToServerEn
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -196,7 +196,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_BulkDeleteAgentToServerEn
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -212,7 +212,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_BulkDeleteAgentToServerEn
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -228,7 +228,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_BulkDeleteAgentToServerEn
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -244,7 +244,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_BulkDeleteAgentToServerEn
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -264,12 +264,12 @@ func TestAgentToServerEndpointScheduledTestsAPIService_CreateAgentToServerEndpoi
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"server\" : \"www.example.com\",\n  \"agentSelectorType\" : \"all-agents\",\n  \"tagIds\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\" ],\n  \"maxMachines\" : 25,\n  \"serverName\" : \"www.example.com\",\n  \"isPrioritized\" : false,\n  \"endpointAgentLabels\" : [ \"567\", \"214\" ],\n  \"agents\" : [ \"0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1\", \"66eec0f1-72b4-4755-aa83-3aed61d17f3c\" ],\n  \"protocol\" : \"icmp\",\n  \"ipVersion\" : \"V4_ONLY\",\n  \"port\" : 443,\n  \"interval\" : 60,\n  \"testName\" : \"Test name\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"server\" : \"www.example.com\",\r\n  \"agentSelectorType\" : \"all-agents\",\r\n  \"tagIds\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\" ],\r\n  \"maxMachines\" : 25,\r\n  \"serverName\" : \"www.example.com\",\r\n  \"isPrioritized\" : false,\r\n  \"endpointAgentLabels\" : [ \"567\", \"214\" ],\r\n  \"agents\" : [ \"0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1\", \"66eec0f1-72b4-4755-aa83-3aed61d17f3c\" ],\r\n  \"protocol\" : \"icmp\",\r\n  \"ipVersion\" : \"V4_ONLY\",\r\n  \"port\" : 443,\r\n  \"interval\" : 60,\r\n  \"testName\" : \"Test name\"\r\n}")
 	var requestBody EndpointAgentToServerTestRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"server\" : \"www.example.com\",\n  \"isSavedEvent\" : false,\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/network/filter\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/pathvis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"isPrioritized\" : false,\n  \"networkMeasurements\" : true,\n  \"type\" : \"agent-to-server\",\n  \"tcpProbeMode\" : \"auto\",\n  \"labels\" : [ {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  }, {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  } ],\n  \"protocol\" : \"icmp\",\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"ipVersion\" : \"V4_ONLY\",\n  \"port\" : 443,\n  \"isEnabled\" : true,\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"interval\" : 60,\n  \"testId\" : \"281474976710706\",\n  \"aid\" : \"1234\",\n  \"agentSelectorConfig\" : {\n    \"agentSelectorType\" : \"all-agents\",\n    \"maxMachines\" : 25\n  },\n  \"hasPathTraceInSession\" : true,\n  \"testName\" : \"Test name\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"server\" : \"www.example.com\",\r\n  \"isSavedEvent\" : false,\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/network/filter\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/pathvis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"isPrioritized\" : false,\r\n  \"networkMeasurements\" : true,\r\n  \"type\" : \"agent-to-server\",\r\n  \"tcpProbeMode\" : \"auto\",\r\n  \"labels\" : [ {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  }, {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  } ],\r\n  \"protocol\" : \"icmp\",\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"ipVersion\" : \"V4_ONLY\",\r\n  \"port\" : 443,\r\n  \"isEnabled\" : true,\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"interval\" : 60,\r\n  \"testId\" : \"281474976710706\",\r\n  \"aid\" : \"1234\",\r\n  \"agentSelectorConfig\" : {\r\n    \"agentSelectorType\" : \"all-agents\",\r\n    \"maxMachines\" : 25\r\n  },\r\n  \"hasPathTraceInSession\" : true,\r\n  \"testName\" : \"Test name\"\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse EndpointAgentToServerTest
@@ -339,7 +339,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_CreateAgentToServerEndpoi
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"server\" : \"www.example.com\",\n  \"agentSelectorType\" : \"all-agents\",\n  \"tagIds\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\" ],\n  \"maxMachines\" : 25,\n  \"serverName\" : \"www.example.com\",\n  \"isPrioritized\" : false,\n  \"endpointAgentLabels\" : [ \"567\", \"214\" ],\n  \"agents\" : [ \"0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1\", \"66eec0f1-72b4-4755-aa83-3aed61d17f3c\" ],\n  \"protocol\" : \"icmp\",\n  \"ipVersion\" : \"V4_ONLY\",\n  \"port\" : 443,\n  \"interval\" : 60,\n  \"testName\" : \"Test name\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"server\" : \"www.example.com\",\r\n  \"agentSelectorType\" : \"all-agents\",\r\n  \"tagIds\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\" ],\r\n  \"maxMachines\" : 25,\r\n  \"serverName\" : \"www.example.com\",\r\n  \"isPrioritized\" : false,\r\n  \"endpointAgentLabels\" : [ \"567\", \"214\" ],\r\n  \"agents\" : [ \"0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1\", \"66eec0f1-72b4-4755-aa83-3aed61d17f3c\" ],\r\n  \"protocol\" : \"icmp\",\r\n  \"ipVersion\" : \"V4_ONLY\",\r\n  \"port\" : 443,\r\n  \"interval\" : 60,\r\n  \"testName\" : \"Test name\"\r\n}")
 	var requestBody EndpointAgentToServerTestRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -434,7 +434,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_CreateAgentToServerEndpoi
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -450,7 +450,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_CreateAgentToServerEndpoi
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -466,7 +466,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_CreateAgentToServerEndpoi
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -482,7 +482,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_CreateAgentToServerEndpoi
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -498,7 +498,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_CreateAgentToServerEndpoi
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -514,7 +514,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_CreateAgentToServerEndpoi
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -530,7 +530,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_CreateAgentToServerEndpoi
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -676,7 +676,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_DeleteAgentToServerEndpoi
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -692,7 +692,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_DeleteAgentToServerEndpoi
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -708,7 +708,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_DeleteAgentToServerEndpoi
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -724,7 +724,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_DeleteAgentToServerEndpoi
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -740,7 +740,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_DeleteAgentToServerEndpoi
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -756,7 +756,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_DeleteAgentToServerEndpoi
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -772,7 +772,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_DeleteAgentToServerEndpoi
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -793,7 +793,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 
 	var testId string = "584739201"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"server\" : \"www.example.com\",\n  \"isSavedEvent\" : false,\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/network/filter\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/pathvis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"isPrioritized\" : false,\n  \"networkMeasurements\" : true,\n  \"type\" : \"agent-to-server\",\n  \"tcpProbeMode\" : \"auto\",\n  \"labels\" : [ {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  }, {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  } ],\n  \"protocol\" : \"icmp\",\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"ipVersion\" : \"V4_ONLY\",\n  \"port\" : 443,\n  \"isEnabled\" : true,\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"interval\" : 60,\n  \"testId\" : \"281474976710706\",\n  \"aid\" : \"1234\",\n  \"agentSelectorConfig\" : {\n    \"agentSelectorType\" : \"all-agents\",\n    \"maxMachines\" : 25\n  },\n  \"hasPathTraceInSession\" : true,\n  \"testName\" : \"Test name\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"server\" : \"www.example.com\",\r\n  \"isSavedEvent\" : false,\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/network/filter\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/pathvis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"isPrioritized\" : false,\r\n  \"networkMeasurements\" : true,\r\n  \"type\" : \"agent-to-server\",\r\n  \"tcpProbeMode\" : \"auto\",\r\n  \"labels\" : [ {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  }, {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  } ],\r\n  \"protocol\" : \"icmp\",\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"ipVersion\" : \"V4_ONLY\",\r\n  \"port\" : 443,\r\n  \"isEnabled\" : true,\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"interval\" : 60,\r\n  \"testId\" : \"281474976710706\",\r\n  \"aid\" : \"1234\",\r\n  \"agentSelectorConfig\" : {\r\n    \"agentSelectorType\" : \"all-agents\",\r\n    \"maxMachines\" : 25\r\n  },\r\n  \"hasPathTraceInSession\" : true,\r\n  \"testName\" : \"Test name\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse EndpointAgentToServerTest
@@ -930,7 +930,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -946,7 +946,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -962,7 +962,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -978,7 +978,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -994,7 +994,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1010,7 +1010,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -1030,7 +1030,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"tests\" : [ {\n    \"server\" : \"www.example.com\",\n    \"isSavedEvent\" : false,\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/network/filter\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/pathvis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"isPrioritized\" : false,\n    \"networkMeasurements\" : true,\n    \"type\" : \"agent-to-server\",\n    \"tcpProbeMode\" : \"auto\",\n    \"labels\" : [ {\n      \"labelId\" : \"961\",\n      \"name\" : \"Artem label\",\n      \"isBuiltin\" : false\n    }, {\n      \"labelId\" : \"961\",\n      \"name\" : \"Artem label\",\n      \"isBuiltin\" : false\n    } ],\n    \"protocol\" : \"icmp\",\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"ipVersion\" : \"V4_ONLY\",\n    \"port\" : 443,\n    \"isEnabled\" : true,\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"testId\" : \"281474976710706\",\n    \"aid\" : \"1234\",\n    \"agentSelectorConfig\" : {\n      \"agentSelectorType\" : \"all-agents\",\n      \"maxMachines\" : 25\n    },\n    \"hasPathTraceInSession\" : true,\n    \"testName\" : \"Test name\"\n  }, {\n    \"server\" : \"www.example.com\",\n    \"isSavedEvent\" : false,\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/network/filter\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/pathvis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"isPrioritized\" : false,\n    \"networkMeasurements\" : true,\n    \"type\" : \"agent-to-server\",\n    \"tcpProbeMode\" : \"auto\",\n    \"labels\" : [ {\n      \"labelId\" : \"961\",\n      \"name\" : \"Artem label\",\n      \"isBuiltin\" : false\n    }, {\n      \"labelId\" : \"961\",\n      \"name\" : \"Artem label\",\n      \"isBuiltin\" : false\n    } ],\n    \"protocol\" : \"icmp\",\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"ipVersion\" : \"V4_ONLY\",\n    \"port\" : 443,\n    \"isEnabled\" : true,\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"testId\" : \"281474976710706\",\n    \"aid\" : \"1234\",\n    \"agentSelectorConfig\" : {\n      \"agentSelectorType\" : \"all-agents\",\n      \"maxMachines\" : 25\n    },\n    \"hasPathTraceInSession\" : true,\n    \"testName\" : \"Test name\"\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  }\n}")
+	responseBodyJSON := []byte("{\r\n  \"tests\" : [ {\r\n    \"server\" : \"www.example.com\",\r\n    \"isSavedEvent\" : false,\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/network/filter\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/pathvis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"isPrioritized\" : false,\r\n    \"networkMeasurements\" : true,\r\n    \"type\" : \"agent-to-server\",\r\n    \"tcpProbeMode\" : \"auto\",\r\n    \"labels\" : [ {\r\n      \"labelId\" : \"961\",\r\n      \"name\" : \"Artem label\",\r\n      \"isBuiltin\" : false\r\n    }, {\r\n      \"labelId\" : \"961\",\r\n      \"name\" : \"Artem label\",\r\n      \"isBuiltin\" : false\r\n    } ],\r\n    \"protocol\" : \"icmp\",\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"ipVersion\" : \"V4_ONLY\",\r\n    \"port\" : 443,\r\n    \"isEnabled\" : true,\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"testId\" : \"281474976710706\",\r\n    \"aid\" : \"1234\",\r\n    \"agentSelectorConfig\" : {\r\n      \"agentSelectorType\" : \"all-agents\",\r\n      \"maxMachines\" : 25\r\n    },\r\n    \"hasPathTraceInSession\" : true,\r\n    \"testName\" : \"Test name\"\r\n  }, {\r\n    \"server\" : \"www.example.com\",\r\n    \"isSavedEvent\" : false,\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/network/filter\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/pathvis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"isPrioritized\" : false,\r\n    \"networkMeasurements\" : true,\r\n    \"type\" : \"agent-to-server\",\r\n    \"tcpProbeMode\" : \"auto\",\r\n    \"labels\" : [ {\r\n      \"labelId\" : \"961\",\r\n      \"name\" : \"Artem label\",\r\n      \"isBuiltin\" : false\r\n    }, {\r\n      \"labelId\" : \"961\",\r\n      \"name\" : \"Artem label\",\r\n      \"isBuiltin\" : false\r\n    } ],\r\n    \"protocol\" : \"icmp\",\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"ipVersion\" : \"V4_ONLY\",\r\n    \"port\" : 443,\r\n    \"isEnabled\" : true,\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"testId\" : \"281474976710706\",\r\n    \"aid\" : \"1234\",\r\n    \"agentSelectorConfig\" : {\r\n      \"agentSelectorType\" : \"all-agents\",\r\n      \"maxMachines\" : 25\r\n    },\r\n    \"hasPathTraceInSession\" : true,\r\n    \"testName\" : \"Test name\"\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  }\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse EndpointAgentToServerTests
@@ -1164,7 +1164,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1180,7 +1180,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1196,7 +1196,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1212,7 +1212,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1228,7 +1228,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_GetAgentToServerEndpointS
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -1249,12 +1249,12 @@ func TestAgentToServerEndpointScheduledTestsAPIService_UpdateAgentToServerEndpoi
 
 	var testId string = "584739201"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"server\" : \"www.example.com\",\n  \"protocol\" : \"icmp\",\n  \"port\" : 49153,\n  \"agentSelectorType\" : \"agent-tags\",\n  \"isEnabled\" : true,\n  \"tagIds\" : [ \"tag-uuid-a\" ],\n  \"maxMachines\" : 25,\n  \"interval\" : 60,\n  \"tcpProbeMode\" : \"auto\",\n  \"testName\" : \"Test name\",\n  \"agents\" : [ \"0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"server\" : \"www.example.com\",\r\n  \"protocol\" : \"icmp\",\r\n  \"port\" : 49153,\r\n  \"agentSelectorType\" : \"agent-tags\",\r\n  \"isEnabled\" : true,\r\n  \"tagIds\" : [ \"tag-uuid-a\" ],\r\n  \"maxMachines\" : 25,\r\n  \"interval\" : 60,\r\n  \"tcpProbeMode\" : \"auto\",\r\n  \"testName\" : \"Test name\",\r\n  \"agents\" : [ \"0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1\" ]\r\n}")
 	var requestBody EndpointNetworkTestUpdate
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"server\" : \"www.example.com\",\n  \"isSavedEvent\" : false,\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/network/filter\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/pathvis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"isPrioritized\" : false,\n  \"networkMeasurements\" : true,\n  \"type\" : \"agent-to-server\",\n  \"tcpProbeMode\" : \"auto\",\n  \"labels\" : [ {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  }, {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  } ],\n  \"protocol\" : \"icmp\",\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"ipVersion\" : \"V4_ONLY\",\n  \"port\" : 443,\n  \"isEnabled\" : true,\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"interval\" : 60,\n  \"testId\" : \"281474976710706\",\n  \"aid\" : \"1234\",\n  \"agentSelectorConfig\" : {\n    \"agentSelectorType\" : \"all-agents\",\n    \"maxMachines\" : 25\n  },\n  \"hasPathTraceInSession\" : true,\n  \"testName\" : \"Test name\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"server\" : \"www.example.com\",\r\n  \"isSavedEvent\" : false,\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/network/filter\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/endpoint/test-results/scheduled-tests/281474976710706/pathvis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"isPrioritized\" : false,\r\n  \"networkMeasurements\" : true,\r\n  \"type\" : \"agent-to-server\",\r\n  \"tcpProbeMode\" : \"auto\",\r\n  \"labels\" : [ {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  }, {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  } ],\r\n  \"protocol\" : \"icmp\",\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"ipVersion\" : \"V4_ONLY\",\r\n  \"port\" : 443,\r\n  \"isEnabled\" : true,\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"interval\" : 60,\r\n  \"testId\" : \"281474976710706\",\r\n  \"aid\" : \"1234\",\r\n  \"agentSelectorConfig\" : {\r\n    \"agentSelectorType\" : \"all-agents\",\r\n    \"maxMachines\" : 25\r\n  },\r\n  \"hasPathTraceInSession\" : true,\r\n  \"testName\" : \"Test name\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse EndpointAgentToServerTest
@@ -1326,7 +1326,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_UpdateAgentToServerEndpoi
 
 	var testId string = "584739201"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"server\" : \"www.example.com\",\n  \"protocol\" : \"icmp\",\n  \"port\" : 49153,\n  \"agentSelectorType\" : \"agent-tags\",\n  \"isEnabled\" : true,\n  \"tagIds\" : [ \"tag-uuid-a\" ],\n  \"maxMachines\" : 25,\n  \"interval\" : 60,\n  \"tcpProbeMode\" : \"auto\",\n  \"testName\" : \"Test name\",\n  \"agents\" : [ \"0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"server\" : \"www.example.com\",\r\n  \"protocol\" : \"icmp\",\r\n  \"port\" : 49153,\r\n  \"agentSelectorType\" : \"agent-tags\",\r\n  \"isEnabled\" : true,\r\n  \"tagIds\" : [ \"tag-uuid-a\" ],\r\n  \"maxMachines\" : 25,\r\n  \"interval\" : 60,\r\n  \"tcpProbeMode\" : \"auto\",\r\n  \"testName\" : \"Test name\",\r\n  \"agents\" : [ \"0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1\" ]\r\n}")
 	var requestBody EndpointNetworkTestUpdate
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -1422,7 +1422,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_UpdateAgentToServerEndpoi
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -1438,7 +1438,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_UpdateAgentToServerEndpoi
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1454,7 +1454,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_UpdateAgentToServerEndpoi
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1470,7 +1470,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_UpdateAgentToServerEndpoi
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1486,7 +1486,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_UpdateAgentToServerEndpoi
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1502,7 +1502,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_UpdateAgentToServerEndpoi
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1518,7 +1518,7 @@ func TestAgentToServerEndpointScheduledTestsAPIService_UpdateAgentToServerEndpoi
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

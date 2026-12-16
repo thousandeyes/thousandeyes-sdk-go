@@ -28,12 +28,12 @@ func TestDashboardsFiltersAPIService_CreateDashboardFilter(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"context\" : [ {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  }, {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  } ],\n  \"name\" : \"cea-filter\",\n  \"description\" : \"Global filter for CEA widgets\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"context\" : [ {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  }, {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  } ],\r\n  \"name\" : \"cea-filter\",\r\n  \"description\" : \"Global filter for CEA widgets\"\r\n}")
 	var requestBody ApiContextFilterRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"createdDate\" : \"2024-02-01T22:19:19Z\",\n  \"createdBy\" : {\n    \"uid\" : \"1\",\n    \"name\" : \"Test User\"\n  },\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"context\" : [ {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  }, {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  } ],\n  \"name\" : \"cea-filter\",\n  \"modifiedDate\" : \"2024-02-01T22:19:19Z\",\n  \"description\" : \"Global filter for CEA widgets\",\n  \"modifiedBy\" : {\n    \"uid\" : \"1\",\n    \"name\" : \"Test User\"\n  },\n  \"id\" : \"65bc18e8f2073a4a469cd958\",\n  \"aid\" : \"11\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"createdDate\" : \"2024-02-01T22:19:19Z\",\r\n  \"createdBy\" : {\r\n    \"uid\" : \"1\",\r\n    \"name\" : \"Test User\"\r\n  },\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"context\" : [ {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  }, {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  } ],\r\n  \"name\" : \"cea-filter\",\r\n  \"modifiedDate\" : \"2024-02-01T22:19:19Z\",\r\n  \"description\" : \"Global filter for CEA widgets\",\r\n  \"modifiedBy\" : {\r\n    \"uid\" : \"1\",\r\n    \"name\" : \"Test User\"\r\n  },\r\n  \"id\" : \"65bc18e8f2073a4a469cd958\",\r\n  \"aid\" : \"11\"\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse ApiContextFilterResponse
@@ -103,7 +103,7 @@ func TestDashboardsFiltersAPIService_CreateDashboardFilter_Errors(t *testing.T) 
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"context\" : [ {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  }, {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  } ],\n  \"name\" : \"cea-filter\",\n  \"description\" : \"Global filter for CEA widgets\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"context\" : [ {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  }, {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  } ],\r\n  \"name\" : \"cea-filter\",\r\n  \"description\" : \"Global filter for CEA widgets\"\r\n}")
 	var requestBody ApiContextFilterRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -198,7 +198,7 @@ func TestDashboardsFiltersAPIService_CreateDashboardFilter_Errors(t *testing.T) 
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -214,7 +214,7 @@ func TestDashboardsFiltersAPIService_CreateDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -230,7 +230,7 @@ func TestDashboardsFiltersAPIService_CreateDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -246,7 +246,7 @@ func TestDashboardsFiltersAPIService_CreateDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -262,7 +262,7 @@ func TestDashboardsFiltersAPIService_CreateDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -278,7 +278,7 @@ func TestDashboardsFiltersAPIService_CreateDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -424,7 +424,7 @@ func TestDashboardsFiltersAPIService_DeleteDashboardFilter_Errors(t *testing.T) 
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -440,7 +440,7 @@ func TestDashboardsFiltersAPIService_DeleteDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -456,7 +456,7 @@ func TestDashboardsFiltersAPIService_DeleteDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -472,7 +472,7 @@ func TestDashboardsFiltersAPIService_DeleteDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -488,7 +488,7 @@ func TestDashboardsFiltersAPIService_DeleteDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -504,7 +504,7 @@ func TestDashboardsFiltersAPIService_DeleteDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -525,7 +525,7 @@ func TestDashboardsFiltersAPIService_GetDashboardFilter(t *testing.T) {
 
 	var id string = "65bc18e8f2073a4a469cd958"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"createdDate\" : \"2024-02-01T22:19:19Z\",\n  \"createdBy\" : {\n    \"uid\" : \"1\",\n    \"name\" : \"Test User\"\n  },\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"context\" : [ {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  }, {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  } ],\n  \"name\" : \"cea-filter\",\n  \"modifiedDate\" : \"2024-02-01T22:19:19Z\",\n  \"description\" : \"Global filter for CEA widgets\",\n  \"modifiedBy\" : {\n    \"uid\" : \"1\",\n    \"name\" : \"Test User\"\n  },\n  \"id\" : \"65bc18e8f2073a4a469cd958\",\n  \"aid\" : \"11\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"createdDate\" : \"2024-02-01T22:19:19Z\",\r\n  \"createdBy\" : {\r\n    \"uid\" : \"1\",\r\n    \"name\" : \"Test User\"\r\n  },\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"context\" : [ {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  }, {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  } ],\r\n  \"name\" : \"cea-filter\",\r\n  \"modifiedDate\" : \"2024-02-01T22:19:19Z\",\r\n  \"description\" : \"Global filter for CEA widgets\",\r\n  \"modifiedBy\" : {\r\n    \"uid\" : \"1\",\r\n    \"name\" : \"Test User\"\r\n  },\r\n  \"id\" : \"65bc18e8f2073a4a469cd958\",\r\n  \"aid\" : \"11\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse ApiContextFilterResponse
@@ -662,7 +662,7 @@ func TestDashboardsFiltersAPIService_GetDashboardFilter_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -678,7 +678,7 @@ func TestDashboardsFiltersAPIService_GetDashboardFilter_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -694,7 +694,7 @@ func TestDashboardsFiltersAPIService_GetDashboardFilter_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -710,7 +710,7 @@ func TestDashboardsFiltersAPIService_GetDashboardFilter_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -726,7 +726,7 @@ func TestDashboardsFiltersAPIService_GetDashboardFilter_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -742,7 +742,7 @@ func TestDashboardsFiltersAPIService_GetDashboardFilter_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -763,7 +763,7 @@ func TestDashboardsFiltersAPIService_GetDashboardsFilters(t *testing.T) {
 
 	var searchPattern string = "cea-filter"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"dashboardFilters\" : [ {\n    \"createdDate\" : \"2024-02-01T22:19:19Z\",\n    \"createdBy\" : {\n      \"uid\" : \"1\",\n      \"name\" : \"Test User\"\n    },\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"context\" : [ {\n      \"dataSourceId\" : \"VIRTUAL_AGENT\",\n      \"filters\" : [ {\n        \"filterId\" : \"TEST_LABEL\",\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n        \"values\" : [ \"45862\", \"59749\" ]\n      }, {\n        \"filterId\" : \"TEST_LABEL\",\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n        \"values\" : [ \"45862\", \"59749\" ]\n      } ]\n    }, {\n      \"dataSourceId\" : \"VIRTUAL_AGENT\",\n      \"filters\" : [ {\n        \"filterId\" : \"TEST_LABEL\",\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n        \"values\" : [ \"45862\", \"59749\" ]\n      }, {\n        \"filterId\" : \"TEST_LABEL\",\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n        \"values\" : [ \"45862\", \"59749\" ]\n      } ]\n    } ],\n    \"name\" : \"cea-filter\",\n    \"modifiedDate\" : \"2024-02-01T22:19:19Z\",\n    \"description\" : \"Global filter for CEA widgets\",\n    \"modifiedBy\" : {\n      \"uid\" : \"1\",\n      \"name\" : \"Test User\"\n    },\n    \"id\" : \"65bc18e8f2073a4a469cd958\",\n    \"aid\" : \"11\"\n  }, {\n    \"createdDate\" : \"2024-02-01T22:19:19Z\",\n    \"createdBy\" : {\n      \"uid\" : \"1\",\n      \"name\" : \"Test User\"\n    },\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"context\" : [ {\n      \"dataSourceId\" : \"VIRTUAL_AGENT\",\n      \"filters\" : [ {\n        \"filterId\" : \"TEST_LABEL\",\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n        \"values\" : [ \"45862\", \"59749\" ]\n      }, {\n        \"filterId\" : \"TEST_LABEL\",\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n        \"values\" : [ \"45862\", \"59749\" ]\n      } ]\n    }, {\n      \"dataSourceId\" : \"VIRTUAL_AGENT\",\n      \"filters\" : [ {\n        \"filterId\" : \"TEST_LABEL\",\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n        \"values\" : [ \"45862\", \"59749\" ]\n      }, {\n        \"filterId\" : \"TEST_LABEL\",\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n        \"values\" : [ \"45862\", \"59749\" ]\n      } ]\n    } ],\n    \"name\" : \"cea-filter\",\n    \"modifiedDate\" : \"2024-02-01T22:19:19Z\",\n    \"description\" : \"Global filter for CEA widgets\",\n    \"modifiedBy\" : {\n      \"uid\" : \"1\",\n      \"name\" : \"Test User\"\n    },\n    \"id\" : \"65bc18e8f2073a4a469cd958\",\n    \"aid\" : \"11\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"dashboardFilters\" : [ {\r\n    \"createdDate\" : \"2024-02-01T22:19:19Z\",\r\n    \"createdBy\" : {\r\n      \"uid\" : \"1\",\r\n      \"name\" : \"Test User\"\r\n    },\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"context\" : [ {\r\n      \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n      \"filters\" : [ {\r\n        \"filterId\" : \"TEST_LABEL\",\r\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n        \"values\" : [ \"45862\", \"59749\" ]\r\n      }, {\r\n        \"filterId\" : \"TEST_LABEL\",\r\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n        \"values\" : [ \"45862\", \"59749\" ]\r\n      } ]\r\n    }, {\r\n      \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n      \"filters\" : [ {\r\n        \"filterId\" : \"TEST_LABEL\",\r\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n        \"values\" : [ \"45862\", \"59749\" ]\r\n      }, {\r\n        \"filterId\" : \"TEST_LABEL\",\r\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n        \"values\" : [ \"45862\", \"59749\" ]\r\n      } ]\r\n    } ],\r\n    \"name\" : \"cea-filter\",\r\n    \"modifiedDate\" : \"2024-02-01T22:19:19Z\",\r\n    \"description\" : \"Global filter for CEA widgets\",\r\n    \"modifiedBy\" : {\r\n      \"uid\" : \"1\",\r\n      \"name\" : \"Test User\"\r\n    },\r\n    \"id\" : \"65bc18e8f2073a4a469cd958\",\r\n    \"aid\" : \"11\"\r\n  }, {\r\n    \"createdDate\" : \"2024-02-01T22:19:19Z\",\r\n    \"createdBy\" : {\r\n      \"uid\" : \"1\",\r\n      \"name\" : \"Test User\"\r\n    },\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"context\" : [ {\r\n      \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n      \"filters\" : [ {\r\n        \"filterId\" : \"TEST_LABEL\",\r\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n        \"values\" : [ \"45862\", \"59749\" ]\r\n      }, {\r\n        \"filterId\" : \"TEST_LABEL\",\r\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n        \"values\" : [ \"45862\", \"59749\" ]\r\n      } ]\r\n    }, {\r\n      \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n      \"filters\" : [ {\r\n        \"filterId\" : \"TEST_LABEL\",\r\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n        \"values\" : [ \"45862\", \"59749\" ]\r\n      }, {\r\n        \"filterId\" : \"TEST_LABEL\",\r\n        \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n        \"values\" : [ \"45862\", \"59749\" ]\r\n      } ]\r\n    } ],\r\n    \"name\" : \"cea-filter\",\r\n    \"modifiedDate\" : \"2024-02-01T22:19:19Z\",\r\n    \"description\" : \"Global filter for CEA widgets\",\r\n    \"modifiedBy\" : {\r\n      \"uid\" : \"1\",\r\n      \"name\" : \"Test User\"\r\n    },\r\n    \"id\" : \"65bc18e8f2073a4a469cd958\",\r\n    \"aid\" : \"11\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse ApiContextFiltersResponse
@@ -904,7 +904,7 @@ func TestDashboardsFiltersAPIService_GetDashboardsFilters_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -920,7 +920,7 @@ func TestDashboardsFiltersAPIService_GetDashboardsFilters_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -936,7 +936,7 @@ func TestDashboardsFiltersAPIService_GetDashboardsFilters_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -952,7 +952,7 @@ func TestDashboardsFiltersAPIService_GetDashboardsFilters_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -968,7 +968,7 @@ func TestDashboardsFiltersAPIService_GetDashboardsFilters_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -984,7 +984,7 @@ func TestDashboardsFiltersAPIService_GetDashboardsFilters_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1005,12 +1005,12 @@ func TestDashboardsFiltersAPIService_UpdateDashboardFilter(t *testing.T) {
 
 	var id string = "65bc18e8f2073a4a469cd958"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"context\" : [ {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  }, {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  } ],\n  \"name\" : \"cea-filter\",\n  \"description\" : \"Global filter for CEA widgets\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"context\" : [ {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  }, {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  } ],\r\n  \"name\" : \"cea-filter\",\r\n  \"description\" : \"Global filter for CEA widgets\"\r\n}")
 	var requestBody ApiContextFilterRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"createdDate\" : \"2024-02-01T22:19:19Z\",\n  \"createdBy\" : {\n    \"uid\" : \"1\",\n    \"name\" : \"Test User\"\n  },\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"context\" : [ {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  }, {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  } ],\n  \"name\" : \"cea-filter\",\n  \"modifiedDate\" : \"2024-02-01T22:19:19Z\",\n  \"description\" : \"Global filter for CEA widgets\",\n  \"modifiedBy\" : {\n    \"uid\" : \"1\",\n    \"name\" : \"Test User\"\n  },\n  \"id\" : \"65bc18e8f2073a4a469cd958\",\n  \"aid\" : \"11\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"createdDate\" : \"2024-02-01T22:19:19Z\",\r\n  \"createdBy\" : {\r\n    \"uid\" : \"1\",\r\n    \"name\" : \"Test User\"\r\n  },\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"context\" : [ {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  }, {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  } ],\r\n  \"name\" : \"cea-filter\",\r\n  \"modifiedDate\" : \"2024-02-01T22:19:19Z\",\r\n  \"description\" : \"Global filter for CEA widgets\",\r\n  \"modifiedBy\" : {\r\n    \"uid\" : \"1\",\r\n    \"name\" : \"Test User\"\r\n  },\r\n  \"id\" : \"65bc18e8f2073a4a469cd958\",\r\n  \"aid\" : \"11\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse ApiContextFilterResponse
@@ -1082,7 +1082,7 @@ func TestDashboardsFiltersAPIService_UpdateDashboardFilter_Errors(t *testing.T) 
 
 	var id string = "65bc18e8f2073a4a469cd958"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"context\" : [ {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  }, {\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\n    \"filters\" : [ {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    }, {\n      \"filterId\" : \"TEST_LABEL\",\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\n      \"values\" : [ \"45862\", \"59749\" ]\n    } ]\n  } ],\n  \"name\" : \"cea-filter\",\n  \"description\" : \"Global filter for CEA widgets\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"context\" : [ {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  }, {\r\n    \"dataSourceId\" : \"VIRTUAL_AGENT\",\r\n    \"filters\" : [ {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    }, {\r\n      \"filterId\" : \"TEST_LABEL\",\r\n      \"metricIds\" : [ \"WEB_PAGE_LOAD_COMPLETION_RATE\", \"WEB_TTFB\", \"WEB_AVAILABILITY\" ],\r\n      \"values\" : [ \"45862\", \"59749\" ]\r\n    } ]\r\n  } ],\r\n  \"name\" : \"cea-filter\",\r\n  \"description\" : \"Global filter for CEA widgets\"\r\n}")
 	var requestBody ApiContextFilterRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -1178,7 +1178,7 @@ func TestDashboardsFiltersAPIService_UpdateDashboardFilter_Errors(t *testing.T) 
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -1194,7 +1194,7 @@ func TestDashboardsFiltersAPIService_UpdateDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1210,7 +1210,7 @@ func TestDashboardsFiltersAPIService_UpdateDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1226,7 +1226,7 @@ func TestDashboardsFiltersAPIService_UpdateDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1242,7 +1242,7 @@ func TestDashboardsFiltersAPIService_UpdateDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1258,7 +1258,7 @@ func TestDashboardsFiltersAPIService_UpdateDashboardFilter_Errors(t *testing.T) 
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)

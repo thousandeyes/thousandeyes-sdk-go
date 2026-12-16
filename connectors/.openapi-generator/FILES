@@ -1,4 +1,3 @@
-.openapi-generator-ignore
 README.md
 api_credential_vault_operations.go
 api_credential_vault_operations_test.go

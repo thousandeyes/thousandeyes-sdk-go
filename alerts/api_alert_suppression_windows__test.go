@@ -29,12 +29,12 @@ func TestAlertSuppressionWindowsAPIService_CreateAlertSuppressionWindow(t *testi
 
 	var aid string = "1234"
 	var expand []ExpandAlertTestOptions
-	requestBodyJSON := []byte("{\n  \"duration\" : 0,\n  \"testIds\" : [ \"71687\", \"71687\" ],\n  \"alertSuppressionWindowId\" : \"2411\",\n  \"isEnabled\" : false,\n  \"repeat\" : {\n    \"intervalType\" : \"day\",\n    \"intervalLength\" : 2,\n    \"type\" : \"week\",\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\n  },\n  \"endRepeat\" : {\n    \"date\" : \"2017-07-01\",\n    \"count\" : 3,\n    \"type\" : \"never\"\n  },\n  \"name\" : \"Monthly maintenance\",\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\n  \"status\" : \"ended\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"duration\" : 0,\r\n  \"testIds\" : [ \"71687\", \"71687\" ],\r\n  \"alertSuppressionWindowId\" : \"2411\",\r\n  \"isEnabled\" : false,\r\n  \"repeat\" : {\r\n    \"intervalType\" : \"day\",\r\n    \"intervalLength\" : 2,\r\n    \"type\" : \"week\",\r\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\r\n  },\r\n  \"endRepeat\" : {\r\n    \"date\" : \"2017-07-01\",\r\n    \"count\" : 3,\r\n    \"type\" : \"never\"\r\n  },\r\n  \"name\" : \"Monthly maintenance\",\r\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\r\n  \"status\" : \"ended\"\r\n}")
 	var requestBody AlertSuppressionWindowRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"duration\" : 0,\n  \"alertSuppressionWindowId\" : \"2411\",\n  \"tests\" : [ {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  }, {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"isEnabled\" : false,\n  \"repeat\" : {\n    \"intervalType\" : \"day\",\n    \"intervalLength\" : 2,\n    \"type\" : \"week\",\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\n  },\n  \"endRepeat\" : {\n    \"date\" : \"2017-07-01\",\n    \"count\" : 3,\n    \"type\" : \"never\"\n  },\n  \"name\" : \"Monthly maintenance\",\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\n  \"status\" : \"ended\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"duration\" : 0,\r\n  \"alertSuppressionWindowId\" : \"2411\",\r\n  \"tests\" : [ {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  }, {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"isEnabled\" : false,\r\n  \"repeat\" : {\r\n    \"intervalType\" : \"day\",\r\n    \"intervalLength\" : 2,\r\n    \"type\" : \"week\",\r\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\r\n  },\r\n  \"endRepeat\" : {\r\n    \"date\" : \"2017-07-01\",\r\n    \"count\" : 3,\r\n    \"type\" : \"never\"\r\n  },\r\n  \"name\" : \"Monthly maintenance\",\r\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\r\n  \"status\" : \"ended\"\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse AlertSuppressionWindowDetail
@@ -105,7 +105,7 @@ func TestAlertSuppressionWindowsAPIService_CreateAlertSuppressionWindow_Errors(t
 
 	var aid string = "1234"
 	var expand []ExpandAlertTestOptions
-	requestBodyJSON := []byte("{\n  \"duration\" : 0,\n  \"testIds\" : [ \"71687\", \"71687\" ],\n  \"alertSuppressionWindowId\" : \"2411\",\n  \"isEnabled\" : false,\n  \"repeat\" : {\n    \"intervalType\" : \"day\",\n    \"intervalLength\" : 2,\n    \"type\" : \"week\",\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\n  },\n  \"endRepeat\" : {\n    \"date\" : \"2017-07-01\",\n    \"count\" : 3,\n    \"type\" : \"never\"\n  },\n  \"name\" : \"Monthly maintenance\",\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\n  \"status\" : \"ended\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"duration\" : 0,\r\n  \"testIds\" : [ \"71687\", \"71687\" ],\r\n  \"alertSuppressionWindowId\" : \"2411\",\r\n  \"isEnabled\" : false,\r\n  \"repeat\" : {\r\n    \"intervalType\" : \"day\",\r\n    \"intervalLength\" : 2,\r\n    \"type\" : \"week\",\r\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\r\n  },\r\n  \"endRepeat\" : {\r\n    \"date\" : \"2017-07-01\",\r\n    \"count\" : 3,\r\n    \"type\" : \"never\"\r\n  },\r\n  \"name\" : \"Monthly maintenance\",\r\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\r\n  \"status\" : \"ended\"\r\n}")
 	var requestBody AlertSuppressionWindowRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -200,7 +200,7 @@ func TestAlertSuppressionWindowsAPIService_CreateAlertSuppressionWindow_Errors(t
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -216,7 +216,7 @@ func TestAlertSuppressionWindowsAPIService_CreateAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -232,7 +232,7 @@ func TestAlertSuppressionWindowsAPIService_CreateAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -248,7 +248,7 @@ func TestAlertSuppressionWindowsAPIService_CreateAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -264,7 +264,7 @@ func TestAlertSuppressionWindowsAPIService_CreateAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -280,7 +280,7 @@ func TestAlertSuppressionWindowsAPIService_CreateAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -426,7 +426,7 @@ func TestAlertSuppressionWindowsAPIService_DeleteAlertSuppressionWindow_Errors(t
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -442,7 +442,7 @@ func TestAlertSuppressionWindowsAPIService_DeleteAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -458,7 +458,7 @@ func TestAlertSuppressionWindowsAPIService_DeleteAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -474,7 +474,7 @@ func TestAlertSuppressionWindowsAPIService_DeleteAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -490,7 +490,7 @@ func TestAlertSuppressionWindowsAPIService_DeleteAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -506,7 +506,7 @@ func TestAlertSuppressionWindowsAPIService_DeleteAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -528,7 +528,7 @@ func TestAlertSuppressionWindowsAPIService_GetAlertSuppressionWindow(t *testing.
 	var windowId string = "2411"
 	var aid string = "1234"
 	var expand []ExpandAlertTestOptions
-	responseBodyJSON := []byte("{\n  \"duration\" : 0,\n  \"alertSuppressionWindowId\" : \"2411\",\n  \"tests\" : [ {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  }, {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"isEnabled\" : false,\n  \"repeat\" : {\n    \"intervalType\" : \"day\",\n    \"intervalLength\" : 2,\n    \"type\" : \"week\",\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\n  },\n  \"endRepeat\" : {\n    \"date\" : \"2017-07-01\",\n    \"count\" : 3,\n    \"type\" : \"never\"\n  },\n  \"name\" : \"Monthly maintenance\",\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\n  \"status\" : \"ended\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"duration\" : 0,\r\n  \"alertSuppressionWindowId\" : \"2411\",\r\n  \"tests\" : [ {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  }, {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"isEnabled\" : false,\r\n  \"repeat\" : {\r\n    \"intervalType\" : \"day\",\r\n    \"intervalLength\" : 2,\r\n    \"type\" : \"week\",\r\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\r\n  },\r\n  \"endRepeat\" : {\r\n    \"date\" : \"2017-07-01\",\r\n    \"count\" : 3,\r\n    \"type\" : \"never\"\r\n  },\r\n  \"name\" : \"Monthly maintenance\",\r\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\r\n  \"status\" : \"ended\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AlertSuppressionWindowDetail
@@ -666,7 +666,7 @@ func TestAlertSuppressionWindowsAPIService_GetAlertSuppressionWindow_Errors(t *t
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -682,7 +682,7 @@ func TestAlertSuppressionWindowsAPIService_GetAlertSuppressionWindow_Errors(t *t
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -698,7 +698,7 @@ func TestAlertSuppressionWindowsAPIService_GetAlertSuppressionWindow_Errors(t *t
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -714,7 +714,7 @@ func TestAlertSuppressionWindowsAPIService_GetAlertSuppressionWindow_Errors(t *t
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -730,7 +730,7 @@ func TestAlertSuppressionWindowsAPIService_GetAlertSuppressionWindow_Errors(t *t
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -750,7 +750,7 @@ func TestAlertSuppressionWindowsAPIService_GetAlertSuppressionWindows(t *testing
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"alertSuppressionWindows\" : [ {\n    \"duration\" : 0,\n    \"alertSuppressionWindowId\" : \"2411\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"isEnabled\" : false,\n    \"repeat\" : {\n      \"intervalType\" : \"day\",\n      \"intervalLength\" : 2,\n      \"type\" : \"week\",\n      \"daysOfWeek\" : [ \"sun\", \"sun\" ]\n    },\n    \"endRepeat\" : {\n      \"date\" : \"2017-07-01\",\n      \"count\" : 3,\n      \"type\" : \"never\"\n    },\n    \"name\" : \"Monthly maintenance\",\n    \"startDate\" : \"2017-07-01T05:00:00Z\",\n    \"status\" : \"ended\"\n  }, {\n    \"duration\" : 0,\n    \"alertSuppressionWindowId\" : \"2411\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"isEnabled\" : false,\n    \"repeat\" : {\n      \"intervalType\" : \"day\",\n      \"intervalLength\" : 2,\n      \"type\" : \"week\",\n      \"daysOfWeek\" : [ \"sun\", \"sun\" ]\n    },\n    \"endRepeat\" : {\n      \"date\" : \"2017-07-01\",\n      \"count\" : 3,\n      \"type\" : \"never\"\n    },\n    \"name\" : \"Monthly maintenance\",\n    \"startDate\" : \"2017-07-01T05:00:00Z\",\n    \"status\" : \"ended\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"alertSuppressionWindows\" : [ {\r\n    \"duration\" : 0,\r\n    \"alertSuppressionWindowId\" : \"2411\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"isEnabled\" : false,\r\n    \"repeat\" : {\r\n      \"intervalType\" : \"day\",\r\n      \"intervalLength\" : 2,\r\n      \"type\" : \"week\",\r\n      \"daysOfWeek\" : [ \"sun\", \"sun\" ]\r\n    },\r\n    \"endRepeat\" : {\r\n      \"date\" : \"2017-07-01\",\r\n      \"count\" : 3,\r\n      \"type\" : \"never\"\r\n    },\r\n    \"name\" : \"Monthly maintenance\",\r\n    \"startDate\" : \"2017-07-01T05:00:00Z\",\r\n    \"status\" : \"ended\"\r\n  }, {\r\n    \"duration\" : 0,\r\n    \"alertSuppressionWindowId\" : \"2411\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"isEnabled\" : false,\r\n    \"repeat\" : {\r\n      \"intervalType\" : \"day\",\r\n      \"intervalLength\" : 2,\r\n      \"type\" : \"week\",\r\n      \"daysOfWeek\" : [ \"sun\", \"sun\" ]\r\n    },\r\n    \"endRepeat\" : {\r\n      \"date\" : \"2017-07-01\",\r\n      \"count\" : 3,\r\n      \"type\" : \"never\"\r\n    },\r\n    \"name\" : \"Monthly maintenance\",\r\n    \"startDate\" : \"2017-07-01T05:00:00Z\",\r\n    \"status\" : \"ended\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AlertSuppressionWindows
@@ -884,7 +884,7 @@ func TestAlertSuppressionWindowsAPIService_GetAlertSuppressionWindows_Errors(t *
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -900,7 +900,7 @@ func TestAlertSuppressionWindowsAPIService_GetAlertSuppressionWindows_Errors(t *
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -916,7 +916,7 @@ func TestAlertSuppressionWindowsAPIService_GetAlertSuppressionWindows_Errors(t *
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -932,7 +932,7 @@ func TestAlertSuppressionWindowsAPIService_GetAlertSuppressionWindows_Errors(t *
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -948,7 +948,7 @@ func TestAlertSuppressionWindowsAPIService_GetAlertSuppressionWindows_Errors(t *
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -970,12 +970,12 @@ func TestAlertSuppressionWindowsAPIService_UpdateAlertSuppressionWindow(t *testi
 	var windowId string = "2411"
 	var aid string = "1234"
 	var expand []ExpandAlertTestOptions
-	requestBodyJSON := []byte("{\n  \"duration\" : 0,\n  \"testIds\" : [ \"71687\", \"71687\" ],\n  \"alertSuppressionWindowId\" : \"2411\",\n  \"isEnabled\" : false,\n  \"repeat\" : {\n    \"intervalType\" : \"day\",\n    \"intervalLength\" : 2,\n    \"type\" : \"week\",\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\n  },\n  \"endRepeat\" : {\n    \"date\" : \"2017-07-01\",\n    \"count\" : 3,\n    \"type\" : \"never\"\n  },\n  \"name\" : \"Monthly maintenance\",\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\n  \"status\" : \"ended\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"duration\" : 0,\r\n  \"testIds\" : [ \"71687\", \"71687\" ],\r\n  \"alertSuppressionWindowId\" : \"2411\",\r\n  \"isEnabled\" : false,\r\n  \"repeat\" : {\r\n    \"intervalType\" : \"day\",\r\n    \"intervalLength\" : 2,\r\n    \"type\" : \"week\",\r\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\r\n  },\r\n  \"endRepeat\" : {\r\n    \"date\" : \"2017-07-01\",\r\n    \"count\" : 3,\r\n    \"type\" : \"never\"\r\n  },\r\n  \"name\" : \"Monthly maintenance\",\r\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\r\n  \"status\" : \"ended\"\r\n}")
 	var requestBody AlertSuppressionWindowRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"duration\" : 0,\n  \"alertSuppressionWindowId\" : \"2411\",\n  \"tests\" : [ {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  }, {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"savedEvent\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"agent-to-server\",\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"interval\" : 60,\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"isEnabled\" : false,\n  \"repeat\" : {\n    \"intervalType\" : \"day\",\n    \"intervalLength\" : 2,\n    \"type\" : \"week\",\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\n  },\n  \"endRepeat\" : {\n    \"date\" : \"2017-07-01\",\n    \"count\" : 3,\n    \"type\" : \"never\"\n  },\n  \"name\" : \"Monthly maintenance\",\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\n  \"status\" : \"ended\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"duration\" : 0,\r\n  \"alertSuppressionWindowId\" : \"2411\",\r\n  \"tests\" : [ {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  }, {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"savedEvent\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"agent-to-server\",\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"interval\" : 60,\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"isEnabled\" : false,\r\n  \"repeat\" : {\r\n    \"intervalType\" : \"day\",\r\n    \"intervalLength\" : 2,\r\n    \"type\" : \"week\",\r\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\r\n  },\r\n  \"endRepeat\" : {\r\n    \"date\" : \"2017-07-01\",\r\n    \"count\" : 3,\r\n    \"type\" : \"never\"\r\n  },\r\n  \"name\" : \"Monthly maintenance\",\r\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\r\n  \"status\" : \"ended\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AlertSuppressionWindowDetail
@@ -1048,7 +1048,7 @@ func TestAlertSuppressionWindowsAPIService_UpdateAlertSuppressionWindow_Errors(t
 	var windowId string = "2411"
 	var aid string = "1234"
 	var expand []ExpandAlertTestOptions
-	requestBodyJSON := []byte("{\n  \"duration\" : 0,\n  \"testIds\" : [ \"71687\", \"71687\" ],\n  \"alertSuppressionWindowId\" : \"2411\",\n  \"isEnabled\" : false,\n  \"repeat\" : {\n    \"intervalType\" : \"day\",\n    \"intervalLength\" : 2,\n    \"type\" : \"week\",\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\n  },\n  \"endRepeat\" : {\n    \"date\" : \"2017-07-01\",\n    \"count\" : 3,\n    \"type\" : \"never\"\n  },\n  \"name\" : \"Monthly maintenance\",\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\n  \"status\" : \"ended\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"duration\" : 0,\r\n  \"testIds\" : [ \"71687\", \"71687\" ],\r\n  \"alertSuppressionWindowId\" : \"2411\",\r\n  \"isEnabled\" : false,\r\n  \"repeat\" : {\r\n    \"intervalType\" : \"day\",\r\n    \"intervalLength\" : 2,\r\n    \"type\" : \"week\",\r\n    \"daysOfWeek\" : [ \"sun\", \"sun\" ]\r\n  },\r\n  \"endRepeat\" : {\r\n    \"date\" : \"2017-07-01\",\r\n    \"count\" : 3,\r\n    \"type\" : \"never\"\r\n  },\r\n  \"name\" : \"Monthly maintenance\",\r\n  \"startDate\" : \"2017-07-01T05:00:00Z\",\r\n  \"status\" : \"ended\"\r\n}")
 	var requestBody AlertSuppressionWindowRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -1144,7 +1144,7 @@ func TestAlertSuppressionWindowsAPIService_UpdateAlertSuppressionWindow_Errors(t
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -1160,7 +1160,7 @@ func TestAlertSuppressionWindowsAPIService_UpdateAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1176,7 +1176,7 @@ func TestAlertSuppressionWindowsAPIService_UpdateAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1192,7 +1192,7 @@ func TestAlertSuppressionWindowsAPIService_UpdateAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1208,7 +1208,7 @@ func TestAlertSuppressionWindowsAPIService_UpdateAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1224,7 +1224,7 @@ func TestAlertSuppressionWindowsAPIService_UpdateAlertSuppressionWindow_Errors(t
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)

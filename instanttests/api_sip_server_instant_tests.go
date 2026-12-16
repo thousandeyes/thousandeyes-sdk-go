@@ -11,6 +11,7 @@ package instanttests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -29,6 +30,7 @@ type ApiCreateSipServerInstantTestRequest struct {
 	sipServerInstantTestRequest *SipServerInstantTestRequest
 	aid *string
 	expand *[]ExpandInstantTestOptions
+	options client.CallOptions
 }
 
 func (r ApiCreateSipServerInstantTestRequest) SipServerInstantTestRequest(sipServerInstantTestRequest SipServerInstantTestRequest) ApiCreateSipServerInstantTestRequest {
@@ -50,6 +52,53 @@ func (r ApiCreateSipServerInstantTestRequest) Expand(expand []ExpandInstantTestO
 
 func (r ApiCreateSipServerInstantTestRequest) Execute() (*SipServerInstantTestResponse, *http.Response, error) {
 	return r.ApiService.CreateSipServerInstantTestExecute(r)
+}
+
+// ExecuteContext runs CreateSipServerInstantTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateSipServerInstantTestRequest) ExecuteContext(ctx context.Context) (*SipServerInstantTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateSipServerInstantTestRequest) Options(opts client.CallOptions) ApiCreateSipServerInstantTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateSipServerInstantTestRequest) WithContext(ctx context.Context) ApiCreateSipServerInstantTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateSipServerInstantTestRequest) WithHeader(name, value string) ApiCreateSipServerInstantTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateSipServerInstantTestRequest) WithHeaderValues(name string, values ...string) ApiCreateSipServerInstantTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateSipServerInstantTestRequest) WithBearerToken(token string) ApiCreateSipServerInstantTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateSipServerInstantTestRequest) WithContentType(contentType string) ApiCreateSipServerInstantTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateSipServerInstantTestRequest) WithAccept(accept string) ApiCreateSipServerInstantTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -109,6 +158,9 @@ func (a *SIPServerInstantTestsAPIService) CreateSipServerInstantTestExecute(r Ap
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.sipServerInstantTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -116,6 +168,13 @@ func (a *SIPServerInstantTestsAPIService) CreateSipServerInstantTestExecute(r Ap
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

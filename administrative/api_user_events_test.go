@@ -31,7 +31,7 @@ func TestUserEventsAPIService_GetUserEvents(t *testing.T) {
 	var startDate time.Time
 	var endDate time.Time
 	var cursor string = "cursor_example"
-	responseBodyJSON := []byte("{\n  \"endDate\" : \"2022-07-18T22:00:54Z\",\n  \"_links\" : {\n    \"next\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"previous\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"auditEvents\" : [ {\n    \"accountGroupName\" : \"API Sandbox\",\n    \"aid\" : \"1234\",\n    \"date\" : \"2020-07-17T21:54:54Z\",\n    \"event\" : \"Report created.\",\n    \"ipAddress\" : \"99.128.0.0/11\",\n    \"uid\" : \"1234\",\n    \"user\" : \"API Sandbox User (noreply@thousandeyes.com)\",\n    \"resources\" : [ {\n      \"name\" : \"My New report\",\n      \"type\" : \"reportTitle\"\n    }, {\n      \"name\" : \"Other Report\",\n      \"type\" : \"testName\"\n    } ]\n  }, {\n    \"accountGroupName\" : \"API Sandbox\",\n    \"aid\" : \"1234\",\n    \"date\" : \"2020-07-17T22:00:54Z\",\n    \"event\" : \"Login failed.\",\n    \"ipAddress\" : \"99.128.0.0/11\",\n    \"uid\" : \"1234\",\n    \"user\" : \"API Sandbox User (noreply@thousandeyes.com)\"\n  } ],\n  \"startDate\" : \"2022-07-17T22:00:54Z\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"endDate\" : \"2022-07-18T22:00:54Z\",\r\n  \"_links\" : {\r\n    \"next\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    },\r\n    \"previous\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    },\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"auditEvents\" : [ {\r\n    \"accountGroupName\" : \"API Sandbox\",\r\n    \"aid\" : \"1234\",\r\n    \"date\" : \"2020-07-17T21:54:54Z\",\r\n    \"event\" : \"Report created.\",\r\n    \"ipAddress\" : \"99.128.0.0/11\",\r\n    \"uid\" : \"1234\",\r\n    \"user\" : \"API Sandbox User (noreply@thousandeyes.com)\",\r\n    \"resources\" : [ {\r\n      \"name\" : \"My New report\",\r\n      \"type\" : \"reportTitle\"\r\n    }, {\r\n      \"name\" : \"Other Report\",\r\n      \"type\" : \"testName\"\r\n    } ]\r\n  }, {\r\n    \"accountGroupName\" : \"API Sandbox\",\r\n    \"aid\" : \"1234\",\r\n    \"date\" : \"2020-07-17T22:00:54Z\",\r\n    \"event\" : \"Login failed.\",\r\n    \"ipAddress\" : \"99.128.0.0/11\",\r\n    \"uid\" : \"1234\",\r\n    \"user\" : \"API Sandbox User (noreply@thousandeyes.com)\"\r\n  } ],\r\n  \"startDate\" : \"2022-07-17T22:00:54Z\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AuditUserEvents
@@ -200,7 +200,7 @@ func TestUserEventsAPIService_GetUserEvents_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -216,7 +216,7 @@ func TestUserEventsAPIService_GetUserEvents_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -232,7 +232,7 @@ func TestUserEventsAPIService_GetUserEvents_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -248,7 +248,7 @@ func TestUserEventsAPIService_GetUserEvents_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -264,7 +264,7 @@ func TestUserEventsAPIService_GetUserEvents_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -280,7 +280,7 @@ func TestUserEventsAPIService_GetUserEvents_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)

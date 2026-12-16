@@ -253,7 +253,7 @@ func TestPrepareRequestFailures(t *testing.T) {
 			method:      http.MethodPost,
 			postBody:    make(chan int),
 			headers:     map[string]string{},
-			wantMessage: "invalid body type",
+			wantMessage: "cannot be encoded",
 		},
 		{
 			name:        "JSON encoding failure",

@@ -45,6 +45,52 @@ configuration := client.NewConfiguration().WithAuthToken("<bearer-token>")
 apiClient := client.NewAPIClient(configuration)
 ```
 
+## Per-operation request customization
+
+Generated request builders customize a single call through `client.CallOptions`. They do not change
+`client.Configuration`.
+
+```go
+result, resp, err := request.Options(client.CallOptions{}.
+	WithContext(ctx).
+	WithHeader("X-Request-ID", "req-123").
+	WithBearerToken("<request-bearer-token>").
+	WithAccept("application/json"),
+).Execute()
+```
+
+- `Options` stores a `client.CallOptions` value on this request builder. `ExecuteContext(ctx)` is the same as `WithContext(ctx).Execute()`.
+- `WithContext` covers the HTTP attempt, SDK retries, and the wait between retries. Canceling it stops another attempt. When no per-call context is set, the client uses `Configuration.Context`.
+- `WithHeader` and `WithHeaderValues` replace a header. Names match case-insensitively, so `X-Request-ID` and `x-request-id` are one header. Unrelated generated headers stay in place.
+- `WithContentType` and `WithAccept` are header overrides. They are accepted only when this client can encode or decode the type and the operation declares it. `Accept` may carry `q` and `charset`. A request `Content-Type` may carry one `charset=utf-8`.
+- Authorization precedence is `WithBearerToken`, then a per-call `Authorization` header, then `Configuration.AuthToken`. Setting both a bearer-token override and a per-call `Authorization` header returns `client.ErrAuthConflict` before the request is sent.
+
+These methods copy the request builder. Concurrent calls can reuse a builder and apply different overrides without sharing mutable header state.
+
+Go's default HTTP client strips `Authorization` on a redirect to a different host, but it still
+forwards `Authorization` when the destination is a subdomain of the original host, or the original
+host is a subdomain of the destination. See the [`net/http` Client](https://pkg.go.dev/net/http#Client)
+documentation.
+
+To drop `Authorization` whenever the host changes, set `CheckRedirect` on the HTTP client you pass
+to the SDK:
+
+```go
+httpClient := &http.Client{
+	CheckRedirect: func(req *http.Request, via []*http.Request) error {
+		if len(via) > 0 && req.URL.Host != via[0].URL.Host {
+			req.Header.Del("Authorization")
+		}
+		// Replacing CheckRedirect removes Go's default cap, so keep it.
+		if len(via) >= 10 {
+			return errors.New("stopped after 10 redirects")
+		}
+		return nil
+	},
+}
+configuration.HTTPClient = httpClient
+```
+
 ## Pagination
 
 Cursor-based list operations expose lazy pagination helpers in addition to the existing
@@ -86,7 +132,9 @@ for item, err := range request.All(ctx) {
 application-level limit when consuming every item would be inappropriate.
 
 The original HTTP method, path, filters, query parameters, headers, and POST body are preserved for
-every page; only the cursor changes. The cursor is extracted from `_links.next.href` without
+every page; only the cursor changes. `Paginated` and `All` copy per-call options onto every page.
+The context passed to `NextPage` or `All` replaces the builder context for that page fetch.
+The cursor is extracted from `_links.next.href` without
 following that link's host or path. A missing next link completes pagination, while invalid or
 repeated cursors return an error. Canceling `ctx` stops pagination and returns the context error.
 

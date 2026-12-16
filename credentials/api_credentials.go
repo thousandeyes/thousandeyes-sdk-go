@@ -11,6 +11,7 @@ package credentials
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -29,6 +30,7 @@ type ApiCreateCredentialRequest struct {
 	ApiService *CredentialsAPIService
 	credentialRequest *CredentialRequest
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiCreateCredentialRequest) CredentialRequest(credentialRequest CredentialRequest) ApiCreateCredentialRequest {
@@ -44,6 +46,53 @@ func (r ApiCreateCredentialRequest) Aid(aid string) ApiCreateCredentialRequest {
 
 func (r ApiCreateCredentialRequest) Execute() (*CredentialWithoutValue, *http.Response, error) {
 	return r.ApiService.CreateCredentialExecute(r)
+}
+
+// ExecuteContext runs CreateCredential with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateCredentialRequest) ExecuteContext(ctx context.Context) (*CredentialWithoutValue, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateCredentialRequest) Options(opts client.CallOptions) ApiCreateCredentialRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateCredentialRequest) WithContext(ctx context.Context) ApiCreateCredentialRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateCredentialRequest) WithHeader(name, value string) ApiCreateCredentialRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateCredentialRequest) WithHeaderValues(name string, values ...string) ApiCreateCredentialRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateCredentialRequest) WithBearerToken(token string) ApiCreateCredentialRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateCredentialRequest) WithContentType(contentType string) ApiCreateCredentialRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateCredentialRequest) WithAccept(accept string) ApiCreateCredentialRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -100,6 +149,9 @@ func (a *CredentialsAPIService) CreateCredentialExecute(r ApiCreateCredentialReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.credentialRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -107,6 +159,13 @@ func (a *CredentialsAPIService) CreateCredentialExecute(r ApiCreateCredentialReq
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -164,6 +223,7 @@ type ApiDeleteCredentialRequest struct {
 	ApiService *CredentialsAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -174,6 +234,53 @@ func (r ApiDeleteCredentialRequest) Aid(aid string) ApiDeleteCredentialRequest {
 
 func (r ApiDeleteCredentialRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteCredentialExecute(r)
+}
+
+// ExecuteContext runs DeleteCredential with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteCredentialRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteCredentialRequest) Options(opts client.CallOptions) ApiDeleteCredentialRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteCredentialRequest) WithContext(ctx context.Context) ApiDeleteCredentialRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteCredentialRequest) WithHeader(name, value string) ApiDeleteCredentialRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteCredentialRequest) WithHeaderValues(name string, values ...string) ApiDeleteCredentialRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteCredentialRequest) WithBearerToken(token string) ApiDeleteCredentialRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteCredentialRequest) WithContentType(contentType string) ApiDeleteCredentialRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteCredentialRequest) WithAccept(accept string) ApiDeleteCredentialRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -227,11 +334,21 @@ func (a *CredentialsAPIService) DeleteCredentialExecute(r ApiDeleteCredentialReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -276,6 +393,7 @@ type ApiGetCredentialRequest struct {
 	ApiService *CredentialsAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -286,6 +404,53 @@ func (r ApiGetCredentialRequest) Aid(aid string) ApiGetCredentialRequest {
 
 func (r ApiGetCredentialRequest) Execute() (*Credential, *http.Response, error) {
 	return r.ApiService.GetCredentialExecute(r)
+}
+
+// ExecuteContext runs GetCredential with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetCredentialRequest) ExecuteContext(ctx context.Context) (*Credential, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetCredentialRequest) Options(opts client.CallOptions) ApiGetCredentialRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetCredentialRequest) WithContext(ctx context.Context) ApiGetCredentialRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetCredentialRequest) WithHeader(name, value string) ApiGetCredentialRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetCredentialRequest) WithHeaderValues(name string, values ...string) ApiGetCredentialRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetCredentialRequest) WithBearerToken(token string) ApiGetCredentialRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetCredentialRequest) WithContentType(contentType string) ApiGetCredentialRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetCredentialRequest) WithAccept(accept string) ApiGetCredentialRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -341,11 +506,21 @@ func (a *CredentialsAPIService) GetCredentialExecute(r ApiGetCredentialRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -402,6 +577,7 @@ type ApiGetCredentialsRequest struct {
 
 	ApiService *CredentialsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -412,6 +588,53 @@ func (r ApiGetCredentialsRequest) Aid(aid string) ApiGetCredentialsRequest {
 
 func (r ApiGetCredentialsRequest) Execute() (*Credentials, *http.Response, error) {
 	return r.ApiService.GetCredentialsExecute(r)
+}
+
+// ExecuteContext runs GetCredentials with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetCredentialsRequest) ExecuteContext(ctx context.Context) (*Credentials, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetCredentialsRequest) Options(opts client.CallOptions) ApiGetCredentialsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetCredentialsRequest) WithContext(ctx context.Context) ApiGetCredentialsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetCredentialsRequest) WithHeader(name, value string) ApiGetCredentialsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetCredentialsRequest) WithHeaderValues(name string, values ...string) ApiGetCredentialsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetCredentialsRequest) WithBearerToken(token string) ApiGetCredentialsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetCredentialsRequest) WithContentType(contentType string) ApiGetCredentialsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetCredentialsRequest) WithAccept(accept string) ApiGetCredentialsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -465,11 +688,21 @@ func (a *CredentialsAPIService) GetCredentialsExecute(r ApiGetCredentialsRequest
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -524,6 +757,7 @@ type ApiUpdateCredentialRequest struct {
 	id string
 	credentialRequest *CredentialRequest
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUpdateCredentialRequest) CredentialRequest(credentialRequest CredentialRequest) ApiUpdateCredentialRequest {
@@ -539,6 +773,53 @@ func (r ApiUpdateCredentialRequest) Aid(aid string) ApiUpdateCredentialRequest {
 
 func (r ApiUpdateCredentialRequest) Execute() (*CredentialWithoutValue, *http.Response, error) {
 	return r.ApiService.UpdateCredentialExecute(r)
+}
+
+// ExecuteContext runs UpdateCredential with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateCredentialRequest) ExecuteContext(ctx context.Context) (*CredentialWithoutValue, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateCredentialRequest) Options(opts client.CallOptions) ApiUpdateCredentialRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateCredentialRequest) WithContext(ctx context.Context) ApiUpdateCredentialRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateCredentialRequest) WithHeader(name, value string) ApiUpdateCredentialRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateCredentialRequest) WithHeaderValues(name string, values ...string) ApiUpdateCredentialRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateCredentialRequest) WithBearerToken(token string) ApiUpdateCredentialRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateCredentialRequest) WithContentType(contentType string) ApiUpdateCredentialRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateCredentialRequest) WithAccept(accept string) ApiUpdateCredentialRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -597,6 +878,9 @@ func (a *CredentialsAPIService) UpdateCredentialExecute(r ApiUpdateCredentialReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.credentialRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -604,6 +888,13 @@ func (a *CredentialsAPIService) UpdateCredentialExecute(r ApiUpdateCredentialReq
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

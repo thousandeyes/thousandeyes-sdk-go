@@ -11,6 +11,7 @@ package connectors
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -30,6 +31,7 @@ type ApiGetOperationConnectorsRequest struct {
 	type_ string
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -40,6 +42,53 @@ func (r ApiGetOperationConnectorsRequest) Aid(aid string) ApiGetOperationConnect
 
 func (r ApiGetOperationConnectorsRequest) Execute() (*Assignments, *http.Response, error) {
 	return r.ApiService.GetOperationConnectorsExecute(r)
+}
+
+// ExecuteContext runs GetOperationConnectors with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetOperationConnectorsRequest) ExecuteContext(ctx context.Context) (*Assignments, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetOperationConnectorsRequest) Options(opts client.CallOptions) ApiGetOperationConnectorsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetOperationConnectorsRequest) WithContext(ctx context.Context) ApiGetOperationConnectorsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetOperationConnectorsRequest) WithHeader(name, value string) ApiGetOperationConnectorsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetOperationConnectorsRequest) WithHeaderValues(name string, values ...string) ApiGetOperationConnectorsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetOperationConnectorsRequest) WithBearerToken(token string) ApiGetOperationConnectorsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetOperationConnectorsRequest) WithContentType(contentType string) ApiGetOperationConnectorsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetOperationConnectorsRequest) WithAccept(accept string) ApiGetOperationConnectorsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -97,11 +146,21 @@ func (a *OperationConnectorsAPIService) GetOperationConnectorsExecute(r ApiGetOp
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -158,6 +217,7 @@ type ApiSetOperationConnectorsRequest struct {
 	requestBody *[]string
 	confirmDisabledObjects *bool
 	aid *string
+	options client.CallOptions
 }
 
 // List of connector IDs to assign to the operation.
@@ -180,6 +240,53 @@ func (r ApiSetOperationConnectorsRequest) Aid(aid string) ApiSetOperationConnect
 
 func (r ApiSetOperationConnectorsRequest) Execute() (*Assignments, *http.Response, error) {
 	return r.ApiService.SetOperationConnectorsExecute(r)
+}
+
+// ExecuteContext runs SetOperationConnectors with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiSetOperationConnectorsRequest) ExecuteContext(ctx context.Context) (*Assignments, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiSetOperationConnectorsRequest) Options(opts client.CallOptions) ApiSetOperationConnectorsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiSetOperationConnectorsRequest) WithContext(ctx context.Context) ApiSetOperationConnectorsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiSetOperationConnectorsRequest) WithHeader(name, value string) ApiSetOperationConnectorsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiSetOperationConnectorsRequest) WithHeaderValues(name string, values ...string) ApiSetOperationConnectorsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiSetOperationConnectorsRequest) WithBearerToken(token string) ApiSetOperationConnectorsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiSetOperationConnectorsRequest) WithContentType(contentType string) ApiSetOperationConnectorsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiSetOperationConnectorsRequest) WithAccept(accept string) ApiSetOperationConnectorsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -252,6 +359,9 @@ func (a *OperationConnectorsAPIService) SetOperationConnectorsExecute(r ApiSetOp
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.requestBody
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -259,6 +369,13 @@ func (a *OperationConnectorsAPIService) SetOperationConnectorsExecute(r ApiSetOp
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

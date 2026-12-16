@@ -11,6 +11,7 @@ package tests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -30,6 +31,7 @@ type ApiCreateDnsSecTestRequest struct {
 	dnsSecTestRequest *DnsSecTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 func (r ApiCreateDnsSecTestRequest) DnsSecTestRequest(dnsSecTestRequest DnsSecTestRequest) ApiCreateDnsSecTestRequest {
@@ -51,6 +53,53 @@ func (r ApiCreateDnsSecTestRequest) Expand(expand []ExpandTestOptions) ApiCreate
 
 func (r ApiCreateDnsSecTestRequest) Execute() (*DnsSecTestResponse, *http.Response, error) {
 	return r.ApiService.CreateDnsSecTestExecute(r)
+}
+
+// ExecuteContext runs CreateDnsSecTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateDnsSecTestRequest) ExecuteContext(ctx context.Context) (*DnsSecTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateDnsSecTestRequest) Options(opts client.CallOptions) ApiCreateDnsSecTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateDnsSecTestRequest) WithContext(ctx context.Context) ApiCreateDnsSecTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateDnsSecTestRequest) WithHeader(name, value string) ApiCreateDnsSecTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateDnsSecTestRequest) WithHeaderValues(name string, values ...string) ApiCreateDnsSecTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateDnsSecTestRequest) WithBearerToken(token string) ApiCreateDnsSecTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateDnsSecTestRequest) WithContentType(contentType string) ApiCreateDnsSecTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateDnsSecTestRequest) WithAccept(accept string) ApiCreateDnsSecTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -110,6 +159,9 @@ func (a *DNSSECTestsAPIService) CreateDnsSecTestExecute(r ApiCreateDnsSecTestReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.dnsSecTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -117,6 +169,13 @@ func (a *DNSSECTestsAPIService) CreateDnsSecTestExecute(r ApiCreateDnsSecTestReq
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -178,6 +237,7 @@ type ApiDeleteDnsSecTestRequest struct {
 	ApiService *DNSSECTestsAPIService
 	testId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -188,6 +248,53 @@ func (r ApiDeleteDnsSecTestRequest) Aid(aid string) ApiDeleteDnsSecTestRequest {
 
 func (r ApiDeleteDnsSecTestRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteDnsSecTestExecute(r)
+}
+
+// ExecuteContext runs DeleteDnsSecTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteDnsSecTestRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteDnsSecTestRequest) Options(opts client.CallOptions) ApiDeleteDnsSecTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteDnsSecTestRequest) WithContext(ctx context.Context) ApiDeleteDnsSecTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteDnsSecTestRequest) WithHeader(name, value string) ApiDeleteDnsSecTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteDnsSecTestRequest) WithHeaderValues(name string, values ...string) ApiDeleteDnsSecTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteDnsSecTestRequest) WithBearerToken(token string) ApiDeleteDnsSecTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteDnsSecTestRequest) WithContentType(contentType string) ApiDeleteDnsSecTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteDnsSecTestRequest) WithAccept(accept string) ApiDeleteDnsSecTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -241,11 +348,21 @@ func (a *DNSSECTestsAPIService) DeleteDnsSecTestExecute(r ApiDeleteDnsSecTestReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -296,6 +413,7 @@ type ApiGetDnsSecTestRequest struct {
 	aid *string
 	versionId *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -318,6 +436,53 @@ func (r ApiGetDnsSecTestRequest) Expand(expand []ExpandTestOptions) ApiGetDnsSec
 
 func (r ApiGetDnsSecTestRequest) Execute() (*DnsSecTestResponse, *http.Response, error) {
 	return r.ApiService.GetDnsSecTestExecute(r)
+}
+
+// ExecuteContext runs GetDnsSecTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetDnsSecTestRequest) ExecuteContext(ctx context.Context) (*DnsSecTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetDnsSecTestRequest) Options(opts client.CallOptions) ApiGetDnsSecTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetDnsSecTestRequest) WithContext(ctx context.Context) ApiGetDnsSecTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetDnsSecTestRequest) WithHeader(name, value string) ApiGetDnsSecTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetDnsSecTestRequest) WithHeaderValues(name string, values ...string) ApiGetDnsSecTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetDnsSecTestRequest) WithBearerToken(token string) ApiGetDnsSecTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetDnsSecTestRequest) WithContentType(contentType string) ApiGetDnsSecTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetDnsSecTestRequest) WithAccept(accept string) ApiGetDnsSecTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -379,11 +544,21 @@ func (a *DNSSECTestsAPIService) GetDnsSecTestExecute(r ApiGetDnsSecTestRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -440,6 +615,7 @@ type ApiGetDnsSecTestsRequest struct {
 
 	ApiService *DNSSECTestsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -450,6 +626,53 @@ func (r ApiGetDnsSecTestsRequest) Aid(aid string) ApiGetDnsSecTestsRequest {
 
 func (r ApiGetDnsSecTestsRequest) Execute() (*DnsSecTests, *http.Response, error) {
 	return r.ApiService.GetDnsSecTestsExecute(r)
+}
+
+// ExecuteContext runs GetDnsSecTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetDnsSecTestsRequest) ExecuteContext(ctx context.Context) (*DnsSecTests, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetDnsSecTestsRequest) Options(opts client.CallOptions) ApiGetDnsSecTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetDnsSecTestsRequest) WithContext(ctx context.Context) ApiGetDnsSecTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetDnsSecTestsRequest) WithHeader(name, value string) ApiGetDnsSecTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetDnsSecTestsRequest) WithHeaderValues(name string, values ...string) ApiGetDnsSecTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetDnsSecTestsRequest) WithBearerToken(token string) ApiGetDnsSecTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetDnsSecTestsRequest) WithContentType(contentType string) ApiGetDnsSecTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetDnsSecTestsRequest) WithAccept(accept string) ApiGetDnsSecTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -506,11 +729,21 @@ func (a *DNSSECTestsAPIService) GetDnsSecTestsExecute(r ApiGetDnsSecTestsRequest
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -570,6 +803,7 @@ type ApiUpdateDnsSecTestRequest struct {
 	dnsSecTestRequest *DnsSecTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 func (r ApiUpdateDnsSecTestRequest) DnsSecTestRequest(dnsSecTestRequest DnsSecTestRequest) ApiUpdateDnsSecTestRequest {
@@ -591,6 +825,53 @@ func (r ApiUpdateDnsSecTestRequest) Expand(expand []ExpandTestOptions) ApiUpdate
 
 func (r ApiUpdateDnsSecTestRequest) Execute() (*DnsSecTestResponse, *http.Response, error) {
 	return r.ApiService.UpdateDnsSecTestExecute(r)
+}
+
+// ExecuteContext runs UpdateDnsSecTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateDnsSecTestRequest) ExecuteContext(ctx context.Context) (*DnsSecTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateDnsSecTestRequest) Options(opts client.CallOptions) ApiUpdateDnsSecTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateDnsSecTestRequest) WithContext(ctx context.Context) ApiUpdateDnsSecTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateDnsSecTestRequest) WithHeader(name, value string) ApiUpdateDnsSecTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateDnsSecTestRequest) WithHeaderValues(name string, values ...string) ApiUpdateDnsSecTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateDnsSecTestRequest) WithBearerToken(token string) ApiUpdateDnsSecTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateDnsSecTestRequest) WithContentType(contentType string) ApiUpdateDnsSecTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateDnsSecTestRequest) WithAccept(accept string) ApiUpdateDnsSecTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -653,6 +934,9 @@ func (a *DNSSECTestsAPIService) UpdateDnsSecTestExecute(r ApiUpdateDnsSecTestReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.dnsSecTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -660,6 +944,13 @@ func (a *DNSSECTestsAPIService) UpdateDnsSecTestExecute(r ApiUpdateDnsSecTestReq
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

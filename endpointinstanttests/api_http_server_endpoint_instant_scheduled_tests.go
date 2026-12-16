@@ -11,6 +11,7 @@ package endpointinstanttests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -28,6 +29,7 @@ type ApiCreateHttpServerScheduledInstantTestRequest struct {
 	ApiService *HTTPServerEndpointInstantScheduledTestsAPIService
 	endpointHttpServerInstantTest *EndpointHttpServerInstantTest
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiCreateHttpServerScheduledInstantTestRequest) EndpointHttpServerInstantTest(endpointHttpServerInstantTest EndpointHttpServerInstantTest) ApiCreateHttpServerScheduledInstantTestRequest {
@@ -43,6 +45,53 @@ func (r ApiCreateHttpServerScheduledInstantTestRequest) Aid(aid string) ApiCreat
 
 func (r ApiCreateHttpServerScheduledInstantTestRequest) Execute() (*EndpointHttpServerTest, *http.Response, error) {
 	return r.ApiService.CreateHttpServerScheduledInstantTestExecute(r)
+}
+
+// ExecuteContext runs CreateHttpServerScheduledInstantTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateHttpServerScheduledInstantTestRequest) ExecuteContext(ctx context.Context) (*EndpointHttpServerTest, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateHttpServerScheduledInstantTestRequest) Options(opts client.CallOptions) ApiCreateHttpServerScheduledInstantTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateHttpServerScheduledInstantTestRequest) WithContext(ctx context.Context) ApiCreateHttpServerScheduledInstantTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateHttpServerScheduledInstantTestRequest) WithHeader(name, value string) ApiCreateHttpServerScheduledInstantTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateHttpServerScheduledInstantTestRequest) WithHeaderValues(name string, values ...string) ApiCreateHttpServerScheduledInstantTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateHttpServerScheduledInstantTestRequest) WithBearerToken(token string) ApiCreateHttpServerScheduledInstantTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateHttpServerScheduledInstantTestRequest) WithContentType(contentType string) ApiCreateHttpServerScheduledInstantTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateHttpServerScheduledInstantTestRequest) WithAccept(accept string) ApiCreateHttpServerScheduledInstantTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -99,6 +148,9 @@ func (a *HTTPServerEndpointInstantScheduledTestsAPIService) CreateHttpServerSche
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.endpointHttpServerInstantTest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -106,6 +158,13 @@ func (a *HTTPServerEndpointInstantScheduledTestsAPIService) CreateHttpServerSche
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

@@ -39,7 +39,7 @@ type ApiFilterScheduledTestNetworkResultsRequest struct {
 	cursor *string
 	expand *[]ExpandEndpointNetworkOptions
 	endpointTestsDataRoundsSearch *EndpointTestsDataRoundsSearch
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -88,9 +88,51 @@ func (r ApiFilterScheduledTestNetworkResultsRequest) Execute() (*NetworkEndpoint
 	return r.ApiService.FilterScheduledTestNetworkResultsExecute(r)
 }
 
+// ExecuteContext runs FilterScheduledTestNetworkResults with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiFilterScheduledTestNetworkResultsRequest) ExecuteContext(ctx context.Context) (*NetworkEndpointTestResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiFilterScheduledTestNetworkResultsRequest) Options(opts client.CallOptions) ApiFilterScheduledTestNetworkResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiFilterScheduledTestNetworkResultsRequest) WithContext(ctx context.Context) ApiFilterScheduledTestNetworkResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiFilterScheduledTestNetworkResultsRequest) WithHeader(name, value string) ApiFilterScheduledTestNetworkResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiFilterScheduledTestNetworkResultsRequest) WithHeaderValues(name string, values ...string) ApiFilterScheduledTestNetworkResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiFilterScheduledTestNetworkResultsRequest) WithBearerToken(token string) ApiFilterScheduledTestNetworkResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiFilterScheduledTestNetworkResultsRequest) WithContentType(contentType string) ApiFilterScheduledTestNetworkResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiFilterScheduledTestNetworkResultsRequest) WithAccept(accept string) ApiFilterScheduledTestNetworkResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiFilterScheduledTestNetworkResultsRequest) Paginated() *pagination.Pager[NetworkEndpointTestResults] {
@@ -198,6 +240,9 @@ func (a *NetworkEndpointScheduledTestResultsAPIService) FilterScheduledTestNetwo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.endpointTestsDataRoundsSearch
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -205,8 +250,12 @@ func (a *NetworkEndpointScheduledTestResultsAPIService) FilterScheduledTestNetwo
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -272,7 +321,7 @@ type ApiFilterScheduledTestsNetworkResultsRequest struct {
 	useAllPermittedAids *bool
 	expand *[]ExpandEndpointNetworkOptions
 	multiTestIdEndpointTestsDataRoundsSearch *MultiTestIdEndpointTestsDataRoundsSearch
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -333,9 +382,51 @@ func (r ApiFilterScheduledTestsNetworkResultsRequest) Execute() (*MultiTestIdNet
 	return r.ApiService.FilterScheduledTestsNetworkResultsExecute(r)
 }
 
+// ExecuteContext runs FilterScheduledTestsNetworkResults with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiFilterScheduledTestsNetworkResultsRequest) ExecuteContext(ctx context.Context) (*MultiTestIdNetworkEndpointTestResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiFilterScheduledTestsNetworkResultsRequest) Options(opts client.CallOptions) ApiFilterScheduledTestsNetworkResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiFilterScheduledTestsNetworkResultsRequest) WithContext(ctx context.Context) ApiFilterScheduledTestsNetworkResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiFilterScheduledTestsNetworkResultsRequest) WithHeader(name, value string) ApiFilterScheduledTestsNetworkResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiFilterScheduledTestsNetworkResultsRequest) WithHeaderValues(name string, values ...string) ApiFilterScheduledTestsNetworkResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiFilterScheduledTestsNetworkResultsRequest) WithBearerToken(token string) ApiFilterScheduledTestsNetworkResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiFilterScheduledTestsNetworkResultsRequest) WithContentType(contentType string) ApiFilterScheduledTestsNetworkResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiFilterScheduledTestsNetworkResultsRequest) WithAccept(accept string) ApiFilterScheduledTestsNetworkResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiFilterScheduledTestsNetworkResultsRequest) Paginated() *pagination.Pager[MultiTestIdNetworkEndpointTestResults] {
@@ -450,6 +541,9 @@ func (a *NetworkEndpointScheduledTestResultsAPIService) FilterScheduledTestsNetw
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.multiTestIdEndpointTestsDataRoundsSearch
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -457,8 +551,12 @@ func (a *NetworkEndpointScheduledTestResultsAPIService) FilterScheduledTestsNetw
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -519,6 +617,7 @@ type ApiGetScheduledTestPathVisAgentRoundResultsRequest struct {
 	agentId string
 	roundId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -529,6 +628,53 @@ func (r ApiGetScheduledTestPathVisAgentRoundResultsRequest) Aid(aid string) ApiG
 
 func (r ApiGetScheduledTestPathVisAgentRoundResultsRequest) Execute() (*PathVisDetailEndpointTestResults, *http.Response, error) {
 	return r.ApiService.GetScheduledTestPathVisAgentRoundResultsExecute(r)
+}
+
+// ExecuteContext runs GetScheduledTestPathVisAgentRoundResults with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetScheduledTestPathVisAgentRoundResultsRequest) ExecuteContext(ctx context.Context) (*PathVisDetailEndpointTestResults, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetScheduledTestPathVisAgentRoundResultsRequest) Options(opts client.CallOptions) ApiGetScheduledTestPathVisAgentRoundResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetScheduledTestPathVisAgentRoundResultsRequest) WithContext(ctx context.Context) ApiGetScheduledTestPathVisAgentRoundResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetScheduledTestPathVisAgentRoundResultsRequest) WithHeader(name, value string) ApiGetScheduledTestPathVisAgentRoundResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetScheduledTestPathVisAgentRoundResultsRequest) WithHeaderValues(name string, values ...string) ApiGetScheduledTestPathVisAgentRoundResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetScheduledTestPathVisAgentRoundResultsRequest) WithBearerToken(token string) ApiGetScheduledTestPathVisAgentRoundResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetScheduledTestPathVisAgentRoundResultsRequest) WithContentType(contentType string) ApiGetScheduledTestPathVisAgentRoundResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetScheduledTestPathVisAgentRoundResultsRequest) WithAccept(accept string) ApiGetScheduledTestPathVisAgentRoundResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -589,11 +735,21 @@ func (a *NetworkEndpointScheduledTestResultsAPIService) GetScheduledTestPathVisA
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -655,7 +811,7 @@ type ApiGetScheduledTestPathVisResultsRequest struct {
 	startDate *time.Time
 	endDate *time.Time
 	cursor *string
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -692,9 +848,51 @@ func (r ApiGetScheduledTestPathVisResultsRequest) Execute() (*PathVisEndpointTes
 	return r.ApiService.GetScheduledTestPathVisResultsExecute(r)
 }
 
+// ExecuteContext runs GetScheduledTestPathVisResults with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetScheduledTestPathVisResultsRequest) ExecuteContext(ctx context.Context) (*PathVisEndpointTestResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetScheduledTestPathVisResultsRequest) Options(opts client.CallOptions) ApiGetScheduledTestPathVisResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetScheduledTestPathVisResultsRequest) WithContext(ctx context.Context) ApiGetScheduledTestPathVisResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetScheduledTestPathVisResultsRequest) WithHeader(name, value string) ApiGetScheduledTestPathVisResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetScheduledTestPathVisResultsRequest) WithHeaderValues(name string, values ...string) ApiGetScheduledTestPathVisResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetScheduledTestPathVisResultsRequest) WithBearerToken(token string) ApiGetScheduledTestPathVisResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetScheduledTestPathVisResultsRequest) WithContentType(contentType string) ApiGetScheduledTestPathVisResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetScheduledTestPathVisResultsRequest) WithAccept(accept string) ApiGetScheduledTestPathVisResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetScheduledTestPathVisResultsRequest) Paginated() *pagination.Pager[PathVisEndpointTestResults] {
@@ -798,13 +996,20 @@ func (a *NetworkEndpointScheduledTestResultsAPIService) GetScheduledTestPathVisR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {

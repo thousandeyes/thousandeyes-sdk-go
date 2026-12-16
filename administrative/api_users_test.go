@@ -28,12 +28,12 @@ func TestUsersAPIService_CreateUser(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"loginAccountGroupId\" : \"691\",\n  \"accountGroupRoles\" : [ {\n    \"roleIds\" : [ \"57\", \"1140\" ],\n    \"accountGroupId\" : \"315\"\n  }, {\n    \"roleIds\" : [ \"57\", \"1140\" ],\n    \"accountGroupId\" : \"315\"\n  } ],\n  \"name\" : \"User X\",\n  \"allAccountGroupRoleIds\" : [ \"57\", \"1140\" ],\n  \"email\" : \"userx@thousandeyes.com\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"loginAccountGroupId\" : \"691\",\r\n  \"accountGroupRoles\" : [ {\r\n    \"roleIds\" : [ \"57\", \"1140\" ],\r\n    \"accountGroupId\" : \"315\"\r\n  }, {\r\n    \"roleIds\" : [ \"57\", \"1140\" ],\r\n    \"accountGroupId\" : \"315\"\r\n  } ],\r\n  \"name\" : \"User X\",\r\n  \"allAccountGroupRoleIds\" : [ \"57\", \"1140\" ],\r\n  \"email\" : \"userx@thousandeyes.com\"\r\n}")
 	var requestBody UserRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"loginAccountGroup\" : {\n    \"accountGroupName\" : \"Account A\",\n    \"aid\" : \"1234\"\n  },\n  \"uid\" : \"245\",\n  \"allAccountGroupRoles\" : [ {\n    \"roleId\" : \"35\",\n    \"name\" : \"Organization Admin\",\n    \"isBuiltin\" : true,\n    \"hasManagementPermissions\" : true\n  }, {\n    \"roleId\" : \"35\",\n    \"name\" : \"Organization Admin\",\n    \"isBuiltin\" : true,\n    \"hasManagementPermissions\" : true\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"accountGroupRoles\" : [ {\n    \"roles\" : [ {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    }, {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    } ],\n    \"accountGroup\" : {\n      \"accountGroupName\" : \"Account A\",\n      \"aid\" : \"1234\"\n    }\n  }, {\n    \"roles\" : [ {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    }, {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    } ],\n    \"accountGroup\" : {\n      \"accountGroupName\" : \"Account A\",\n      \"aid\" : \"1234\"\n    }\n  } ],\n  \"name\" : \"User X\",\n  \"email\" : \"userx@thousandeyes.com\",\n  \"dateRegistered\" : \"2020-07-17T22:00:54Z\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"loginAccountGroup\" : {\r\n    \"accountGroupName\" : \"Account A\",\r\n    \"aid\" : \"1234\"\r\n  },\r\n  \"uid\" : \"245\",\r\n  \"allAccountGroupRoles\" : [ {\r\n    \"roleId\" : \"35\",\r\n    \"name\" : \"Organization Admin\",\r\n    \"isBuiltin\" : true,\r\n    \"hasManagementPermissions\" : true\r\n  }, {\r\n    \"roleId\" : \"35\",\r\n    \"name\" : \"Organization Admin\",\r\n    \"isBuiltin\" : true,\r\n    \"hasManagementPermissions\" : true\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"accountGroupRoles\" : [ {\r\n    \"roles\" : [ {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    }, {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    } ],\r\n    \"accountGroup\" : {\r\n      \"accountGroupName\" : \"Account A\",\r\n      \"aid\" : \"1234\"\r\n    }\r\n  }, {\r\n    \"roles\" : [ {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    }, {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    } ],\r\n    \"accountGroup\" : {\r\n      \"accountGroupName\" : \"Account A\",\r\n      \"aid\" : \"1234\"\r\n    }\r\n  } ],\r\n  \"name\" : \"User X\",\r\n  \"email\" : \"userx@thousandeyes.com\",\r\n  \"dateRegistered\" : \"2020-07-17T22:00:54Z\"\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse CreatedUser
@@ -103,7 +103,7 @@ func TestUsersAPIService_CreateUser_Errors(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"loginAccountGroupId\" : \"691\",\n  \"accountGroupRoles\" : [ {\n    \"roleIds\" : [ \"57\", \"1140\" ],\n    \"accountGroupId\" : \"315\"\n  }, {\n    \"roleIds\" : [ \"57\", \"1140\" ],\n    \"accountGroupId\" : \"315\"\n  } ],\n  \"name\" : \"User X\",\n  \"allAccountGroupRoleIds\" : [ \"57\", \"1140\" ],\n  \"email\" : \"userx@thousandeyes.com\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"loginAccountGroupId\" : \"691\",\r\n  \"accountGroupRoles\" : [ {\r\n    \"roleIds\" : [ \"57\", \"1140\" ],\r\n    \"accountGroupId\" : \"315\"\r\n  }, {\r\n    \"roleIds\" : [ \"57\", \"1140\" ],\r\n    \"accountGroupId\" : \"315\"\r\n  } ],\r\n  \"name\" : \"User X\",\r\n  \"allAccountGroupRoleIds\" : [ \"57\", \"1140\" ],\r\n  \"email\" : \"userx@thousandeyes.com\"\r\n}")
 	var requestBody UserRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -198,7 +198,7 @@ func TestUsersAPIService_CreateUser_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -214,7 +214,7 @@ func TestUsersAPIService_CreateUser_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -230,7 +230,7 @@ func TestUsersAPIService_CreateUser_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -246,7 +246,7 @@ func TestUsersAPIService_CreateUser_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -262,7 +262,7 @@ func TestUsersAPIService_CreateUser_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -278,7 +278,7 @@ func TestUsersAPIService_CreateUser_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -424,7 +424,7 @@ func TestUsersAPIService_DeleteUser_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -440,7 +440,7 @@ func TestUsersAPIService_DeleteUser_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -456,7 +456,7 @@ func TestUsersAPIService_DeleteUser_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -472,7 +472,7 @@ func TestUsersAPIService_DeleteUser_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -488,7 +488,7 @@ func TestUsersAPIService_DeleteUser_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -504,7 +504,7 @@ func TestUsersAPIService_DeleteUser_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -523,7 +523,7 @@ func TestUsersAPIService_DeleteUser_Errors(t *testing.T) {
 func TestUsersAPIService_GetCurrentUser(t *testing.T) {
 	const testToken = "test-token"
 
-	responseBodyJSON := []byte("{\n  \"loginAccountGroup\" : {\n    \"accountGroupName\" : \"Account A\",\n    \"aid\" : \"1234\"\n  },\n  \"uid\" : \"245\",\n  \"lastLogin\" : \"2022-07-17T22:00:54Z\",\n  \"allAccountGroupRoles\" : [ {\n    \"roleId\" : \"35\",\n    \"name\" : \"Organization Admin\",\n    \"isBuiltin\" : true,\n    \"hasManagementPermissions\" : true\n  }, {\n    \"roleId\" : \"35\",\n    \"name\" : \"Organization Admin\",\n    \"isBuiltin\" : true,\n    \"hasManagementPermissions\" : true\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"accountGroupRoles\" : [ {\n    \"roles\" : [ {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    }, {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    } ],\n    \"accountGroup\" : {\n      \"accountGroupName\" : \"Account A\",\n      \"aid\" : \"1234\"\n    }\n  }, {\n    \"roles\" : [ {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    }, {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    } ],\n    \"accountGroup\" : {\n      \"accountGroupName\" : \"Account A\",\n      \"aid\" : \"1234\"\n    }\n  } ],\n  \"name\" : \"User X\",\n  \"email\" : \"userx@thousandeyes.com\",\n  \"dateRegistered\" : \"2020-07-17T22:00:54Z\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"loginAccountGroup\" : {\r\n    \"accountGroupName\" : \"Account A\",\r\n    \"aid\" : \"1234\"\r\n  },\r\n  \"uid\" : \"245\",\r\n  \"lastLogin\" : \"2022-07-17T22:00:54Z\",\r\n  \"allAccountGroupRoles\" : [ {\r\n    \"roleId\" : \"35\",\r\n    \"name\" : \"Organization Admin\",\r\n    \"isBuiltin\" : true,\r\n    \"hasManagementPermissions\" : true\r\n  }, {\r\n    \"roleId\" : \"35\",\r\n    \"name\" : \"Organization Admin\",\r\n    \"isBuiltin\" : true,\r\n    \"hasManagementPermissions\" : true\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"accountGroupRoles\" : [ {\r\n    \"roles\" : [ {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    }, {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    } ],\r\n    \"accountGroup\" : {\r\n      \"accountGroupName\" : \"Account A\",\r\n      \"aid\" : \"1234\"\r\n    }\r\n  }, {\r\n    \"roles\" : [ {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    }, {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    } ],\r\n    \"accountGroup\" : {\r\n      \"accountGroupName\" : \"Account A\",\r\n      \"aid\" : \"1234\"\r\n    }\r\n  } ],\r\n  \"name\" : \"User X\",\r\n  \"email\" : \"userx@thousandeyes.com\",\r\n  \"dateRegistered\" : \"2020-07-17T22:00:54Z\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse UserDetail
@@ -650,7 +650,7 @@ func TestUsersAPIService_GetCurrentUser_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -666,7 +666,7 @@ func TestUsersAPIService_GetCurrentUser_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -682,7 +682,7 @@ func TestUsersAPIService_GetCurrentUser_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -698,7 +698,7 @@ func TestUsersAPIService_GetCurrentUser_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -714,7 +714,7 @@ func TestUsersAPIService_GetCurrentUser_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -730,7 +730,7 @@ func TestUsersAPIService_GetCurrentUser_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -751,7 +751,7 @@ func TestUsersAPIService_GetUser(t *testing.T) {
 
 	var id string = "1234"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"loginAccountGroup\" : {\n    \"accountGroupName\" : \"Account A\",\n    \"aid\" : \"1234\"\n  },\n  \"uid\" : \"245\",\n  \"lastLogin\" : \"2022-07-17T22:00:54Z\",\n  \"allAccountGroupRoles\" : [ {\n    \"roleId\" : \"35\",\n    \"name\" : \"Organization Admin\",\n    \"isBuiltin\" : true,\n    \"hasManagementPermissions\" : true\n  }, {\n    \"roleId\" : \"35\",\n    \"name\" : \"Organization Admin\",\n    \"isBuiltin\" : true,\n    \"hasManagementPermissions\" : true\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"accountGroupRoles\" : [ {\n    \"roles\" : [ {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    }, {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    } ],\n    \"accountGroup\" : {\n      \"accountGroupName\" : \"Account A\",\n      \"aid\" : \"1234\"\n    }\n  }, {\n    \"roles\" : [ {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    }, {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    } ],\n    \"accountGroup\" : {\n      \"accountGroupName\" : \"Account A\",\n      \"aid\" : \"1234\"\n    }\n  } ],\n  \"name\" : \"User X\",\n  \"email\" : \"userx@thousandeyes.com\",\n  \"dateRegistered\" : \"2020-07-17T22:00:54Z\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"loginAccountGroup\" : {\r\n    \"accountGroupName\" : \"Account A\",\r\n    \"aid\" : \"1234\"\r\n  },\r\n  \"uid\" : \"245\",\r\n  \"lastLogin\" : \"2022-07-17T22:00:54Z\",\r\n  \"allAccountGroupRoles\" : [ {\r\n    \"roleId\" : \"35\",\r\n    \"name\" : \"Organization Admin\",\r\n    \"isBuiltin\" : true,\r\n    \"hasManagementPermissions\" : true\r\n  }, {\r\n    \"roleId\" : \"35\",\r\n    \"name\" : \"Organization Admin\",\r\n    \"isBuiltin\" : true,\r\n    \"hasManagementPermissions\" : true\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"accountGroupRoles\" : [ {\r\n    \"roles\" : [ {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    }, {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    } ],\r\n    \"accountGroup\" : {\r\n      \"accountGroupName\" : \"Account A\",\r\n      \"aid\" : \"1234\"\r\n    }\r\n  }, {\r\n    \"roles\" : [ {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    }, {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    } ],\r\n    \"accountGroup\" : {\r\n      \"accountGroupName\" : \"Account A\",\r\n      \"aid\" : \"1234\"\r\n    }\r\n  } ],\r\n  \"name\" : \"User X\",\r\n  \"email\" : \"userx@thousandeyes.com\",\r\n  \"dateRegistered\" : \"2020-07-17T22:00:54Z\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse UserDetail
@@ -888,7 +888,7 @@ func TestUsersAPIService_GetUser_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -904,7 +904,7 @@ func TestUsersAPIService_GetUser_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -920,7 +920,7 @@ func TestUsersAPIService_GetUser_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -936,7 +936,7 @@ func TestUsersAPIService_GetUser_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -952,7 +952,7 @@ func TestUsersAPIService_GetUser_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -968,7 +968,7 @@ func TestUsersAPIService_GetUser_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -988,7 +988,7 @@ func TestUsersAPIService_GetUsers(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"users\" : [ {\n    \"loginAccountGroup\" : {\n      \"accountGroupName\" : \"Account A\",\n      \"aid\" : \"1234\"\n    },\n    \"uid\" : \"245\",\n    \"lastLogin\" : \"2022-07-17T22:00:54Z\",\n    \"name\" : \"User X\",\n    \"email\" : \"userx@thousandeyes.com\",\n    \"dateRegistered\" : \"2020-07-17T22:00:54Z\"\n  }, {\n    \"loginAccountGroup\" : {\n      \"accountGroupName\" : \"Account A\",\n      \"aid\" : \"1234\"\n    },\n    \"uid\" : \"245\",\n    \"lastLogin\" : \"2022-07-17T22:00:54Z\",\n    \"name\" : \"User X\",\n    \"email\" : \"userx@thousandeyes.com\",\n    \"dateRegistered\" : \"2020-07-17T22:00:54Z\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"users\" : [ {\r\n    \"loginAccountGroup\" : {\r\n      \"accountGroupName\" : \"Account A\",\r\n      \"aid\" : \"1234\"\r\n    },\r\n    \"uid\" : \"245\",\r\n    \"lastLogin\" : \"2022-07-17T22:00:54Z\",\r\n    \"name\" : \"User X\",\r\n    \"email\" : \"userx@thousandeyes.com\",\r\n    \"dateRegistered\" : \"2020-07-17T22:00:54Z\"\r\n  }, {\r\n    \"loginAccountGroup\" : {\r\n      \"accountGroupName\" : \"Account A\",\r\n      \"aid\" : \"1234\"\r\n    },\r\n    \"uid\" : \"245\",\r\n    \"lastLogin\" : \"2022-07-17T22:00:54Z\",\r\n    \"name\" : \"User X\",\r\n    \"email\" : \"userx@thousandeyes.com\",\r\n    \"dateRegistered\" : \"2020-07-17T22:00:54Z\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse Users
@@ -1122,7 +1122,7 @@ func TestUsersAPIService_GetUsers_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -1138,7 +1138,7 @@ func TestUsersAPIService_GetUsers_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1154,7 +1154,7 @@ func TestUsersAPIService_GetUsers_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1170,7 +1170,7 @@ func TestUsersAPIService_GetUsers_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1186,7 +1186,7 @@ func TestUsersAPIService_GetUsers_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1202,7 +1202,7 @@ func TestUsersAPIService_GetUsers_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1223,12 +1223,12 @@ func TestUsersAPIService_UpdateUser(t *testing.T) {
 
 	var id string = "1234"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"loginAccountGroupId\" : \"691\",\n  \"accountGroupRoles\" : [ {\n    \"roleIds\" : [ \"57\", \"1140\" ],\n    \"accountGroupId\" : \"315\"\n  }, {\n    \"roleIds\" : [ \"57\", \"1140\" ],\n    \"accountGroupId\" : \"315\"\n  } ],\n  \"name\" : \"User X\",\n  \"allAccountGroupRoleIds\" : [ \"57\", \"1140\" ],\n  \"email\" : \"userx@thousandeyes.com\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"loginAccountGroupId\" : \"691\",\r\n  \"accountGroupRoles\" : [ {\r\n    \"roleIds\" : [ \"57\", \"1140\" ],\r\n    \"accountGroupId\" : \"315\"\r\n  }, {\r\n    \"roleIds\" : [ \"57\", \"1140\" ],\r\n    \"accountGroupId\" : \"315\"\r\n  } ],\r\n  \"name\" : \"User X\",\r\n  \"allAccountGroupRoleIds\" : [ \"57\", \"1140\" ],\r\n  \"email\" : \"userx@thousandeyes.com\"\r\n}")
 	var requestBody UserRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"loginAccountGroup\" : {\n    \"accountGroupName\" : \"Account A\",\n    \"aid\" : \"1234\"\n  },\n  \"uid\" : \"245\",\n  \"lastLogin\" : \"2022-07-17T22:00:54Z\",\n  \"allAccountGroupRoles\" : [ {\n    \"roleId\" : \"35\",\n    \"name\" : \"Organization Admin\",\n    \"isBuiltin\" : true,\n    \"hasManagementPermissions\" : true\n  }, {\n    \"roleId\" : \"35\",\n    \"name\" : \"Organization Admin\",\n    \"isBuiltin\" : true,\n    \"hasManagementPermissions\" : true\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"accountGroupRoles\" : [ {\n    \"roles\" : [ {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    }, {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    } ],\n    \"accountGroup\" : {\n      \"accountGroupName\" : \"Account A\",\n      \"aid\" : \"1234\"\n    }\n  }, {\n    \"roles\" : [ {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    }, {\n      \"roleId\" : \"35\",\n      \"name\" : \"Organization Admin\",\n      \"isBuiltin\" : true,\n      \"hasManagementPermissions\" : true\n    } ],\n    \"accountGroup\" : {\n      \"accountGroupName\" : \"Account A\",\n      \"aid\" : \"1234\"\n    }\n  } ],\n  \"name\" : \"User X\",\n  \"email\" : \"userx@thousandeyes.com\",\n  \"dateRegistered\" : \"2020-07-17T22:00:54Z\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"loginAccountGroup\" : {\r\n    \"accountGroupName\" : \"Account A\",\r\n    \"aid\" : \"1234\"\r\n  },\r\n  \"uid\" : \"245\",\r\n  \"lastLogin\" : \"2022-07-17T22:00:54Z\",\r\n  \"allAccountGroupRoles\" : [ {\r\n    \"roleId\" : \"35\",\r\n    \"name\" : \"Organization Admin\",\r\n    \"isBuiltin\" : true,\r\n    \"hasManagementPermissions\" : true\r\n  }, {\r\n    \"roleId\" : \"35\",\r\n    \"name\" : \"Organization Admin\",\r\n    \"isBuiltin\" : true,\r\n    \"hasManagementPermissions\" : true\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"accountGroupRoles\" : [ {\r\n    \"roles\" : [ {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    }, {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    } ],\r\n    \"accountGroup\" : {\r\n      \"accountGroupName\" : \"Account A\",\r\n      \"aid\" : \"1234\"\r\n    }\r\n  }, {\r\n    \"roles\" : [ {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    }, {\r\n      \"roleId\" : \"35\",\r\n      \"name\" : \"Organization Admin\",\r\n      \"isBuiltin\" : true,\r\n      \"hasManagementPermissions\" : true\r\n    } ],\r\n    \"accountGroup\" : {\r\n      \"accountGroupName\" : \"Account A\",\r\n      \"aid\" : \"1234\"\r\n    }\r\n  } ],\r\n  \"name\" : \"User X\",\r\n  \"email\" : \"userx@thousandeyes.com\",\r\n  \"dateRegistered\" : \"2020-07-17T22:00:54Z\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse UserDetail
@@ -1300,7 +1300,7 @@ func TestUsersAPIService_UpdateUser_Errors(t *testing.T) {
 
 	var id string = "1234"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"loginAccountGroupId\" : \"691\",\n  \"accountGroupRoles\" : [ {\n    \"roleIds\" : [ \"57\", \"1140\" ],\n    \"accountGroupId\" : \"315\"\n  }, {\n    \"roleIds\" : [ \"57\", \"1140\" ],\n    \"accountGroupId\" : \"315\"\n  } ],\n  \"name\" : \"User X\",\n  \"allAccountGroupRoleIds\" : [ \"57\", \"1140\" ],\n  \"email\" : \"userx@thousandeyes.com\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"loginAccountGroupId\" : \"691\",\r\n  \"accountGroupRoles\" : [ {\r\n    \"roleIds\" : [ \"57\", \"1140\" ],\r\n    \"accountGroupId\" : \"315\"\r\n  }, {\r\n    \"roleIds\" : [ \"57\", \"1140\" ],\r\n    \"accountGroupId\" : \"315\"\r\n  } ],\r\n  \"name\" : \"User X\",\r\n  \"allAccountGroupRoleIds\" : [ \"57\", \"1140\" ],\r\n  \"email\" : \"userx@thousandeyes.com\"\r\n}")
 	var requestBody UserRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -1396,7 +1396,7 @@ func TestUsersAPIService_UpdateUser_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -1412,7 +1412,7 @@ func TestUsersAPIService_UpdateUser_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1428,7 +1428,7 @@ func TestUsersAPIService_UpdateUser_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1444,7 +1444,7 @@ func TestUsersAPIService_UpdateUser_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1460,7 +1460,7 @@ func TestUsersAPIService_UpdateUser_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1476,7 +1476,7 @@ func TestUsersAPIService_UpdateUser_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)

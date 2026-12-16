@@ -28,12 +28,12 @@ func TestInternetInsightsCatalogProvidersAPIService_FilterCatalogProviders(t *te
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"providerName\" : \"Amazon Web Services\",\n  \"providerType\" : \"IAAS\",\n  \"region\" : \"North America\",\n  \"location\" : \"San Jose, US\",\n  \"asn\" : \"Amazon.com, Inc.\",\n  \"included\" : true\n}")
+	requestBodyJSON := []byte("{\r\n  \"providerName\" : \"Amazon Web Services\",\r\n  \"providerType\" : \"IAAS\",\r\n  \"region\" : \"North America\",\r\n  \"location\" : \"San Jose, US\",\r\n  \"asn\" : \"Amazon.com, Inc.\",\r\n  \"included\" : true\r\n}")
 	var requestBody ApiCatalogProviderFilter
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"providers\" : [ {\n    \"interfacesCount\" : 15,\n    \"locationsCount\" : 50,\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"countriesCount\" : 2,\n    \"dataType\" : \"Application\",\n    \"id\" : \"85602a0a-54a7-4e97-946e-67492ef1fa26\",\n    \"region\" : \"North America\",\n    \"asnsCount\" : 10,\n    \"included\" : true,\n    \"providerName\" : \"Amazon Web Services\",\n    \"providerType\" : \"IAAS\"\n  }, {\n    \"interfacesCount\" : 15,\n    \"locationsCount\" : 50,\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"countriesCount\" : 2,\n    \"dataType\" : \"Application\",\n    \"id\" : \"85602a0a-54a7-4e97-946e-67492ef1fa26\",\n    \"region\" : \"North America\",\n    \"asnsCount\" : 10,\n    \"included\" : true,\n    \"providerName\" : \"Amazon Web Services\",\n    \"providerType\" : \"IAAS\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"providers\" : [ {\r\n    \"interfacesCount\" : 15,\r\n    \"locationsCount\" : 50,\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"countriesCount\" : 2,\r\n    \"dataType\" : \"Application\",\r\n    \"id\" : \"85602a0a-54a7-4e97-946e-67492ef1fa26\",\r\n    \"region\" : \"North America\",\r\n    \"asnsCount\" : 10,\r\n    \"included\" : true,\r\n    \"providerName\" : \"Amazon Web Services\",\r\n    \"providerType\" : \"IAAS\"\r\n  }, {\r\n    \"interfacesCount\" : 15,\r\n    \"locationsCount\" : 50,\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"countriesCount\" : 2,\r\n    \"dataType\" : \"Application\",\r\n    \"id\" : \"85602a0a-54a7-4e97-946e-67492ef1fa26\",\r\n    \"region\" : \"North America\",\r\n    \"asnsCount\" : 10,\r\n    \"included\" : true,\r\n    \"providerName\" : \"Amazon Web Services\",\r\n    \"providerType\" : \"IAAS\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse ApiCatalogProviderResponse
@@ -103,7 +103,7 @@ func TestInternetInsightsCatalogProvidersAPIService_FilterCatalogProviders_Error
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"providerName\" : \"Amazon Web Services\",\n  \"providerType\" : \"IAAS\",\n  \"region\" : \"North America\",\n  \"location\" : \"San Jose, US\",\n  \"asn\" : \"Amazon.com, Inc.\",\n  \"included\" : true\n}")
+	requestBodyJSON := []byte("{\r\n  \"providerName\" : \"Amazon Web Services\",\r\n  \"providerType\" : \"IAAS\",\r\n  \"region\" : \"North America\",\r\n  \"location\" : \"San Jose, US\",\r\n  \"asn\" : \"Amazon.com, Inc.\",\r\n  \"included\" : true\r\n}")
 	var requestBody ApiCatalogProviderFilter
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -198,7 +198,7 @@ func TestInternetInsightsCatalogProvidersAPIService_FilterCatalogProviders_Error
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -214,7 +214,7 @@ func TestInternetInsightsCatalogProvidersAPIService_FilterCatalogProviders_Error
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -230,7 +230,7 @@ func TestInternetInsightsCatalogProvidersAPIService_FilterCatalogProviders_Error
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -246,7 +246,7 @@ func TestInternetInsightsCatalogProvidersAPIService_FilterCatalogProviders_Error
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -262,7 +262,7 @@ func TestInternetInsightsCatalogProvidersAPIService_FilterCatalogProviders_Error
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -278,7 +278,7 @@ func TestInternetInsightsCatalogProvidersAPIService_FilterCatalogProviders_Error
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -294,7 +294,7 @@ func TestInternetInsightsCatalogProvidersAPIService_FilterCatalogProviders_Error
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -315,7 +315,7 @@ func TestInternetInsightsCatalogProvidersAPIService_GetCatalogProvider(t *testin
 
 	var providerId string = "85602a0a-54a7-4e97-946e-67492ef1fa26"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"dataType\" : \"Application\",\n  \"asns\" : [ {\n    \"name\" : \"LVLT-1 - Level 3 Communications, Inc.\",\n    \"id\" : 1\n  }, {\n    \"name\" : \"LVLT-1 - Level 3 Communications, Inc.\",\n    \"id\" : 1\n  } ],\n  \"locations\" : [ {\n    \"interfacesCount\" : 5,\n    \"location\" : \"San Jose, US\"\n  }, {\n    \"interfacesCount\" : 5,\n    \"location\" : \"San Jose, US\"\n  } ],\n  \"id\" : \"85602a0a-54a7-4e97-946e-67492ef1fa26\",\n  \"region\" : \"North America\",\n  \"providerName\" : \"Amazon Web Services\",\n  \"providerType\" : \"IAAS\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"dataType\" : \"Application\",\r\n  \"asns\" : [ {\r\n    \"name\" : \"LVLT-1 - Level 3 Communications, Inc.\",\r\n    \"id\" : 1\r\n  }, {\r\n    \"name\" : \"LVLT-1 - Level 3 Communications, Inc.\",\r\n    \"id\" : 1\r\n  } ],\r\n  \"locations\" : [ {\r\n    \"interfacesCount\" : 5,\r\n    \"location\" : \"San Jose, US\"\r\n  }, {\r\n    \"interfacesCount\" : 5,\r\n    \"location\" : \"San Jose, US\"\r\n  } ],\r\n  \"id\" : \"85602a0a-54a7-4e97-946e-67492ef1fa26\",\r\n  \"region\" : \"North America\",\r\n  \"providerName\" : \"Amazon Web Services\",\r\n  \"providerType\" : \"IAAS\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse ApiCatalogProviderDetails
@@ -452,7 +452,7 @@ func TestInternetInsightsCatalogProvidersAPIService_GetCatalogProvider_Errors(t 
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -468,7 +468,7 @@ func TestInternetInsightsCatalogProvidersAPIService_GetCatalogProvider_Errors(t 
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -484,7 +484,7 @@ func TestInternetInsightsCatalogProvidersAPIService_GetCatalogProvider_Errors(t 
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -500,7 +500,7 @@ func TestInternetInsightsCatalogProvidersAPIService_GetCatalogProvider_Errors(t 
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -516,7 +516,7 @@ func TestInternetInsightsCatalogProvidersAPIService_GetCatalogProvider_Errors(t 
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -532,7 +532,7 @@ func TestInternetInsightsCatalogProvidersAPIService_GetCatalogProvider_Errors(t 
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -548,7 +548,7 @@ func TestInternetInsightsCatalogProvidersAPIService_GetCatalogProvider_Errors(t 
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

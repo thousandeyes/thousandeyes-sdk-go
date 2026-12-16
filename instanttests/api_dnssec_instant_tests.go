@@ -11,6 +11,7 @@ package instanttests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -29,6 +30,7 @@ type ApiCreateDnsSecInstantTestRequest struct {
 	dnsSecInstantTestRequest *DnsSecInstantTestRequest
 	aid *string
 	expand *[]ExpandInstantTestOptions
+	options client.CallOptions
 }
 
 func (r ApiCreateDnsSecInstantTestRequest) DnsSecInstantTestRequest(dnsSecInstantTestRequest DnsSecInstantTestRequest) ApiCreateDnsSecInstantTestRequest {
@@ -50,6 +52,53 @@ func (r ApiCreateDnsSecInstantTestRequest) Expand(expand []ExpandInstantTestOpti
 
 func (r ApiCreateDnsSecInstantTestRequest) Execute() (*DnsSecInstantTestResponse, *http.Response, error) {
 	return r.ApiService.CreateDnsSecInstantTestExecute(r)
+}
+
+// ExecuteContext runs CreateDnsSecInstantTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateDnsSecInstantTestRequest) ExecuteContext(ctx context.Context) (*DnsSecInstantTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateDnsSecInstantTestRequest) Options(opts client.CallOptions) ApiCreateDnsSecInstantTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateDnsSecInstantTestRequest) WithContext(ctx context.Context) ApiCreateDnsSecInstantTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateDnsSecInstantTestRequest) WithHeader(name, value string) ApiCreateDnsSecInstantTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateDnsSecInstantTestRequest) WithHeaderValues(name string, values ...string) ApiCreateDnsSecInstantTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateDnsSecInstantTestRequest) WithBearerToken(token string) ApiCreateDnsSecInstantTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateDnsSecInstantTestRequest) WithContentType(contentType string) ApiCreateDnsSecInstantTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateDnsSecInstantTestRequest) WithAccept(accept string) ApiCreateDnsSecInstantTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -109,6 +158,9 @@ func (a *DNSSECInstantTestsAPIService) CreateDnsSecInstantTestExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.dnsSecInstantTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -116,6 +168,13 @@ func (a *DNSSECInstantTestsAPIService) CreateDnsSecInstantTestExecute(r ApiCreat
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

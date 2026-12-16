@@ -25,7 +25,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_GetAWSIntegrationPolic
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"enabledRegions\" : [ \"us-east-1\", \"eu-west-1\", \"ap-southeast-2\" ],\n  \"enabledResourceGroupTypes\" : [ \"ec2\", \"s3-bucket\", \"global-network\" ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"enabledCloudtrail\" : true\n}")
+	responseBodyJSON := []byte("{\r\n  \"enabledRegions\" : [ \"us-east-1\", \"eu-west-1\", \"ap-southeast-2\" ],\r\n  \"enabledResourceGroupTypes\" : [ \"ec2\", \"s3-bucket\", \"global-network\" ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"enabledCloudtrail\" : true\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AwsIntegrationPolicySetting
@@ -159,7 +159,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_GetAWSIntegrationPolic
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -175,7 +175,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_GetAWSIntegrationPolic
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -191,7 +191,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_GetAWSIntegrationPolic
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -207,7 +207,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_GetAWSIntegrationPolic
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -223,7 +223,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_GetAWSIntegrationPolic
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -243,7 +243,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_GetAzureIntegrationPol
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"enabledResourceGroupTypes\" : [ \"networking\", \"virtual-wan\", \"traffic-manager\" ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"subscriptionsPolicy\" : {\n    \"rules\" : [ {\n      \"field\" : \"subscription-name\",\n      \"pattern\" : \"^prod-.*$\",\n      \"action\" : \"include\"\n    }, {\n      \"field\" : \"subscription-id\",\n      \"pattern\" : \"3145d332-e1c9-4670-a672-12e17d4f627e\",\n      \"action\" : \"exclude\"\n    } ],\n    \"defaultAction\" : \"exclude\"\n  }\n}")
+	responseBodyJSON := []byte("{\r\n  \"enabledResourceGroupTypes\" : [ \"networking\", \"virtual-wan\", \"traffic-manager\" ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"subscriptionsPolicy\" : {\r\n    \"rules\" : [ {\r\n      \"field\" : \"subscription-name\",\r\n      \"pattern\" : \"^prod-.*$\",\r\n      \"action\" : \"include\"\r\n    }, {\r\n      \"field\" : \"subscription-id\",\r\n      \"pattern\" : \"3145d332-e1c9-4670-a672-12e17d4f627e\",\r\n      \"action\" : \"exclude\"\r\n    } ],\r\n    \"defaultAction\" : \"exclude\"\r\n  }\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AzureIntegrationPolicySetting
@@ -377,7 +377,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_GetAzureIntegrationPol
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -393,7 +393,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_GetAzureIntegrationPol
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -409,7 +409,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_GetAzureIntegrationPol
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -425,7 +425,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_GetAzureIntegrationPol
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -441,7 +441,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_GetAzureIntegrationPol
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -461,12 +461,12 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAWSIntegrationPo
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"enabledRegions\" : [ \"us-east-1\", \"eu-west-1\", \"ap-southeast-2\" ],\n  \"enabledResourceGroupTypes\" : [ \"ec2\", \"s3-bucket\", \"global-network\" ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"enabledCloudtrail\" : true\n}")
+	requestBodyJSON := []byte("{\r\n  \"enabledRegions\" : [ \"us-east-1\", \"eu-west-1\", \"ap-southeast-2\" ],\r\n  \"enabledResourceGroupTypes\" : [ \"ec2\", \"s3-bucket\", \"global-network\" ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"enabledCloudtrail\" : true\r\n}")
 	var requestBody AwsIntegrationPolicySetting
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"enabledRegions\" : [ \"us-east-1\", \"eu-west-1\", \"ap-southeast-2\" ],\n  \"enabledResourceGroupTypes\" : [ \"ec2\", \"s3-bucket\", \"global-network\" ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"enabledCloudtrail\" : true\n}")
+	responseBodyJSON := []byte("{\r\n  \"enabledRegions\" : [ \"us-east-1\", \"eu-west-1\", \"ap-southeast-2\" ],\r\n  \"enabledResourceGroupTypes\" : [ \"ec2\", \"s3-bucket\", \"global-network\" ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"enabledCloudtrail\" : true\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AwsIntegrationPolicySetting
@@ -536,7 +536,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAWSIntegrationPo
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"enabledRegions\" : [ \"us-east-1\", \"eu-west-1\", \"ap-southeast-2\" ],\n  \"enabledResourceGroupTypes\" : [ \"ec2\", \"s3-bucket\", \"global-network\" ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"enabledCloudtrail\" : true\n}")
+	requestBodyJSON := []byte("{\r\n  \"enabledRegions\" : [ \"us-east-1\", \"eu-west-1\", \"ap-southeast-2\" ],\r\n  \"enabledResourceGroupTypes\" : [ \"ec2\", \"s3-bucket\", \"global-network\" ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"enabledCloudtrail\" : true\r\n}")
 	var requestBody AwsIntegrationPolicySetting
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -631,7 +631,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAWSIntegrationPo
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -647,7 +647,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAWSIntegrationPo
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -663,7 +663,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAWSIntegrationPo
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -679,7 +679,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAWSIntegrationPo
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -695,7 +695,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAWSIntegrationPo
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -711,7 +711,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAWSIntegrationPo
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -731,12 +731,12 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAzureIntegration
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"enabledResourceGroupTypes\" : [ \"networking\", \"virtual-wan\", \"traffic-manager\" ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"subscriptionsPolicy\" : {\n    \"rules\" : [ {\n      \"field\" : \"subscription-name\",\n      \"pattern\" : \"^prod-.*$\",\n      \"action\" : \"include\"\n    }, {\n      \"field\" : \"subscription-id\",\n      \"pattern\" : \"3145d332-e1c9-4670-a672-12e17d4f627e\",\n      \"action\" : \"exclude\"\n    } ],\n    \"defaultAction\" : \"exclude\"\n  }\n}")
+	requestBodyJSON := []byte("{\r\n  \"enabledResourceGroupTypes\" : [ \"networking\", \"virtual-wan\", \"traffic-manager\" ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"subscriptionsPolicy\" : {\r\n    \"rules\" : [ {\r\n      \"field\" : \"subscription-name\",\r\n      \"pattern\" : \"^prod-.*$\",\r\n      \"action\" : \"include\"\r\n    }, {\r\n      \"field\" : \"subscription-id\",\r\n      \"pattern\" : \"3145d332-e1c9-4670-a672-12e17d4f627e\",\r\n      \"action\" : \"exclude\"\r\n    } ],\r\n    \"defaultAction\" : \"exclude\"\r\n  }\r\n}")
 	var requestBody AzureIntegrationPolicySetting
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"enabledResourceGroupTypes\" : [ \"networking\", \"virtual-wan\", \"traffic-manager\" ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"subscriptionsPolicy\" : {\n    \"rules\" : [ {\n      \"field\" : \"subscription-name\",\n      \"pattern\" : \"^prod-.*$\",\n      \"action\" : \"include\"\n    }, {\n      \"field\" : \"subscription-id\",\n      \"pattern\" : \"3145d332-e1c9-4670-a672-12e17d4f627e\",\n      \"action\" : \"exclude\"\n    } ],\n    \"defaultAction\" : \"exclude\"\n  }\n}")
+	responseBodyJSON := []byte("{\r\n  \"enabledResourceGroupTypes\" : [ \"networking\", \"virtual-wan\", \"traffic-manager\" ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"subscriptionsPolicy\" : {\r\n    \"rules\" : [ {\r\n      \"field\" : \"subscription-name\",\r\n      \"pattern\" : \"^prod-.*$\",\r\n      \"action\" : \"include\"\r\n    }, {\r\n      \"field\" : \"subscription-id\",\r\n      \"pattern\" : \"3145d332-e1c9-4670-a672-12e17d4f627e\",\r\n      \"action\" : \"exclude\"\r\n    } ],\r\n    \"defaultAction\" : \"exclude\"\r\n  }\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AzureIntegrationPolicySetting
@@ -806,7 +806,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAzureIntegration
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"enabledResourceGroupTypes\" : [ \"networking\", \"virtual-wan\", \"traffic-manager\" ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"subscriptionsPolicy\" : {\n    \"rules\" : [ {\n      \"field\" : \"subscription-name\",\n      \"pattern\" : \"^prod-.*$\",\n      \"action\" : \"include\"\n    }, {\n      \"field\" : \"subscription-id\",\n      \"pattern\" : \"3145d332-e1c9-4670-a672-12e17d4f627e\",\n      \"action\" : \"exclude\"\n    } ],\n    \"defaultAction\" : \"exclude\"\n  }\n}")
+	requestBodyJSON := []byte("{\r\n  \"enabledResourceGroupTypes\" : [ \"networking\", \"virtual-wan\", \"traffic-manager\" ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"subscriptionsPolicy\" : {\r\n    \"rules\" : [ {\r\n      \"field\" : \"subscription-name\",\r\n      \"pattern\" : \"^prod-.*$\",\r\n      \"action\" : \"include\"\r\n    }, {\r\n      \"field\" : \"subscription-id\",\r\n      \"pattern\" : \"3145d332-e1c9-4670-a672-12e17d4f627e\",\r\n      \"action\" : \"exclude\"\r\n    } ],\r\n    \"defaultAction\" : \"exclude\"\r\n  }\r\n}")
 	var requestBody AzureIntegrationPolicySetting
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -901,7 +901,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAzureIntegration
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -917,7 +917,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAzureIntegration
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -933,7 +933,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAzureIntegration
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -949,7 +949,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAzureIntegration
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -965,7 +965,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAzureIntegration
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -981,7 +981,7 @@ func TestCloudInsightsIntegrationPolicySettingsAPIService_UpdateAzureIntegration
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)

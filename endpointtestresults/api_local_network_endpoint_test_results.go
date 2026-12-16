@@ -38,7 +38,7 @@ type ApiFilterLocalNetworksTestResultsTopologiesRequest struct {
 	cursor *string
 	expand *[]ExpandLocalNetworkTopologyOptions
 	endpointNetworkTopologyResultRequest *EndpointNetworkTopologyResultRequest
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -86,9 +86,51 @@ func (r ApiFilterLocalNetworksTestResultsTopologiesRequest) Execute() (*LocalNet
 	return r.ApiService.FilterLocalNetworksTestResultsTopologiesExecute(r)
 }
 
+// ExecuteContext runs FilterLocalNetworksTestResultsTopologies with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiFilterLocalNetworksTestResultsTopologiesRequest) ExecuteContext(ctx context.Context) (*LocalNetworkTopologyResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiFilterLocalNetworksTestResultsTopologiesRequest) Options(opts client.CallOptions) ApiFilterLocalNetworksTestResultsTopologiesRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiFilterLocalNetworksTestResultsTopologiesRequest) WithContext(ctx context.Context) ApiFilterLocalNetworksTestResultsTopologiesRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiFilterLocalNetworksTestResultsTopologiesRequest) WithHeader(name, value string) ApiFilterLocalNetworksTestResultsTopologiesRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiFilterLocalNetworksTestResultsTopologiesRequest) WithHeaderValues(name string, values ...string) ApiFilterLocalNetworksTestResultsTopologiesRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiFilterLocalNetworksTestResultsTopologiesRequest) WithBearerToken(token string) ApiFilterLocalNetworksTestResultsTopologiesRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiFilterLocalNetworksTestResultsTopologiesRequest) WithContentType(contentType string) ApiFilterLocalNetworksTestResultsTopologiesRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiFilterLocalNetworksTestResultsTopologiesRequest) WithAccept(accept string) ApiFilterLocalNetworksTestResultsTopologiesRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiFilterLocalNetworksTestResultsTopologiesRequest) Paginated() *pagination.Pager[LocalNetworkTopologyResults] {
@@ -243,6 +285,9 @@ func (a *LocalNetworkEndpointTestResultsAPIService) FilterLocalNetworksTestResul
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.endpointNetworkTopologyResultRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -250,8 +295,12 @@ func (a *LocalNetworkEndpointTestResultsAPIService) FilterLocalNetworksTestResul
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -313,6 +362,7 @@ type ApiGetLocalNetworksTestResultsRequest struct {
 
 	ApiService *LocalNetworkEndpointTestResultsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -323,6 +373,53 @@ func (r ApiGetLocalNetworksTestResultsRequest) Aid(aid string) ApiGetLocalNetwor
 
 func (r ApiGetLocalNetworksTestResultsRequest) Execute() (*LocalNetworkResults, *http.Response, error) {
 	return r.ApiService.GetLocalNetworksTestResultsExecute(r)
+}
+
+// ExecuteContext runs GetLocalNetworksTestResults with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetLocalNetworksTestResultsRequest) ExecuteContext(ctx context.Context) (*LocalNetworkResults, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetLocalNetworksTestResultsRequest) Options(opts client.CallOptions) ApiGetLocalNetworksTestResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetLocalNetworksTestResultsRequest) WithContext(ctx context.Context) ApiGetLocalNetworksTestResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetLocalNetworksTestResultsRequest) WithHeader(name, value string) ApiGetLocalNetworksTestResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetLocalNetworksTestResultsRequest) WithHeaderValues(name string, values ...string) ApiGetLocalNetworksTestResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetLocalNetworksTestResultsRequest) WithBearerToken(token string) ApiGetLocalNetworksTestResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetLocalNetworksTestResultsRequest) WithContentType(contentType string) ApiGetLocalNetworksTestResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetLocalNetworksTestResultsRequest) WithAccept(accept string) ApiGetLocalNetworksTestResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -379,11 +476,21 @@ func (a *LocalNetworkEndpointTestResultsAPIService) GetLocalNetworksTestResultsE
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -442,6 +549,7 @@ type ApiGetLocalNetworksTestResultsTopologyRequest struct {
 	networkTopologyId string
 	aid *string
 	expand *[]ExpandLocalNetworkTopologyOptions
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -458,6 +566,53 @@ func (r ApiGetLocalNetworksTestResultsTopologyRequest) Expand(expand []ExpandLoc
 
 func (r ApiGetLocalNetworksTestResultsTopologyRequest) Execute() (*LocalNetworkTopologyDetailResults, *http.Response, error) {
 	return r.ApiService.GetLocalNetworksTestResultsTopologyExecute(r)
+}
+
+// ExecuteContext runs GetLocalNetworksTestResultsTopology with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetLocalNetworksTestResultsTopologyRequest) ExecuteContext(ctx context.Context) (*LocalNetworkTopologyDetailResults, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetLocalNetworksTestResultsTopologyRequest) Options(opts client.CallOptions) ApiGetLocalNetworksTestResultsTopologyRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetLocalNetworksTestResultsTopologyRequest) WithContext(ctx context.Context) ApiGetLocalNetworksTestResultsTopologyRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetLocalNetworksTestResultsTopologyRequest) WithHeader(name, value string) ApiGetLocalNetworksTestResultsTopologyRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetLocalNetworksTestResultsTopologyRequest) WithHeaderValues(name string, values ...string) ApiGetLocalNetworksTestResultsTopologyRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetLocalNetworksTestResultsTopologyRequest) WithBearerToken(token string) ApiGetLocalNetworksTestResultsTopologyRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetLocalNetworksTestResultsTopologyRequest) WithContentType(contentType string) ApiGetLocalNetworksTestResultsTopologyRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetLocalNetworksTestResultsTopologyRequest) WithAccept(accept string) ApiGetLocalNetworksTestResultsTopologyRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -517,11 +672,21 @@ func (a *LocalNetworkEndpointTestResultsAPIService) GetLocalNetworksTestResultsT
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

@@ -11,6 +11,7 @@ package cloudinsightsintegrations
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
@@ -27,6 +28,7 @@ type ApiGetAWSIntegrationPolicySettingsRequest struct {
 
 	ApiService *CloudInsightsIntegrationPolicySettingsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -37,6 +39,53 @@ func (r ApiGetAWSIntegrationPolicySettingsRequest) Aid(aid string) ApiGetAWSInte
 
 func (r ApiGetAWSIntegrationPolicySettingsRequest) Execute() (*AwsIntegrationPolicySetting, *http.Response, error) {
 	return r.ApiService.GetAWSIntegrationPolicySettingsExecute(r)
+}
+
+// ExecuteContext runs GetAWSIntegrationPolicySettings with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAWSIntegrationPolicySettingsRequest) ExecuteContext(ctx context.Context) (*AwsIntegrationPolicySetting, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAWSIntegrationPolicySettingsRequest) Options(opts client.CallOptions) ApiGetAWSIntegrationPolicySettingsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAWSIntegrationPolicySettingsRequest) WithContext(ctx context.Context) ApiGetAWSIntegrationPolicySettingsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAWSIntegrationPolicySettingsRequest) WithHeader(name, value string) ApiGetAWSIntegrationPolicySettingsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAWSIntegrationPolicySettingsRequest) WithHeaderValues(name string, values ...string) ApiGetAWSIntegrationPolicySettingsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAWSIntegrationPolicySettingsRequest) WithBearerToken(token string) ApiGetAWSIntegrationPolicySettingsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAWSIntegrationPolicySettingsRequest) WithContentType(contentType string) ApiGetAWSIntegrationPolicySettingsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAWSIntegrationPolicySettingsRequest) WithAccept(accept string) ApiGetAWSIntegrationPolicySettingsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -97,11 +146,21 @@ func (a *CloudInsightsIntegrationPolicySettingsAPIService) GetAWSIntegrationPoli
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -154,6 +213,7 @@ type ApiGetAzureIntegrationPolicySettingsRequest struct {
 
 	ApiService *CloudInsightsIntegrationPolicySettingsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -164,6 +224,53 @@ func (r ApiGetAzureIntegrationPolicySettingsRequest) Aid(aid string) ApiGetAzure
 
 func (r ApiGetAzureIntegrationPolicySettingsRequest) Execute() (*AzureIntegrationPolicySetting, *http.Response, error) {
 	return r.ApiService.GetAzureIntegrationPolicySettingsExecute(r)
+}
+
+// ExecuteContext runs GetAzureIntegrationPolicySettings with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAzureIntegrationPolicySettingsRequest) ExecuteContext(ctx context.Context) (*AzureIntegrationPolicySetting, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAzureIntegrationPolicySettingsRequest) Options(opts client.CallOptions) ApiGetAzureIntegrationPolicySettingsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAzureIntegrationPolicySettingsRequest) WithContext(ctx context.Context) ApiGetAzureIntegrationPolicySettingsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAzureIntegrationPolicySettingsRequest) WithHeader(name, value string) ApiGetAzureIntegrationPolicySettingsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAzureIntegrationPolicySettingsRequest) WithHeaderValues(name string, values ...string) ApiGetAzureIntegrationPolicySettingsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAzureIntegrationPolicySettingsRequest) WithBearerToken(token string) ApiGetAzureIntegrationPolicySettingsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAzureIntegrationPolicySettingsRequest) WithContentType(contentType string) ApiGetAzureIntegrationPolicySettingsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAzureIntegrationPolicySettingsRequest) WithAccept(accept string) ApiGetAzureIntegrationPolicySettingsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -224,11 +331,21 @@ func (a *CloudInsightsIntegrationPolicySettingsAPIService) GetAzureIntegrationPo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -282,6 +399,7 @@ type ApiUpdateAWSIntegrationPolicySettingsRequest struct {
 	ApiService *CloudInsightsIntegrationPolicySettingsAPIService
 	awsIntegrationPolicySetting *AwsIntegrationPolicySetting
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUpdateAWSIntegrationPolicySettingsRequest) AwsIntegrationPolicySetting(awsIntegrationPolicySetting AwsIntegrationPolicySetting) ApiUpdateAWSIntegrationPolicySettingsRequest {
@@ -297,6 +415,53 @@ func (r ApiUpdateAWSIntegrationPolicySettingsRequest) Aid(aid string) ApiUpdateA
 
 func (r ApiUpdateAWSIntegrationPolicySettingsRequest) Execute() (*AwsIntegrationPolicySetting, *http.Response, error) {
 	return r.ApiService.UpdateAWSIntegrationPolicySettingsExecute(r)
+}
+
+// ExecuteContext runs UpdateAWSIntegrationPolicySettings with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateAWSIntegrationPolicySettingsRequest) ExecuteContext(ctx context.Context) (*AwsIntegrationPolicySetting, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateAWSIntegrationPolicySettingsRequest) Options(opts client.CallOptions) ApiUpdateAWSIntegrationPolicySettingsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateAWSIntegrationPolicySettingsRequest) WithContext(ctx context.Context) ApiUpdateAWSIntegrationPolicySettingsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateAWSIntegrationPolicySettingsRequest) WithHeader(name, value string) ApiUpdateAWSIntegrationPolicySettingsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateAWSIntegrationPolicySettingsRequest) WithHeaderValues(name string, values ...string) ApiUpdateAWSIntegrationPolicySettingsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateAWSIntegrationPolicySettingsRequest) WithBearerToken(token string) ApiUpdateAWSIntegrationPolicySettingsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateAWSIntegrationPolicySettingsRequest) WithContentType(contentType string) ApiUpdateAWSIntegrationPolicySettingsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateAWSIntegrationPolicySettingsRequest) WithAccept(accept string) ApiUpdateAWSIntegrationPolicySettingsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -360,6 +525,9 @@ func (a *CloudInsightsIntegrationPolicySettingsAPIService) UpdateAWSIntegrationP
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.awsIntegrationPolicySetting
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -367,6 +535,13 @@ func (a *CloudInsightsIntegrationPolicySettingsAPIService) UpdateAWSIntegrationP
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -424,6 +599,7 @@ type ApiUpdateAzureIntegrationPolicySettingsRequest struct {
 	ApiService *CloudInsightsIntegrationPolicySettingsAPIService
 	azureIntegrationPolicySetting *AzureIntegrationPolicySetting
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUpdateAzureIntegrationPolicySettingsRequest) AzureIntegrationPolicySetting(azureIntegrationPolicySetting AzureIntegrationPolicySetting) ApiUpdateAzureIntegrationPolicySettingsRequest {
@@ -439,6 +615,53 @@ func (r ApiUpdateAzureIntegrationPolicySettingsRequest) Aid(aid string) ApiUpdat
 
 func (r ApiUpdateAzureIntegrationPolicySettingsRequest) Execute() (*AzureIntegrationPolicySetting, *http.Response, error) {
 	return r.ApiService.UpdateAzureIntegrationPolicySettingsExecute(r)
+}
+
+// ExecuteContext runs UpdateAzureIntegrationPolicySettings with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateAzureIntegrationPolicySettingsRequest) ExecuteContext(ctx context.Context) (*AzureIntegrationPolicySetting, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateAzureIntegrationPolicySettingsRequest) Options(opts client.CallOptions) ApiUpdateAzureIntegrationPolicySettingsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateAzureIntegrationPolicySettingsRequest) WithContext(ctx context.Context) ApiUpdateAzureIntegrationPolicySettingsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateAzureIntegrationPolicySettingsRequest) WithHeader(name, value string) ApiUpdateAzureIntegrationPolicySettingsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateAzureIntegrationPolicySettingsRequest) WithHeaderValues(name string, values ...string) ApiUpdateAzureIntegrationPolicySettingsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateAzureIntegrationPolicySettingsRequest) WithBearerToken(token string) ApiUpdateAzureIntegrationPolicySettingsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateAzureIntegrationPolicySettingsRequest) WithContentType(contentType string) ApiUpdateAzureIntegrationPolicySettingsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateAzureIntegrationPolicySettingsRequest) WithAccept(accept string) ApiUpdateAzureIntegrationPolicySettingsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -502,6 +725,9 @@ func (a *CloudInsightsIntegrationPolicySettingsAPIService) UpdateAzureIntegratio
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.azureIntegrationPolicySetting
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -509,6 +735,13 @@ func (a *CloudInsightsIntegrationPolicySettingsAPIService) UpdateAzureIntegratio
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

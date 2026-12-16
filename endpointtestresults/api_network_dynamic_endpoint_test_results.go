@@ -39,7 +39,7 @@ type ApiFilterDynamicTestNetworkResultsRequest struct {
 	cursor *string
 	expand *[]ExpandEndpointDynamicNetworkOptions
 	dynamicEndpointTestsDataRoundSearch *DynamicEndpointTestsDataRoundSearch
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -88,9 +88,51 @@ func (r ApiFilterDynamicTestNetworkResultsRequest) Execute() (*NetworkDynamicEnd
 	return r.ApiService.FilterDynamicTestNetworkResultsExecute(r)
 }
 
+// ExecuteContext runs FilterDynamicTestNetworkResults with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiFilterDynamicTestNetworkResultsRequest) ExecuteContext(ctx context.Context) (*NetworkDynamicEndpointTestResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiFilterDynamicTestNetworkResultsRequest) Options(opts client.CallOptions) ApiFilterDynamicTestNetworkResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiFilterDynamicTestNetworkResultsRequest) WithContext(ctx context.Context) ApiFilterDynamicTestNetworkResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiFilterDynamicTestNetworkResultsRequest) WithHeader(name, value string) ApiFilterDynamicTestNetworkResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiFilterDynamicTestNetworkResultsRequest) WithHeaderValues(name string, values ...string) ApiFilterDynamicTestNetworkResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiFilterDynamicTestNetworkResultsRequest) WithBearerToken(token string) ApiFilterDynamicTestNetworkResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiFilterDynamicTestNetworkResultsRequest) WithContentType(contentType string) ApiFilterDynamicTestNetworkResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiFilterDynamicTestNetworkResultsRequest) WithAccept(accept string) ApiFilterDynamicTestNetworkResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiFilterDynamicTestNetworkResultsRequest) Paginated() *pagination.Pager[NetworkDynamicEndpointTestResults] {
@@ -197,6 +239,9 @@ func (a *NetworkDynamicEndpointTestResultsAPIService) FilterDynamicTestNetworkRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.dynamicEndpointTestsDataRoundSearch
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -204,8 +249,12 @@ func (a *NetworkDynamicEndpointTestResultsAPIService) FilterDynamicTestNetworkRe
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -266,6 +315,7 @@ type ApiGetDynamicTestPathVisAgentRoundResultsRequest struct {
 	agentId string
 	roundId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -276,6 +326,53 @@ func (r ApiGetDynamicTestPathVisAgentRoundResultsRequest) Aid(aid string) ApiGet
 
 func (r ApiGetDynamicTestPathVisAgentRoundResultsRequest) Execute() (*PathVisDetailDynamicEndpointTestResults, *http.Response, error) {
 	return r.ApiService.GetDynamicTestPathVisAgentRoundResultsExecute(r)
+}
+
+// ExecuteContext runs GetDynamicTestPathVisAgentRoundResults with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetDynamicTestPathVisAgentRoundResultsRequest) ExecuteContext(ctx context.Context) (*PathVisDetailDynamicEndpointTestResults, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetDynamicTestPathVisAgentRoundResultsRequest) Options(opts client.CallOptions) ApiGetDynamicTestPathVisAgentRoundResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetDynamicTestPathVisAgentRoundResultsRequest) WithContext(ctx context.Context) ApiGetDynamicTestPathVisAgentRoundResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetDynamicTestPathVisAgentRoundResultsRequest) WithHeader(name, value string) ApiGetDynamicTestPathVisAgentRoundResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetDynamicTestPathVisAgentRoundResultsRequest) WithHeaderValues(name string, values ...string) ApiGetDynamicTestPathVisAgentRoundResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetDynamicTestPathVisAgentRoundResultsRequest) WithBearerToken(token string) ApiGetDynamicTestPathVisAgentRoundResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetDynamicTestPathVisAgentRoundResultsRequest) WithContentType(contentType string) ApiGetDynamicTestPathVisAgentRoundResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetDynamicTestPathVisAgentRoundResultsRequest) WithAccept(accept string) ApiGetDynamicTestPathVisAgentRoundResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -336,11 +433,21 @@ func (a *NetworkDynamicEndpointTestResultsAPIService) GetDynamicTestPathVisAgent
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -406,7 +513,7 @@ type ApiGetDynamicTestPathVisResultsRequest struct {
 	startDate *time.Time
 	endDate *time.Time
 	cursor *string
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -443,9 +550,51 @@ func (r ApiGetDynamicTestPathVisResultsRequest) Execute() (*PathVisDynamicEndpoi
 	return r.ApiService.GetDynamicTestPathVisResultsExecute(r)
 }
 
+// ExecuteContext runs GetDynamicTestPathVisResults with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetDynamicTestPathVisResultsRequest) ExecuteContext(ctx context.Context) (*PathVisDynamicEndpointTestResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetDynamicTestPathVisResultsRequest) Options(opts client.CallOptions) ApiGetDynamicTestPathVisResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetDynamicTestPathVisResultsRequest) WithContext(ctx context.Context) ApiGetDynamicTestPathVisResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetDynamicTestPathVisResultsRequest) WithHeader(name, value string) ApiGetDynamicTestPathVisResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetDynamicTestPathVisResultsRequest) WithHeaderValues(name string, values ...string) ApiGetDynamicTestPathVisResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetDynamicTestPathVisResultsRequest) WithBearerToken(token string) ApiGetDynamicTestPathVisResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetDynamicTestPathVisResultsRequest) WithContentType(contentType string) ApiGetDynamicTestPathVisResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetDynamicTestPathVisResultsRequest) WithAccept(accept string) ApiGetDynamicTestPathVisResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetDynamicTestPathVisResultsRequest) Paginated() *pagination.Pager[PathVisDynamicEndpointTestResults] {
@@ -549,13 +698,20 @@ func (a *NetworkDynamicEndpointTestResultsAPIService) GetDynamicTestPathVisResul
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
