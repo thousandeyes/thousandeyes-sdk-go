@@ -1,4 +1,4 @@
-[![Go Reference](https://pkg.go.dev/badge/github.com/thousandeyes/thousandeyes-sdk-go/v4.svg)](https://pkg.go.dev/github.com/thousandeyes/thousandeyes-sdk-go/v4)
+[![Go Reference](https://pkg.go.dev/badge/github.com/thousandeyes/thousandeyes-sdk-go/v5.svg)](https://pkg.go.dev/github.com/thousandeyes/thousandeyes-sdk-go/v5)
 [![Release](https://img.shields.io/github/v/release/thousandeyes/thousandeyes-sdk-go?include_prereleases&sort=semver)](https://github.com/thousandeyes/thousandeyes-sdk-go/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 
@@ -11,8 +11,8 @@
 Each API domain is exposed as a separate package and uses the shared `client`
 package for authentication, configuration, HTTP execution, and retries.
 
-This project is maintained by the ThousandEyes team at Cisco. The v4 module
-uses Go semantic import versioning through the `/v4` module path. Pin an exact
+This project is maintained by the ThousandEyes team at Cisco. The v5 module
+uses Go semantic import versioning through the `/v5` module path. Pin an exact
 release when you need reproducible builds, and review the
 [release notes](https://github.com/thousandeyes/thousandeyes-sdk-go/releases)
 before upgrading.
@@ -26,19 +26,19 @@ as declared in [`go.mod`](./go.mod).
 
 ### Install the module
 
-Add the v4 module to your project:
+Add the v5 module to your project:
 
 ```sh
-go get github.com/thousandeyes/thousandeyes-sdk-go/v4@latest
+go get github.com/thousandeyes/thousandeyes-sdk-go/v5@latest
 ```
 
-For reproducible builds, replace `latest` with a specific v4 release tag.
+For reproducible builds, replace `latest` with a specific v5 release tag.
 Import the shared client and the package for the API domain you need:
 
 ```go
 import (
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/administrative"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/administrative"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 )
 ```
 
@@ -85,8 +85,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/administrative"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/administrative"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 )
 
 func main() {
@@ -130,6 +130,15 @@ debug logs as sensitive and review them before persisting or sharing them.
 
 Account-group context is optional and is set per request with `.Aid(aid)` on
 operations that support it. The example reads it from `TE_AID` when present.
+
+### Migrating from v4
+
+Change imports from `github.com/thousandeyes/thousandeyes-sdk-go/v4` to
+`github.com/thousandeyes/thousandeyes-sdk-go/v5`. For FTP server test updates,
+replace `.FtpServerTestRequest(...)` with `.UpdateFtpServerTestRequest(...)`
+and construct an `UpdateFtpServerTestRequest`. Its agents use
+`[]TestAgentWithSourceIpRequest`, and its password is optional: set it explicitly
+when it should be sent. See the [FTP server tests documentation](./tests/docs/FTPServerTestsAPI.md).
 
 ### Migrating from v2 or v3
 
@@ -398,8 +407,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/agents"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 )
 
 // httpClientOptions holds the optional settings for the custom HTTP client.

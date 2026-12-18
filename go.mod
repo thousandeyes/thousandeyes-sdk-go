@@ -1,4 +1,4 @@
-module github.com/thousandeyes/thousandeyes-sdk-go/v4
+module github.com/thousandeyes/thousandeyes-sdk-go/v5
 
 go 1.23
 

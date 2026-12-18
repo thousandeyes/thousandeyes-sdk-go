@@ -8,7 +8,7 @@ import (
 
 // This sdkVersion will be updated by release.yaml
 // Do not modify this line manually
-var sdkVersion = "v4.1.2"
+var sdkVersion = "v5.0.0"
 
 func SDKVersion() string {
 	return sdkVersion
