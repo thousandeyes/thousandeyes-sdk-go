@@ -17,8 +17,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 )
 
 func TestAgentToAgentInstantTestsAPIService_CreateAgentToAgentInstantTest(t *testing.T) {

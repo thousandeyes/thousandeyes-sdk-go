@@ -26,8 +26,8 @@ import (
 	"fmt"
 	"os"
     "time"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/endpointagents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/endpointagents"
 )
 
 func main() {
