@@ -20,12 +20,14 @@ type ConnectorType string
 // List of ConnectorType
 const (
 	CONNECTORTYPE_GENERIC ConnectorType = "generic"
+	CONNECTORTYPE_CONJUR ConnectorType = "conjur"
 	CONNECTORTYPE_UNKNOWN ConnectorType = "unknown"
 )
 
 // All allowed values of ConnectorType enum
 var AllowedConnectorTypeEnumValues = []ConnectorType{
 	"generic",
+	"conjur",
 	"unknown",
 }
 

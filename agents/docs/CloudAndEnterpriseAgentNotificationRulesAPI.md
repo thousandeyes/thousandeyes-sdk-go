@@ -17,6 +17,12 @@ Retrieve agent notification rule
 
 Returns details of an agent notification rule, including agents it is assigned to.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View agent notifications* permission (`SETTINGS_AGENT_ALERT_RULES_READ`).
+
 
 ### Example
 
@@ -91,6 +97,13 @@ Name | Type | Description  | Notes
 List agent notification rules
 
 Returns a list of all agent notification rules configured under the account.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View agent notifications* permission (`SETTINGS_AGENT_ALERT_RULES_READ`).
+
 
 ### Example
 
