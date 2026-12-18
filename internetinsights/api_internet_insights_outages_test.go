@@ -28,12 +28,12 @@ func TestInternetInsightsOutagesAPIService_FilterOutages(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"startDate\" : \"2022-03-01T01:30:00Z\",\n  \"endDate\" : \"2022-03-01T23:30:15Z\",\n  \"outageScope\" : \"all\",\n  \"providerName\" : [ \"Telia\", \"Amazon\" ],\n  \"interfaceNetwork\" : [ \"Telianet\", \"Cloudflare\" ],\n  \"applicationName\" : [ \"slack\", \"facebook\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"startDate\" : \"2022-03-01T01:30:00Z\",\r\n  \"endDate\" : \"2022-03-01T23:30:15Z\",\r\n  \"outageScope\" : \"all\",\r\n  \"providerName\" : [ \"Telia\", \"Amazon\" ],\r\n  \"interfaceNetwork\" : [ \"Telianet\", \"Cloudflare\" ],\r\n  \"applicationName\" : [ \"slack\", \"facebook\" ]\r\n}")
 	var requestBody ApiOutageFilter
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"outages\" : [ {\n    \"affectedInterfacesCount\" : 1,\n    \"endDate\" : \"2022-03-01T23:31:11Z\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"affectedLocationsCount\" : 1,\n    \"endRoundId\" : 1646177700,\n    \"affectedTestsCount\" : 1,\n    \"type\" : \"app\",\n    \"providerType\" : \"SAAS\",\n    \"duration\" : 214,\n    \"startRoundId\" : 1646177400,\n    \"name\" : \"Google\",\n    \"id\" : \"xxxxxxxxxxxxxxxxxx1\",\n    \"affectedServersCount\" : 2,\n    \"asn\" : 19994,\n    \"providerName\" : \"Google\",\n    \"startDate\" : \"2022-03-01T23:31:11Z\"\n  }, {\n    \"affectedInterfacesCount\" : 1,\n    \"endDate\" : \"2022-03-01T23:31:11Z\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"affectedLocationsCount\" : 1,\n    \"endRoundId\" : 1646177700,\n    \"affectedTestsCount\" : 1,\n    \"type\" : \"app\",\n    \"providerType\" : \"SAAS\",\n    \"duration\" : 214,\n    \"startRoundId\" : 1646177400,\n    \"name\" : \"Google\",\n    \"id\" : \"xxxxxxxxxxxxxxxxxx1\",\n    \"affectedServersCount\" : 2,\n    \"asn\" : 19994,\n    \"providerName\" : \"Google\",\n    \"startDate\" : \"2022-03-01T23:31:11Z\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"outages\" : [ {\r\n    \"affectedInterfacesCount\" : 1,\r\n    \"endDate\" : \"2022-03-01T23:31:11Z\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"affectedLocationsCount\" : 1,\r\n    \"endRoundId\" : 1646177700,\r\n    \"affectedTestsCount\" : 1,\r\n    \"type\" : \"app\",\r\n    \"providerType\" : \"SAAS\",\r\n    \"duration\" : 214,\r\n    \"startRoundId\" : 1646177400,\r\n    \"name\" : \"Google\",\r\n    \"id\" : \"xxxxxxxxxxxxxxxxxx1\",\r\n    \"affectedServersCount\" : 2,\r\n    \"asn\" : 19994,\r\n    \"providerName\" : \"Google\",\r\n    \"startDate\" : \"2022-03-01T23:31:11Z\"\r\n  }, {\r\n    \"affectedInterfacesCount\" : 1,\r\n    \"endDate\" : \"2022-03-01T23:31:11Z\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"affectedLocationsCount\" : 1,\r\n    \"endRoundId\" : 1646177700,\r\n    \"affectedTestsCount\" : 1,\r\n    \"type\" : \"app\",\r\n    \"providerType\" : \"SAAS\",\r\n    \"duration\" : 214,\r\n    \"startRoundId\" : 1646177400,\r\n    \"name\" : \"Google\",\r\n    \"id\" : \"xxxxxxxxxxxxxxxxxx1\",\r\n    \"affectedServersCount\" : 2,\r\n    \"asn\" : 19994,\r\n    \"providerName\" : \"Google\",\r\n    \"startDate\" : \"2022-03-01T23:31:11Z\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse ApiOutagesResponse
@@ -103,7 +103,7 @@ func TestInternetInsightsOutagesAPIService_FilterOutages_Errors(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"startDate\" : \"2022-03-01T01:30:00Z\",\n  \"endDate\" : \"2022-03-01T23:30:15Z\",\n  \"outageScope\" : \"all\",\n  \"providerName\" : [ \"Telia\", \"Amazon\" ],\n  \"interfaceNetwork\" : [ \"Telianet\", \"Cloudflare\" ],\n  \"applicationName\" : [ \"slack\", \"facebook\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"startDate\" : \"2022-03-01T01:30:00Z\",\r\n  \"endDate\" : \"2022-03-01T23:30:15Z\",\r\n  \"outageScope\" : \"all\",\r\n  \"providerName\" : [ \"Telia\", \"Amazon\" ],\r\n  \"interfaceNetwork\" : [ \"Telianet\", \"Cloudflare\" ],\r\n  \"applicationName\" : [ \"slack\", \"facebook\" ]\r\n}")
 	var requestBody ApiOutageFilter
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -198,7 +198,7 @@ func TestInternetInsightsOutagesAPIService_FilterOutages_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -214,7 +214,7 @@ func TestInternetInsightsOutagesAPIService_FilterOutages_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -230,7 +230,7 @@ func TestInternetInsightsOutagesAPIService_FilterOutages_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -246,7 +246,7 @@ func TestInternetInsightsOutagesAPIService_FilterOutages_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -262,7 +262,7 @@ func TestInternetInsightsOutagesAPIService_FilterOutages_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -278,7 +278,7 @@ func TestInternetInsightsOutagesAPIService_FilterOutages_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -294,7 +294,7 @@ func TestInternetInsightsOutagesAPIService_FilterOutages_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -315,7 +315,7 @@ func TestInternetInsightsOutagesAPIService_GetAppOutage(t *testing.T) {
 
 	var outageId string = "F73E24F17E4996923196826A208BB572508A8EB13BEE14B0"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"affectedDomains\" : [ \"amazon.com\", \"amazon.com\" ],\n  \"affectedTests\" : [ {\n    \"name\" : \"amazon-test2\",\n    \"id\" : 5\n  }, {\n    \"name\" : \"amazon-test2\",\n    \"id\" : 5\n  } ],\n  \"endDate\" : \"2023-01-27T20:53:51.256Z\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"endRoundId\" : 1674852600,\n  \"providerType\" : \"SAAS\",\n  \"duration\" : 180,\n  \"startRoundId\" : 1674852600,\n  \"affectedAgents\" : [ {\n    \"name\" : \"London, England\",\n    \"id\" : 11\n  }, {\n    \"name\" : \"London, England\",\n    \"id\" : 11\n  } ],\n  \"id\" : \"0CC4C4209887126DE42E92252FB43962CBB3193147F318EA\",\n  \"providerName\" : \"Amazon Web Services\",\n  \"applicationName\" : \"Amazon Web Services\",\n  \"startDate\" : \"2023-01-27T20:50:51.256Z\",\n  \"errors\" : [ \"HTTP_SERVER_TIMEOUT\", \"HTTP_SERVER_TIMEOUT\" ],\n  \"affectedLocations\" : [ {\n    \"location\" : \"Chicago, Illinois, US\",\n    \"affectedServers\" : [ {\n      \"prefix\" : \"123.176.185.0/23\",\n      \"domain\" : \"amazon.com\"\n    }, {\n      \"prefix\" : \"123.176.185.0/23\",\n      \"domain\" : \"amazon.com\"\n    } ]\n  }, {\n    \"location\" : \"Chicago, Illinois, US\",\n    \"affectedServers\" : [ {\n      \"prefix\" : \"123.176.185.0/23\",\n      \"domain\" : \"amazon.com\"\n    }, {\n      \"prefix\" : \"123.176.185.0/23\",\n      \"domain\" : \"amazon.com\"\n    } ]\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"affectedDomains\" : [ \"amazon.com\", \"amazon.com\" ],\r\n  \"affectedTests\" : [ {\r\n    \"name\" : \"amazon-test2\",\r\n    \"id\" : 5\r\n  }, {\r\n    \"name\" : \"amazon-test2\",\r\n    \"id\" : 5\r\n  } ],\r\n  \"endDate\" : \"2023-01-27T20:53:51.256Z\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"endRoundId\" : 1674852600,\r\n  \"providerType\" : \"SAAS\",\r\n  \"duration\" : 180,\r\n  \"startRoundId\" : 1674852600,\r\n  \"affectedAgents\" : [ {\r\n    \"name\" : \"London, England\",\r\n    \"id\" : 11\r\n  }, {\r\n    \"name\" : \"London, England\",\r\n    \"id\" : 11\r\n  } ],\r\n  \"id\" : \"0CC4C4209887126DE42E92252FB43962CBB3193147F318EA\",\r\n  \"providerName\" : \"Amazon Web Services\",\r\n  \"applicationName\" : \"Amazon Web Services\",\r\n  \"startDate\" : \"2023-01-27T20:50:51.256Z\",\r\n  \"errors\" : [ \"HTTP_SERVER_TIMEOUT\", \"HTTP_SERVER_TIMEOUT\" ],\r\n  \"affectedLocations\" : [ {\r\n    \"location\" : \"Chicago, Illinois, US\",\r\n    \"affectedServers\" : [ {\r\n      \"prefix\" : \"123.176.185.0/23\",\r\n      \"domain\" : \"amazon.com\"\r\n    }, {\r\n      \"prefix\" : \"123.176.185.0/23\",\r\n      \"domain\" : \"amazon.com\"\r\n    } ]\r\n  }, {\r\n    \"location\" : \"Chicago, Illinois, US\",\r\n    \"affectedServers\" : [ {\r\n      \"prefix\" : \"123.176.185.0/23\",\r\n      \"domain\" : \"amazon.com\"\r\n    }, {\r\n      \"prefix\" : \"123.176.185.0/23\",\r\n      \"domain\" : \"amazon.com\"\r\n    } ]\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse ApiApplicationOutageDetails
@@ -452,7 +452,7 @@ func TestInternetInsightsOutagesAPIService_GetAppOutage_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -468,7 +468,7 @@ func TestInternetInsightsOutagesAPIService_GetAppOutage_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -484,7 +484,7 @@ func TestInternetInsightsOutagesAPIService_GetAppOutage_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -500,7 +500,7 @@ func TestInternetInsightsOutagesAPIService_GetAppOutage_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -516,7 +516,7 @@ func TestInternetInsightsOutagesAPIService_GetAppOutage_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -532,7 +532,7 @@ func TestInternetInsightsOutagesAPIService_GetAppOutage_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -548,7 +548,7 @@ func TestInternetInsightsOutagesAPIService_GetAppOutage_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -569,7 +569,7 @@ func TestInternetInsightsOutagesAPIService_GetNetworkOutage(t *testing.T) {
 
 	var outageId string = "694D8656960F34F76489BCE5E9BCD58EC53027462740D75F"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"affectedDomains\" : [ \"periodic-failure.com\", \"periodic-failure.com\" ],\n  \"affectedTests\" : [ {\n    \"name\" : \"amazon-test2\",\n    \"id\" : 5\n  }, {\n    \"name\" : \"amazon-test2\",\n    \"id\" : 5\n  } ],\n  \"endDate\" : \"2023-01-27T20:53:51.256Z\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"networkName\" : \"Rackspace Hosting\",\n  \"endRoundId\" : 1674852600,\n  \"providerType\" : \"IAAS\",\n  \"duration\" : 180,\n  \"startRoundId\" : 1674852600,\n  \"affectedAgents\" : [ {\n    \"name\" : \"London, England\",\n    \"id\" : 11\n  }, {\n    \"name\" : \"London, England\",\n    \"id\" : 11\n  } ],\n  \"id\" : \"8EF2760862C705783A2F8BCBAAABB44F28DBC670DBA3B610\",\n  \"asn\" : 19994,\n  \"providerName\" : \"Rackspace\",\n  \"startDate\" : \"2023-01-27T20:50:51.256Z\",\n  \"affectedLocations\" : [ {\n    \"affectedInterfaces\" : [ \"50.51.52.53\", \"50.51.52.53\" ],\n    \"location\" : \"Chicago, Illinois, US\"\n  }, {\n    \"affectedInterfaces\" : [ \"50.51.52.53\", \"50.51.52.53\" ],\n    \"location\" : \"Chicago, Illinois, US\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"affectedDomains\" : [ \"periodic-failure.com\", \"periodic-failure.com\" ],\r\n  \"affectedTests\" : [ {\r\n    \"name\" : \"amazon-test2\",\r\n    \"id\" : 5\r\n  }, {\r\n    \"name\" : \"amazon-test2\",\r\n    \"id\" : 5\r\n  } ],\r\n  \"endDate\" : \"2023-01-27T20:53:51.256Z\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"networkName\" : \"Rackspace Hosting\",\r\n  \"endRoundId\" : 1674852600,\r\n  \"providerType\" : \"IAAS\",\r\n  \"duration\" : 180,\r\n  \"startRoundId\" : 1674852600,\r\n  \"affectedAgents\" : [ {\r\n    \"name\" : \"London, England\",\r\n    \"id\" : 11\r\n  }, {\r\n    \"name\" : \"London, England\",\r\n    \"id\" : 11\r\n  } ],\r\n  \"id\" : \"8EF2760862C705783A2F8BCBAAABB44F28DBC670DBA3B610\",\r\n  \"asn\" : 19994,\r\n  \"providerName\" : \"Rackspace\",\r\n  \"startDate\" : \"2023-01-27T20:50:51.256Z\",\r\n  \"affectedLocations\" : [ {\r\n    \"affectedInterfaces\" : [ \"50.51.52.53\", \"50.51.52.53\" ],\r\n    \"location\" : \"Chicago, Illinois, US\"\r\n  }, {\r\n    \"affectedInterfaces\" : [ \"50.51.52.53\", \"50.51.52.53\" ],\r\n    \"location\" : \"Chicago, Illinois, US\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse ApiNetworkOutageDetails
@@ -706,7 +706,7 @@ func TestInternetInsightsOutagesAPIService_GetNetworkOutage_Errors(t *testing.T)
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -722,7 +722,7 @@ func TestInternetInsightsOutagesAPIService_GetNetworkOutage_Errors(t *testing.T)
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -738,7 +738,7 @@ func TestInternetInsightsOutagesAPIService_GetNetworkOutage_Errors(t *testing.T)
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -754,7 +754,7 @@ func TestInternetInsightsOutagesAPIService_GetNetworkOutage_Errors(t *testing.T)
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -770,7 +770,7 @@ func TestInternetInsightsOutagesAPIService_GetNetworkOutage_Errors(t *testing.T)
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -786,7 +786,7 @@ func TestInternetInsightsOutagesAPIService_GetNetworkOutage_Errors(t *testing.T)
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -802,7 +802,7 @@ func TestInternetInsightsOutagesAPIService_GetNetworkOutage_Errors(t *testing.T)
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

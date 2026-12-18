@@ -37,7 +37,7 @@ type ApiFilterRealUserTestsNetworkResultsRequest struct {
 	endDate *time.Time
 	cursor *string
 	realUserEndpointTestResultsRequest *RealUserEndpointTestResultsRequest
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -79,9 +79,51 @@ func (r ApiFilterRealUserTestsNetworkResultsRequest) Execute() (*RealUserEndpoin
 	return r.ApiService.FilterRealUserTestsNetworkResultsExecute(r)
 }
 
+// ExecuteContext runs FilterRealUserTestsNetworkResults with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiFilterRealUserTestsNetworkResultsRequest) ExecuteContext(ctx context.Context) (*RealUserEndpointTestNetworkResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiFilterRealUserTestsNetworkResultsRequest) Options(opts client.CallOptions) ApiFilterRealUserTestsNetworkResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiFilterRealUserTestsNetworkResultsRequest) WithContext(ctx context.Context) ApiFilterRealUserTestsNetworkResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiFilterRealUserTestsNetworkResultsRequest) WithHeader(name, value string) ApiFilterRealUserTestsNetworkResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiFilterRealUserTestsNetworkResultsRequest) WithHeaderValues(name string, values ...string) ApiFilterRealUserTestsNetworkResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiFilterRealUserTestsNetworkResultsRequest) WithBearerToken(token string) ApiFilterRealUserTestsNetworkResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiFilterRealUserTestsNetworkResultsRequest) WithContentType(contentType string) ApiFilterRealUserTestsNetworkResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiFilterRealUserTestsNetworkResultsRequest) WithAccept(accept string) ApiFilterRealUserTestsNetworkResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiFilterRealUserTestsNetworkResultsRequest) Paginated() *pagination.Pager[RealUserEndpointTestNetworkResults] {
@@ -229,6 +271,9 @@ func (a *RealUserEndpointTestResultsAPIService) FilterRealUserTestsNetworkResult
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.realUserEndpointTestResultsRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -236,8 +281,12 @@ func (a *RealUserEndpointTestResultsAPIService) FilterRealUserTestsNetworkResult
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -304,7 +353,7 @@ type ApiFilterRealUserTestsResultsRequest struct {
 	endDate *time.Time
 	cursor *string
 	realUserEndpointTestResultsRequest *RealUserEndpointTestResultsRequest
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -346,9 +395,51 @@ func (r ApiFilterRealUserTestsResultsRequest) Execute() (*RealUserEndpointTestRe
 	return r.ApiService.FilterRealUserTestsResultsExecute(r)
 }
 
+// ExecuteContext runs FilterRealUserTestsResults with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiFilterRealUserTestsResultsRequest) ExecuteContext(ctx context.Context) (*RealUserEndpointTestResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiFilterRealUserTestsResultsRequest) Options(opts client.CallOptions) ApiFilterRealUserTestsResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiFilterRealUserTestsResultsRequest) WithContext(ctx context.Context) ApiFilterRealUserTestsResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiFilterRealUserTestsResultsRequest) WithHeader(name, value string) ApiFilterRealUserTestsResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiFilterRealUserTestsResultsRequest) WithHeaderValues(name string, values ...string) ApiFilterRealUserTestsResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiFilterRealUserTestsResultsRequest) WithBearerToken(token string) ApiFilterRealUserTestsResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiFilterRealUserTestsResultsRequest) WithContentType(contentType string) ApiFilterRealUserTestsResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiFilterRealUserTestsResultsRequest) WithAccept(accept string) ApiFilterRealUserTestsResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiFilterRealUserTestsResultsRequest) Paginated() *pagination.Pager[RealUserEndpointTestResults] {
@@ -498,6 +589,9 @@ func (a *RealUserEndpointTestResultsAPIService) FilterRealUserTestsResultsExecut
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.realUserEndpointTestResultsRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -505,8 +599,12 @@ func (a *RealUserEndpointTestResultsAPIService) FilterRealUserTestsResultsExecut
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -573,7 +671,7 @@ type ApiFilterRealUserTestsVisitedPagesResultsRequest struct {
 	endDate *time.Time
 	cursor *string
 	realUserEndpointTestResultRequestFilter *RealUserEndpointTestResultRequestFilter
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -615,9 +713,51 @@ func (r ApiFilterRealUserTestsVisitedPagesResultsRequest) Execute() (*RealUserEn
 	return r.ApiService.FilterRealUserTestsVisitedPagesResultsExecute(r)
 }
 
+// ExecuteContext runs FilterRealUserTestsVisitedPagesResults with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiFilterRealUserTestsVisitedPagesResultsRequest) ExecuteContext(ctx context.Context) (*RealUserEndpointTestPageResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiFilterRealUserTestsVisitedPagesResultsRequest) Options(opts client.CallOptions) ApiFilterRealUserTestsVisitedPagesResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiFilterRealUserTestsVisitedPagesResultsRequest) WithContext(ctx context.Context) ApiFilterRealUserTestsVisitedPagesResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiFilterRealUserTestsVisitedPagesResultsRequest) WithHeader(name, value string) ApiFilterRealUserTestsVisitedPagesResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiFilterRealUserTestsVisitedPagesResultsRequest) WithHeaderValues(name string, values ...string) ApiFilterRealUserTestsVisitedPagesResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiFilterRealUserTestsVisitedPagesResultsRequest) WithBearerToken(token string) ApiFilterRealUserTestsVisitedPagesResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiFilterRealUserTestsVisitedPagesResultsRequest) WithContentType(contentType string) ApiFilterRealUserTestsVisitedPagesResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiFilterRealUserTestsVisitedPagesResultsRequest) WithAccept(accept string) ApiFilterRealUserTestsVisitedPagesResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiFilterRealUserTestsVisitedPagesResultsRequest) Paginated() *pagination.Pager[RealUserEndpointTestPageResults] {
@@ -765,6 +905,9 @@ func (a *RealUserEndpointTestResultsAPIService) FilterRealUserTestsVisitedPagesR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.realUserEndpointTestResultRequestFilter
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -772,8 +915,12 @@ func (a *RealUserEndpointTestResultsAPIService) FilterRealUserTestsVisitedPagesR
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -837,6 +984,7 @@ type ApiGetRealUserTestPageResultsRequest struct {
 	id string
 	pageId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -847,6 +995,53 @@ func (r ApiGetRealUserTestPageResultsRequest) Aid(aid string) ApiGetRealUserTest
 
 func (r ApiGetRealUserTestPageResultsRequest) Execute() (*RealUserEndpointTestPageDetailResult, *http.Response, error) {
 	return r.ApiService.GetRealUserTestPageResultsExecute(r)
+}
+
+// ExecuteContext runs GetRealUserTestPageResults with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetRealUserTestPageResultsRequest) ExecuteContext(ctx context.Context) (*RealUserEndpointTestPageDetailResult, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetRealUserTestPageResultsRequest) Options(opts client.CallOptions) ApiGetRealUserTestPageResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetRealUserTestPageResultsRequest) WithContext(ctx context.Context) ApiGetRealUserTestPageResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetRealUserTestPageResultsRequest) WithHeader(name, value string) ApiGetRealUserTestPageResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetRealUserTestPageResultsRequest) WithHeaderValues(name string, values ...string) ApiGetRealUserTestPageResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetRealUserTestPageResultsRequest) WithBearerToken(token string) ApiGetRealUserTestPageResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetRealUserTestPageResultsRequest) WithContentType(contentType string) ApiGetRealUserTestPageResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetRealUserTestPageResultsRequest) WithAccept(accept string) ApiGetRealUserTestPageResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -914,11 +1109,21 @@ func (a *RealUserEndpointTestResultsAPIService) GetRealUserTestPageResultsExecut
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -976,6 +1181,7 @@ type ApiGetRealUserTestResultsRequest struct {
 	ApiService *RealUserEndpointTestResultsAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -986,6 +1192,53 @@ func (r ApiGetRealUserTestResultsRequest) Aid(aid string) ApiGetRealUserTestResu
 
 func (r ApiGetRealUserTestResultsRequest) Execute() (*RealUserEndpointTestDetailResults, *http.Response, error) {
 	return r.ApiService.GetRealUserTestResultsExecute(r)
+}
+
+// ExecuteContext runs GetRealUserTestResults with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetRealUserTestResultsRequest) ExecuteContext(ctx context.Context) (*RealUserEndpointTestDetailResults, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetRealUserTestResultsRequest) Options(opts client.CallOptions) ApiGetRealUserTestResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetRealUserTestResultsRequest) WithContext(ctx context.Context) ApiGetRealUserTestResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetRealUserTestResultsRequest) WithHeader(name, value string) ApiGetRealUserTestResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetRealUserTestResultsRequest) WithHeaderValues(name string, values ...string) ApiGetRealUserTestResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetRealUserTestResultsRequest) WithBearerToken(token string) ApiGetRealUserTestResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetRealUserTestResultsRequest) WithContentType(contentType string) ApiGetRealUserTestResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetRealUserTestResultsRequest) WithAccept(accept string) ApiGetRealUserTestResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -1042,11 +1295,21 @@ func (a *RealUserEndpointTestResultsAPIService) GetRealUserTestResultsExecute(r 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

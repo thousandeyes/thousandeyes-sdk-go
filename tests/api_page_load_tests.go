@@ -11,6 +11,7 @@ package tests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -30,6 +31,7 @@ type ApiCreatePageLoadTestRequest struct {
 	pageLoadTestRequest *PageLoadTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 func (r ApiCreatePageLoadTestRequest) PageLoadTestRequest(pageLoadTestRequest PageLoadTestRequest) ApiCreatePageLoadTestRequest {
@@ -51,6 +53,53 @@ func (r ApiCreatePageLoadTestRequest) Expand(expand []ExpandTestOptions) ApiCrea
 
 func (r ApiCreatePageLoadTestRequest) Execute() (*PageLoadTestResponse, *http.Response, error) {
 	return r.ApiService.CreatePageLoadTestExecute(r)
+}
+
+// ExecuteContext runs CreatePageLoadTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreatePageLoadTestRequest) ExecuteContext(ctx context.Context) (*PageLoadTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreatePageLoadTestRequest) Options(opts client.CallOptions) ApiCreatePageLoadTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreatePageLoadTestRequest) WithContext(ctx context.Context) ApiCreatePageLoadTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreatePageLoadTestRequest) WithHeader(name, value string) ApiCreatePageLoadTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreatePageLoadTestRequest) WithHeaderValues(name string, values ...string) ApiCreatePageLoadTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreatePageLoadTestRequest) WithBearerToken(token string) ApiCreatePageLoadTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreatePageLoadTestRequest) WithContentType(contentType string) ApiCreatePageLoadTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreatePageLoadTestRequest) WithAccept(accept string) ApiCreatePageLoadTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -110,6 +159,9 @@ func (a *PageLoadTestsAPIService) CreatePageLoadTestExecute(r ApiCreatePageLoadT
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.pageLoadTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -117,6 +169,13 @@ func (a *PageLoadTestsAPIService) CreatePageLoadTestExecute(r ApiCreatePageLoadT
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -178,6 +237,7 @@ type ApiDeletePageLoadTestRequest struct {
 	ApiService *PageLoadTestsAPIService
 	testId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -188,6 +248,53 @@ func (r ApiDeletePageLoadTestRequest) Aid(aid string) ApiDeletePageLoadTestReque
 
 func (r ApiDeletePageLoadTestRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeletePageLoadTestExecute(r)
+}
+
+// ExecuteContext runs DeletePageLoadTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeletePageLoadTestRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeletePageLoadTestRequest) Options(opts client.CallOptions) ApiDeletePageLoadTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeletePageLoadTestRequest) WithContext(ctx context.Context) ApiDeletePageLoadTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeletePageLoadTestRequest) WithHeader(name, value string) ApiDeletePageLoadTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeletePageLoadTestRequest) WithHeaderValues(name string, values ...string) ApiDeletePageLoadTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeletePageLoadTestRequest) WithBearerToken(token string) ApiDeletePageLoadTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeletePageLoadTestRequest) WithContentType(contentType string) ApiDeletePageLoadTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeletePageLoadTestRequest) WithAccept(accept string) ApiDeletePageLoadTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -241,11 +348,21 @@ func (a *PageLoadTestsAPIService) DeletePageLoadTestExecute(r ApiDeletePageLoadT
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -296,6 +413,7 @@ type ApiGetPageLoadTestRequest struct {
 	aid *string
 	versionId *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -318,6 +436,53 @@ func (r ApiGetPageLoadTestRequest) Expand(expand []ExpandTestOptions) ApiGetPage
 
 func (r ApiGetPageLoadTestRequest) Execute() (*PageLoadTestResponse, *http.Response, error) {
 	return r.ApiService.GetPageLoadTestExecute(r)
+}
+
+// ExecuteContext runs GetPageLoadTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetPageLoadTestRequest) ExecuteContext(ctx context.Context) (*PageLoadTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetPageLoadTestRequest) Options(opts client.CallOptions) ApiGetPageLoadTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetPageLoadTestRequest) WithContext(ctx context.Context) ApiGetPageLoadTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetPageLoadTestRequest) WithHeader(name, value string) ApiGetPageLoadTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetPageLoadTestRequest) WithHeaderValues(name string, values ...string) ApiGetPageLoadTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetPageLoadTestRequest) WithBearerToken(token string) ApiGetPageLoadTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetPageLoadTestRequest) WithContentType(contentType string) ApiGetPageLoadTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetPageLoadTestRequest) WithAccept(accept string) ApiGetPageLoadTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -379,11 +544,21 @@ func (a *PageLoadTestsAPIService) GetPageLoadTestExecute(r ApiGetPageLoadTestReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -440,6 +615,7 @@ type ApiGetPageLoadTestsRequest struct {
 
 	ApiService *PageLoadTestsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -450,6 +626,53 @@ func (r ApiGetPageLoadTestsRequest) Aid(aid string) ApiGetPageLoadTestsRequest {
 
 func (r ApiGetPageLoadTestsRequest) Execute() (*PageLoadTests, *http.Response, error) {
 	return r.ApiService.GetPageLoadTestsExecute(r)
+}
+
+// ExecuteContext runs GetPageLoadTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetPageLoadTestsRequest) ExecuteContext(ctx context.Context) (*PageLoadTests, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetPageLoadTestsRequest) Options(opts client.CallOptions) ApiGetPageLoadTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetPageLoadTestsRequest) WithContext(ctx context.Context) ApiGetPageLoadTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetPageLoadTestsRequest) WithHeader(name, value string) ApiGetPageLoadTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetPageLoadTestsRequest) WithHeaderValues(name string, values ...string) ApiGetPageLoadTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetPageLoadTestsRequest) WithBearerToken(token string) ApiGetPageLoadTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetPageLoadTestsRequest) WithContentType(contentType string) ApiGetPageLoadTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetPageLoadTestsRequest) WithAccept(accept string) ApiGetPageLoadTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -506,11 +729,21 @@ func (a *PageLoadTestsAPIService) GetPageLoadTestsExecute(r ApiGetPageLoadTestsR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -570,6 +803,7 @@ type ApiUpdatePageLoadTestRequest struct {
 	pageLoadTestRequest *PageLoadTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 func (r ApiUpdatePageLoadTestRequest) PageLoadTestRequest(pageLoadTestRequest PageLoadTestRequest) ApiUpdatePageLoadTestRequest {
@@ -591,6 +825,53 @@ func (r ApiUpdatePageLoadTestRequest) Expand(expand []ExpandTestOptions) ApiUpda
 
 func (r ApiUpdatePageLoadTestRequest) Execute() (*PageLoadTestResponse, *http.Response, error) {
 	return r.ApiService.UpdatePageLoadTestExecute(r)
+}
+
+// ExecuteContext runs UpdatePageLoadTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdatePageLoadTestRequest) ExecuteContext(ctx context.Context) (*PageLoadTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdatePageLoadTestRequest) Options(opts client.CallOptions) ApiUpdatePageLoadTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdatePageLoadTestRequest) WithContext(ctx context.Context) ApiUpdatePageLoadTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdatePageLoadTestRequest) WithHeader(name, value string) ApiUpdatePageLoadTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdatePageLoadTestRequest) WithHeaderValues(name string, values ...string) ApiUpdatePageLoadTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdatePageLoadTestRequest) WithBearerToken(token string) ApiUpdatePageLoadTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdatePageLoadTestRequest) WithContentType(contentType string) ApiUpdatePageLoadTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdatePageLoadTestRequest) WithAccept(accept string) ApiUpdatePageLoadTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -653,6 +934,9 @@ func (a *PageLoadTestsAPIService) UpdatePageLoadTestExecute(r ApiUpdatePageLoadT
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.pageLoadTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -660,6 +944,13 @@ func (a *PageLoadTestsAPIService) UpdatePageLoadTestExecute(r ApiUpdatePageLoadT
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

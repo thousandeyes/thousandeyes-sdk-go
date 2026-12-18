@@ -11,6 +11,7 @@ package internetinsights
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -29,6 +30,7 @@ type ApiFilterCatalogProvidersRequest struct {
 	ApiService *InternetInsightsCatalogProvidersAPIService
 	apiCatalogProviderFilter *ApiCatalogProviderFilter
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiFilterCatalogProvidersRequest) ApiCatalogProviderFilter(apiCatalogProviderFilter ApiCatalogProviderFilter) ApiFilterCatalogProvidersRequest {
@@ -44,6 +46,53 @@ func (r ApiFilterCatalogProvidersRequest) Aid(aid string) ApiFilterCatalogProvid
 
 func (r ApiFilterCatalogProvidersRequest) Execute() (*ApiCatalogProviderResponse, *http.Response, error) {
 	return r.ApiService.FilterCatalogProvidersExecute(r)
+}
+
+// ExecuteContext runs FilterCatalogProviders with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiFilterCatalogProvidersRequest) ExecuteContext(ctx context.Context) (*ApiCatalogProviderResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiFilterCatalogProvidersRequest) Options(opts client.CallOptions) ApiFilterCatalogProvidersRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiFilterCatalogProvidersRequest) WithContext(ctx context.Context) ApiFilterCatalogProvidersRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiFilterCatalogProvidersRequest) WithHeader(name, value string) ApiFilterCatalogProvidersRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiFilterCatalogProvidersRequest) WithHeaderValues(name string, values ...string) ApiFilterCatalogProvidersRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiFilterCatalogProvidersRequest) WithBearerToken(token string) ApiFilterCatalogProvidersRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiFilterCatalogProvidersRequest) WithContentType(contentType string) ApiFilterCatalogProvidersRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiFilterCatalogProvidersRequest) WithAccept(accept string) ApiFilterCatalogProvidersRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -103,6 +152,9 @@ func (a *InternetInsightsCatalogProvidersAPIService) FilterCatalogProvidersExecu
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.apiCatalogProviderFilter
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -110,6 +162,13 @@ func (a *InternetInsightsCatalogProvidersAPIService) FilterCatalogProvidersExecu
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -171,6 +230,7 @@ type ApiGetCatalogProviderRequest struct {
 	ApiService *InternetInsightsCatalogProvidersAPIService
 	providerId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -181,6 +241,53 @@ func (r ApiGetCatalogProviderRequest) Aid(aid string) ApiGetCatalogProviderReque
 
 func (r ApiGetCatalogProviderRequest) Execute() (*ApiCatalogProviderDetails, *http.Response, error) {
 	return r.ApiService.GetCatalogProviderExecute(r)
+}
+
+// ExecuteContext runs GetCatalogProvider with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetCatalogProviderRequest) ExecuteContext(ctx context.Context) (*ApiCatalogProviderDetails, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetCatalogProviderRequest) Options(opts client.CallOptions) ApiGetCatalogProviderRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetCatalogProviderRequest) WithContext(ctx context.Context) ApiGetCatalogProviderRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetCatalogProviderRequest) WithHeader(name, value string) ApiGetCatalogProviderRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetCatalogProviderRequest) WithHeaderValues(name string, values ...string) ApiGetCatalogProviderRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetCatalogProviderRequest) WithBearerToken(token string) ApiGetCatalogProviderRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetCatalogProviderRequest) WithContentType(contentType string) ApiGetCatalogProviderRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetCatalogProviderRequest) WithAccept(accept string) ApiGetCatalogProviderRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -237,11 +344,21 @@ func (a *InternetInsightsCatalogProvidersAPIService) GetCatalogProviderExecute(r
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

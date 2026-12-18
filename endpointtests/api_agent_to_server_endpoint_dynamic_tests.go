@@ -11,6 +11,7 @@ package endpointtests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -30,6 +31,7 @@ type ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest struct {
 	ApiService *AgentToServerEndpointDynamicTestsAPIService
 	testId *[]string
 	aid *string
+	options client.CallOptions
 }
 
 // Endpoint test IDs to delete. Specify this parameter once for each test ID. The request must not contain more than the maximum number of tests supported by the operation. If the limit is exceeded, the &#x60;400 Bad Request&#x60; response includes the supported maximum in &#x60;maximumTestsSupported&#x60;.
@@ -46,6 +48,53 @@ func (r ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest) Aid(aid string) A
 
 func (r ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest) Execute() (*EndpointTestBulkDeleteResult, *http.Response, error) {
 	return r.ApiService.BulkDeleteAgentToServerEndpointDynamicTestsExecute(r)
+}
+
+// ExecuteContext runs BulkDeleteAgentToServerEndpointDynamicTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest) ExecuteContext(ctx context.Context) (*EndpointTestBulkDeleteResult, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest) Options(opts client.CallOptions) ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest) WithContext(ctx context.Context) ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest) WithHeader(name, value string) ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest) WithHeaderValues(name string, values ...string) ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest) WithBearerToken(token string) ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest) WithContentType(contentType string) ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest) WithAccept(accept string) ApiBulkDeleteAgentToServerEndpointDynamicTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -119,11 +168,21 @@ func (a *AgentToServerEndpointDynamicTestsAPIService) BulkDeleteAgentToServerEnd
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -181,6 +240,7 @@ type ApiCreateAgentToServerEndpointDynamicTestRequest struct {
 	ApiService *AgentToServerEndpointDynamicTestsAPIService
 	dynamicTestRequest *DynamicTestRequest
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiCreateAgentToServerEndpointDynamicTestRequest) DynamicTestRequest(dynamicTestRequest DynamicTestRequest) ApiCreateAgentToServerEndpointDynamicTestRequest {
@@ -196,6 +256,53 @@ func (r ApiCreateAgentToServerEndpointDynamicTestRequest) Aid(aid string) ApiCre
 
 func (r ApiCreateAgentToServerEndpointDynamicTestRequest) Execute() (*DynamicTest, *http.Response, error) {
 	return r.ApiService.CreateAgentToServerEndpointDynamicTestExecute(r)
+}
+
+// ExecuteContext runs CreateAgentToServerEndpointDynamicTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateAgentToServerEndpointDynamicTestRequest) ExecuteContext(ctx context.Context) (*DynamicTest, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateAgentToServerEndpointDynamicTestRequest) Options(opts client.CallOptions) ApiCreateAgentToServerEndpointDynamicTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateAgentToServerEndpointDynamicTestRequest) WithContext(ctx context.Context) ApiCreateAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateAgentToServerEndpointDynamicTestRequest) WithHeader(name, value string) ApiCreateAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateAgentToServerEndpointDynamicTestRequest) WithHeaderValues(name string, values ...string) ApiCreateAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateAgentToServerEndpointDynamicTestRequest) WithBearerToken(token string) ApiCreateAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateAgentToServerEndpointDynamicTestRequest) WithContentType(contentType string) ApiCreateAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateAgentToServerEndpointDynamicTestRequest) WithAccept(accept string) ApiCreateAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -254,6 +361,9 @@ func (a *AgentToServerEndpointDynamicTestsAPIService) CreateAgentToServerEndpoin
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.dynamicTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -261,6 +371,13 @@ func (a *AgentToServerEndpointDynamicTestsAPIService) CreateAgentToServerEndpoin
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -322,6 +439,7 @@ type ApiDeleteAgentToServerEndpointDynamicTestRequest struct {
 	ApiService *AgentToServerEndpointDynamicTestsAPIService
 	testId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -332,6 +450,53 @@ func (r ApiDeleteAgentToServerEndpointDynamicTestRequest) Aid(aid string) ApiDel
 
 func (r ApiDeleteAgentToServerEndpointDynamicTestRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteAgentToServerEndpointDynamicTestExecute(r)
+}
+
+// ExecuteContext runs DeleteAgentToServerEndpointDynamicTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteAgentToServerEndpointDynamicTestRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteAgentToServerEndpointDynamicTestRequest) Options(opts client.CallOptions) ApiDeleteAgentToServerEndpointDynamicTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteAgentToServerEndpointDynamicTestRequest) WithContext(ctx context.Context) ApiDeleteAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteAgentToServerEndpointDynamicTestRequest) WithHeader(name, value string) ApiDeleteAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteAgentToServerEndpointDynamicTestRequest) WithHeaderValues(name string, values ...string) ApiDeleteAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteAgentToServerEndpointDynamicTestRequest) WithBearerToken(token string) ApiDeleteAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteAgentToServerEndpointDynamicTestRequest) WithContentType(contentType string) ApiDeleteAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteAgentToServerEndpointDynamicTestRequest) WithAccept(accept string) ApiDeleteAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -385,11 +550,21 @@ func (a *AgentToServerEndpointDynamicTestsAPIService) DeleteAgentToServerEndpoin
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -442,6 +617,7 @@ type ApiGetAgentToServerEndpointDynamicTestRequest struct {
 	ApiService *AgentToServerEndpointDynamicTestsAPIService
 	testId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -452,6 +628,53 @@ func (r ApiGetAgentToServerEndpointDynamicTestRequest) Aid(aid string) ApiGetAge
 
 func (r ApiGetAgentToServerEndpointDynamicTestRequest) Execute() (*DynamicTest, *http.Response, error) {
 	return r.ApiService.GetAgentToServerEndpointDynamicTestExecute(r)
+}
+
+// ExecuteContext runs GetAgentToServerEndpointDynamicTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAgentToServerEndpointDynamicTestRequest) ExecuteContext(ctx context.Context) (*DynamicTest, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAgentToServerEndpointDynamicTestRequest) Options(opts client.CallOptions) ApiGetAgentToServerEndpointDynamicTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAgentToServerEndpointDynamicTestRequest) WithContext(ctx context.Context) ApiGetAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAgentToServerEndpointDynamicTestRequest) WithHeader(name, value string) ApiGetAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAgentToServerEndpointDynamicTestRequest) WithHeaderValues(name string, values ...string) ApiGetAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAgentToServerEndpointDynamicTestRequest) WithBearerToken(token string) ApiGetAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAgentToServerEndpointDynamicTestRequest) WithContentType(contentType string) ApiGetAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAgentToServerEndpointDynamicTestRequest) WithAccept(accept string) ApiGetAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -507,11 +730,21 @@ func (a *AgentToServerEndpointDynamicTestsAPIService) GetAgentToServerEndpointDy
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -568,6 +801,7 @@ type ApiGetAgentToServerEndpointDynamicTestsRequest struct {
 
 	ApiService *AgentToServerEndpointDynamicTestsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -578,6 +812,53 @@ func (r ApiGetAgentToServerEndpointDynamicTestsRequest) Aid(aid string) ApiGetAg
 
 func (r ApiGetAgentToServerEndpointDynamicTestsRequest) Execute() (*DynamicTests, *http.Response, error) {
 	return r.ApiService.GetAgentToServerEndpointDynamicTestsExecute(r)
+}
+
+// ExecuteContext runs GetAgentToServerEndpointDynamicTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAgentToServerEndpointDynamicTestsRequest) ExecuteContext(ctx context.Context) (*DynamicTests, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAgentToServerEndpointDynamicTestsRequest) Options(opts client.CallOptions) ApiGetAgentToServerEndpointDynamicTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAgentToServerEndpointDynamicTestsRequest) WithContext(ctx context.Context) ApiGetAgentToServerEndpointDynamicTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAgentToServerEndpointDynamicTestsRequest) WithHeader(name, value string) ApiGetAgentToServerEndpointDynamicTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAgentToServerEndpointDynamicTestsRequest) WithHeaderValues(name string, values ...string) ApiGetAgentToServerEndpointDynamicTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAgentToServerEndpointDynamicTestsRequest) WithBearerToken(token string) ApiGetAgentToServerEndpointDynamicTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAgentToServerEndpointDynamicTestsRequest) WithContentType(contentType string) ApiGetAgentToServerEndpointDynamicTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAgentToServerEndpointDynamicTestsRequest) WithAccept(accept string) ApiGetAgentToServerEndpointDynamicTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -634,11 +915,21 @@ func (a *AgentToServerEndpointDynamicTestsAPIService) GetAgentToServerEndpointDy
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -693,6 +984,7 @@ type ApiUpdateAgentToServerEndpointDynamicTestRequest struct {
 	testId string
 	endpointDynamicTestUpdate *EndpointDynamicTestUpdate
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUpdateAgentToServerEndpointDynamicTestRequest) EndpointDynamicTestUpdate(endpointDynamicTestUpdate EndpointDynamicTestUpdate) ApiUpdateAgentToServerEndpointDynamicTestRequest {
@@ -708,6 +1000,53 @@ func (r ApiUpdateAgentToServerEndpointDynamicTestRequest) Aid(aid string) ApiUpd
 
 func (r ApiUpdateAgentToServerEndpointDynamicTestRequest) Execute() (*DynamicTest, *http.Response, error) {
 	return r.ApiService.UpdateAgentToServerEndpointDynamicTestExecute(r)
+}
+
+// ExecuteContext runs UpdateAgentToServerEndpointDynamicTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateAgentToServerEndpointDynamicTestRequest) ExecuteContext(ctx context.Context) (*DynamicTest, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateAgentToServerEndpointDynamicTestRequest) Options(opts client.CallOptions) ApiUpdateAgentToServerEndpointDynamicTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateAgentToServerEndpointDynamicTestRequest) WithContext(ctx context.Context) ApiUpdateAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateAgentToServerEndpointDynamicTestRequest) WithHeader(name, value string) ApiUpdateAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateAgentToServerEndpointDynamicTestRequest) WithHeaderValues(name string, values ...string) ApiUpdateAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateAgentToServerEndpointDynamicTestRequest) WithBearerToken(token string) ApiUpdateAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateAgentToServerEndpointDynamicTestRequest) WithContentType(contentType string) ApiUpdateAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateAgentToServerEndpointDynamicTestRequest) WithAccept(accept string) ApiUpdateAgentToServerEndpointDynamicTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -767,6 +1106,9 @@ func (a *AgentToServerEndpointDynamicTestsAPIService) UpdateAgentToServerEndpoin
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.endpointDynamicTestUpdate
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -774,6 +1116,13 @@ func (a *AgentToServerEndpointDynamicTestsAPIService) UpdateAgentToServerEndpoin
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

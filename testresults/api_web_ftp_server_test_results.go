@@ -37,7 +37,7 @@ type ApiGetTestFtpServerResultsRequest struct {
 	startDate *time.Time
 	endDate *time.Time
 	cursor *string
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -74,9 +74,51 @@ func (r ApiGetTestFtpServerResultsRequest) Execute() (*FtpServerTestResults, *ht
 	return r.ApiService.GetTestFtpServerResultsExecute(r)
 }
 
+// ExecuteContext runs GetTestFtpServerResults with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetTestFtpServerResultsRequest) ExecuteContext(ctx context.Context) (*FtpServerTestResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetTestFtpServerResultsRequest) Options(opts client.CallOptions) ApiGetTestFtpServerResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetTestFtpServerResultsRequest) WithContext(ctx context.Context) ApiGetTestFtpServerResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetTestFtpServerResultsRequest) WithHeader(name, value string) ApiGetTestFtpServerResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetTestFtpServerResultsRequest) WithHeaderValues(name string, values ...string) ApiGetTestFtpServerResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetTestFtpServerResultsRequest) WithBearerToken(token string) ApiGetTestFtpServerResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetTestFtpServerResultsRequest) WithContentType(contentType string) ApiGetTestFtpServerResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetTestFtpServerResultsRequest) WithAccept(accept string) ApiGetTestFtpServerResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetTestFtpServerResultsRequest) Paginated() *pagination.Pager[FtpServerTestResults] {
@@ -180,13 +222,20 @@ func (a *WebFTPServerTestResultsAPIService) GetTestFtpServerResultsExecute(r Api
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {

@@ -11,6 +11,7 @@ package administrative
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -29,6 +30,7 @@ type ApiCreateRoleRequest struct {
 	ApiService *RolesAPIService
 	roleRequestBody *RoleRequestBody
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiCreateRoleRequest) RoleRequestBody(roleRequestBody RoleRequestBody) ApiCreateRoleRequest {
@@ -44,6 +46,53 @@ func (r ApiCreateRoleRequest) Aid(aid string) ApiCreateRoleRequest {
 
 func (r ApiCreateRoleRequest) Execute() (*RoleDetail, *http.Response, error) {
 	return r.ApiService.CreateRoleExecute(r)
+}
+
+// ExecuteContext runs CreateRole with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateRoleRequest) ExecuteContext(ctx context.Context) (*RoleDetail, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateRoleRequest) Options(opts client.CallOptions) ApiCreateRoleRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateRoleRequest) WithContext(ctx context.Context) ApiCreateRoleRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateRoleRequest) WithHeader(name, value string) ApiCreateRoleRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateRoleRequest) WithHeaderValues(name string, values ...string) ApiCreateRoleRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateRoleRequest) WithBearerToken(token string) ApiCreateRoleRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateRoleRequest) WithContentType(contentType string) ApiCreateRoleRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateRoleRequest) WithAccept(accept string) ApiCreateRoleRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -100,6 +149,9 @@ func (a *RolesAPIService) CreateRoleExecute(r ApiCreateRoleRequest) (*RoleDetail
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.roleRequestBody
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -107,6 +159,13 @@ func (a *RolesAPIService) CreateRoleExecute(r ApiCreateRoleRequest) (*RoleDetail
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -164,6 +223,7 @@ type ApiDeleteRoleRequest struct {
 	ApiService *RolesAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -174,6 +234,53 @@ func (r ApiDeleteRoleRequest) Aid(aid string) ApiDeleteRoleRequest {
 
 func (r ApiDeleteRoleRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteRoleExecute(r)
+}
+
+// ExecuteContext runs DeleteRole with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteRoleRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteRoleRequest) Options(opts client.CallOptions) ApiDeleteRoleRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteRoleRequest) WithContext(ctx context.Context) ApiDeleteRoleRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteRoleRequest) WithHeader(name, value string) ApiDeleteRoleRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteRoleRequest) WithHeaderValues(name string, values ...string) ApiDeleteRoleRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteRoleRequest) WithBearerToken(token string) ApiDeleteRoleRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteRoleRequest) WithContentType(contentType string) ApiDeleteRoleRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteRoleRequest) WithAccept(accept string) ApiDeleteRoleRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -227,11 +334,21 @@ func (a *RolesAPIService) DeleteRoleExecute(r ApiDeleteRoleRequest) (*http.Respo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -280,6 +397,7 @@ type ApiGetRoleRequest struct {
 	ApiService *RolesAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -290,6 +408,53 @@ func (r ApiGetRoleRequest) Aid(aid string) ApiGetRoleRequest {
 
 func (r ApiGetRoleRequest) Execute() (*RoleDetail, *http.Response, error) {
 	return r.ApiService.GetRoleExecute(r)
+}
+
+// ExecuteContext runs GetRole with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetRoleRequest) ExecuteContext(ctx context.Context) (*RoleDetail, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetRoleRequest) Options(opts client.CallOptions) ApiGetRoleRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetRoleRequest) WithContext(ctx context.Context) ApiGetRoleRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetRoleRequest) WithHeader(name, value string) ApiGetRoleRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetRoleRequest) WithHeaderValues(name string, values ...string) ApiGetRoleRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetRoleRequest) WithBearerToken(token string) ApiGetRoleRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetRoleRequest) WithContentType(contentType string) ApiGetRoleRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetRoleRequest) WithAccept(accept string) ApiGetRoleRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -345,11 +510,21 @@ func (a *RolesAPIService) GetRoleExecute(r ApiGetRoleRequest) (*RoleDetail, *htt
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -406,6 +581,7 @@ type ApiGetRolesRequest struct {
 
 	ApiService *RolesAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -416,6 +592,53 @@ func (r ApiGetRolesRequest) Aid(aid string) ApiGetRolesRequest {
 
 func (r ApiGetRolesRequest) Execute() (*Roles, *http.Response, error) {
 	return r.ApiService.GetRolesExecute(r)
+}
+
+// ExecuteContext runs GetRoles with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetRolesRequest) ExecuteContext(ctx context.Context) (*Roles, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetRolesRequest) Options(opts client.CallOptions) ApiGetRolesRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetRolesRequest) WithContext(ctx context.Context) ApiGetRolesRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetRolesRequest) WithHeader(name, value string) ApiGetRolesRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetRolesRequest) WithHeaderValues(name string, values ...string) ApiGetRolesRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetRolesRequest) WithBearerToken(token string) ApiGetRolesRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetRolesRequest) WithContentType(contentType string) ApiGetRolesRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetRolesRequest) WithAccept(accept string) ApiGetRolesRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -469,11 +692,21 @@ func (a *RolesAPIService) GetRolesExecute(r ApiGetRolesRequest) (*Roles, *http.R
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -532,6 +765,7 @@ type ApiUpdateRoleRequest struct {
 	id string
 	roleRequestBody *RoleRequestBody
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUpdateRoleRequest) RoleRequestBody(roleRequestBody RoleRequestBody) ApiUpdateRoleRequest {
@@ -547,6 +781,53 @@ func (r ApiUpdateRoleRequest) Aid(aid string) ApiUpdateRoleRequest {
 
 func (r ApiUpdateRoleRequest) Execute() (*RoleDetail, *http.Response, error) {
 	return r.ApiService.UpdateRoleExecute(r)
+}
+
+// ExecuteContext runs UpdateRole with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateRoleRequest) ExecuteContext(ctx context.Context) (*RoleDetail, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateRoleRequest) Options(opts client.CallOptions) ApiUpdateRoleRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateRoleRequest) WithContext(ctx context.Context) ApiUpdateRoleRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateRoleRequest) WithHeader(name, value string) ApiUpdateRoleRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateRoleRequest) WithHeaderValues(name string, values ...string) ApiUpdateRoleRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateRoleRequest) WithBearerToken(token string) ApiUpdateRoleRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateRoleRequest) WithContentType(contentType string) ApiUpdateRoleRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateRoleRequest) WithAccept(accept string) ApiUpdateRoleRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -609,6 +890,9 @@ func (a *RolesAPIService) UpdateRoleExecute(r ApiUpdateRoleRequest) (*RoleDetail
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.roleRequestBody
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -616,6 +900,13 @@ func (a *RolesAPIService) UpdateRoleExecute(r ApiUpdateRoleRequest) (*RoleDetail
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

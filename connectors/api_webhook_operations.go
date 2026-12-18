@@ -11,6 +11,7 @@ package connectors
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -29,6 +30,7 @@ type ApiCreateWebhookOperationRequest struct {
 	ApiService *WebhookOperationsAPIService
 	webhookOperation *WebhookOperation
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiCreateWebhookOperationRequest) WebhookOperation(webhookOperation WebhookOperation) ApiCreateWebhookOperationRequest {
@@ -44,6 +46,53 @@ func (r ApiCreateWebhookOperationRequest) Aid(aid string) ApiCreateWebhookOperat
 
 func (r ApiCreateWebhookOperationRequest) Execute() (*WebhookOperation, *http.Response, error) {
 	return r.ApiService.CreateWebhookOperationExecute(r)
+}
+
+// ExecuteContext runs CreateWebhookOperation with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateWebhookOperationRequest) ExecuteContext(ctx context.Context) (*WebhookOperation, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateWebhookOperationRequest) Options(opts client.CallOptions) ApiCreateWebhookOperationRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateWebhookOperationRequest) WithContext(ctx context.Context) ApiCreateWebhookOperationRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateWebhookOperationRequest) WithHeader(name, value string) ApiCreateWebhookOperationRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateWebhookOperationRequest) WithHeaderValues(name string, values ...string) ApiCreateWebhookOperationRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateWebhookOperationRequest) WithBearerToken(token string) ApiCreateWebhookOperationRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateWebhookOperationRequest) WithContentType(contentType string) ApiCreateWebhookOperationRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateWebhookOperationRequest) WithAccept(accept string) ApiCreateWebhookOperationRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -100,6 +149,9 @@ func (a *WebhookOperationsAPIService) CreateWebhookOperationExecute(r ApiCreateW
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.webhookOperation
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -107,6 +159,13 @@ func (a *WebhookOperationsAPIService) CreateWebhookOperationExecute(r ApiCreateW
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -160,6 +219,7 @@ type ApiDeleteWebhookOperationRequest struct {
 	ApiService *WebhookOperationsAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -170,6 +230,53 @@ func (r ApiDeleteWebhookOperationRequest) Aid(aid string) ApiDeleteWebhookOperat
 
 func (r ApiDeleteWebhookOperationRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteWebhookOperationExecute(r)
+}
+
+// ExecuteContext runs DeleteWebhookOperation with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteWebhookOperationRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteWebhookOperationRequest) Options(opts client.CallOptions) ApiDeleteWebhookOperationRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteWebhookOperationRequest) WithContext(ctx context.Context) ApiDeleteWebhookOperationRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteWebhookOperationRequest) WithHeader(name, value string) ApiDeleteWebhookOperationRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteWebhookOperationRequest) WithHeaderValues(name string, values ...string) ApiDeleteWebhookOperationRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteWebhookOperationRequest) WithBearerToken(token string) ApiDeleteWebhookOperationRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteWebhookOperationRequest) WithContentType(contentType string) ApiDeleteWebhookOperationRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteWebhookOperationRequest) WithAccept(accept string) ApiDeleteWebhookOperationRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -223,11 +330,21 @@ func (a *WebhookOperationsAPIService) DeleteWebhookOperationExecute(r ApiDeleteW
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -272,6 +389,7 @@ type ApiGetWebhookOperationRequest struct {
 	ApiService *WebhookOperationsAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -282,6 +400,53 @@ func (r ApiGetWebhookOperationRequest) Aid(aid string) ApiGetWebhookOperationReq
 
 func (r ApiGetWebhookOperationRequest) Execute() (*WebhookOperation, *http.Response, error) {
 	return r.ApiService.GetWebhookOperationExecute(r)
+}
+
+// ExecuteContext runs GetWebhookOperation with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetWebhookOperationRequest) ExecuteContext(ctx context.Context) (*WebhookOperation, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetWebhookOperationRequest) Options(opts client.CallOptions) ApiGetWebhookOperationRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetWebhookOperationRequest) WithContext(ctx context.Context) ApiGetWebhookOperationRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetWebhookOperationRequest) WithHeader(name, value string) ApiGetWebhookOperationRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetWebhookOperationRequest) WithHeaderValues(name string, values ...string) ApiGetWebhookOperationRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetWebhookOperationRequest) WithBearerToken(token string) ApiGetWebhookOperationRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetWebhookOperationRequest) WithContentType(contentType string) ApiGetWebhookOperationRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetWebhookOperationRequest) WithAccept(accept string) ApiGetWebhookOperationRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -337,11 +502,21 @@ func (a *WebhookOperationsAPIService) GetWebhookOperationExecute(r ApiGetWebhook
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -394,6 +569,7 @@ type ApiGetWebhookOperationsRequest struct {
 
 	ApiService *WebhookOperationsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -404,6 +580,53 @@ func (r ApiGetWebhookOperationsRequest) Aid(aid string) ApiGetWebhookOperationsR
 
 func (r ApiGetWebhookOperationsRequest) Execute() (*WebhookOperations, *http.Response, error) {
 	return r.ApiService.GetWebhookOperationsExecute(r)
+}
+
+// ExecuteContext runs GetWebhookOperations with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetWebhookOperationsRequest) ExecuteContext(ctx context.Context) (*WebhookOperations, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetWebhookOperationsRequest) Options(opts client.CallOptions) ApiGetWebhookOperationsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetWebhookOperationsRequest) WithContext(ctx context.Context) ApiGetWebhookOperationsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetWebhookOperationsRequest) WithHeader(name, value string) ApiGetWebhookOperationsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetWebhookOperationsRequest) WithHeaderValues(name string, values ...string) ApiGetWebhookOperationsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetWebhookOperationsRequest) WithBearerToken(token string) ApiGetWebhookOperationsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetWebhookOperationsRequest) WithContentType(contentType string) ApiGetWebhookOperationsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetWebhookOperationsRequest) WithAccept(accept string) ApiGetWebhookOperationsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -457,11 +680,21 @@ func (a *WebhookOperationsAPIService) GetWebhookOperationsExecute(r ApiGetWebhoo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -516,6 +749,7 @@ type ApiUpdateWebhookOperationRequest struct {
 	id string
 	webhookOperation *WebhookOperation
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUpdateWebhookOperationRequest) WebhookOperation(webhookOperation WebhookOperation) ApiUpdateWebhookOperationRequest {
@@ -531,6 +765,53 @@ func (r ApiUpdateWebhookOperationRequest) Aid(aid string) ApiUpdateWebhookOperat
 
 func (r ApiUpdateWebhookOperationRequest) Execute() (*WebhookOperation, *http.Response, error) {
 	return r.ApiService.UpdateWebhookOperationExecute(r)
+}
+
+// ExecuteContext runs UpdateWebhookOperation with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateWebhookOperationRequest) ExecuteContext(ctx context.Context) (*WebhookOperation, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateWebhookOperationRequest) Options(opts client.CallOptions) ApiUpdateWebhookOperationRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateWebhookOperationRequest) WithContext(ctx context.Context) ApiUpdateWebhookOperationRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateWebhookOperationRequest) WithHeader(name, value string) ApiUpdateWebhookOperationRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateWebhookOperationRequest) WithHeaderValues(name string, values ...string) ApiUpdateWebhookOperationRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateWebhookOperationRequest) WithBearerToken(token string) ApiUpdateWebhookOperationRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateWebhookOperationRequest) WithContentType(contentType string) ApiUpdateWebhookOperationRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateWebhookOperationRequest) WithAccept(accept string) ApiUpdateWebhookOperationRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -589,6 +870,9 @@ func (a *WebhookOperationsAPIService) UpdateWebhookOperationExecute(r ApiUpdateW
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.webhookOperation
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -596,6 +880,13 @@ func (a *WebhookOperationsAPIService) UpdateWebhookOperationExecute(r ApiUpdateW
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

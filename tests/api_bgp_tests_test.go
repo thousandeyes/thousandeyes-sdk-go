@@ -29,12 +29,12 @@ func TestBGPTestsAPIService_CreateBgpTest(t *testing.T) {
 
 	var aid string = "1234"
 	var expand []ExpandBgpTestOptions
-	requestBodyJSON := []byte("{\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"prefix\" : \"prefix\",\n  \"savedEvent\" : true,\n  \"includeCoveredPrefixes\" : true,\n  \"alertRules\" : [ \"344753\", \"212697\" ],\n  \"description\" : \"ThousandEyes Test\",\n  \"type\" : \"bgp\",\n  \"usePublicBgp\" : true,\n  \"enabled\" : true,\n  \"labels\" : [ \"9842\", \"1283\" ],\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\",\n  \"monitors\" : [ \"17410\", \"5\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"prefix\" : \"prefix\",\r\n  \"savedEvent\" : true,\r\n  \"includeCoveredPrefixes\" : true,\r\n  \"alertRules\" : [ \"344753\", \"212697\" ],\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"type\" : \"bgp\",\r\n  \"usePublicBgp\" : true,\r\n  \"enabled\" : true,\r\n  \"labels\" : [ \"9842\", \"1283\" ],\r\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\",\r\n  \"monitors\" : [ \"17410\", \"5\" ]\r\n}")
 	var requestBody BgpTestRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"prefix\" : \"prefix\",\n  \"savedEvent\" : true,\n  \"includeCoveredPrefixes\" : true,\n  \"alertRules\" : [ {\n    \"severity\" : \"major\",\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\n    \"alertType\" : \"http-server\",\n    \"roundsViolatingMode\" : \"exact\",\n    \"sensitivityLevel\" : \"medium\",\n    \"roundsViolatingOutOf\" : 5,\n    \"roundsViolatingRequired\" : 2,\n    \"isDefault\" : true,\n    \"minimumSourcesPct\" : 99,\n    \"ruleName\" : \"The End of the Internet\",\n    \"minimumSources\" : 10,\n    \"ruleId\" : \"127094\",\n    \"direction\" : \"to-target\"\n  }, {\n    \"severity\" : \"major\",\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\n    \"alertType\" : \"http-server\",\n    \"roundsViolatingMode\" : \"exact\",\n    \"sensitivityLevel\" : \"medium\",\n    \"roundsViolatingOutOf\" : 5,\n    \"roundsViolatingRequired\" : 2,\n    \"isDefault\" : true,\n    \"minimumSourcesPct\" : 99,\n    \"ruleName\" : \"The End of the Internet\",\n    \"minimumSources\" : 10,\n    \"ruleId\" : \"127094\",\n    \"direction\" : \"to-target\"\n  } ],\n  \"description\" : \"ThousandEyes Test\",\n  \"type\" : \"bgp\",\n  \"usePublicBgp\" : true,\n  \"enabled\" : true,\n  \"labels\" : [ {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  }, {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  } ],\n  \"tags\" : [ {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  }, {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  } ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ {\n    \"name\" : \"Account name\",\n    \"aid\" : \"1234\"\n  }, {\n    \"name\" : \"Account name\",\n    \"aid\" : \"1234\"\n  } ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\",\n  \"monitors\" : [ {\n    \"monitorType\" : \"public\",\n    \"monitorId\" : \"1234\",\n    \"monitorName\" : \"Seattle, WA\",\n    \"ipAddress\" : \"4.69.184.193\",\n    \"countryId\" : \"GB\",\n    \"network\" : \"Level 3 Communications, Inc. (AS 3356)\"\n  }, {\n    \"monitorType\" : \"public\",\n    \"monitorId\" : \"1234\",\n    \"monitorName\" : \"Seattle, WA\",\n    \"ipAddress\" : \"4.69.184.193\",\n    \"countryId\" : \"GB\",\n    \"network\" : \"Level 3 Communications, Inc. (AS 3356)\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"prefix\" : \"prefix\",\r\n  \"savedEvent\" : true,\r\n  \"includeCoveredPrefixes\" : true,\r\n  \"alertRules\" : [ {\r\n    \"severity\" : \"major\",\r\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\r\n    \"alertType\" : \"http-server\",\r\n    \"roundsViolatingMode\" : \"exact\",\r\n    \"sensitivityLevel\" : \"medium\",\r\n    \"roundsViolatingOutOf\" : 5,\r\n    \"roundsViolatingRequired\" : 2,\r\n    \"isDefault\" : true,\r\n    \"minimumSourcesPct\" : 99,\r\n    \"ruleName\" : \"The End of the Internet\",\r\n    \"minimumSources\" : 10,\r\n    \"ruleId\" : \"127094\",\r\n    \"direction\" : \"to-target\"\r\n  }, {\r\n    \"severity\" : \"major\",\r\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\r\n    \"alertType\" : \"http-server\",\r\n    \"roundsViolatingMode\" : \"exact\",\r\n    \"sensitivityLevel\" : \"medium\",\r\n    \"roundsViolatingOutOf\" : 5,\r\n    \"roundsViolatingRequired\" : 2,\r\n    \"isDefault\" : true,\r\n    \"minimumSourcesPct\" : 99,\r\n    \"ruleName\" : \"The End of the Internet\",\r\n    \"minimumSources\" : 10,\r\n    \"ruleId\" : \"127094\",\r\n    \"direction\" : \"to-target\"\r\n  } ],\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"type\" : \"bgp\",\r\n  \"usePublicBgp\" : true,\r\n  \"enabled\" : true,\r\n  \"labels\" : [ {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  }, {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  } ],\r\n  \"tags\" : [ {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  }, {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  } ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ {\r\n    \"name\" : \"Account name\",\r\n    \"aid\" : \"1234\"\r\n  }, {\r\n    \"name\" : \"Account name\",\r\n    \"aid\" : \"1234\"\r\n  } ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\",\r\n  \"monitors\" : [ {\r\n    \"monitorType\" : \"public\",\r\n    \"monitorId\" : \"1234\",\r\n    \"monitorName\" : \"Seattle, WA\",\r\n    \"ipAddress\" : \"4.69.184.193\",\r\n    \"countryId\" : \"GB\",\r\n    \"network\" : \"Level 3 Communications, Inc. (AS 3356)\"\r\n  }, {\r\n    \"monitorType\" : \"public\",\r\n    \"monitorId\" : \"1234\",\r\n    \"monitorName\" : \"Seattle, WA\",\r\n    \"ipAddress\" : \"4.69.184.193\",\r\n    \"countryId\" : \"GB\",\r\n    \"network\" : \"Level 3 Communications, Inc. (AS 3356)\"\r\n  } ]\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse BgpTestResponse
@@ -105,7 +105,7 @@ func TestBGPTestsAPIService_CreateBgpTest_Errors(t *testing.T) {
 
 	var aid string = "1234"
 	var expand []ExpandBgpTestOptions
-	requestBodyJSON := []byte("{\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"prefix\" : \"prefix\",\n  \"savedEvent\" : true,\n  \"includeCoveredPrefixes\" : true,\n  \"alertRules\" : [ \"344753\", \"212697\" ],\n  \"description\" : \"ThousandEyes Test\",\n  \"type\" : \"bgp\",\n  \"usePublicBgp\" : true,\n  \"enabled\" : true,\n  \"labels\" : [ \"9842\", \"1283\" ],\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\",\n  \"monitors\" : [ \"17410\", \"5\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"prefix\" : \"prefix\",\r\n  \"savedEvent\" : true,\r\n  \"includeCoveredPrefixes\" : true,\r\n  \"alertRules\" : [ \"344753\", \"212697\" ],\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"type\" : \"bgp\",\r\n  \"usePublicBgp\" : true,\r\n  \"enabled\" : true,\r\n  \"labels\" : [ \"9842\", \"1283\" ],\r\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\",\r\n  \"monitors\" : [ \"17410\", \"5\" ]\r\n}")
 	var requestBody BgpTestRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -200,7 +200,7 @@ func TestBGPTestsAPIService_CreateBgpTest_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -216,7 +216,7 @@ func TestBGPTestsAPIService_CreateBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -232,7 +232,7 @@ func TestBGPTestsAPIService_CreateBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -248,7 +248,7 @@ func TestBGPTestsAPIService_CreateBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -264,7 +264,7 @@ func TestBGPTestsAPIService_CreateBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -280,7 +280,7 @@ func TestBGPTestsAPIService_CreateBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -296,7 +296,7 @@ func TestBGPTestsAPIService_CreateBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -442,7 +442,7 @@ func TestBGPTestsAPIService_DeleteBgpTest_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -458,7 +458,7 @@ func TestBGPTestsAPIService_DeleteBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -474,7 +474,7 @@ func TestBGPTestsAPIService_DeleteBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -490,7 +490,7 @@ func TestBGPTestsAPIService_DeleteBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -506,7 +506,7 @@ func TestBGPTestsAPIService_DeleteBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -522,7 +522,7 @@ func TestBGPTestsAPIService_DeleteBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -544,7 +544,7 @@ func TestBGPTestsAPIService_GetBgpTest(t *testing.T) {
 	var testId string = "202701"
 	var aid string = "1234"
 	var expand []ExpandBgpTestOptions
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"prefix\" : \"prefix\",\n  \"savedEvent\" : true,\n  \"includeCoveredPrefixes\" : true,\n  \"alertRules\" : [ {\n    \"severity\" : \"major\",\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\n    \"alertType\" : \"http-server\",\n    \"roundsViolatingMode\" : \"exact\",\n    \"sensitivityLevel\" : \"medium\",\n    \"roundsViolatingOutOf\" : 5,\n    \"roundsViolatingRequired\" : 2,\n    \"isDefault\" : true,\n    \"minimumSourcesPct\" : 99,\n    \"ruleName\" : \"The End of the Internet\",\n    \"minimumSources\" : 10,\n    \"ruleId\" : \"127094\",\n    \"direction\" : \"to-target\"\n  }, {\n    \"severity\" : \"major\",\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\n    \"alertType\" : \"http-server\",\n    \"roundsViolatingMode\" : \"exact\",\n    \"sensitivityLevel\" : \"medium\",\n    \"roundsViolatingOutOf\" : 5,\n    \"roundsViolatingRequired\" : 2,\n    \"isDefault\" : true,\n    \"minimumSourcesPct\" : 99,\n    \"ruleName\" : \"The End of the Internet\",\n    \"minimumSources\" : 10,\n    \"ruleId\" : \"127094\",\n    \"direction\" : \"to-target\"\n  } ],\n  \"description\" : \"ThousandEyes Test\",\n  \"type\" : \"bgp\",\n  \"usePublicBgp\" : true,\n  \"enabled\" : true,\n  \"labels\" : [ {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  }, {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  } ],\n  \"tags\" : [ {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  }, {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  } ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ {\n    \"name\" : \"Account name\",\n    \"aid\" : \"1234\"\n  }, {\n    \"name\" : \"Account name\",\n    \"aid\" : \"1234\"\n  } ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\",\n  \"monitors\" : [ {\n    \"monitorType\" : \"public\",\n    \"monitorId\" : \"1234\",\n    \"monitorName\" : \"Seattle, WA\",\n    \"ipAddress\" : \"4.69.184.193\",\n    \"countryId\" : \"GB\",\n    \"network\" : \"Level 3 Communications, Inc. (AS 3356)\"\n  }, {\n    \"monitorType\" : \"public\",\n    \"monitorId\" : \"1234\",\n    \"monitorName\" : \"Seattle, WA\",\n    \"ipAddress\" : \"4.69.184.193\",\n    \"countryId\" : \"GB\",\n    \"network\" : \"Level 3 Communications, Inc. (AS 3356)\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"prefix\" : \"prefix\",\r\n  \"savedEvent\" : true,\r\n  \"includeCoveredPrefixes\" : true,\r\n  \"alertRules\" : [ {\r\n    \"severity\" : \"major\",\r\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\r\n    \"alertType\" : \"http-server\",\r\n    \"roundsViolatingMode\" : \"exact\",\r\n    \"sensitivityLevel\" : \"medium\",\r\n    \"roundsViolatingOutOf\" : 5,\r\n    \"roundsViolatingRequired\" : 2,\r\n    \"isDefault\" : true,\r\n    \"minimumSourcesPct\" : 99,\r\n    \"ruleName\" : \"The End of the Internet\",\r\n    \"minimumSources\" : 10,\r\n    \"ruleId\" : \"127094\",\r\n    \"direction\" : \"to-target\"\r\n  }, {\r\n    \"severity\" : \"major\",\r\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\r\n    \"alertType\" : \"http-server\",\r\n    \"roundsViolatingMode\" : \"exact\",\r\n    \"sensitivityLevel\" : \"medium\",\r\n    \"roundsViolatingOutOf\" : 5,\r\n    \"roundsViolatingRequired\" : 2,\r\n    \"isDefault\" : true,\r\n    \"minimumSourcesPct\" : 99,\r\n    \"ruleName\" : \"The End of the Internet\",\r\n    \"minimumSources\" : 10,\r\n    \"ruleId\" : \"127094\",\r\n    \"direction\" : \"to-target\"\r\n  } ],\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"type\" : \"bgp\",\r\n  \"usePublicBgp\" : true,\r\n  \"enabled\" : true,\r\n  \"labels\" : [ {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  }, {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  } ],\r\n  \"tags\" : [ {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  }, {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  } ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ {\r\n    \"name\" : \"Account name\",\r\n    \"aid\" : \"1234\"\r\n  }, {\r\n    \"name\" : \"Account name\",\r\n    \"aid\" : \"1234\"\r\n  } ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\",\r\n  \"monitors\" : [ {\r\n    \"monitorType\" : \"public\",\r\n    \"monitorId\" : \"1234\",\r\n    \"monitorName\" : \"Seattle, WA\",\r\n    \"ipAddress\" : \"4.69.184.193\",\r\n    \"countryId\" : \"GB\",\r\n    \"network\" : \"Level 3 Communications, Inc. (AS 3356)\"\r\n  }, {\r\n    \"monitorType\" : \"public\",\r\n    \"monitorId\" : \"1234\",\r\n    \"monitorName\" : \"Seattle, WA\",\r\n    \"ipAddress\" : \"4.69.184.193\",\r\n    \"countryId\" : \"GB\",\r\n    \"network\" : \"Level 3 Communications, Inc. (AS 3356)\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse BgpTestResponse
@@ -682,7 +682,7 @@ func TestBGPTestsAPIService_GetBgpTest_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -698,7 +698,7 @@ func TestBGPTestsAPIService_GetBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -714,7 +714,7 @@ func TestBGPTestsAPIService_GetBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -730,7 +730,7 @@ func TestBGPTestsAPIService_GetBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -746,7 +746,7 @@ func TestBGPTestsAPIService_GetBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -762,7 +762,7 @@ func TestBGPTestsAPIService_GetBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -782,7 +782,7 @@ func TestBGPTestsAPIService_GetBgpTests(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"tests\" : [ {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"prefix\" : \"prefix\",\n    \"savedEvent\" : true,\n    \"includeCoveredPrefixes\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"bgp\",\n    \"usePublicBgp\" : true,\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  }, {\n    \"_links\" : {\n      \"testResults\" : [ {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n      }, {\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n      } ],\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"liveShare\" : false,\n    \"prefix\" : \"prefix\",\n    \"savedEvent\" : true,\n    \"includeCoveredPrefixes\" : true,\n    \"description\" : \"ThousandEyes Test\",\n    \"type\" : \"bgp\",\n    \"usePublicBgp\" : true,\n    \"enabled\" : true,\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\n    \"createdBy\" : \"user@user.com\",\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n    \"modifiedBy\" : \"user@user.com\",\n    \"testId\" : \"281474976710706\",\n    \"alertsEnabled\" : true,\n    \"testName\" : \"ThousandEyes Test\"\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  }\n}")
+	responseBodyJSON := []byte("{\r\n  \"tests\" : [ {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"prefix\" : \"prefix\",\r\n    \"savedEvent\" : true,\r\n    \"includeCoveredPrefixes\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"bgp\",\r\n    \"usePublicBgp\" : true,\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  }, {\r\n    \"_links\" : {\r\n      \"testResults\" : [ {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n      }, {\r\n        \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n      } ],\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"liveShare\" : false,\r\n    \"prefix\" : \"prefix\",\r\n    \"savedEvent\" : true,\r\n    \"includeCoveredPrefixes\" : true,\r\n    \"description\" : \"ThousandEyes Test\",\r\n    \"type\" : \"bgp\",\r\n    \"usePublicBgp\" : true,\r\n    \"enabled\" : true,\r\n    \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"createdBy\" : \"user@user.com\",\r\n    \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n    \"modifiedBy\" : \"user@user.com\",\r\n    \"testId\" : \"281474976710706\",\r\n    \"alertsEnabled\" : true,\r\n    \"testName\" : \"ThousandEyes Test\"\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  }\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse BgpTests
@@ -916,7 +916,7 @@ func TestBGPTestsAPIService_GetBgpTests_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -932,7 +932,7 @@ func TestBGPTestsAPIService_GetBgpTests_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -948,7 +948,7 @@ func TestBGPTestsAPIService_GetBgpTests_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -964,7 +964,7 @@ func TestBGPTestsAPIService_GetBgpTests_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -980,7 +980,7 @@ func TestBGPTestsAPIService_GetBgpTests_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -996,7 +996,7 @@ func TestBGPTestsAPIService_GetBgpTests_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -1018,12 +1018,12 @@ func TestBGPTestsAPIService_UpdateBgpTest(t *testing.T) {
 	var testId string = "202701"
 	var aid string = "1234"
 	var expand []ExpandBgpTestOptions
-	requestBodyJSON := []byte("{\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"savedEvent\" : true,\n  \"includeCoveredPrefixes\" : true,\n  \"alertRules\" : [ \"344753\", \"212697\" ],\n  \"description\" : \"ThousandEyes Test\",\n  \"type\" : \"bgp\",\n  \"usePublicBgp\" : true,\n  \"enabled\" : true,\n  \"labels\" : [ \"9842\", \"1283\" ],\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\",\n  \"monitors\" : [ \"17410\", \"5\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"savedEvent\" : true,\r\n  \"includeCoveredPrefixes\" : true,\r\n  \"alertRules\" : [ \"344753\", \"212697\" ],\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"type\" : \"bgp\",\r\n  \"usePublicBgp\" : true,\r\n  \"enabled\" : true,\r\n  \"labels\" : [ \"9842\", \"1283\" ],\r\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\",\r\n  \"monitors\" : [ \"17410\", \"5\" ]\r\n}")
 	var requestBody UpdateBgpTestRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"prefix\" : \"prefix\",\n  \"savedEvent\" : true,\n  \"includeCoveredPrefixes\" : true,\n  \"alertRules\" : [ {\n    \"severity\" : \"major\",\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\n    \"alertType\" : \"http-server\",\n    \"roundsViolatingMode\" : \"exact\",\n    \"sensitivityLevel\" : \"medium\",\n    \"roundsViolatingOutOf\" : 5,\n    \"roundsViolatingRequired\" : 2,\n    \"isDefault\" : true,\n    \"minimumSourcesPct\" : 99,\n    \"ruleName\" : \"The End of the Internet\",\n    \"minimumSources\" : 10,\n    \"ruleId\" : \"127094\",\n    \"direction\" : \"to-target\"\n  }, {\n    \"severity\" : \"major\",\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\n    \"alertType\" : \"http-server\",\n    \"roundsViolatingMode\" : \"exact\",\n    \"sensitivityLevel\" : \"medium\",\n    \"roundsViolatingOutOf\" : 5,\n    \"roundsViolatingRequired\" : 2,\n    \"isDefault\" : true,\n    \"minimumSourcesPct\" : 99,\n    \"ruleName\" : \"The End of the Internet\",\n    \"minimumSources\" : 10,\n    \"ruleId\" : \"127094\",\n    \"direction\" : \"to-target\"\n  } ],\n  \"description\" : \"ThousandEyes Test\",\n  \"type\" : \"bgp\",\n  \"usePublicBgp\" : true,\n  \"enabled\" : true,\n  \"labels\" : [ {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  }, {\n    \"labelId\" : \"961\",\n    \"name\" : \"Artem label\",\n    \"isBuiltin\" : false\n  } ],\n  \"tags\" : [ {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  }, {\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\n    \"value\" : \"San Francisco\",\n    \"key\" : \"Location\"\n  } ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ {\n    \"name\" : \"Account name\",\n    \"aid\" : \"1234\"\n  }, {\n    \"name\" : \"Account name\",\n    \"aid\" : \"1234\"\n  } ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\",\n  \"monitors\" : [ {\n    \"monitorType\" : \"public\",\n    \"monitorId\" : \"1234\",\n    \"monitorName\" : \"Seattle, WA\",\n    \"ipAddress\" : \"4.69.184.193\",\n    \"countryId\" : \"GB\",\n    \"network\" : \"Level 3 Communications, Inc. (AS 3356)\"\n  }, {\n    \"monitorType\" : \"public\",\n    \"monitorId\" : \"1234\",\n    \"monitorName\" : \"Seattle, WA\",\n    \"ipAddress\" : \"4.69.184.193\",\n    \"countryId\" : \"GB\",\n    \"network\" : \"Level 3 Communications, Inc. (AS 3356)\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"prefix\" : \"prefix\",\r\n  \"savedEvent\" : true,\r\n  \"includeCoveredPrefixes\" : true,\r\n  \"alertRules\" : [ {\r\n    \"severity\" : \"major\",\r\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\r\n    \"alertType\" : \"http-server\",\r\n    \"roundsViolatingMode\" : \"exact\",\r\n    \"sensitivityLevel\" : \"medium\",\r\n    \"roundsViolatingOutOf\" : 5,\r\n    \"roundsViolatingRequired\" : 2,\r\n    \"isDefault\" : true,\r\n    \"minimumSourcesPct\" : 99,\r\n    \"ruleName\" : \"The End of the Internet\",\r\n    \"minimumSources\" : 10,\r\n    \"ruleId\" : \"127094\",\r\n    \"direction\" : \"to-target\"\r\n  }, {\r\n    \"severity\" : \"major\",\r\n    \"expression\" : \"((hops((hopDelay >= 100 ms))))\",\r\n    \"alertType\" : \"http-server\",\r\n    \"roundsViolatingMode\" : \"exact\",\r\n    \"sensitivityLevel\" : \"medium\",\r\n    \"roundsViolatingOutOf\" : 5,\r\n    \"roundsViolatingRequired\" : 2,\r\n    \"isDefault\" : true,\r\n    \"minimumSourcesPct\" : 99,\r\n    \"ruleName\" : \"The End of the Internet\",\r\n    \"minimumSources\" : 10,\r\n    \"ruleId\" : \"127094\",\r\n    \"direction\" : \"to-target\"\r\n  } ],\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"type\" : \"bgp\",\r\n  \"usePublicBgp\" : true,\r\n  \"enabled\" : true,\r\n  \"labels\" : [ {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  }, {\r\n    \"labelId\" : \"961\",\r\n    \"name\" : \"Artem label\",\r\n    \"isBuiltin\" : false\r\n  } ],\r\n  \"tags\" : [ {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  }, {\r\n    \"id\" : \"5aeab5d5-0d34-4d44-a7ac-fb440185295c\",\r\n    \"value\" : \"San Francisco\",\r\n    \"key\" : \"Location\"\r\n  } ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ {\r\n    \"name\" : \"Account name\",\r\n    \"aid\" : \"1234\"\r\n  }, {\r\n    \"name\" : \"Account name\",\r\n    \"aid\" : \"1234\"\r\n  } ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\",\r\n  \"monitors\" : [ {\r\n    \"monitorType\" : \"public\",\r\n    \"monitorId\" : \"1234\",\r\n    \"monitorName\" : \"Seattle, WA\",\r\n    \"ipAddress\" : \"4.69.184.193\",\r\n    \"countryId\" : \"GB\",\r\n    \"network\" : \"Level 3 Communications, Inc. (AS 3356)\"\r\n  }, {\r\n    \"monitorType\" : \"public\",\r\n    \"monitorId\" : \"1234\",\r\n    \"monitorName\" : \"Seattle, WA\",\r\n    \"ipAddress\" : \"4.69.184.193\",\r\n    \"countryId\" : \"GB\",\r\n    \"network\" : \"Level 3 Communications, Inc. (AS 3356)\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse BgpTestResponse
@@ -1096,7 +1096,7 @@ func TestBGPTestsAPIService_UpdateBgpTest_Errors(t *testing.T) {
 	var testId string = "202701"
 	var aid string = "1234"
 	var expand []ExpandBgpTestOptions
-	requestBodyJSON := []byte("{\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"liveShare\" : false,\n  \"savedEvent\" : true,\n  \"includeCoveredPrefixes\" : true,\n  \"alertRules\" : [ \"344753\", \"212697\" ],\n  \"description\" : \"ThousandEyes Test\",\n  \"type\" : \"bgp\",\n  \"usePublicBgp\" : true,\n  \"enabled\" : true,\n  \"labels\" : [ \"9842\", \"1283\" ],\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"modifiedBy\" : \"user@user.com\",\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\",\n  \"monitors\" : [ \"17410\", \"5\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"testResults\" : [ {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\r\n    }, {\r\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\r\n    } ],\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"liveShare\" : false,\r\n  \"savedEvent\" : true,\r\n  \"includeCoveredPrefixes\" : true,\r\n  \"alertRules\" : [ \"344753\", \"212697\" ],\r\n  \"description\" : \"ThousandEyes Test\",\r\n  \"type\" : \"bgp\",\r\n  \"usePublicBgp\" : true,\r\n  \"enabled\" : true,\r\n  \"labels\" : [ \"9842\", \"1283\" ],\r\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\r\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"createdBy\" : \"user@user.com\",\r\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"modifiedBy\" : \"user@user.com\",\r\n  \"testId\" : \"281474976710706\",\r\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\r\n  \"alertsEnabled\" : true,\r\n  \"testName\" : \"ThousandEyes Test\",\r\n  \"monitors\" : [ \"17410\", \"5\" ]\r\n}")
 	var requestBody UpdateBgpTestRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -1192,7 +1192,7 @@ func TestBGPTestsAPIService_UpdateBgpTest_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -1208,7 +1208,7 @@ func TestBGPTestsAPIService_UpdateBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1224,7 +1224,7 @@ func TestBGPTestsAPIService_UpdateBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1240,7 +1240,7 @@ func TestBGPTestsAPIService_UpdateBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1256,7 +1256,7 @@ func TestBGPTestsAPIService_UpdateBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1272,7 +1272,7 @@ func TestBGPTestsAPIService_UpdateBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1288,7 +1288,7 @@ func TestBGPTestsAPIService_UpdateBgpTest_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

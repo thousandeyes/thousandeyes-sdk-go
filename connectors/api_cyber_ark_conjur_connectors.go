@@ -11,6 +11,7 @@ package connectors
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -29,6 +30,7 @@ type ApiCreateConjurConnectorRequest struct {
 	ApiService *CyberArkConjurConnectorsAPIService
 	conjurConnector *ConjurConnector
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiCreateConjurConnectorRequest) ConjurConnector(conjurConnector ConjurConnector) ApiCreateConjurConnectorRequest {
@@ -44,6 +46,53 @@ func (r ApiCreateConjurConnectorRequest) Aid(aid string) ApiCreateConjurConnecto
 
 func (r ApiCreateConjurConnectorRequest) Execute() (*ConjurConnector, *http.Response, error) {
 	return r.ApiService.CreateConjurConnectorExecute(r)
+}
+
+// ExecuteContext runs CreateConjurConnector with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateConjurConnectorRequest) ExecuteContext(ctx context.Context) (*ConjurConnector, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateConjurConnectorRequest) Options(opts client.CallOptions) ApiCreateConjurConnectorRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateConjurConnectorRequest) WithContext(ctx context.Context) ApiCreateConjurConnectorRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateConjurConnectorRequest) WithHeader(name, value string) ApiCreateConjurConnectorRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateConjurConnectorRequest) WithHeaderValues(name string, values ...string) ApiCreateConjurConnectorRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateConjurConnectorRequest) WithBearerToken(token string) ApiCreateConjurConnectorRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateConjurConnectorRequest) WithContentType(contentType string) ApiCreateConjurConnectorRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateConjurConnectorRequest) WithAccept(accept string) ApiCreateConjurConnectorRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -100,6 +149,9 @@ func (a *CyberArkConjurConnectorsAPIService) CreateConjurConnectorExecute(r ApiC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.conjurConnector
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -107,6 +159,13 @@ func (a *CyberArkConjurConnectorsAPIService) CreateConjurConnectorExecute(r ApiC
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -161,6 +220,7 @@ type ApiDeleteConjurConnectorRequest struct {
 	id string
 	confirmDisabledObjects *bool
 	aid *string
+	options client.CallOptions
 }
 
 // Confirmation to disable affected objects (for example, tests) for Conjur connectors.
@@ -177,6 +237,53 @@ func (r ApiDeleteConjurConnectorRequest) Aid(aid string) ApiDeleteConjurConnecto
 
 func (r ApiDeleteConjurConnectorRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteConjurConnectorExecute(r)
+}
+
+// ExecuteContext runs DeleteConjurConnector with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteConjurConnectorRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteConjurConnectorRequest) Options(opts client.CallOptions) ApiDeleteConjurConnectorRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteConjurConnectorRequest) WithContext(ctx context.Context) ApiDeleteConjurConnectorRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteConjurConnectorRequest) WithHeader(name, value string) ApiDeleteConjurConnectorRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteConjurConnectorRequest) WithHeaderValues(name string, values ...string) ApiDeleteConjurConnectorRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteConjurConnectorRequest) WithBearerToken(token string) ApiDeleteConjurConnectorRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteConjurConnectorRequest) WithContentType(contentType string) ApiDeleteConjurConnectorRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteConjurConnectorRequest) WithAccept(accept string) ApiDeleteConjurConnectorRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -234,11 +341,21 @@ func (a *CyberArkConjurConnectorsAPIService) DeleteConjurConnectorExecute(r ApiD
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -283,6 +400,7 @@ type ApiGetConjurConnectorRequest struct {
 	ApiService *CyberArkConjurConnectorsAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -293,6 +411,53 @@ func (r ApiGetConjurConnectorRequest) Aid(aid string) ApiGetConjurConnectorReque
 
 func (r ApiGetConjurConnectorRequest) Execute() (*ConjurConnector, *http.Response, error) {
 	return r.ApiService.GetConjurConnectorExecute(r)
+}
+
+// ExecuteContext runs GetConjurConnector with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetConjurConnectorRequest) ExecuteContext(ctx context.Context) (*ConjurConnector, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetConjurConnectorRequest) Options(opts client.CallOptions) ApiGetConjurConnectorRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetConjurConnectorRequest) WithContext(ctx context.Context) ApiGetConjurConnectorRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetConjurConnectorRequest) WithHeader(name, value string) ApiGetConjurConnectorRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetConjurConnectorRequest) WithHeaderValues(name string, values ...string) ApiGetConjurConnectorRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetConjurConnectorRequest) WithBearerToken(token string) ApiGetConjurConnectorRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetConjurConnectorRequest) WithContentType(contentType string) ApiGetConjurConnectorRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetConjurConnectorRequest) WithAccept(accept string) ApiGetConjurConnectorRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -348,11 +513,21 @@ func (a *CyberArkConjurConnectorsAPIService) GetConjurConnectorExecute(r ApiGetC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -406,6 +581,7 @@ type ApiGetConjurConnectorOperationsRequest struct {
 	ApiService *CyberArkConjurConnectorsAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -416,6 +592,53 @@ func (r ApiGetConjurConnectorOperationsRequest) Aid(aid string) ApiGetConjurConn
 
 func (r ApiGetConjurConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
 	return r.ApiService.GetConjurConnectorOperationsExecute(r)
+}
+
+// ExecuteContext runs GetConjurConnectorOperations with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetConjurConnectorOperationsRequest) ExecuteContext(ctx context.Context) (*Assignments, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetConjurConnectorOperationsRequest) Options(opts client.CallOptions) ApiGetConjurConnectorOperationsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetConjurConnectorOperationsRequest) WithContext(ctx context.Context) ApiGetConjurConnectorOperationsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetConjurConnectorOperationsRequest) WithHeader(name, value string) ApiGetConjurConnectorOperationsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetConjurConnectorOperationsRequest) WithHeaderValues(name string, values ...string) ApiGetConjurConnectorOperationsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetConjurConnectorOperationsRequest) WithBearerToken(token string) ApiGetConjurConnectorOperationsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetConjurConnectorOperationsRequest) WithContentType(contentType string) ApiGetConjurConnectorOperationsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetConjurConnectorOperationsRequest) WithAccept(accept string) ApiGetConjurConnectorOperationsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -471,11 +694,21 @@ func (a *CyberArkConjurConnectorsAPIService) GetConjurConnectorOperationsExecute
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -528,6 +761,7 @@ type ApiGetConjurConnectorsRequest struct {
 
 	ApiService *CyberArkConjurConnectorsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -538,6 +772,53 @@ func (r ApiGetConjurConnectorsRequest) Aid(aid string) ApiGetConjurConnectorsReq
 
 func (r ApiGetConjurConnectorsRequest) Execute() (*ConjurConnectors, *http.Response, error) {
 	return r.ApiService.GetConjurConnectorsExecute(r)
+}
+
+// ExecuteContext runs GetConjurConnectors with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetConjurConnectorsRequest) ExecuteContext(ctx context.Context) (*ConjurConnectors, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetConjurConnectorsRequest) Options(opts client.CallOptions) ApiGetConjurConnectorsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetConjurConnectorsRequest) WithContext(ctx context.Context) ApiGetConjurConnectorsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetConjurConnectorsRequest) WithHeader(name, value string) ApiGetConjurConnectorsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetConjurConnectorsRequest) WithHeaderValues(name string, values ...string) ApiGetConjurConnectorsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetConjurConnectorsRequest) WithBearerToken(token string) ApiGetConjurConnectorsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetConjurConnectorsRequest) WithContentType(contentType string) ApiGetConjurConnectorsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetConjurConnectorsRequest) WithAccept(accept string) ApiGetConjurConnectorsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -591,11 +872,21 @@ func (a *CyberArkConjurConnectorsAPIService) GetConjurConnectorsExecute(r ApiGet
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -651,6 +942,7 @@ type ApiSetConjurConnectorOperationsRequest struct {
 	confirmDisabledObjects *bool
 	requestBody *[]string
 	aid *string
+	options client.CallOptions
 }
 
 // Confirmation to disable affected objects (for example, tests) for Conjur connectors.
@@ -673,6 +965,53 @@ func (r ApiSetConjurConnectorOperationsRequest) Aid(aid string) ApiSetConjurConn
 
 func (r ApiSetConjurConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
 	return r.ApiService.SetConjurConnectorOperationsExecute(r)
+}
+
+// ExecuteContext runs SetConjurConnectorOperations with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiSetConjurConnectorOperationsRequest) ExecuteContext(ctx context.Context) (*Assignments, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiSetConjurConnectorOperationsRequest) Options(opts client.CallOptions) ApiSetConjurConnectorOperationsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiSetConjurConnectorOperationsRequest) WithContext(ctx context.Context) ApiSetConjurConnectorOperationsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiSetConjurConnectorOperationsRequest) WithHeader(name, value string) ApiSetConjurConnectorOperationsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiSetConjurConnectorOperationsRequest) WithHeaderValues(name string, values ...string) ApiSetConjurConnectorOperationsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiSetConjurConnectorOperationsRequest) WithBearerToken(token string) ApiSetConjurConnectorOperationsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiSetConjurConnectorOperationsRequest) WithContentType(contentType string) ApiSetConjurConnectorOperationsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiSetConjurConnectorOperationsRequest) WithAccept(accept string) ApiSetConjurConnectorOperationsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -735,6 +1074,9 @@ func (a *CyberArkConjurConnectorsAPIService) SetConjurConnectorOperationsExecute
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.requestBody
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -742,6 +1084,13 @@ func (a *CyberArkConjurConnectorsAPIService) SetConjurConnectorOperationsExecute
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -796,6 +1145,7 @@ type ApiUpdateConjurConnectorRequest struct {
 	id string
 	conjurConnector *ConjurConnector
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUpdateConjurConnectorRequest) ConjurConnector(conjurConnector ConjurConnector) ApiUpdateConjurConnectorRequest {
@@ -811,6 +1161,53 @@ func (r ApiUpdateConjurConnectorRequest) Aid(aid string) ApiUpdateConjurConnecto
 
 func (r ApiUpdateConjurConnectorRequest) Execute() (*ConjurConnector, *http.Response, error) {
 	return r.ApiService.UpdateConjurConnectorExecute(r)
+}
+
+// ExecuteContext runs UpdateConjurConnector with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateConjurConnectorRequest) ExecuteContext(ctx context.Context) (*ConjurConnector, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateConjurConnectorRequest) Options(opts client.CallOptions) ApiUpdateConjurConnectorRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateConjurConnectorRequest) WithContext(ctx context.Context) ApiUpdateConjurConnectorRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateConjurConnectorRequest) WithHeader(name, value string) ApiUpdateConjurConnectorRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateConjurConnectorRequest) WithHeaderValues(name string, values ...string) ApiUpdateConjurConnectorRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateConjurConnectorRequest) WithBearerToken(token string) ApiUpdateConjurConnectorRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateConjurConnectorRequest) WithContentType(contentType string) ApiUpdateConjurConnectorRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateConjurConnectorRequest) WithAccept(accept string) ApiUpdateConjurConnectorRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -869,6 +1266,9 @@ func (a *CyberArkConjurConnectorsAPIService) UpdateConjurConnectorExecute(r ApiU
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.conjurConnector
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -876,6 +1276,13 @@ func (a *CyberArkConjurConnectorsAPIService) UpdateConjurConnectorExecute(r ApiU
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

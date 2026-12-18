@@ -29,7 +29,7 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgent(t *testing.T) {
 
 	var agentId string = "38400000-8cf0-11bd-b23e-10b96e4ef00d"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"toAid\" : \"1234\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"toAid\" : \"1234\"\r\n}")
 	var requestBody AgentTransferRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -94,7 +94,7 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgent_Errors(t *testin
 
 	var agentId string = "38400000-8cf0-11bd-b23e-10b96e4ef00d"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"toAid\" : \"1234\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"toAid\" : \"1234\"\r\n}")
 	var requestBody AgentTransferRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -190,7 +190,7 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgent_Errors(t *testin
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -206,7 +206,7 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgent_Errors(t *testin
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -222,7 +222,7 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgent_Errors(t *testin
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -238,7 +238,7 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgent_Errors(t *testin
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -258,12 +258,12 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgents(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"transfers\" : [ {\n    \"agentId\" : \"5d0764ac-7e42-4ec8-a0d4-39fc53edccba\",\n    \"fromAid\" : \"1234\",\n    \"toAid\" : \"12345\"\n  }, {\n    \"agentId\" : \"5d0764ac-7e42-4ec8-a0d4-39fc53edccba\",\n    \"fromAid\" : \"1234\",\n    \"toAid\" : \"12345\"\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"transfers\" : [ {\r\n    \"agentId\" : \"5d0764ac-7e42-4ec8-a0d4-39fc53edccba\",\r\n    \"fromAid\" : \"1234\",\r\n    \"toAid\" : \"12345\"\r\n  }, {\r\n    \"agentId\" : \"5d0764ac-7e42-4ec8-a0d4-39fc53edccba\",\r\n    \"fromAid\" : \"1234\",\r\n    \"toAid\" : \"12345\"\r\n  } ]\r\n}")
 	var requestBody BulkAgentTransferRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"items\" : [ {\n    \"status\" : 200,\n    \"detail\" : \"Initiated\",\n    \"request\" : {\n      \"agentId\" : \"5d0764ac-7e42-4ec8-a0d4-39fc53edccba\",\n      \"fromAid\" : \"1234\",\n      \"toAid\" : \"12345\"\n    }\n  }, {\n    \"status\" : 400,\n    \"detail\" : \"Missing from-account id\",\n    \"request\" : {\n      \"agentId\" : \"5d0764ac-7e42-4ec8-a0d5-39fc53ed1234\",\n      \"fromAid\" : \"xxx\",\n      \"toAid\" : \"12345\"\n    }\n  }, {\n    \"status\" : 403,\n    \"detail\" : \"User does not have permission on 'to' aid\",\n    \"request\" : {\n      \"agentId\" : \"5d0764ac-7e42-4ec8-a0d5-39fc53ed7890\",\n      \"fromAid\" : \"1234\",\n      \"toAid\" : \"12345\"\n    }\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"items\" : [ {\r\n    \"status\" : 200,\r\n    \"detail\" : \"Initiated\",\r\n    \"request\" : {\r\n      \"agentId\" : \"5d0764ac-7e42-4ec8-a0d4-39fc53edccba\",\r\n      \"fromAid\" : \"1234\",\r\n      \"toAid\" : \"12345\"\r\n    }\r\n  }, {\r\n    \"status\" : 400,\r\n    \"detail\" : \"Missing from-account id\",\r\n    \"request\" : {\r\n      \"agentId\" : \"5d0764ac-7e42-4ec8-a0d5-39fc53ed1234\",\r\n      \"fromAid\" : \"xxx\",\r\n      \"toAid\" : \"12345\"\r\n    }\r\n  }, {\r\n    \"status\" : 403,\r\n    \"detail\" : \"User does not have permission on 'to' aid\",\r\n    \"request\" : {\r\n      \"agentId\" : \"5d0764ac-7e42-4ec8-a0d5-39fc53ed7890\",\r\n      \"fromAid\" : \"1234\",\r\n      \"toAid\" : \"12345\"\r\n    }\r\n  } ]\r\n}")
 	responseStatus := 207
 	responseContentType := "application/json"
 	var expectedResponse BulkAgentTransferResponse
@@ -333,7 +333,7 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgents_Errors(t *testi
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"transfers\" : [ {\n    \"agentId\" : \"5d0764ac-7e42-4ec8-a0d4-39fc53edccba\",\n    \"fromAid\" : \"1234\",\n    \"toAid\" : \"12345\"\n  }, {\n    \"agentId\" : \"5d0764ac-7e42-4ec8-a0d4-39fc53edccba\",\n    \"fromAid\" : \"1234\",\n    \"toAid\" : \"12345\"\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"transfers\" : [ {\r\n    \"agentId\" : \"5d0764ac-7e42-4ec8-a0d4-39fc53edccba\",\r\n    \"fromAid\" : \"1234\",\r\n    \"toAid\" : \"12345\"\r\n  }, {\r\n    \"agentId\" : \"5d0764ac-7e42-4ec8-a0d4-39fc53edccba\",\r\n    \"fromAid\" : \"1234\",\r\n    \"toAid\" : \"12345\"\r\n  } ]\r\n}")
 	var requestBody BulkAgentTransferRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -428,7 +428,7 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgents_Errors(t *testi
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -444,7 +444,7 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgents_Errors(t *testi
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -460,7 +460,7 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgents_Errors(t *testi
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -476,7 +476,7 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgents_Errors(t *testi
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -492,7 +492,7 @@ func TestEndpointAgentsTransferAPIService_TransferEndpointAgents_Errors(t *testi
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)

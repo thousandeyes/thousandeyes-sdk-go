@@ -11,6 +11,7 @@ package instanttests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -29,6 +30,7 @@ type ApiCreateVoiceInstantTestRequest struct {
 	voiceInstantTestRequest *VoiceInstantTestRequest
 	aid *string
 	expand *[]ExpandInstantTestOptions
+	options client.CallOptions
 }
 
 func (r ApiCreateVoiceInstantTestRequest) VoiceInstantTestRequest(voiceInstantTestRequest VoiceInstantTestRequest) ApiCreateVoiceInstantTestRequest {
@@ -50,6 +52,53 @@ func (r ApiCreateVoiceInstantTestRequest) Expand(expand []ExpandInstantTestOptio
 
 func (r ApiCreateVoiceInstantTestRequest) Execute() (*VoiceInstantTestResponse, *http.Response, error) {
 	return r.ApiService.CreateVoiceInstantTestExecute(r)
+}
+
+// ExecuteContext runs CreateVoiceInstantTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateVoiceInstantTestRequest) ExecuteContext(ctx context.Context) (*VoiceInstantTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateVoiceInstantTestRequest) Options(opts client.CallOptions) ApiCreateVoiceInstantTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateVoiceInstantTestRequest) WithContext(ctx context.Context) ApiCreateVoiceInstantTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateVoiceInstantTestRequest) WithHeader(name, value string) ApiCreateVoiceInstantTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateVoiceInstantTestRequest) WithHeaderValues(name string, values ...string) ApiCreateVoiceInstantTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateVoiceInstantTestRequest) WithBearerToken(token string) ApiCreateVoiceInstantTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateVoiceInstantTestRequest) WithContentType(contentType string) ApiCreateVoiceInstantTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateVoiceInstantTestRequest) WithAccept(accept string) ApiCreateVoiceInstantTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -109,6 +158,9 @@ func (a *VoiceInstantTestsAPIService) CreateVoiceInstantTestExecute(r ApiCreateV
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.voiceInstantTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -116,6 +168,13 @@ func (a *VoiceInstantTestsAPIService) CreateVoiceInstantTestExecute(r ApiCreateV
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

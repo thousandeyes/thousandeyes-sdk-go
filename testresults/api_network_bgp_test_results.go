@@ -37,7 +37,7 @@ type ApiGetTestBgpResultsRequest struct {
 	startDate *time.Time
 	endDate *time.Time
 	cursor *string
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -74,9 +74,51 @@ func (r ApiGetTestBgpResultsRequest) Execute() (*BgpTestResults, *http.Response,
 	return r.ApiService.GetTestBgpResultsExecute(r)
 }
 
+// ExecuteContext runs GetTestBgpResults with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetTestBgpResultsRequest) ExecuteContext(ctx context.Context) (*BgpTestResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetTestBgpResultsRequest) Options(opts client.CallOptions) ApiGetTestBgpResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetTestBgpResultsRequest) WithContext(ctx context.Context) ApiGetTestBgpResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetTestBgpResultsRequest) WithHeader(name, value string) ApiGetTestBgpResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetTestBgpResultsRequest) WithHeaderValues(name string, values ...string) ApiGetTestBgpResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetTestBgpResultsRequest) WithBearerToken(token string) ApiGetTestBgpResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetTestBgpResultsRequest) WithContentType(contentType string) ApiGetTestBgpResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetTestBgpResultsRequest) WithAccept(accept string) ApiGetTestBgpResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetTestBgpResultsRequest) Paginated() *pagination.Pager[BgpTestResults] {
@@ -180,13 +222,20 @@ func (a *NetworkBGPTestResultsAPIService) GetTestBgpResultsExecute(r ApiGetTestB
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -251,6 +300,7 @@ type ApiGetTestBgpRoutesPrefixRoundResultsRequest struct {
 	prefixId string
 	roundId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -261,6 +311,53 @@ func (r ApiGetTestBgpRoutesPrefixRoundResultsRequest) Aid(aid string) ApiGetTest
 
 func (r ApiGetTestBgpRoutesPrefixRoundResultsRequest) Execute() (*BgpTestRouteInformationResults, *http.Response, error) {
 	return r.ApiService.GetTestBgpRoutesPrefixRoundResultsExecute(r)
+}
+
+// ExecuteContext runs GetTestBgpRoutesPrefixRoundResults with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetTestBgpRoutesPrefixRoundResultsRequest) ExecuteContext(ctx context.Context) (*BgpTestRouteInformationResults, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetTestBgpRoutesPrefixRoundResultsRequest) Options(opts client.CallOptions) ApiGetTestBgpRoutesPrefixRoundResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetTestBgpRoutesPrefixRoundResultsRequest) WithContext(ctx context.Context) ApiGetTestBgpRoutesPrefixRoundResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetTestBgpRoutesPrefixRoundResultsRequest) WithHeader(name, value string) ApiGetTestBgpRoutesPrefixRoundResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetTestBgpRoutesPrefixRoundResultsRequest) WithHeaderValues(name string, values ...string) ApiGetTestBgpRoutesPrefixRoundResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetTestBgpRoutesPrefixRoundResultsRequest) WithBearerToken(token string) ApiGetTestBgpRoutesPrefixRoundResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetTestBgpRoutesPrefixRoundResultsRequest) WithContentType(contentType string) ApiGetTestBgpRoutesPrefixRoundResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetTestBgpRoutesPrefixRoundResultsRequest) WithAccept(accept string) ApiGetTestBgpRoutesPrefixRoundResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -321,11 +418,21 @@ func (a *NetworkBGPTestResultsAPIService) GetTestBgpRoutesPrefixRoundResultsExec
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

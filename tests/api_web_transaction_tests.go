@@ -11,6 +11,7 @@ package tests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -30,6 +31,7 @@ type ApiCreateWebTransactionsTestRequest struct {
 	webTransactionTestRequest *WebTransactionTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 func (r ApiCreateWebTransactionsTestRequest) WebTransactionTestRequest(webTransactionTestRequest WebTransactionTestRequest) ApiCreateWebTransactionsTestRequest {
@@ -51,6 +53,53 @@ func (r ApiCreateWebTransactionsTestRequest) Expand(expand []ExpandTestOptions) 
 
 func (r ApiCreateWebTransactionsTestRequest) Execute() (*WebTransactionTestResponse, *http.Response, error) {
 	return r.ApiService.CreateWebTransactionsTestExecute(r)
+}
+
+// ExecuteContext runs CreateWebTransactionsTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateWebTransactionsTestRequest) ExecuteContext(ctx context.Context) (*WebTransactionTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateWebTransactionsTestRequest) Options(opts client.CallOptions) ApiCreateWebTransactionsTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateWebTransactionsTestRequest) WithContext(ctx context.Context) ApiCreateWebTransactionsTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateWebTransactionsTestRequest) WithHeader(name, value string) ApiCreateWebTransactionsTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateWebTransactionsTestRequest) WithHeaderValues(name string, values ...string) ApiCreateWebTransactionsTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateWebTransactionsTestRequest) WithBearerToken(token string) ApiCreateWebTransactionsTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateWebTransactionsTestRequest) WithContentType(contentType string) ApiCreateWebTransactionsTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateWebTransactionsTestRequest) WithAccept(accept string) ApiCreateWebTransactionsTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -110,6 +159,9 @@ func (a *WebTransactionTestsAPIService) CreateWebTransactionsTestExecute(r ApiCr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.webTransactionTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -117,6 +169,13 @@ func (a *WebTransactionTestsAPIService) CreateWebTransactionsTestExecute(r ApiCr
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -178,6 +237,7 @@ type ApiDeleteWebTransactionsTestRequest struct {
 	ApiService *WebTransactionTestsAPIService
 	testId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -188,6 +248,53 @@ func (r ApiDeleteWebTransactionsTestRequest) Aid(aid string) ApiDeleteWebTransac
 
 func (r ApiDeleteWebTransactionsTestRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteWebTransactionsTestExecute(r)
+}
+
+// ExecuteContext runs DeleteWebTransactionsTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteWebTransactionsTestRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteWebTransactionsTestRequest) Options(opts client.CallOptions) ApiDeleteWebTransactionsTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteWebTransactionsTestRequest) WithContext(ctx context.Context) ApiDeleteWebTransactionsTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteWebTransactionsTestRequest) WithHeader(name, value string) ApiDeleteWebTransactionsTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteWebTransactionsTestRequest) WithHeaderValues(name string, values ...string) ApiDeleteWebTransactionsTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteWebTransactionsTestRequest) WithBearerToken(token string) ApiDeleteWebTransactionsTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteWebTransactionsTestRequest) WithContentType(contentType string) ApiDeleteWebTransactionsTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteWebTransactionsTestRequest) WithAccept(accept string) ApiDeleteWebTransactionsTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -241,11 +348,21 @@ func (a *WebTransactionTestsAPIService) DeleteWebTransactionsTestExecute(r ApiDe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -296,6 +413,7 @@ type ApiGetWebTransactionsTestRequest struct {
 	aid *string
 	versionId *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -318,6 +436,53 @@ func (r ApiGetWebTransactionsTestRequest) Expand(expand []ExpandTestOptions) Api
 
 func (r ApiGetWebTransactionsTestRequest) Execute() (*WebTransactionTestResponse, *http.Response, error) {
 	return r.ApiService.GetWebTransactionsTestExecute(r)
+}
+
+// ExecuteContext runs GetWebTransactionsTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetWebTransactionsTestRequest) ExecuteContext(ctx context.Context) (*WebTransactionTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetWebTransactionsTestRequest) Options(opts client.CallOptions) ApiGetWebTransactionsTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetWebTransactionsTestRequest) WithContext(ctx context.Context) ApiGetWebTransactionsTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetWebTransactionsTestRequest) WithHeader(name, value string) ApiGetWebTransactionsTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetWebTransactionsTestRequest) WithHeaderValues(name string, values ...string) ApiGetWebTransactionsTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetWebTransactionsTestRequest) WithBearerToken(token string) ApiGetWebTransactionsTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetWebTransactionsTestRequest) WithContentType(contentType string) ApiGetWebTransactionsTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetWebTransactionsTestRequest) WithAccept(accept string) ApiGetWebTransactionsTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -379,11 +544,21 @@ func (a *WebTransactionTestsAPIService) GetWebTransactionsTestExecute(r ApiGetWe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -440,6 +615,7 @@ type ApiGetWebTransactionsTestsRequest struct {
 
 	ApiService *WebTransactionTestsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -450,6 +626,53 @@ func (r ApiGetWebTransactionsTestsRequest) Aid(aid string) ApiGetWebTransactions
 
 func (r ApiGetWebTransactionsTestsRequest) Execute() (*WebTransactionTests, *http.Response, error) {
 	return r.ApiService.GetWebTransactionsTestsExecute(r)
+}
+
+// ExecuteContext runs GetWebTransactionsTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetWebTransactionsTestsRequest) ExecuteContext(ctx context.Context) (*WebTransactionTests, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetWebTransactionsTestsRequest) Options(opts client.CallOptions) ApiGetWebTransactionsTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetWebTransactionsTestsRequest) WithContext(ctx context.Context) ApiGetWebTransactionsTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetWebTransactionsTestsRequest) WithHeader(name, value string) ApiGetWebTransactionsTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetWebTransactionsTestsRequest) WithHeaderValues(name string, values ...string) ApiGetWebTransactionsTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetWebTransactionsTestsRequest) WithBearerToken(token string) ApiGetWebTransactionsTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetWebTransactionsTestsRequest) WithContentType(contentType string) ApiGetWebTransactionsTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetWebTransactionsTestsRequest) WithAccept(accept string) ApiGetWebTransactionsTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -506,11 +729,21 @@ func (a *WebTransactionTestsAPIService) GetWebTransactionsTestsExecute(r ApiGetW
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -570,6 +803,7 @@ type ApiUpdateWebTransactionsTestRequest struct {
 	webTransactionTestRequest *WebTransactionTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 func (r ApiUpdateWebTransactionsTestRequest) WebTransactionTestRequest(webTransactionTestRequest WebTransactionTestRequest) ApiUpdateWebTransactionsTestRequest {
@@ -591,6 +825,53 @@ func (r ApiUpdateWebTransactionsTestRequest) Expand(expand []ExpandTestOptions) 
 
 func (r ApiUpdateWebTransactionsTestRequest) Execute() (*WebTransactionTestResponse, *http.Response, error) {
 	return r.ApiService.UpdateWebTransactionsTestExecute(r)
+}
+
+// ExecuteContext runs UpdateWebTransactionsTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateWebTransactionsTestRequest) ExecuteContext(ctx context.Context) (*WebTransactionTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateWebTransactionsTestRequest) Options(opts client.CallOptions) ApiUpdateWebTransactionsTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateWebTransactionsTestRequest) WithContext(ctx context.Context) ApiUpdateWebTransactionsTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateWebTransactionsTestRequest) WithHeader(name, value string) ApiUpdateWebTransactionsTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateWebTransactionsTestRequest) WithHeaderValues(name string, values ...string) ApiUpdateWebTransactionsTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateWebTransactionsTestRequest) WithBearerToken(token string) ApiUpdateWebTransactionsTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateWebTransactionsTestRequest) WithContentType(contentType string) ApiUpdateWebTransactionsTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateWebTransactionsTestRequest) WithAccept(accept string) ApiUpdateWebTransactionsTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -653,6 +934,9 @@ func (a *WebTransactionTestsAPIService) UpdateWebTransactionsTestExecute(r ApiUp
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.webTransactionTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -660,6 +944,13 @@ func (a *WebTransactionTestsAPIService) UpdateWebTransactionsTestExecute(r ApiUp
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

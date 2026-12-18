@@ -24,12 +24,12 @@ import (
 func TestQuotasAPIService_AssignOrganizationsAccountGroupsQuotas(t *testing.T) {
 	const testToken = "test-token"
 
-	requestBodyJSON := []byte("{\n  \"organizations\" : [ {\n    \"orgId\" : \"1234\",\n    \"accountGroups\" : [ {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    }, {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    } ]\n  }, {\n    \"orgId\" : \"1234\",\n    \"accountGroups\" : [ {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    }, {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    } ]\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"organizations\" : [ {\r\n    \"orgId\" : \"1234\",\r\n    \"accountGroups\" : [ {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    }, {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    } ]\r\n  }, {\r\n    \"orgId\" : \"1234\",\r\n    \"accountGroups\" : [ {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    }, {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    } ]\r\n  } ]\r\n}")
 	var requestBody OrganizationsQuotasAssign
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"organizations\" : [ {\n    \"orgId\" : \"1234\",\n    \"accountGroups\" : [ {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    }, {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    } ]\n  }, {\n    \"orgId\" : \"1234\",\n    \"accountGroups\" : [ {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    }, {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    } ]\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"organizations\" : [ {\r\n    \"orgId\" : \"1234\",\r\n    \"accountGroups\" : [ {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    }, {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    } ]\r\n  }, {\r\n    \"orgId\" : \"1234\",\r\n    \"accountGroups\" : [ {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    }, {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    } ]\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse OrganizationsQuotasAssign
@@ -95,7 +95,7 @@ func TestQuotasAPIService_AssignOrganizationsAccountGroupsQuotas(t *testing.T) {
 func TestQuotasAPIService_AssignOrganizationsAccountGroupsQuotas_Errors(t *testing.T) {
 	const testToken = "test-token"
 
-	requestBodyJSON := []byte("{\n  \"organizations\" : [ {\n    \"orgId\" : \"1234\",\n    \"accountGroups\" : [ {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    }, {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    } ]\n  }, {\n    \"orgId\" : \"1234\",\n    \"accountGroups\" : [ {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    }, {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    } ]\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"organizations\" : [ {\r\n    \"orgId\" : \"1234\",\r\n    \"accountGroups\" : [ {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    }, {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    } ]\r\n  }, {\r\n    \"orgId\" : \"1234\",\r\n    \"accountGroups\" : [ {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    }, {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    } ]\r\n  } ]\r\n}")
 	var requestBody OrganizationsQuotasAssign
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -187,7 +187,7 @@ func TestQuotasAPIService_AssignOrganizationsAccountGroupsQuotas_Errors(t *testi
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -203,7 +203,7 @@ func TestQuotasAPIService_AssignOrganizationsAccountGroupsQuotas_Errors(t *testi
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -219,7 +219,7 @@ func TestQuotasAPIService_AssignOrganizationsAccountGroupsQuotas_Errors(t *testi
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -235,7 +235,7 @@ func TestQuotasAPIService_AssignOrganizationsAccountGroupsQuotas_Errors(t *testi
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -251,7 +251,7 @@ func TestQuotasAPIService_AssignOrganizationsAccountGroupsQuotas_Errors(t *testi
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -267,7 +267,7 @@ func TestQuotasAPIService_AssignOrganizationsAccountGroupsQuotas_Errors(t *testi
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -286,12 +286,12 @@ func TestQuotasAPIService_AssignOrganizationsAccountGroupsQuotas_Errors(t *testi
 func TestQuotasAPIService_AssignOrganizationsQuotas(t *testing.T) {
 	const testToken = "test-token"
 
-	requestBodyJSON := []byte("{\n  \"organizations\" : [ {\n    \"value\" : 12000\n  }, {\n    \"orgId\" : \"1234\",\n    \"value\" : 10000\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"organizations\" : [ {\r\n    \"value\" : 12000\r\n  }, {\r\n    \"orgId\" : \"1234\",\r\n    \"value\" : 10000\r\n  } ]\r\n}")
 	var requestBody QuotasAssignRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"organizations\" : [ {\n    \"orgId\" : \"1234\",\n    \"value\" : 12000\n  }, {\n    \"orgId\" : \"12345\",\n    \"value\" : 10000\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"organizations\" : [ {\r\n    \"orgId\" : \"1234\",\r\n    \"value\" : 12000\r\n  }, {\r\n    \"orgId\" : \"12345\",\r\n    \"value\" : 10000\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse QuotasAssignResponse
@@ -357,7 +357,7 @@ func TestQuotasAPIService_AssignOrganizationsQuotas(t *testing.T) {
 func TestQuotasAPIService_AssignOrganizationsQuotas_Errors(t *testing.T) {
 	const testToken = "test-token"
 
-	requestBodyJSON := []byte("{\n  \"organizations\" : [ {\n    \"value\" : 12000\n  }, {\n    \"orgId\" : \"1234\",\n    \"value\" : 10000\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"organizations\" : [ {\r\n    \"value\" : 12000\r\n  }, {\r\n    \"orgId\" : \"1234\",\r\n    \"value\" : 10000\r\n  } ]\r\n}")
 	var requestBody QuotasAssignRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -449,7 +449,7 @@ func TestQuotasAPIService_AssignOrganizationsQuotas_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -465,7 +465,7 @@ func TestQuotasAPIService_AssignOrganizationsQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -481,7 +481,7 @@ func TestQuotasAPIService_AssignOrganizationsQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -497,7 +497,7 @@ func TestQuotasAPIService_AssignOrganizationsQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -513,7 +513,7 @@ func TestQuotasAPIService_AssignOrganizationsQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -529,7 +529,7 @@ func TestQuotasAPIService_AssignOrganizationsQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -548,7 +548,7 @@ func TestQuotasAPIService_AssignOrganizationsQuotas_Errors(t *testing.T) {
 func TestQuotasAPIService_GetQuotas(t *testing.T) {
 	const testToken = "test-token"
 
-	responseBodyJSON := []byte("{\n  \"quotas\" : [ {\n    \"accountGroupQuotas\" : [ {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    }, {\n      \"value\" : 10000,\n      \"aid\" : \"12345\"\n    } ],\n    \"organizationQuota\" : {\n      \"value\" : 22500,\n      \"orgId\" : \"10\"\n    }\n  }, {\n    \"accountGroupQuotas\" : [ {\n      \"value\" : 12000,\n      \"aid\" : \"1234\"\n    }, {\n      \"value\" : 10000,\n      \"aid\" : \"12345\"\n    } ],\n    \"organizationQuota\" : {\n      \"value\" : 22500,\n      \"orgId\" : \"10\"\n    }\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  }\n}")
+	responseBodyJSON := []byte("{\r\n  \"quotas\" : [ {\r\n    \"accountGroupQuotas\" : [ {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    }, {\r\n      \"value\" : 10000,\r\n      \"aid\" : \"12345\"\r\n    } ],\r\n    \"organizationQuota\" : {\r\n      \"value\" : 22500,\r\n      \"orgId\" : \"10\"\r\n    }\r\n  }, {\r\n    \"accountGroupQuotas\" : [ {\r\n      \"value\" : 12000,\r\n      \"aid\" : \"1234\"\r\n    }, {\r\n      \"value\" : 10000,\r\n      \"aid\" : \"12345\"\r\n    } ],\r\n    \"organizationQuota\" : {\r\n      \"value\" : 22500,\r\n      \"orgId\" : \"10\"\r\n    }\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  }\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse Quotas
@@ -675,7 +675,7 @@ func TestQuotasAPIService_GetQuotas_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -691,7 +691,7 @@ func TestQuotasAPIService_GetQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -707,7 +707,7 @@ func TestQuotasAPIService_GetQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -723,7 +723,7 @@ func TestQuotasAPIService_GetQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -739,7 +739,7 @@ func TestQuotasAPIService_GetQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -755,7 +755,7 @@ func TestQuotasAPIService_GetQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -774,7 +774,7 @@ func TestQuotasAPIService_GetQuotas_Errors(t *testing.T) {
 func TestQuotasAPIService_UnassignOrganizationsAccountGroupsQuotas(t *testing.T) {
 	const testToken = "test-token"
 
-	requestBodyJSON := []byte("{\n  \"organizations\" : [ {\n    \"orgId\" : \"1234\",\n    \"accountGroups\" : [ \"1234\", \"12345\" ]\n  }, {\n    \"orgId\" : \"1234\",\n    \"accountGroups\" : [ \"1234\", \"12345\" ]\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"organizations\" : [ {\r\n    \"orgId\" : \"1234\",\r\n    \"accountGroups\" : [ \"1234\", \"12345\" ]\r\n  }, {\r\n    \"orgId\" : \"1234\",\r\n    \"accountGroups\" : [ \"1234\", \"12345\" ]\r\n  } ]\r\n}")
 	var requestBody OrganizationsQuotasUnassign
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -833,7 +833,7 @@ func TestQuotasAPIService_UnassignOrganizationsAccountGroupsQuotas(t *testing.T)
 func TestQuotasAPIService_UnassignOrganizationsAccountGroupsQuotas_Errors(t *testing.T) {
 	const testToken = "test-token"
 
-	requestBodyJSON := []byte("{\n  \"organizations\" : [ {\n    \"orgId\" : \"1234\",\n    \"accountGroups\" : [ \"1234\", \"12345\" ]\n  }, {\n    \"orgId\" : \"1234\",\n    \"accountGroups\" : [ \"1234\", \"12345\" ]\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"organizations\" : [ {\r\n    \"orgId\" : \"1234\",\r\n    \"accountGroups\" : [ \"1234\", \"12345\" ]\r\n  }, {\r\n    \"orgId\" : \"1234\",\r\n    \"accountGroups\" : [ \"1234\", \"12345\" ]\r\n  } ]\r\n}")
 	var requestBody OrganizationsQuotasUnassign
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -925,7 +925,7 @@ func TestQuotasAPIService_UnassignOrganizationsAccountGroupsQuotas_Errors(t *tes
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -941,7 +941,7 @@ func TestQuotasAPIService_UnassignOrganizationsAccountGroupsQuotas_Errors(t *tes
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -957,7 +957,7 @@ func TestQuotasAPIService_UnassignOrganizationsAccountGroupsQuotas_Errors(t *tes
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -973,7 +973,7 @@ func TestQuotasAPIService_UnassignOrganizationsAccountGroupsQuotas_Errors(t *tes
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -989,7 +989,7 @@ func TestQuotasAPIService_UnassignOrganizationsAccountGroupsQuotas_Errors(t *tes
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1005,7 +1005,7 @@ func TestQuotasAPIService_UnassignOrganizationsAccountGroupsQuotas_Errors(t *tes
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1024,7 +1024,7 @@ func TestQuotasAPIService_UnassignOrganizationsAccountGroupsQuotas_Errors(t *tes
 func TestQuotasAPIService_UnassignOrganizationsQuotas(t *testing.T) {
 	const testToken = "test-token"
 
-	requestBodyJSON := []byte("{\n  \"organizations\" : [ \"1234\", \"12345\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"organizations\" : [ \"1234\", \"12345\" ]\r\n}")
 	var requestBody QuotasUnassign
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -1083,7 +1083,7 @@ func TestQuotasAPIService_UnassignOrganizationsQuotas(t *testing.T) {
 func TestQuotasAPIService_UnassignOrganizationsQuotas_Errors(t *testing.T) {
 	const testToken = "test-token"
 
-	requestBodyJSON := []byte("{\n  \"organizations\" : [ \"1234\", \"12345\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"organizations\" : [ \"1234\", \"12345\" ]\r\n}")
 	var requestBody QuotasUnassign
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -1175,7 +1175,7 @@ func TestQuotasAPIService_UnassignOrganizationsQuotas_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -1191,7 +1191,7 @@ func TestQuotasAPIService_UnassignOrganizationsQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1207,7 +1207,7 @@ func TestQuotasAPIService_UnassignOrganizationsQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1223,7 +1223,7 @@ func TestQuotasAPIService_UnassignOrganizationsQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1239,7 +1239,7 @@ func TestQuotasAPIService_UnassignOrganizationsQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1255,7 +1255,7 @@ func TestQuotasAPIService_UnassignOrganizationsQuotas_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)

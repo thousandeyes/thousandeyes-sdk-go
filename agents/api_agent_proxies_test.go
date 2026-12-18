@@ -25,7 +25,7 @@ func TestAgentProxiesAPIService_GetAgentsProxies(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"agentProxies\" : [ {\n    \"password\" : \"**********\",\n    \"isLocalConfigured\" : true,\n    \"name\" : \"Test Proxy - Auth Type - BASIC\",\n    \"location\" : \"proxy.thousandeyes.com:3128\",\n    \"lastModified\" : \"2022-07-17T22:00:54Z\",\n    \"authType\" : \"basic\",\n    \"type\" : \"static\",\n    \"aid\" : \"1234\",\n    \"bypassList\" : [ \"10.0.0.0/16\", \"*.thousandeyes.com\" ],\n    \"user\" : \"user1\",\n    \"proxyId\" : \"281474976710706\"\n  }, {\n    \"password\" : \"**********\",\n    \"isLocalConfigured\" : true,\n    \"name\" : \"Test Proxy - Auth Type - BASIC\",\n    \"location\" : \"proxy.thousandeyes.com:3128\",\n    \"lastModified\" : \"2022-07-17T22:00:54Z\",\n    \"authType\" : \"basic\",\n    \"type\" : \"static\",\n    \"aid\" : \"1234\",\n    \"bypassList\" : [ \"10.0.0.0/16\", \"*.thousandeyes.com\" ],\n    \"user\" : \"user1\",\n    \"proxyId\" : \"281474976710706\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"agentProxies\" : [ {\r\n    \"password\" : \"**********\",\r\n    \"isLocalConfigured\" : true,\r\n    \"name\" : \"Test Proxy - Auth Type - BASIC\",\r\n    \"location\" : \"proxy.thousandeyes.com:3128\",\r\n    \"lastModified\" : \"2022-07-17T22:00:54Z\",\r\n    \"authType\" : \"basic\",\r\n    \"type\" : \"static\",\r\n    \"aid\" : \"1234\",\r\n    \"bypassList\" : [ \"10.0.0.0/16\", \"*.thousandeyes.com\" ],\r\n    \"user\" : \"user1\",\r\n    \"proxyId\" : \"281474976710706\"\r\n  }, {\r\n    \"password\" : \"**********\",\r\n    \"isLocalConfigured\" : true,\r\n    \"name\" : \"Test Proxy - Auth Type - BASIC\",\r\n    \"location\" : \"proxy.thousandeyes.com:3128\",\r\n    \"lastModified\" : \"2022-07-17T22:00:54Z\",\r\n    \"authType\" : \"basic\",\r\n    \"type\" : \"static\",\r\n    \"aid\" : \"1234\",\r\n    \"bypassList\" : [ \"10.0.0.0/16\", \"*.thousandeyes.com\" ],\r\n    \"user\" : \"user1\",\r\n    \"proxyId\" : \"281474976710706\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AgentProxies
@@ -159,7 +159,7 @@ func TestAgentProxiesAPIService_GetAgentsProxies_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -175,7 +175,7 @@ func TestAgentProxiesAPIService_GetAgentsProxies_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -191,7 +191,7 @@ func TestAgentProxiesAPIService_GetAgentsProxies_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -207,7 +207,7 @@ func TestAgentProxiesAPIService_GetAgentsProxies_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -223,7 +223,7 @@ func TestAgentProxiesAPIService_GetAgentsProxies_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -239,7 +239,7 @@ func TestAgentProxiesAPIService_GetAgentsProxies_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

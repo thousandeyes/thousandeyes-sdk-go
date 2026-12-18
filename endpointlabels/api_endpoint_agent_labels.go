@@ -32,6 +32,7 @@ type ApiCreateEndpointLabelRequest struct {
 	ApiService *EndpointAgentLabelsAPIService
 	aid *string
 	labelRequest *LabelRequest
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -48,6 +49,53 @@ func (r ApiCreateEndpointLabelRequest) LabelRequest(labelRequest LabelRequest) A
 
 func (r ApiCreateEndpointLabelRequest) Execute() (*LabelResponse, *http.Response, error) {
 	return r.ApiService.CreateEndpointLabelExecute(r)
+}
+
+// ExecuteContext runs CreateEndpointLabel with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateEndpointLabelRequest) ExecuteContext(ctx context.Context) (*LabelResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateEndpointLabelRequest) Options(opts client.CallOptions) ApiCreateEndpointLabelRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateEndpointLabelRequest) WithContext(ctx context.Context) ApiCreateEndpointLabelRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateEndpointLabelRequest) WithHeader(name, value string) ApiCreateEndpointLabelRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateEndpointLabelRequest) WithHeaderValues(name string, values ...string) ApiCreateEndpointLabelRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateEndpointLabelRequest) WithBearerToken(token string) ApiCreateEndpointLabelRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateEndpointLabelRequest) WithContentType(contentType string) ApiCreateEndpointLabelRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateEndpointLabelRequest) WithAccept(accept string) ApiCreateEndpointLabelRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -101,6 +149,9 @@ func (a *EndpointAgentLabelsAPIService) CreateEndpointLabelExecute(r ApiCreateEn
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.labelRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -108,6 +159,13 @@ func (a *EndpointAgentLabelsAPIService) CreateEndpointLabelExecute(r ApiCreateEn
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -157,6 +215,7 @@ type ApiDeleteEndpointLabelRequest struct {
 	ApiService *EndpointAgentLabelsAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -167,6 +226,53 @@ func (r ApiDeleteEndpointLabelRequest) Aid(aid string) ApiDeleteEndpointLabelReq
 
 func (r ApiDeleteEndpointLabelRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteEndpointLabelExecute(r)
+}
+
+// ExecuteContext runs DeleteEndpointLabel with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteEndpointLabelRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteEndpointLabelRequest) Options(opts client.CallOptions) ApiDeleteEndpointLabelRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteEndpointLabelRequest) WithContext(ctx context.Context) ApiDeleteEndpointLabelRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteEndpointLabelRequest) WithHeader(name, value string) ApiDeleteEndpointLabelRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteEndpointLabelRequest) WithHeaderValues(name string, values ...string) ApiDeleteEndpointLabelRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteEndpointLabelRequest) WithBearerToken(token string) ApiDeleteEndpointLabelRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteEndpointLabelRequest) WithContentType(contentType string) ApiDeleteEndpointLabelRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteEndpointLabelRequest) WithAccept(accept string) ApiDeleteEndpointLabelRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -221,11 +327,21 @@ func (a *EndpointAgentLabelsAPIService) DeleteEndpointLabelExecute(r ApiDeleteEn
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -267,6 +383,7 @@ type ApiGetEndpointLabelRequest struct {
 	id string
 	expand *[]ExpandLabelOptions
 	aid *string
+	options client.CallOptions
 }
 
 // This parameter is optional and determines whether to include additional details in the response. To specify multiple expansions, you can either separate the values with commas or specify the parameter multiple times.
@@ -283,6 +400,53 @@ func (r ApiGetEndpointLabelRequest) Aid(aid string) ApiGetEndpointLabelRequest {
 
 func (r ApiGetEndpointLabelRequest) Execute() (*LabelResponse, *http.Response, error) {
 	return r.ApiService.GetEndpointLabelExecute(r)
+}
+
+// ExecuteContext runs GetEndpointLabel with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetEndpointLabelRequest) ExecuteContext(ctx context.Context) (*LabelResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetEndpointLabelRequest) Options(opts client.CallOptions) ApiGetEndpointLabelRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetEndpointLabelRequest) WithContext(ctx context.Context) ApiGetEndpointLabelRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetEndpointLabelRequest) WithHeader(name, value string) ApiGetEndpointLabelRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetEndpointLabelRequest) WithHeaderValues(name string, values ...string) ApiGetEndpointLabelRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetEndpointLabelRequest) WithBearerToken(token string) ApiGetEndpointLabelRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetEndpointLabelRequest) WithContentType(contentType string) ApiGetEndpointLabelRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetEndpointLabelRequest) WithAccept(accept string) ApiGetEndpointLabelRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -341,11 +505,21 @@ func (a *EndpointAgentLabelsAPIService) GetEndpointLabelExecute(r ApiGetEndpoint
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -397,7 +571,7 @@ type ApiGetEndpointLabelsRequest struct {
 	cursor *string
 	expand *[]ExpandLabelOptions
 	aid *string
-	ctx context.Context
+	options client.CallOptions
 }
 
 // (Optional) Maximum number of objects to return.
@@ -428,9 +602,51 @@ func (r ApiGetEndpointLabelsRequest) Execute() (*Labels, *http.Response, error) 
 	return r.ApiService.GetEndpointLabelsExecute(r)
 }
 
+// ExecuteContext runs GetEndpointLabels with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetEndpointLabelsRequest) ExecuteContext(ctx context.Context) (*Labels, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetEndpointLabelsRequest) Options(opts client.CallOptions) ApiGetEndpointLabelsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetEndpointLabelsRequest) WithContext(ctx context.Context) ApiGetEndpointLabelsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetEndpointLabelsRequest) WithHeader(name, value string) ApiGetEndpointLabelsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetEndpointLabelsRequest) WithHeaderValues(name string, values ...string) ApiGetEndpointLabelsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetEndpointLabelsRequest) WithBearerToken(token string) ApiGetEndpointLabelsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetEndpointLabelsRequest) WithContentType(contentType string) ApiGetEndpointLabelsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetEndpointLabelsRequest) WithAccept(accept string) ApiGetEndpointLabelsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetEndpointLabelsRequest) Paginated() *pagination.Pager[Labels] {
@@ -528,13 +744,20 @@ func (a *EndpointAgentLabelsAPIService) GetEndpointLabelsExecute(r ApiGetEndpoin
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -582,6 +805,7 @@ type ApiUpdateEndpointLabelRequest struct {
 	id string
 	aid *string
 	label *Label
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -598,6 +822,53 @@ func (r ApiUpdateEndpointLabelRequest) Label(label Label) ApiUpdateEndpointLabel
 
 func (r ApiUpdateEndpointLabelRequest) Execute() (*LabelResponse, *http.Response, error) {
 	return r.ApiService.UpdateEndpointLabelExecute(r)
+}
+
+// ExecuteContext runs UpdateEndpointLabel with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateEndpointLabelRequest) ExecuteContext(ctx context.Context) (*LabelResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateEndpointLabelRequest) Options(opts client.CallOptions) ApiUpdateEndpointLabelRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateEndpointLabelRequest) WithContext(ctx context.Context) ApiUpdateEndpointLabelRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateEndpointLabelRequest) WithHeader(name, value string) ApiUpdateEndpointLabelRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateEndpointLabelRequest) WithHeaderValues(name string, values ...string) ApiUpdateEndpointLabelRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateEndpointLabelRequest) WithBearerToken(token string) ApiUpdateEndpointLabelRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateEndpointLabelRequest) WithContentType(contentType string) ApiUpdateEndpointLabelRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateEndpointLabelRequest) WithAccept(accept string) ApiUpdateEndpointLabelRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -653,6 +924,9 @@ func (a *EndpointAgentLabelsAPIService) UpdateEndpointLabelExecute(r ApiUpdateEn
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.label
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -660,6 +934,13 @@ func (a *EndpointAgentLabelsAPIService) UpdateEndpointLabelExecute(r ApiUpdateEn
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

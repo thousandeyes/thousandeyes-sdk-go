@@ -25,7 +25,7 @@ func TestEndpointRealUserTestsAPIService_GetEndpointRealUserTests(t *testing.T) 
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"realUserTests\" : [ {\n    \"includedDomains\" : [ \"example.com\", \"example.com\" ],\n    \"profileId\" : \"73421\",\n    \"monitoringSettings\" : {\n      \"monitoringSettingsId\" : \"1f5c1b5d-8a0d-4d6b-a3be-56b060f7f2c9\",\n      \"monitoringSettingsType\" : \"agent-tags\",\n      \"tagIds\" : [ \"49d9e7d2-7df5-43df-9b37-aa596b929062\" ],\n      \"labelIds\" : [ \"567\" ]\n    },\n    \"name\" : \"Corporate domains\",\n    \"excludedDomains\" : [ \"static.example.com\", \"static.example.com\" ],\n    \"aid\" : \"1234\"\n  }, {\n    \"includedDomains\" : [ \"example.com\", \"example.com\" ],\n    \"profileId\" : \"73421\",\n    \"monitoringSettings\" : {\n      \"monitoringSettingsId\" : \"1f5c1b5d-8a0d-4d6b-a3be-56b060f7f2c9\",\n      \"monitoringSettingsType\" : \"agent-tags\",\n      \"tagIds\" : [ \"49d9e7d2-7df5-43df-9b37-aa596b929062\" ],\n      \"labelIds\" : [ \"567\" ]\n    },\n    \"name\" : \"Corporate domains\",\n    \"excludedDomains\" : [ \"static.example.com\", \"static.example.com\" ],\n    \"aid\" : \"1234\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"realUserTests\" : [ {\r\n    \"includedDomains\" : [ \"example.com\", \"example.com\" ],\r\n    \"profileId\" : \"73421\",\r\n    \"monitoringSettings\" : {\r\n      \"monitoringSettingsId\" : \"1f5c1b5d-8a0d-4d6b-a3be-56b060f7f2c9\",\r\n      \"monitoringSettingsType\" : \"agent-tags\",\r\n      \"tagIds\" : [ \"49d9e7d2-7df5-43df-9b37-aa596b929062\" ],\r\n      \"labelIds\" : [ \"567\" ]\r\n    },\r\n    \"name\" : \"Corporate domains\",\r\n    \"excludedDomains\" : [ \"static.example.com\", \"static.example.com\" ],\r\n    \"aid\" : \"1234\"\r\n  }, {\r\n    \"includedDomains\" : [ \"example.com\", \"example.com\" ],\r\n    \"profileId\" : \"73421\",\r\n    \"monitoringSettings\" : {\r\n      \"monitoringSettingsId\" : \"1f5c1b5d-8a0d-4d6b-a3be-56b060f7f2c9\",\r\n      \"monitoringSettingsType\" : \"agent-tags\",\r\n      \"tagIds\" : [ \"49d9e7d2-7df5-43df-9b37-aa596b929062\" ],\r\n      \"labelIds\" : [ \"567\" ]\r\n    },\r\n    \"name\" : \"Corporate domains\",\r\n    \"excludedDomains\" : [ \"static.example.com\", \"static.example.com\" ],\r\n    \"aid\" : \"1234\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse EndpointRealUserTestsResponse
@@ -159,7 +159,7 @@ func TestEndpointRealUserTestsAPIService_GetEndpointRealUserTests_Errors(t *test
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -175,7 +175,7 @@ func TestEndpointRealUserTestsAPIService_GetEndpointRealUserTests_Errors(t *test
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -191,7 +191,7 @@ func TestEndpointRealUserTestsAPIService_GetEndpointRealUserTests_Errors(t *test
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -207,7 +207,7 @@ func TestEndpointRealUserTestsAPIService_GetEndpointRealUserTests_Errors(t *test
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)

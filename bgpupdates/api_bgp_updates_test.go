@@ -38,7 +38,7 @@ func TestBGPUpdatesAPIService_GetBgpUpdates(t *testing.T) {
 	var updateType []BgpUpdateType
 	var monitorIds []string = []string{"101"}
 	var communities []string = []string{"64512:100"}
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"next\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"previous\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"updates\" : [ {\n    \"monitorId\" : \"101\",\n    \"prefix\" : \"192.0.2.0/24\",\n    \"asPath\" : [ 64512, 64513 ],\n    \"originAs\" : 64512,\n    \"monitor\" : {\n      \"monitorId\" : \"101\",\n      \"ipAddress\" : \"10.0.0.1\",\n      \"asn\" : 64512,\n      \"monitorType\" : \"private\",\n      \"monitorName\" : \"Private monitor\",\n      \"countryId\" : \"US\"\n    },\n    \"rpkiStatus\" : \"Valid\",\n    \"communities\" : [ \"64512:100\" ],\n    \"updateType\" : \"announcement\",\n    \"timestamp\" : \"2024-05-31T16:08:37Z\"\n  }, {\n    \"monitorId\" : \"101\",\n    \"prefix\" : \"192.0.2.0/24\",\n    \"asPath\" : [ 64512, 64513 ],\n    \"originAs\" : 64512,\n    \"monitor\" : {\n      \"monitorId\" : \"101\",\n      \"ipAddress\" : \"10.0.0.1\",\n      \"asn\" : 64512,\n      \"monitorType\" : \"private\",\n      \"monitorName\" : \"Private monitor\",\n      \"countryId\" : \"US\"\n    },\n    \"rpkiStatus\" : \"Valid\",\n    \"communities\" : [ \"64512:100\" ],\n    \"updateType\" : \"announcement\",\n    \"timestamp\" : \"2024-05-31T16:08:37Z\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"next\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    },\r\n    \"previous\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    },\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"updates\" : [ {\r\n    \"monitorId\" : \"101\",\r\n    \"prefix\" : \"192.0.2.0/24\",\r\n    \"asPath\" : [ 64512, 64513 ],\r\n    \"originAs\" : 64512,\r\n    \"monitor\" : {\r\n      \"monitorId\" : \"101\",\r\n      \"ipAddress\" : \"10.0.0.1\",\r\n      \"asn\" : 64512,\r\n      \"monitorType\" : \"private\",\r\n      \"monitorName\" : \"Private monitor\",\r\n      \"countryId\" : \"US\"\r\n    },\r\n    \"rpkiStatus\" : \"Valid\",\r\n    \"communities\" : [ \"64512:100\" ],\r\n    \"updateType\" : \"announcement\",\r\n    \"timestamp\" : \"2024-05-31T16:08:37Z\"\r\n  }, {\r\n    \"monitorId\" : \"101\",\r\n    \"prefix\" : \"192.0.2.0/24\",\r\n    \"asPath\" : [ 64512, 64513 ],\r\n    \"originAs\" : 64512,\r\n    \"monitor\" : {\r\n      \"monitorId\" : \"101\",\r\n      \"ipAddress\" : \"10.0.0.1\",\r\n      \"asn\" : 64512,\r\n      \"monitorType\" : \"private\",\r\n      \"monitorName\" : \"Private monitor\",\r\n      \"countryId\" : \"US\"\r\n    },\r\n    \"rpkiStatus\" : \"Valid\",\r\n    \"communities\" : [ \"64512:100\" ],\r\n    \"updateType\" : \"announcement\",\r\n    \"timestamp\" : \"2024-05-31T16:08:37Z\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse BgpUpdates
@@ -208,7 +208,7 @@ func TestBGPUpdatesAPIService_GetBgpUpdates_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -224,7 +224,7 @@ func TestBGPUpdatesAPIService_GetBgpUpdates_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -240,7 +240,7 @@ func TestBGPUpdatesAPIService_GetBgpUpdates_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -256,7 +256,7 @@ func TestBGPUpdatesAPIService_GetBgpUpdates_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -272,7 +272,7 @@ func TestBGPUpdatesAPIService_GetBgpUpdates_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -288,7 +288,7 @@ func TestBGPUpdatesAPIService_GetBgpUpdates_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -304,7 +304,7 @@ func TestBGPUpdatesAPIService_GetBgpUpdates_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

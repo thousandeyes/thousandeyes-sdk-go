@@ -11,6 +11,7 @@ package connectors
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -29,6 +30,7 @@ type ApiCreatePanoramaConnectorRequest struct {
 	ApiService *PanoramaConnectorsAPIService
 	panoramaConnector *PanoramaConnector
 	aid *string
+	options client.CallOptions
 }
 
 // Panorama connector configuration.
@@ -45,6 +47,53 @@ func (r ApiCreatePanoramaConnectorRequest) Aid(aid string) ApiCreatePanoramaConn
 
 func (r ApiCreatePanoramaConnectorRequest) Execute() (*PanoramaConnector, *http.Response, error) {
 	return r.ApiService.CreatePanoramaConnectorExecute(r)
+}
+
+// ExecuteContext runs CreatePanoramaConnector with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreatePanoramaConnectorRequest) ExecuteContext(ctx context.Context) (*PanoramaConnector, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreatePanoramaConnectorRequest) Options(opts client.CallOptions) ApiCreatePanoramaConnectorRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreatePanoramaConnectorRequest) WithContext(ctx context.Context) ApiCreatePanoramaConnectorRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreatePanoramaConnectorRequest) WithHeader(name, value string) ApiCreatePanoramaConnectorRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreatePanoramaConnectorRequest) WithHeaderValues(name string, values ...string) ApiCreatePanoramaConnectorRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreatePanoramaConnectorRequest) WithBearerToken(token string) ApiCreatePanoramaConnectorRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreatePanoramaConnectorRequest) WithContentType(contentType string) ApiCreatePanoramaConnectorRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreatePanoramaConnectorRequest) WithAccept(accept string) ApiCreatePanoramaConnectorRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -101,6 +150,9 @@ func (a *PanoramaConnectorsAPIService) CreatePanoramaConnectorExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.panoramaConnector
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -108,6 +160,13 @@ func (a *PanoramaConnectorsAPIService) CreatePanoramaConnectorExecute(r ApiCreat
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -161,6 +220,7 @@ type ApiDeletePanoramaConnectorRequest struct {
 	ApiService *PanoramaConnectorsAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -171,6 +231,53 @@ func (r ApiDeletePanoramaConnectorRequest) Aid(aid string) ApiDeletePanoramaConn
 
 func (r ApiDeletePanoramaConnectorRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeletePanoramaConnectorExecute(r)
+}
+
+// ExecuteContext runs DeletePanoramaConnector with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeletePanoramaConnectorRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeletePanoramaConnectorRequest) Options(opts client.CallOptions) ApiDeletePanoramaConnectorRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeletePanoramaConnectorRequest) WithContext(ctx context.Context) ApiDeletePanoramaConnectorRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeletePanoramaConnectorRequest) WithHeader(name, value string) ApiDeletePanoramaConnectorRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeletePanoramaConnectorRequest) WithHeaderValues(name string, values ...string) ApiDeletePanoramaConnectorRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeletePanoramaConnectorRequest) WithBearerToken(token string) ApiDeletePanoramaConnectorRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeletePanoramaConnectorRequest) WithContentType(contentType string) ApiDeletePanoramaConnectorRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeletePanoramaConnectorRequest) WithAccept(accept string) ApiDeletePanoramaConnectorRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -224,11 +331,21 @@ func (a *PanoramaConnectorsAPIService) DeletePanoramaConnectorExecute(r ApiDelet
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -273,6 +390,7 @@ type ApiGetPanoramaConnectorRequest struct {
 	ApiService *PanoramaConnectorsAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -283,6 +401,53 @@ func (r ApiGetPanoramaConnectorRequest) Aid(aid string) ApiGetPanoramaConnectorR
 
 func (r ApiGetPanoramaConnectorRequest) Execute() (*PanoramaConnector, *http.Response, error) {
 	return r.ApiService.GetPanoramaConnectorExecute(r)
+}
+
+// ExecuteContext runs GetPanoramaConnector with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetPanoramaConnectorRequest) ExecuteContext(ctx context.Context) (*PanoramaConnector, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetPanoramaConnectorRequest) Options(opts client.CallOptions) ApiGetPanoramaConnectorRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetPanoramaConnectorRequest) WithContext(ctx context.Context) ApiGetPanoramaConnectorRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetPanoramaConnectorRequest) WithHeader(name, value string) ApiGetPanoramaConnectorRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetPanoramaConnectorRequest) WithHeaderValues(name string, values ...string) ApiGetPanoramaConnectorRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetPanoramaConnectorRequest) WithBearerToken(token string) ApiGetPanoramaConnectorRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetPanoramaConnectorRequest) WithContentType(contentType string) ApiGetPanoramaConnectorRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetPanoramaConnectorRequest) WithAccept(accept string) ApiGetPanoramaConnectorRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -338,11 +503,21 @@ func (a *PanoramaConnectorsAPIService) GetPanoramaConnectorExecute(r ApiGetPanor
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -396,6 +571,7 @@ type ApiGetPanoramaConnectorOperationsRequest struct {
 	ApiService *PanoramaConnectorsAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -406,6 +582,53 @@ func (r ApiGetPanoramaConnectorOperationsRequest) Aid(aid string) ApiGetPanorama
 
 func (r ApiGetPanoramaConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
 	return r.ApiService.GetPanoramaConnectorOperationsExecute(r)
+}
+
+// ExecuteContext runs GetPanoramaConnectorOperations with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetPanoramaConnectorOperationsRequest) ExecuteContext(ctx context.Context) (*Assignments, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetPanoramaConnectorOperationsRequest) Options(opts client.CallOptions) ApiGetPanoramaConnectorOperationsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetPanoramaConnectorOperationsRequest) WithContext(ctx context.Context) ApiGetPanoramaConnectorOperationsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetPanoramaConnectorOperationsRequest) WithHeader(name, value string) ApiGetPanoramaConnectorOperationsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetPanoramaConnectorOperationsRequest) WithHeaderValues(name string, values ...string) ApiGetPanoramaConnectorOperationsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetPanoramaConnectorOperationsRequest) WithBearerToken(token string) ApiGetPanoramaConnectorOperationsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetPanoramaConnectorOperationsRequest) WithContentType(contentType string) ApiGetPanoramaConnectorOperationsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetPanoramaConnectorOperationsRequest) WithAccept(accept string) ApiGetPanoramaConnectorOperationsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -461,11 +684,21 @@ func (a *PanoramaConnectorsAPIService) GetPanoramaConnectorOperationsExecute(r A
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -518,6 +751,7 @@ type ApiGetPanoramaConnectorsRequest struct {
 
 	ApiService *PanoramaConnectorsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -528,6 +762,53 @@ func (r ApiGetPanoramaConnectorsRequest) Aid(aid string) ApiGetPanoramaConnector
 
 func (r ApiGetPanoramaConnectorsRequest) Execute() (*PanoramaConnectors, *http.Response, error) {
 	return r.ApiService.GetPanoramaConnectorsExecute(r)
+}
+
+// ExecuteContext runs GetPanoramaConnectors with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetPanoramaConnectorsRequest) ExecuteContext(ctx context.Context) (*PanoramaConnectors, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetPanoramaConnectorsRequest) Options(opts client.CallOptions) ApiGetPanoramaConnectorsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetPanoramaConnectorsRequest) WithContext(ctx context.Context) ApiGetPanoramaConnectorsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetPanoramaConnectorsRequest) WithHeader(name, value string) ApiGetPanoramaConnectorsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetPanoramaConnectorsRequest) WithHeaderValues(name string, values ...string) ApiGetPanoramaConnectorsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetPanoramaConnectorsRequest) WithBearerToken(token string) ApiGetPanoramaConnectorsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetPanoramaConnectorsRequest) WithContentType(contentType string) ApiGetPanoramaConnectorsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetPanoramaConnectorsRequest) WithAccept(accept string) ApiGetPanoramaConnectorsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -581,11 +862,21 @@ func (a *PanoramaConnectorsAPIService) GetPanoramaConnectorsExecute(r ApiGetPano
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -640,6 +931,7 @@ type ApiSetPanoramaConnectorOperationsRequest struct {
 	id string
 	requestBody *[]string
 	aid *string
+	options client.CallOptions
 }
 
 // List of operation IDs to assign to the connector.
@@ -656,6 +948,53 @@ func (r ApiSetPanoramaConnectorOperationsRequest) Aid(aid string) ApiSetPanorama
 
 func (r ApiSetPanoramaConnectorOperationsRequest) Execute() (*Assignments, *http.Response, error) {
 	return r.ApiService.SetPanoramaConnectorOperationsExecute(r)
+}
+
+// ExecuteContext runs SetPanoramaConnectorOperations with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiSetPanoramaConnectorOperationsRequest) ExecuteContext(ctx context.Context) (*Assignments, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiSetPanoramaConnectorOperationsRequest) Options(opts client.CallOptions) ApiSetPanoramaConnectorOperationsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiSetPanoramaConnectorOperationsRequest) WithContext(ctx context.Context) ApiSetPanoramaConnectorOperationsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiSetPanoramaConnectorOperationsRequest) WithHeader(name, value string) ApiSetPanoramaConnectorOperationsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiSetPanoramaConnectorOperationsRequest) WithHeaderValues(name string, values ...string) ApiSetPanoramaConnectorOperationsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiSetPanoramaConnectorOperationsRequest) WithBearerToken(token string) ApiSetPanoramaConnectorOperationsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiSetPanoramaConnectorOperationsRequest) WithContentType(contentType string) ApiSetPanoramaConnectorOperationsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiSetPanoramaConnectorOperationsRequest) WithAccept(accept string) ApiSetPanoramaConnectorOperationsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -714,6 +1053,9 @@ func (a *PanoramaConnectorsAPIService) SetPanoramaConnectorOperationsExecute(r A
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.requestBody
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -721,6 +1063,13 @@ func (a *PanoramaConnectorsAPIService) SetPanoramaConnectorOperationsExecute(r A
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -775,6 +1124,7 @@ type ApiUpdatePanoramaConnectorRequest struct {
 	id string
 	panoramaConnector *PanoramaConnector
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUpdatePanoramaConnectorRequest) PanoramaConnector(panoramaConnector PanoramaConnector) ApiUpdatePanoramaConnectorRequest {
@@ -790,6 +1140,53 @@ func (r ApiUpdatePanoramaConnectorRequest) Aid(aid string) ApiUpdatePanoramaConn
 
 func (r ApiUpdatePanoramaConnectorRequest) Execute() (*PanoramaConnector, *http.Response, error) {
 	return r.ApiService.UpdatePanoramaConnectorExecute(r)
+}
+
+// ExecuteContext runs UpdatePanoramaConnector with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdatePanoramaConnectorRequest) ExecuteContext(ctx context.Context) (*PanoramaConnector, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdatePanoramaConnectorRequest) Options(opts client.CallOptions) ApiUpdatePanoramaConnectorRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdatePanoramaConnectorRequest) WithContext(ctx context.Context) ApiUpdatePanoramaConnectorRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdatePanoramaConnectorRequest) WithHeader(name, value string) ApiUpdatePanoramaConnectorRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdatePanoramaConnectorRequest) WithHeaderValues(name string, values ...string) ApiUpdatePanoramaConnectorRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdatePanoramaConnectorRequest) WithBearerToken(token string) ApiUpdatePanoramaConnectorRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdatePanoramaConnectorRequest) WithContentType(contentType string) ApiUpdatePanoramaConnectorRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdatePanoramaConnectorRequest) WithAccept(accept string) ApiUpdatePanoramaConnectorRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -848,6 +1245,9 @@ func (a *PanoramaConnectorsAPIService) UpdatePanoramaConnectorExecute(r ApiUpdat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.panoramaConnector
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -855,6 +1255,13 @@ func (a *PanoramaConnectorsAPIService) UpdatePanoramaConnectorExecute(r ApiUpdat
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

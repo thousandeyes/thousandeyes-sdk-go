@@ -11,6 +11,7 @@ package tests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -30,6 +31,7 @@ type ApiCreateDnsTraceTestRequest struct {
 	dnsTraceTestRequest *DnsTraceTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 func (r ApiCreateDnsTraceTestRequest) DnsTraceTestRequest(dnsTraceTestRequest DnsTraceTestRequest) ApiCreateDnsTraceTestRequest {
@@ -51,6 +53,53 @@ func (r ApiCreateDnsTraceTestRequest) Expand(expand []ExpandTestOptions) ApiCrea
 
 func (r ApiCreateDnsTraceTestRequest) Execute() (*DnsTraceTestResponse, *http.Response, error) {
 	return r.ApiService.CreateDnsTraceTestExecute(r)
+}
+
+// ExecuteContext runs CreateDnsTraceTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateDnsTraceTestRequest) ExecuteContext(ctx context.Context) (*DnsTraceTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateDnsTraceTestRequest) Options(opts client.CallOptions) ApiCreateDnsTraceTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateDnsTraceTestRequest) WithContext(ctx context.Context) ApiCreateDnsTraceTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateDnsTraceTestRequest) WithHeader(name, value string) ApiCreateDnsTraceTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateDnsTraceTestRequest) WithHeaderValues(name string, values ...string) ApiCreateDnsTraceTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateDnsTraceTestRequest) WithBearerToken(token string) ApiCreateDnsTraceTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateDnsTraceTestRequest) WithContentType(contentType string) ApiCreateDnsTraceTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateDnsTraceTestRequest) WithAccept(accept string) ApiCreateDnsTraceTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -110,6 +159,9 @@ func (a *DNSTraceTestsAPIService) CreateDnsTraceTestExecute(r ApiCreateDnsTraceT
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.dnsTraceTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -117,6 +169,13 @@ func (a *DNSTraceTestsAPIService) CreateDnsTraceTestExecute(r ApiCreateDnsTraceT
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -178,6 +237,7 @@ type ApiDeleteDnsTraceTestRequest struct {
 	ApiService *DNSTraceTestsAPIService
 	testId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -188,6 +248,53 @@ func (r ApiDeleteDnsTraceTestRequest) Aid(aid string) ApiDeleteDnsTraceTestReque
 
 func (r ApiDeleteDnsTraceTestRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteDnsTraceTestExecute(r)
+}
+
+// ExecuteContext runs DeleteDnsTraceTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteDnsTraceTestRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteDnsTraceTestRequest) Options(opts client.CallOptions) ApiDeleteDnsTraceTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteDnsTraceTestRequest) WithContext(ctx context.Context) ApiDeleteDnsTraceTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteDnsTraceTestRequest) WithHeader(name, value string) ApiDeleteDnsTraceTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteDnsTraceTestRequest) WithHeaderValues(name string, values ...string) ApiDeleteDnsTraceTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteDnsTraceTestRequest) WithBearerToken(token string) ApiDeleteDnsTraceTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteDnsTraceTestRequest) WithContentType(contentType string) ApiDeleteDnsTraceTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteDnsTraceTestRequest) WithAccept(accept string) ApiDeleteDnsTraceTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -241,11 +348,21 @@ func (a *DNSTraceTestsAPIService) DeleteDnsTraceTestExecute(r ApiDeleteDnsTraceT
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -296,6 +413,7 @@ type ApiGetDnsTraceTestRequest struct {
 	aid *string
 	versionId *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -318,6 +436,53 @@ func (r ApiGetDnsTraceTestRequest) Expand(expand []ExpandTestOptions) ApiGetDnsT
 
 func (r ApiGetDnsTraceTestRequest) Execute() (*DnsTraceTestResponse, *http.Response, error) {
 	return r.ApiService.GetDnsTraceTestExecute(r)
+}
+
+// ExecuteContext runs GetDnsTraceTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetDnsTraceTestRequest) ExecuteContext(ctx context.Context) (*DnsTraceTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetDnsTraceTestRequest) Options(opts client.CallOptions) ApiGetDnsTraceTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetDnsTraceTestRequest) WithContext(ctx context.Context) ApiGetDnsTraceTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetDnsTraceTestRequest) WithHeader(name, value string) ApiGetDnsTraceTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetDnsTraceTestRequest) WithHeaderValues(name string, values ...string) ApiGetDnsTraceTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetDnsTraceTestRequest) WithBearerToken(token string) ApiGetDnsTraceTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetDnsTraceTestRequest) WithContentType(contentType string) ApiGetDnsTraceTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetDnsTraceTestRequest) WithAccept(accept string) ApiGetDnsTraceTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -379,11 +544,21 @@ func (a *DNSTraceTestsAPIService) GetDnsTraceTestExecute(r ApiGetDnsTraceTestReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -440,6 +615,7 @@ type ApiGetDnsTraceTestsRequest struct {
 
 	ApiService *DNSTraceTestsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -450,6 +626,53 @@ func (r ApiGetDnsTraceTestsRequest) Aid(aid string) ApiGetDnsTraceTestsRequest {
 
 func (r ApiGetDnsTraceTestsRequest) Execute() (*DnsTraceTests, *http.Response, error) {
 	return r.ApiService.GetDnsTraceTestsExecute(r)
+}
+
+// ExecuteContext runs GetDnsTraceTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetDnsTraceTestsRequest) ExecuteContext(ctx context.Context) (*DnsTraceTests, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetDnsTraceTestsRequest) Options(opts client.CallOptions) ApiGetDnsTraceTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetDnsTraceTestsRequest) WithContext(ctx context.Context) ApiGetDnsTraceTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetDnsTraceTestsRequest) WithHeader(name, value string) ApiGetDnsTraceTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetDnsTraceTestsRequest) WithHeaderValues(name string, values ...string) ApiGetDnsTraceTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetDnsTraceTestsRequest) WithBearerToken(token string) ApiGetDnsTraceTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetDnsTraceTestsRequest) WithContentType(contentType string) ApiGetDnsTraceTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetDnsTraceTestsRequest) WithAccept(accept string) ApiGetDnsTraceTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -506,11 +729,21 @@ func (a *DNSTraceTestsAPIService) GetDnsTraceTestsExecute(r ApiGetDnsTraceTestsR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -570,6 +803,7 @@ type ApiUpdateDnsTraceTestRequest struct {
 	dnsTraceTestRequest *DnsTraceTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 func (r ApiUpdateDnsTraceTestRequest) DnsTraceTestRequest(dnsTraceTestRequest DnsTraceTestRequest) ApiUpdateDnsTraceTestRequest {
@@ -591,6 +825,53 @@ func (r ApiUpdateDnsTraceTestRequest) Expand(expand []ExpandTestOptions) ApiUpda
 
 func (r ApiUpdateDnsTraceTestRequest) Execute() (*DnsTraceTestResponse, *http.Response, error) {
 	return r.ApiService.UpdateDnsTraceTestExecute(r)
+}
+
+// ExecuteContext runs UpdateDnsTraceTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateDnsTraceTestRequest) ExecuteContext(ctx context.Context) (*DnsTraceTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateDnsTraceTestRequest) Options(opts client.CallOptions) ApiUpdateDnsTraceTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateDnsTraceTestRequest) WithContext(ctx context.Context) ApiUpdateDnsTraceTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateDnsTraceTestRequest) WithHeader(name, value string) ApiUpdateDnsTraceTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateDnsTraceTestRequest) WithHeaderValues(name string, values ...string) ApiUpdateDnsTraceTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateDnsTraceTestRequest) WithBearerToken(token string) ApiUpdateDnsTraceTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateDnsTraceTestRequest) WithContentType(contentType string) ApiUpdateDnsTraceTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateDnsTraceTestRequest) WithAccept(accept string) ApiUpdateDnsTraceTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -653,6 +934,9 @@ func (a *DNSTraceTestsAPIService) UpdateDnsTraceTestExecute(r ApiUpdateDnsTraceT
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.dnsTraceTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -660,6 +944,13 @@ func (a *DNSTraceTestsAPIService) UpdateDnsTraceTestExecute(r ApiUpdateDnsTraceT
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

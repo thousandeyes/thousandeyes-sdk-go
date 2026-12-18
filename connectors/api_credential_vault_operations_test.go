@@ -28,12 +28,12 @@ func TestCredentialVaultOperationsAPIService_CreateCredentialVaultOperation(t *t
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"name\" : \"My operation\",\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\n  \"type\" : \"webhook\",\n  \"secrets\" : [ {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  }, {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  } ],\n  \"status\" : \"pending\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"name\" : \"My operation\",\r\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\r\n  \"type\" : \"webhook\",\r\n  \"secrets\" : [ {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  }, {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  } ],\r\n  \"status\" : \"pending\"\r\n}")
 	var requestBody CredentialVaultOperation
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"name\" : \"My operation\",\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\n  \"type\" : \"webhook\",\n  \"secrets\" : [ {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  }, {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  } ],\n  \"status\" : \"pending\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"name\" : \"My operation\",\r\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\r\n  \"type\" : \"webhook\",\r\n  \"secrets\" : [ {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  }, {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  } ],\r\n  \"status\" : \"pending\"\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse CredentialVaultOperation
@@ -103,7 +103,7 @@ func TestCredentialVaultOperationsAPIService_CreateCredentialVaultOperation_Erro
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"name\" : \"My operation\",\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\n  \"type\" : \"webhook\",\n  \"secrets\" : [ {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  }, {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  } ],\n  \"status\" : \"pending\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"name\" : \"My operation\",\r\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\r\n  \"type\" : \"webhook\",\r\n  \"secrets\" : [ {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  }, {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  } ],\r\n  \"status\" : \"pending\"\r\n}")
 	var requestBody CredentialVaultOperation
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -198,7 +198,7 @@ func TestCredentialVaultOperationsAPIService_CreateCredentialVaultOperation_Erro
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -214,7 +214,7 @@ func TestCredentialVaultOperationsAPIService_CreateCredentialVaultOperation_Erro
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -230,7 +230,7 @@ func TestCredentialVaultOperationsAPIService_CreateCredentialVaultOperation_Erro
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -246,7 +246,7 @@ func TestCredentialVaultOperationsAPIService_CreateCredentialVaultOperation_Erro
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -262,7 +262,7 @@ func TestCredentialVaultOperationsAPIService_CreateCredentialVaultOperation_Erro
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -416,7 +416,7 @@ func TestCredentialVaultOperationsAPIService_DeleteCredentialVaultOperation_Erro
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -432,7 +432,7 @@ func TestCredentialVaultOperationsAPIService_DeleteCredentialVaultOperation_Erro
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -448,7 +448,7 @@ func TestCredentialVaultOperationsAPIService_DeleteCredentialVaultOperation_Erro
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -464,7 +464,7 @@ func TestCredentialVaultOperationsAPIService_DeleteCredentialVaultOperation_Erro
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -480,7 +480,7 @@ func TestCredentialVaultOperationsAPIService_DeleteCredentialVaultOperation_Erro
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -501,7 +501,7 @@ func TestCredentialVaultOperationsAPIService_GetCredentialVaultOperation(t *test
 
 	var id string = "cb1b8033-ea2d-4e9b-a920-fe87850693cf"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"name\" : \"My operation\",\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\n  \"type\" : \"webhook\",\n  \"secrets\" : [ {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  }, {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  } ],\n  \"status\" : \"pending\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"name\" : \"My operation\",\r\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\r\n  \"type\" : \"webhook\",\r\n  \"secrets\" : [ {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  }, {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  } ],\r\n  \"status\" : \"pending\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse CredentialVaultOperation
@@ -638,7 +638,7 @@ func TestCredentialVaultOperationsAPIService_GetCredentialVaultOperation_Errors(
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -654,7 +654,7 @@ func TestCredentialVaultOperationsAPIService_GetCredentialVaultOperation_Errors(
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -670,7 +670,7 @@ func TestCredentialVaultOperationsAPIService_GetCredentialVaultOperation_Errors(
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -686,7 +686,7 @@ func TestCredentialVaultOperationsAPIService_GetCredentialVaultOperation_Errors(
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -702,7 +702,7 @@ func TestCredentialVaultOperationsAPIService_GetCredentialVaultOperation_Errors(
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -722,7 +722,7 @@ func TestCredentialVaultOperationsAPIService_GetCredentialVaultOperations(t *tes
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"items\" : [ {\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"name\" : \"My operation\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\n    \"type\" : \"webhook\",\n    \"secrets\" : [ {\n      \"secretKey\" : \"secret/key\",\n      \"name\" : \"secret_name\",\n      \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n    }, {\n      \"secretKey\" : \"secret/key\",\n      \"name\" : \"secret_name\",\n      \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n    } ],\n    \"status\" : \"pending\"\n  }, {\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"name\" : \"My operation\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\n    \"type\" : \"webhook\",\n    \"secrets\" : [ {\n      \"secretKey\" : \"secret/key\",\n      \"name\" : \"secret_name\",\n      \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n    }, {\n      \"secretKey\" : \"secret/key\",\n      \"name\" : \"secret_name\",\n      \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n    } ],\n    \"status\" : \"pending\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"items\" : [ {\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"name\" : \"My operation\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\r\n    \"type\" : \"webhook\",\r\n    \"secrets\" : [ {\r\n      \"secretKey\" : \"secret/key\",\r\n      \"name\" : \"secret_name\",\r\n      \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n    }, {\r\n      \"secretKey\" : \"secret/key\",\r\n      \"name\" : \"secret_name\",\r\n      \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n    } ],\r\n    \"status\" : \"pending\"\r\n  }, {\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"name\" : \"My operation\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\r\n    \"type\" : \"webhook\",\r\n    \"secrets\" : [ {\r\n      \"secretKey\" : \"secret/key\",\r\n      \"name\" : \"secret_name\",\r\n      \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n    }, {\r\n      \"secretKey\" : \"secret/key\",\r\n      \"name\" : \"secret_name\",\r\n      \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n    } ],\r\n    \"status\" : \"pending\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse CredentialVaultOperations
@@ -856,7 +856,7 @@ func TestCredentialVaultOperationsAPIService_GetCredentialVaultOperations_Errors
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -872,7 +872,7 @@ func TestCredentialVaultOperationsAPIService_GetCredentialVaultOperations_Errors
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -888,7 +888,7 @@ func TestCredentialVaultOperationsAPIService_GetCredentialVaultOperations_Errors
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -904,7 +904,7 @@ func TestCredentialVaultOperationsAPIService_GetCredentialVaultOperations_Errors
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -920,7 +920,7 @@ func TestCredentialVaultOperationsAPIService_GetCredentialVaultOperations_Errors
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -941,12 +941,12 @@ func TestCredentialVaultOperationsAPIService_UpdateCredentialVaultOperation(t *t
 
 	var id string = "cb1b8033-ea2d-4e9b-a920-fe87850693cf"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"name\" : \"My operation\",\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\n  \"type\" : \"webhook\",\n  \"secrets\" : [ {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  }, {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  } ],\n  \"status\" : \"pending\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"name\" : \"My operation\",\r\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\r\n  \"type\" : \"webhook\",\r\n  \"secrets\" : [ {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  }, {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  } ],\r\n  \"status\" : \"pending\"\r\n}")
 	var requestBody CredentialVaultOperation
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"name\" : \"My operation\",\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\n  \"type\" : \"webhook\",\n  \"secrets\" : [ {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  }, {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  } ],\n  \"status\" : \"pending\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"name\" : \"My operation\",\r\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\r\n  \"type\" : \"webhook\",\r\n  \"secrets\" : [ {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  }, {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  } ],\r\n  \"status\" : \"pending\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse CredentialVaultOperation
@@ -1018,7 +1018,7 @@ func TestCredentialVaultOperationsAPIService_UpdateCredentialVaultOperation_Erro
 
 	var id string = "cb1b8033-ea2d-4e9b-a920-fe87850693cf"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"name\" : \"My operation\",\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\n  \"type\" : \"webhook\",\n  \"secrets\" : [ {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  }, {\n    \"secretKey\" : \"secret/key\",\n    \"name\" : \"secret_name\",\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\n  } ],\n  \"status\" : \"pending\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"name\" : \"My operation\",\r\n  \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\",\r\n  \"type\" : \"webhook\",\r\n  \"secrets\" : [ {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  }, {\r\n    \"secretKey\" : \"secret/key\",\r\n    \"name\" : \"secret_name\",\r\n    \"id\" : \"cb1b8033-ea2d-4e9b-a920-fe87850693cf\"\r\n  } ],\r\n  \"status\" : \"pending\"\r\n}")
 	var requestBody CredentialVaultOperation
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -1114,7 +1114,7 @@ func TestCredentialVaultOperationsAPIService_UpdateCredentialVaultOperation_Erro
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -1130,7 +1130,7 @@ func TestCredentialVaultOperationsAPIService_UpdateCredentialVaultOperation_Erro
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1146,7 +1146,7 @@ func TestCredentialVaultOperationsAPIService_UpdateCredentialVaultOperation_Erro
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1162,7 +1162,7 @@ func TestCredentialVaultOperationsAPIService_UpdateCredentialVaultOperation_Erro
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1178,7 +1178,7 @@ func TestCredentialVaultOperationsAPIService_UpdateCredentialVaultOperation_Erro
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)

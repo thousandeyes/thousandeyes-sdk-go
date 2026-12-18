@@ -11,6 +11,7 @@ package dashboards
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -29,6 +30,7 @@ type ApiCreateDashboardFilterRequest struct {
 	ApiService *DashboardsFiltersAPIService
 	apiContextFilterRequest *ApiContextFilterRequest
 	aid *string
+	options client.CallOptions
 }
 
 // Dashboard filter object to be created and saved
@@ -45,6 +47,53 @@ func (r ApiCreateDashboardFilterRequest) Aid(aid string) ApiCreateDashboardFilte
 
 func (r ApiCreateDashboardFilterRequest) Execute() (*ApiContextFilterResponse, *http.Response, error) {
 	return r.ApiService.CreateDashboardFilterExecute(r)
+}
+
+// ExecuteContext runs CreateDashboardFilter with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateDashboardFilterRequest) ExecuteContext(ctx context.Context) (*ApiContextFilterResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateDashboardFilterRequest) Options(opts client.CallOptions) ApiCreateDashboardFilterRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateDashboardFilterRequest) WithContext(ctx context.Context) ApiCreateDashboardFilterRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateDashboardFilterRequest) WithHeader(name, value string) ApiCreateDashboardFilterRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateDashboardFilterRequest) WithHeaderValues(name string, values ...string) ApiCreateDashboardFilterRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateDashboardFilterRequest) WithBearerToken(token string) ApiCreateDashboardFilterRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateDashboardFilterRequest) WithContentType(contentType string) ApiCreateDashboardFilterRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateDashboardFilterRequest) WithAccept(accept string) ApiCreateDashboardFilterRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -103,6 +152,9 @@ func (a *DashboardsFiltersAPIService) CreateDashboardFilterExecute(r ApiCreateDa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.apiContextFilterRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -110,6 +162,13 @@ func (a *DashboardsFiltersAPIService) CreateDashboardFilterExecute(r ApiCreateDa
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -167,6 +226,7 @@ type ApiDeleteDashboardFilterRequest struct {
 	ApiService *DashboardsFiltersAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -177,6 +237,53 @@ func (r ApiDeleteDashboardFilterRequest) Aid(aid string) ApiDeleteDashboardFilte
 
 func (r ApiDeleteDashboardFilterRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteDashboardFilterExecute(r)
+}
+
+// ExecuteContext runs DeleteDashboardFilter with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteDashboardFilterRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteDashboardFilterRequest) Options(opts client.CallOptions) ApiDeleteDashboardFilterRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteDashboardFilterRequest) WithContext(ctx context.Context) ApiDeleteDashboardFilterRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteDashboardFilterRequest) WithHeader(name, value string) ApiDeleteDashboardFilterRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteDashboardFilterRequest) WithHeaderValues(name string, values ...string) ApiDeleteDashboardFilterRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteDashboardFilterRequest) WithBearerToken(token string) ApiDeleteDashboardFilterRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteDashboardFilterRequest) WithContentType(contentType string) ApiDeleteDashboardFilterRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteDashboardFilterRequest) WithAccept(accept string) ApiDeleteDashboardFilterRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -238,11 +345,21 @@ func (a *DashboardsFiltersAPIService) DeleteDashboardFilterExecute(r ApiDeleteDa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -291,6 +408,7 @@ type ApiGetDashboardFilterRequest struct {
 	ApiService *DashboardsFiltersAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -301,6 +419,53 @@ func (r ApiGetDashboardFilterRequest) Aid(aid string) ApiGetDashboardFilterReque
 
 func (r ApiGetDashboardFilterRequest) Execute() (*ApiContextFilterResponse, *http.Response, error) {
 	return r.ApiService.GetDashboardFilterExecute(r)
+}
+
+// ExecuteContext runs GetDashboardFilter with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetDashboardFilterRequest) ExecuteContext(ctx context.Context) (*ApiContextFilterResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetDashboardFilterRequest) Options(opts client.CallOptions) ApiGetDashboardFilterRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetDashboardFilterRequest) WithContext(ctx context.Context) ApiGetDashboardFilterRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetDashboardFilterRequest) WithHeader(name, value string) ApiGetDashboardFilterRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetDashboardFilterRequest) WithHeaderValues(name string, values ...string) ApiGetDashboardFilterRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetDashboardFilterRequest) WithBearerToken(token string) ApiGetDashboardFilterRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetDashboardFilterRequest) WithContentType(contentType string) ApiGetDashboardFilterRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetDashboardFilterRequest) WithAccept(accept string) ApiGetDashboardFilterRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -357,11 +522,21 @@ func (a *DashboardsFiltersAPIService) GetDashboardFilterExecute(r ApiGetDashboar
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -419,6 +594,7 @@ type ApiGetDashboardsFiltersRequest struct {
 	ApiService *DashboardsFiltersAPIService
 	searchPattern *string
 	aid *string
+	options client.CallOptions
 }
 
 // Optional search pattern parameter to filter list of dashboard filters by either name or description values.
@@ -435,6 +611,53 @@ func (r ApiGetDashboardsFiltersRequest) Aid(aid string) ApiGetDashboardsFiltersR
 
 func (r ApiGetDashboardsFiltersRequest) Execute() (*ApiContextFiltersResponse, *http.Response, error) {
 	return r.ApiService.GetDashboardsFiltersExecute(r)
+}
+
+// ExecuteContext runs GetDashboardsFilters with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetDashboardsFiltersRequest) ExecuteContext(ctx context.Context) (*ApiContextFiltersResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetDashboardsFiltersRequest) Options(opts client.CallOptions) ApiGetDashboardsFiltersRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetDashboardsFiltersRequest) WithContext(ctx context.Context) ApiGetDashboardsFiltersRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetDashboardsFiltersRequest) WithHeader(name, value string) ApiGetDashboardsFiltersRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetDashboardsFiltersRequest) WithHeaderValues(name string, values ...string) ApiGetDashboardsFiltersRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetDashboardsFiltersRequest) WithBearerToken(token string) ApiGetDashboardsFiltersRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetDashboardsFiltersRequest) WithContentType(contentType string) ApiGetDashboardsFiltersRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetDashboardsFiltersRequest) WithAccept(accept string) ApiGetDashboardsFiltersRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -492,11 +715,21 @@ func (a *DashboardsFiltersAPIService) GetDashboardsFiltersExecute(r ApiGetDashbo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -555,6 +788,7 @@ type ApiUpdateDashboardFilterRequest struct {
 	id string
 	apiContextFilterRequest *ApiContextFilterRequest
 	aid *string
+	options client.CallOptions
 }
 
 // Updated dashboard filter context object
@@ -571,6 +805,53 @@ func (r ApiUpdateDashboardFilterRequest) Aid(aid string) ApiUpdateDashboardFilte
 
 func (r ApiUpdateDashboardFilterRequest) Execute() (*ApiContextFilterResponse, *http.Response, error) {
 	return r.ApiService.UpdateDashboardFilterExecute(r)
+}
+
+// ExecuteContext runs UpdateDashboardFilter with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateDashboardFilterRequest) ExecuteContext(ctx context.Context) (*ApiContextFilterResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateDashboardFilterRequest) Options(opts client.CallOptions) ApiUpdateDashboardFilterRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateDashboardFilterRequest) WithContext(ctx context.Context) ApiUpdateDashboardFilterRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateDashboardFilterRequest) WithHeader(name, value string) ApiUpdateDashboardFilterRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateDashboardFilterRequest) WithHeaderValues(name string, values ...string) ApiUpdateDashboardFilterRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateDashboardFilterRequest) WithBearerToken(token string) ApiUpdateDashboardFilterRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateDashboardFilterRequest) WithContentType(contentType string) ApiUpdateDashboardFilterRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateDashboardFilterRequest) WithAccept(accept string) ApiUpdateDashboardFilterRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -636,6 +917,9 @@ func (a *DashboardsFiltersAPIService) UpdateDashboardFilterExecute(r ApiUpdateDa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.apiContextFilterRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -643,6 +927,13 @@ func (a *DashboardsFiltersAPIService) UpdateDashboardFilterExecute(r ApiUpdateDa
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

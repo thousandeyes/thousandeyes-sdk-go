@@ -33,6 +33,7 @@ type ApiGetEventRequest struct {
 	ApiService *EventsAPIService
 	id string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -43,6 +44,53 @@ func (r ApiGetEventRequest) Aid(aid string) ApiGetEventRequest {
 
 func (r ApiGetEventRequest) Execute() (*EventDetail, *http.Response, error) {
 	return r.ApiService.GetEventExecute(r)
+}
+
+// ExecuteContext runs GetEvent with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetEventRequest) ExecuteContext(ctx context.Context) (*EventDetail, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetEventRequest) Options(opts client.CallOptions) ApiGetEventRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetEventRequest) WithContext(ctx context.Context) ApiGetEventRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetEventRequest) WithHeader(name, value string) ApiGetEventRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetEventRequest) WithHeaderValues(name string, values ...string) ApiGetEventRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetEventRequest) WithBearerToken(token string) ApiGetEventRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetEventRequest) WithContentType(contentType string) ApiGetEventRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetEventRequest) WithAccept(accept string) ApiGetEventRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -98,11 +146,21 @@ func (a *EventsAPIService) GetEventExecute(r ApiGetEventRequest) (*EventDetail, 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -165,7 +223,7 @@ type ApiGetEventsRequest struct {
 	max *int32
 	cursor *string
 	ongoing *bool
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -214,9 +272,51 @@ func (r ApiGetEventsRequest) Execute() (*Events, *http.Response, error) {
 	return r.ApiService.GetEventsExecute(r)
 }
 
+// ExecuteContext runs GetEvents with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetEventsRequest) ExecuteContext(ctx context.Context) (*Events, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetEventsRequest) Options(opts client.CallOptions) ApiGetEventsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetEventsRequest) WithContext(ctx context.Context) ApiGetEventsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetEventsRequest) WithHeader(name, value string) ApiGetEventsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetEventsRequest) WithHeaderValues(name string, values ...string) ApiGetEventsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetEventsRequest) WithBearerToken(token string) ApiGetEventsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetEventsRequest) WithContentType(contentType string) ApiGetEventsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetEventsRequest) WithAccept(accept string) ApiGetEventsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetEventsRequest) Paginated() *pagination.Pager[Events] {
@@ -323,13 +423,20 @@ func (a *EventsAPIService) GetEventsExecute(r ApiGetEventsRequest) (*Events, *ht
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {

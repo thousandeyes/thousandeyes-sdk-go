@@ -11,6 +11,7 @@ package tests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -30,6 +31,7 @@ type ApiCreateSipServerTestRequest struct {
 	sipServerTestRequest *SipServerTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 func (r ApiCreateSipServerTestRequest) SipServerTestRequest(sipServerTestRequest SipServerTestRequest) ApiCreateSipServerTestRequest {
@@ -51,6 +53,53 @@ func (r ApiCreateSipServerTestRequest) Expand(expand []ExpandTestOptions) ApiCre
 
 func (r ApiCreateSipServerTestRequest) Execute() (*SipServerTestResponse, *http.Response, error) {
 	return r.ApiService.CreateSipServerTestExecute(r)
+}
+
+// ExecuteContext runs CreateSipServerTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateSipServerTestRequest) ExecuteContext(ctx context.Context) (*SipServerTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateSipServerTestRequest) Options(opts client.CallOptions) ApiCreateSipServerTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateSipServerTestRequest) WithContext(ctx context.Context) ApiCreateSipServerTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateSipServerTestRequest) WithHeader(name, value string) ApiCreateSipServerTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateSipServerTestRequest) WithHeaderValues(name string, values ...string) ApiCreateSipServerTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateSipServerTestRequest) WithBearerToken(token string) ApiCreateSipServerTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateSipServerTestRequest) WithContentType(contentType string) ApiCreateSipServerTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateSipServerTestRequest) WithAccept(accept string) ApiCreateSipServerTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -110,6 +159,9 @@ func (a *SIPServerTestsAPIService) CreateSipServerTestExecute(r ApiCreateSipServ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.sipServerTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -117,6 +169,13 @@ func (a *SIPServerTestsAPIService) CreateSipServerTestExecute(r ApiCreateSipServ
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -178,6 +237,7 @@ type ApiDeleteSipServerTestRequest struct {
 	ApiService *SIPServerTestsAPIService
 	testId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -188,6 +248,53 @@ func (r ApiDeleteSipServerTestRequest) Aid(aid string) ApiDeleteSipServerTestReq
 
 func (r ApiDeleteSipServerTestRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteSipServerTestExecute(r)
+}
+
+// ExecuteContext runs DeleteSipServerTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteSipServerTestRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteSipServerTestRequest) Options(opts client.CallOptions) ApiDeleteSipServerTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteSipServerTestRequest) WithContext(ctx context.Context) ApiDeleteSipServerTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteSipServerTestRequest) WithHeader(name, value string) ApiDeleteSipServerTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteSipServerTestRequest) WithHeaderValues(name string, values ...string) ApiDeleteSipServerTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteSipServerTestRequest) WithBearerToken(token string) ApiDeleteSipServerTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteSipServerTestRequest) WithContentType(contentType string) ApiDeleteSipServerTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteSipServerTestRequest) WithAccept(accept string) ApiDeleteSipServerTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -241,11 +348,21 @@ func (a *SIPServerTestsAPIService) DeleteSipServerTestExecute(r ApiDeleteSipServ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -292,6 +409,7 @@ type ApiGetSipServerTestRequest struct {
 	aid *string
 	versionId *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -314,6 +432,53 @@ func (r ApiGetSipServerTestRequest) Expand(expand []ExpandTestOptions) ApiGetSip
 
 func (r ApiGetSipServerTestRequest) Execute() (*SipServerTestResponse, *http.Response, error) {
 	return r.ApiService.GetSipServerTestExecute(r)
+}
+
+// ExecuteContext runs GetSipServerTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetSipServerTestRequest) ExecuteContext(ctx context.Context) (*SipServerTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetSipServerTestRequest) Options(opts client.CallOptions) ApiGetSipServerTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetSipServerTestRequest) WithContext(ctx context.Context) ApiGetSipServerTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetSipServerTestRequest) WithHeader(name, value string) ApiGetSipServerTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetSipServerTestRequest) WithHeaderValues(name string, values ...string) ApiGetSipServerTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetSipServerTestRequest) WithBearerToken(token string) ApiGetSipServerTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetSipServerTestRequest) WithContentType(contentType string) ApiGetSipServerTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetSipServerTestRequest) WithAccept(accept string) ApiGetSipServerTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -375,11 +540,21 @@ func (a *SIPServerTestsAPIService) GetSipServerTestExecute(r ApiGetSipServerTest
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -436,6 +611,7 @@ type ApiGetSipServerTestsRequest struct {
 
 	ApiService *SIPServerTestsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -446,6 +622,53 @@ func (r ApiGetSipServerTestsRequest) Aid(aid string) ApiGetSipServerTestsRequest
 
 func (r ApiGetSipServerTestsRequest) Execute() (*SipServerTests, *http.Response, error) {
 	return r.ApiService.GetSipServerTestsExecute(r)
+}
+
+// ExecuteContext runs GetSipServerTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetSipServerTestsRequest) ExecuteContext(ctx context.Context) (*SipServerTests, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetSipServerTestsRequest) Options(opts client.CallOptions) ApiGetSipServerTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetSipServerTestsRequest) WithContext(ctx context.Context) ApiGetSipServerTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetSipServerTestsRequest) WithHeader(name, value string) ApiGetSipServerTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetSipServerTestsRequest) WithHeaderValues(name string, values ...string) ApiGetSipServerTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetSipServerTestsRequest) WithBearerToken(token string) ApiGetSipServerTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetSipServerTestsRequest) WithContentType(contentType string) ApiGetSipServerTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetSipServerTestsRequest) WithAccept(accept string) ApiGetSipServerTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -502,11 +725,21 @@ func (a *SIPServerTestsAPIService) GetSipServerTestsExecute(r ApiGetSipServerTes
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -566,6 +799,7 @@ type ApiUpdateSipServerTestRequest struct {
 	sipServerTestRequest *SipServerTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 func (r ApiUpdateSipServerTestRequest) SipServerTestRequest(sipServerTestRequest SipServerTestRequest) ApiUpdateSipServerTestRequest {
@@ -587,6 +821,53 @@ func (r ApiUpdateSipServerTestRequest) Expand(expand []ExpandTestOptions) ApiUpd
 
 func (r ApiUpdateSipServerTestRequest) Execute() (*SipServerTestResponse, *http.Response, error) {
 	return r.ApiService.UpdateSipServerTestExecute(r)
+}
+
+// ExecuteContext runs UpdateSipServerTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateSipServerTestRequest) ExecuteContext(ctx context.Context) (*SipServerTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateSipServerTestRequest) Options(opts client.CallOptions) ApiUpdateSipServerTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateSipServerTestRequest) WithContext(ctx context.Context) ApiUpdateSipServerTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateSipServerTestRequest) WithHeader(name, value string) ApiUpdateSipServerTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateSipServerTestRequest) WithHeaderValues(name string, values ...string) ApiUpdateSipServerTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateSipServerTestRequest) WithBearerToken(token string) ApiUpdateSipServerTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateSipServerTestRequest) WithContentType(contentType string) ApiUpdateSipServerTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateSipServerTestRequest) WithAccept(accept string) ApiUpdateSipServerTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -649,6 +930,9 @@ func (a *SIPServerTestsAPIService) UpdateSipServerTestExecute(r ApiUpdateSipServ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.sipServerTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -656,6 +940,13 @@ func (a *SIPServerTestsAPIService) UpdateSipServerTestExecute(r ApiUpdateSipServ
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
