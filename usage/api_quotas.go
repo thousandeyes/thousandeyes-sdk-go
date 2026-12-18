@@ -11,6 +11,7 @@ package usage
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -27,6 +28,7 @@ type ApiAssignOrganizationsAccountGroupsQuotasRequest struct {
 
 	ApiService *QuotasAPIService
 	organizationsQuotasAssign *OrganizationsQuotasAssign
+	options client.CallOptions
 }
 
 func (r ApiAssignOrganizationsAccountGroupsQuotasRequest) OrganizationsQuotasAssign(organizationsQuotasAssign OrganizationsQuotasAssign) ApiAssignOrganizationsAccountGroupsQuotasRequest {
@@ -36,6 +38,53 @@ func (r ApiAssignOrganizationsAccountGroupsQuotasRequest) OrganizationsQuotasAss
 
 func (r ApiAssignOrganizationsAccountGroupsQuotasRequest) Execute() (*OrganizationsQuotasAssign, *http.Response, error) {
 	return r.ApiService.AssignOrganizationsAccountGroupsQuotasExecute(r)
+}
+
+// ExecuteContext runs AssignOrganizationsAccountGroupsQuotas with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiAssignOrganizationsAccountGroupsQuotasRequest) ExecuteContext(ctx context.Context) (*OrganizationsQuotasAssign, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiAssignOrganizationsAccountGroupsQuotasRequest) Options(opts client.CallOptions) ApiAssignOrganizationsAccountGroupsQuotasRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiAssignOrganizationsAccountGroupsQuotasRequest) WithContext(ctx context.Context) ApiAssignOrganizationsAccountGroupsQuotasRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiAssignOrganizationsAccountGroupsQuotasRequest) WithHeader(name, value string) ApiAssignOrganizationsAccountGroupsQuotasRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiAssignOrganizationsAccountGroupsQuotasRequest) WithHeaderValues(name string, values ...string) ApiAssignOrganizationsAccountGroupsQuotasRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiAssignOrganizationsAccountGroupsQuotasRequest) WithBearerToken(token string) ApiAssignOrganizationsAccountGroupsQuotasRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiAssignOrganizationsAccountGroupsQuotasRequest) WithContentType(contentType string) ApiAssignOrganizationsAccountGroupsQuotasRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiAssignOrganizationsAccountGroupsQuotasRequest) WithAccept(accept string) ApiAssignOrganizationsAccountGroupsQuotasRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -86,6 +135,9 @@ func (a *QuotasAPIService) AssignOrganizationsAccountGroupsQuotasExecute(r ApiAs
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.organizationsQuotasAssign
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -93,6 +145,13 @@ func (a *QuotasAPIService) AssignOrganizationsAccountGroupsQuotasExecute(r ApiAs
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -149,6 +208,7 @@ type ApiAssignOrganizationsQuotasRequest struct {
 
 	ApiService *QuotasAPIService
 	quotasAssignRequest *QuotasAssignRequest
+	options client.CallOptions
 }
 
 func (r ApiAssignOrganizationsQuotasRequest) QuotasAssignRequest(quotasAssignRequest QuotasAssignRequest) ApiAssignOrganizationsQuotasRequest {
@@ -158,6 +218,53 @@ func (r ApiAssignOrganizationsQuotasRequest) QuotasAssignRequest(quotasAssignReq
 
 func (r ApiAssignOrganizationsQuotasRequest) Execute() (*QuotasAssignResponse, *http.Response, error) {
 	return r.ApiService.AssignOrganizationsQuotasExecute(r)
+}
+
+// ExecuteContext runs AssignOrganizationsQuotas with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiAssignOrganizationsQuotasRequest) ExecuteContext(ctx context.Context) (*QuotasAssignResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiAssignOrganizationsQuotasRequest) Options(opts client.CallOptions) ApiAssignOrganizationsQuotasRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiAssignOrganizationsQuotasRequest) WithContext(ctx context.Context) ApiAssignOrganizationsQuotasRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiAssignOrganizationsQuotasRequest) WithHeader(name, value string) ApiAssignOrganizationsQuotasRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiAssignOrganizationsQuotasRequest) WithHeaderValues(name string, values ...string) ApiAssignOrganizationsQuotasRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiAssignOrganizationsQuotasRequest) WithBearerToken(token string) ApiAssignOrganizationsQuotasRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiAssignOrganizationsQuotasRequest) WithContentType(contentType string) ApiAssignOrganizationsQuotasRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiAssignOrganizationsQuotasRequest) WithAccept(accept string) ApiAssignOrganizationsQuotasRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -208,6 +315,9 @@ func (a *QuotasAPIService) AssignOrganizationsQuotasExecute(r ApiAssignOrganizat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.quotasAssignRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -215,6 +325,13 @@ func (a *QuotasAPIService) AssignOrganizationsQuotasExecute(r ApiAssignOrganizat
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -270,10 +387,58 @@ func (a *QuotasAPIService) AssignOrganizationsQuotasExecute(r ApiAssignOrganizat
 type ApiGetQuotasRequest struct {
 
 	ApiService *QuotasAPIService
+	options client.CallOptions
 }
 
 func (r ApiGetQuotasRequest) Execute() (*Quotas, *http.Response, error) {
 	return r.ApiService.GetQuotasExecute(r)
+}
+
+// ExecuteContext runs GetQuotas with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetQuotasRequest) ExecuteContext(ctx context.Context) (*Quotas, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetQuotasRequest) Options(opts client.CallOptions) ApiGetQuotasRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetQuotasRequest) WithContext(ctx context.Context) ApiGetQuotasRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetQuotasRequest) WithHeader(name, value string) ApiGetQuotasRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetQuotasRequest) WithHeaderValues(name string, values ...string) ApiGetQuotasRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetQuotasRequest) WithBearerToken(token string) ApiGetQuotasRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetQuotasRequest) WithContentType(contentType string) ApiGetQuotasRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetQuotasRequest) WithAccept(accept string) ApiGetQuotasRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -324,11 +489,21 @@ func (a *QuotasAPIService) GetQuotasExecute(r ApiGetQuotasRequest) (*Quotas, *ht
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -385,6 +560,7 @@ type ApiUnassignOrganizationsAccountGroupsQuotasRequest struct {
 
 	ApiService *QuotasAPIService
 	organizationsQuotasUnassign *OrganizationsQuotasUnassign
+	options client.CallOptions
 }
 
 func (r ApiUnassignOrganizationsAccountGroupsQuotasRequest) OrganizationsQuotasUnassign(organizationsQuotasUnassign OrganizationsQuotasUnassign) ApiUnassignOrganizationsAccountGroupsQuotasRequest {
@@ -394,6 +570,53 @@ func (r ApiUnassignOrganizationsAccountGroupsQuotasRequest) OrganizationsQuotasU
 
 func (r ApiUnassignOrganizationsAccountGroupsQuotasRequest) Execute() (*http.Response, error) {
 	return r.ApiService.UnassignOrganizationsAccountGroupsQuotasExecute(r)
+}
+
+// ExecuteContext runs UnassignOrganizationsAccountGroupsQuotas with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUnassignOrganizationsAccountGroupsQuotasRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUnassignOrganizationsAccountGroupsQuotasRequest) Options(opts client.CallOptions) ApiUnassignOrganizationsAccountGroupsQuotasRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUnassignOrganizationsAccountGroupsQuotasRequest) WithContext(ctx context.Context) ApiUnassignOrganizationsAccountGroupsQuotasRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUnassignOrganizationsAccountGroupsQuotasRequest) WithHeader(name, value string) ApiUnassignOrganizationsAccountGroupsQuotasRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUnassignOrganizationsAccountGroupsQuotasRequest) WithHeaderValues(name string, values ...string) ApiUnassignOrganizationsAccountGroupsQuotasRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUnassignOrganizationsAccountGroupsQuotasRequest) WithBearerToken(token string) ApiUnassignOrganizationsAccountGroupsQuotasRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUnassignOrganizationsAccountGroupsQuotasRequest) WithContentType(contentType string) ApiUnassignOrganizationsAccountGroupsQuotasRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUnassignOrganizationsAccountGroupsQuotasRequest) WithAccept(accept string) ApiUnassignOrganizationsAccountGroupsQuotasRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -442,6 +665,9 @@ func (a *QuotasAPIService) UnassignOrganizationsAccountGroupsQuotasExecute(r Api
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.organizationsQuotasUnassign
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -449,6 +675,13 @@ func (a *QuotasAPIService) UnassignOrganizationsAccountGroupsQuotasExecute(r Api
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -496,6 +729,7 @@ type ApiUnassignOrganizationsQuotasRequest struct {
 
 	ApiService *QuotasAPIService
 	quotasUnassign *QuotasUnassign
+	options client.CallOptions
 }
 
 func (r ApiUnassignOrganizationsQuotasRequest) QuotasUnassign(quotasUnassign QuotasUnassign) ApiUnassignOrganizationsQuotasRequest {
@@ -505,6 +739,53 @@ func (r ApiUnassignOrganizationsQuotasRequest) QuotasUnassign(quotasUnassign Quo
 
 func (r ApiUnassignOrganizationsQuotasRequest) Execute() (*http.Response, error) {
 	return r.ApiService.UnassignOrganizationsQuotasExecute(r)
+}
+
+// ExecuteContext runs UnassignOrganizationsQuotas with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUnassignOrganizationsQuotasRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUnassignOrganizationsQuotasRequest) Options(opts client.CallOptions) ApiUnassignOrganizationsQuotasRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUnassignOrganizationsQuotasRequest) WithContext(ctx context.Context) ApiUnassignOrganizationsQuotasRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUnassignOrganizationsQuotasRequest) WithHeader(name, value string) ApiUnassignOrganizationsQuotasRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUnassignOrganizationsQuotasRequest) WithHeaderValues(name string, values ...string) ApiUnassignOrganizationsQuotasRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUnassignOrganizationsQuotasRequest) WithBearerToken(token string) ApiUnassignOrganizationsQuotasRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUnassignOrganizationsQuotasRequest) WithContentType(contentType string) ApiUnassignOrganizationsQuotasRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUnassignOrganizationsQuotasRequest) WithAccept(accept string) ApiUnassignOrganizationsQuotasRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -553,6 +834,9 @@ func (a *QuotasAPIService) UnassignOrganizationsQuotasExecute(r ApiUnassignOrgan
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.quotasUnassign
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -560,6 +844,13 @@ func (a *QuotasAPIService) UnassignOrganizationsQuotasExecute(r ApiUnassignOrgan
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err

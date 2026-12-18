@@ -30,7 +30,7 @@ func TestEventsAPIService_GetEvent(t *testing.T) {
 
 	var id string = "e9c3bf02-a48c-4aa8-9e5f-898800d6f569"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"severity\" : \"medium\",\n  \"summary\" : \"Significant number of issues detected with 66.29.146.15\",\n  \"agentType\" : \"cloud-enterprise-agent\",\n  \"affectedTests\" : {\n    \"total\" : 5,\n    \"tests\" : [ {\n      \"affectedTargetIds\" : [ \"123\", \"1234\" ],\n      \"affectedAgentIds\" : [ \"2954\", \"2953\" ],\n      \"_links\" : {\n        \"test\" : {\n          \"hreflang\" : \"hreflang\",\n          \"templated\" : true,\n          \"profile\" : \"profile\",\n          \"name\" : \"name\",\n          \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n          \"type\" : \"type\",\n          \"deprecation\" : \"deprecation\",\n          \"title\" : \"title\"\n        }\n      },\n      \"name\" : \"Google test\",\n      \"testType\" : \"agent-to-server\",\n      \"testId\" : \"226770\"\n    }, {\n      \"affectedTargetIds\" : [ \"123\", \"1234\" ],\n      \"affectedAgentIds\" : [ \"2954\", \"2953\" ],\n      \"_links\" : {\n        \"test\" : {\n          \"hreflang\" : \"hreflang\",\n          \"templated\" : true,\n          \"profile\" : \"profile\",\n          \"name\" : \"name\",\n          \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n          \"type\" : \"type\",\n          \"deprecation\" : \"deprecation\",\n          \"title\" : \"title\"\n        }\n      },\n      \"name\" : \"Google test\",\n      \"testType\" : \"agent-to-server\",\n      \"testId\" : \"226770\"\n    } ],\n    \"inAccountGroup\" : 2\n  },\n  \"endDate\" : \"2020-04-23T13:43:16Z\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"typeName\" : \"Network Issue\",\n  \"cause\" : [ \"Network Loss and/or High RTT\" ],\n  \"affectedTargets\" : {\n    \"total\" : 5,\n    \"inAccountGroup\" : 2,\n    \"targets\" : [ {\n      \"affectedAgentIds\" : [ \"2954\", \"2953\" ],\n      \"ip\" : \"216.239.32.10\",\n      \"name\" : \"google.com\",\n      \"affectedTestIds\" : [ \"123\", \"1234\" ],\n      \"serverId\" : \"123\"\n    }, {\n      \"affectedAgentIds\" : [ \"2954\", \"2953\" ],\n      \"ip\" : \"216.239.32.10\",\n      \"name\" : \"google.com\",\n      \"affectedTestIds\" : [ \"123\", \"1234\" ],\n      \"serverId\" : \"123\"\n    } ]\n  },\n  \"type\" : \"target\",\n  \"grouping\" : {\n    \"target\" : \"google.com\"\n  },\n  \"affectedAgents\" : {\n    \"total\" : 5,\n    \"inAccountGroup\" : 2,\n    \"agents\" : [ {\n      \"affectedTargetIds\" : [ \"123\", \"1234\" ],\n      \"agentId\" : \"2954\",\n      \"_links\" : {\n        \"agent\" : {\n          \"hreflang\" : \"hreflang\",\n          \"templated\" : true,\n          \"profile\" : \"profile\",\n          \"name\" : \"name\",\n          \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n          \"type\" : \"type\",\n          \"deprecation\" : \"deprecation\",\n          \"title\" : \"title\"\n        }\n      },\n      \"countryCode\" : \"BR\",\n      \"name\" : \"São Paulo, Brazil - agent\",\n      \"location\" : \"São Paulo, Brazil\",\n      \"affectedTestIds\" : [ \"2954\", \"2953\" ],\n      \"type\" : \"enterprise\"\n    }, {\n      \"affectedTargetIds\" : [ \"123\", \"1234\" ],\n      \"agentId\" : \"2954\",\n      \"_links\" : {\n        \"agent\" : {\n          \"hreflang\" : \"hreflang\",\n          \"templated\" : true,\n          \"profile\" : \"profile\",\n          \"name\" : \"name\",\n          \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n          \"type\" : \"type\",\n          \"deprecation\" : \"deprecation\",\n          \"title\" : \"title\"\n        }\n      },\n      \"countryCode\" : \"BR\",\n      \"name\" : \"São Paulo, Brazil - agent\",\n      \"location\" : \"São Paulo, Brazil\",\n      \"affectedTestIds\" : [ \"2954\", \"2953\" ],\n      \"type\" : \"enterprise\"\n    } ]\n  },\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\n  \"state\" : \"resolved\",\n  \"aid\" : \"1234\",\n  \"startDate\" : \"2020-04-23T13:43:16Z\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"severity\" : \"medium\",\r\n  \"summary\" : \"Significant number of issues detected with 66.29.146.15\",\r\n  \"agentType\" : \"cloud-enterprise-agent\",\r\n  \"affectedTests\" : {\r\n    \"total\" : 5,\r\n    \"tests\" : [ {\r\n      \"affectedTargetIds\" : [ \"123\", \"1234\" ],\r\n      \"affectedAgentIds\" : [ \"2954\", \"2953\" ],\r\n      \"_links\" : {\r\n        \"test\" : {\r\n          \"hreflang\" : \"hreflang\",\r\n          \"templated\" : true,\r\n          \"profile\" : \"profile\",\r\n          \"name\" : \"name\",\r\n          \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n          \"type\" : \"type\",\r\n          \"deprecation\" : \"deprecation\",\r\n          \"title\" : \"title\"\r\n        }\r\n      },\r\n      \"name\" : \"Google test\",\r\n      \"testType\" : \"agent-to-server\",\r\n      \"testId\" : \"226770\"\r\n    }, {\r\n      \"affectedTargetIds\" : [ \"123\", \"1234\" ],\r\n      \"affectedAgentIds\" : [ \"2954\", \"2953\" ],\r\n      \"_links\" : {\r\n        \"test\" : {\r\n          \"hreflang\" : \"hreflang\",\r\n          \"templated\" : true,\r\n          \"profile\" : \"profile\",\r\n          \"name\" : \"name\",\r\n          \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n          \"type\" : \"type\",\r\n          \"deprecation\" : \"deprecation\",\r\n          \"title\" : \"title\"\r\n        }\r\n      },\r\n      \"name\" : \"Google test\",\r\n      \"testType\" : \"agent-to-server\",\r\n      \"testId\" : \"226770\"\r\n    } ],\r\n    \"inAccountGroup\" : 2\r\n  },\r\n  \"endDate\" : \"2020-04-23T13:43:16Z\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"typeName\" : \"Network Issue\",\r\n  \"cause\" : [ \"Network Loss and/or High RTT\" ],\r\n  \"affectedTargets\" : {\r\n    \"total\" : 5,\r\n    \"inAccountGroup\" : 2,\r\n    \"targets\" : [ {\r\n      \"affectedAgentIds\" : [ \"2954\", \"2953\" ],\r\n      \"ip\" : \"216.239.32.10\",\r\n      \"name\" : \"google.com\",\r\n      \"affectedTestIds\" : [ \"123\", \"1234\" ],\r\n      \"serverId\" : \"123\"\r\n    }, {\r\n      \"affectedAgentIds\" : [ \"2954\", \"2953\" ],\r\n      \"ip\" : \"216.239.32.10\",\r\n      \"name\" : \"google.com\",\r\n      \"affectedTestIds\" : [ \"123\", \"1234\" ],\r\n      \"serverId\" : \"123\"\r\n    } ]\r\n  },\r\n  \"type\" : \"target\",\r\n  \"grouping\" : {\r\n    \"target\" : \"google.com\"\r\n  },\r\n  \"affectedAgents\" : {\r\n    \"total\" : 5,\r\n    \"inAccountGroup\" : 2,\r\n    \"agents\" : [ {\r\n      \"affectedTargetIds\" : [ \"123\", \"1234\" ],\r\n      \"agentId\" : \"2954\",\r\n      \"_links\" : {\r\n        \"agent\" : {\r\n          \"hreflang\" : \"hreflang\",\r\n          \"templated\" : true,\r\n          \"profile\" : \"profile\",\r\n          \"name\" : \"name\",\r\n          \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n          \"type\" : \"type\",\r\n          \"deprecation\" : \"deprecation\",\r\n          \"title\" : \"title\"\r\n        }\r\n      },\r\n      \"countryCode\" : \"BR\",\r\n      \"name\" : \"São Paulo, Brazil - agent\",\r\n      \"location\" : \"São Paulo, Brazil\",\r\n      \"affectedTestIds\" : [ \"2954\", \"2953\" ],\r\n      \"type\" : \"enterprise\"\r\n    }, {\r\n      \"affectedTargetIds\" : [ \"123\", \"1234\" ],\r\n      \"agentId\" : \"2954\",\r\n      \"_links\" : {\r\n        \"agent\" : {\r\n          \"hreflang\" : \"hreflang\",\r\n          \"templated\" : true,\r\n          \"profile\" : \"profile\",\r\n          \"name\" : \"name\",\r\n          \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n          \"type\" : \"type\",\r\n          \"deprecation\" : \"deprecation\",\r\n          \"title\" : \"title\"\r\n        }\r\n      },\r\n      \"countryCode\" : \"BR\",\r\n      \"name\" : \"São Paulo, Brazil - agent\",\r\n      \"location\" : \"São Paulo, Brazil\",\r\n      \"affectedTestIds\" : [ \"2954\", \"2953\" ],\r\n      \"type\" : \"enterprise\"\r\n    } ]\r\n  },\r\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\r\n  \"state\" : \"resolved\",\r\n  \"aid\" : \"1234\",\r\n  \"startDate\" : \"2020-04-23T13:43:16Z\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse EventDetail
@@ -167,7 +167,7 @@ func TestEventsAPIService_GetEvent_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -183,7 +183,7 @@ func TestEventsAPIService_GetEvent_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -199,7 +199,7 @@ func TestEventsAPIService_GetEvent_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -215,7 +215,7 @@ func TestEventsAPIService_GetEvent_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -231,7 +231,7 @@ func TestEventsAPIService_GetEvent_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -247,7 +247,7 @@ func TestEventsAPIService_GetEvent_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -273,7 +273,7 @@ func TestEventsAPIService_GetEvents(t *testing.T) {
 	var max int32 = 5
 	var cursor string = "cursor_example"
 	var ongoing bool = true
-	responseBodyJSON := []byte("{\n  \"endDate\" : \"2022-07-18T22:00:54Z\",\n  \"_links\" : {\n    \"next\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"aid\" : \"1234\",\n  \"startDate\" : \"2022-07-17T22:00:54Z\",\n  \"events\" : [ {\n    \"severity\" : \"medium\",\n    \"agentType\" : \"cloud-enterprise-agent\",\n    \"affectedTests\" : {\n      \"total\" : 5,\n      \"inAccountGroup\" : 2\n    },\n    \"endDate\" : \"2020-04-23T13:43:16Z\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"typeName\" : \"Network Issue\",\n    \"title\" : \"Affecting destinations in google.com\",\n    \"type\" : \"target\",\n    \"affectedTargets\" : {\n      \"total\" : 5,\n      \"inAccountGroup\" : 2\n    },\n    \"affectedAgents\" : {\n      \"total\" : 5,\n      \"inAccountGroup\" : 2\n    },\n    \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\n    \"state\" : \"resolved\",\n    \"startDate\" : \"2020-04-23T13:43:16Z\"\n  }, {\n    \"severity\" : \"medium\",\n    \"agentType\" : \"cloud-enterprise-agent\",\n    \"affectedTests\" : {\n      \"total\" : 5,\n      \"inAccountGroup\" : 2\n    },\n    \"endDate\" : \"2020-04-23T13:43:16Z\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"typeName\" : \"Network Issue\",\n    \"title\" : \"Affecting destinations in google.com\",\n    \"type\" : \"target\",\n    \"affectedTargets\" : {\n      \"total\" : 5,\n      \"inAccountGroup\" : 2\n    },\n    \"affectedAgents\" : {\n      \"total\" : 5,\n      \"inAccountGroup\" : 2\n    },\n    \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\n    \"state\" : \"resolved\",\n    \"startDate\" : \"2020-04-23T13:43:16Z\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"endDate\" : \"2022-07-18T22:00:54Z\",\r\n  \"_links\" : {\r\n    \"next\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    },\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"aid\" : \"1234\",\r\n  \"startDate\" : \"2022-07-17T22:00:54Z\",\r\n  \"events\" : [ {\r\n    \"severity\" : \"medium\",\r\n    \"agentType\" : \"cloud-enterprise-agent\",\r\n    \"affectedTests\" : {\r\n      \"total\" : 5,\r\n      \"inAccountGroup\" : 2\r\n    },\r\n    \"endDate\" : \"2020-04-23T13:43:16Z\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"typeName\" : \"Network Issue\",\r\n    \"title\" : \"Affecting destinations in google.com\",\r\n    \"type\" : \"target\",\r\n    \"affectedTargets\" : {\r\n      \"total\" : 5,\r\n      \"inAccountGroup\" : 2\r\n    },\r\n    \"affectedAgents\" : {\r\n      \"total\" : 5,\r\n      \"inAccountGroup\" : 2\r\n    },\r\n    \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\r\n    \"state\" : \"resolved\",\r\n    \"startDate\" : \"2020-04-23T13:43:16Z\"\r\n  }, {\r\n    \"severity\" : \"medium\",\r\n    \"agentType\" : \"cloud-enterprise-agent\",\r\n    \"affectedTests\" : {\r\n      \"total\" : 5,\r\n      \"inAccountGroup\" : 2\r\n    },\r\n    \"endDate\" : \"2020-04-23T13:43:16Z\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"typeName\" : \"Network Issue\",\r\n    \"title\" : \"Affecting destinations in google.com\",\r\n    \"type\" : \"target\",\r\n    \"affectedTargets\" : {\r\n      \"total\" : 5,\r\n      \"inAccountGroup\" : 2\r\n    },\r\n    \"affectedAgents\" : {\r\n      \"total\" : 5,\r\n      \"inAccountGroup\" : 2\r\n    },\r\n    \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\r\n    \"state\" : \"resolved\",\r\n    \"startDate\" : \"2020-04-23T13:43:16Z\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse Events
@@ -449,7 +449,7 @@ func TestEventsAPIService_GetEvents_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -465,7 +465,7 @@ func TestEventsAPIService_GetEvents_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -481,7 +481,7 @@ func TestEventsAPIService_GetEvents_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -497,7 +497,7 @@ func TestEventsAPIService_GetEvents_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -513,7 +513,7 @@ func TestEventsAPIService_GetEvents_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -529,7 +529,7 @@ func TestEventsAPIService_GetEvents_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -545,7 +545,7 @@ func TestEventsAPIService_GetEvents_Errors(t *testing.T) {
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

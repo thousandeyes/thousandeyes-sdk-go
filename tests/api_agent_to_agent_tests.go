@@ -11,6 +11,7 @@ package tests
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -30,6 +31,7 @@ type ApiCreateAgentToAgentTestRequest struct {
 	agentToAgentTestRequest *AgentToAgentTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 func (r ApiCreateAgentToAgentTestRequest) AgentToAgentTestRequest(agentToAgentTestRequest AgentToAgentTestRequest) ApiCreateAgentToAgentTestRequest {
@@ -51,6 +53,53 @@ func (r ApiCreateAgentToAgentTestRequest) Expand(expand []ExpandTestOptions) Api
 
 func (r ApiCreateAgentToAgentTestRequest) Execute() (*AgentToAgentTestResponse, *http.Response, error) {
 	return r.ApiService.CreateAgentToAgentTestExecute(r)
+}
+
+// ExecuteContext runs CreateAgentToAgentTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateAgentToAgentTestRequest) ExecuteContext(ctx context.Context) (*AgentToAgentTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateAgentToAgentTestRequest) Options(opts client.CallOptions) ApiCreateAgentToAgentTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateAgentToAgentTestRequest) WithContext(ctx context.Context) ApiCreateAgentToAgentTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateAgentToAgentTestRequest) WithHeader(name, value string) ApiCreateAgentToAgentTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateAgentToAgentTestRequest) WithHeaderValues(name string, values ...string) ApiCreateAgentToAgentTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateAgentToAgentTestRequest) WithBearerToken(token string) ApiCreateAgentToAgentTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateAgentToAgentTestRequest) WithContentType(contentType string) ApiCreateAgentToAgentTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateAgentToAgentTestRequest) WithAccept(accept string) ApiCreateAgentToAgentTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -110,6 +159,9 @@ func (a *AgentToAgentTestsAPIService) CreateAgentToAgentTestExecute(r ApiCreateA
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.agentToAgentTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -117,6 +169,13 @@ func (a *AgentToAgentTestsAPIService) CreateAgentToAgentTestExecute(r ApiCreateA
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -178,6 +237,7 @@ type ApiDeleteAgentToAgentTestRequest struct {
 	ApiService *AgentToAgentTestsAPIService
 	testId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -188,6 +248,53 @@ func (r ApiDeleteAgentToAgentTestRequest) Aid(aid string) ApiDeleteAgentToAgentT
 
 func (r ApiDeleteAgentToAgentTestRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteAgentToAgentTestExecute(r)
+}
+
+// ExecuteContext runs DeleteAgentToAgentTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteAgentToAgentTestRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteAgentToAgentTestRequest) Options(opts client.CallOptions) ApiDeleteAgentToAgentTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteAgentToAgentTestRequest) WithContext(ctx context.Context) ApiDeleteAgentToAgentTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteAgentToAgentTestRequest) WithHeader(name, value string) ApiDeleteAgentToAgentTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteAgentToAgentTestRequest) WithHeaderValues(name string, values ...string) ApiDeleteAgentToAgentTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteAgentToAgentTestRequest) WithBearerToken(token string) ApiDeleteAgentToAgentTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteAgentToAgentTestRequest) WithContentType(contentType string) ApiDeleteAgentToAgentTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteAgentToAgentTestRequest) WithAccept(accept string) ApiDeleteAgentToAgentTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -241,11 +348,21 @@ func (a *AgentToAgentTestsAPIService) DeleteAgentToAgentTestExecute(r ApiDeleteA
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -296,6 +413,7 @@ type ApiGetAgentToAgentTestRequest struct {
 	aid *string
 	versionId *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -318,6 +436,53 @@ func (r ApiGetAgentToAgentTestRequest) Expand(expand []ExpandTestOptions) ApiGet
 
 func (r ApiGetAgentToAgentTestRequest) Execute() (*AgentToAgentTestResponse, *http.Response, error) {
 	return r.ApiService.GetAgentToAgentTestExecute(r)
+}
+
+// ExecuteContext runs GetAgentToAgentTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAgentToAgentTestRequest) ExecuteContext(ctx context.Context) (*AgentToAgentTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAgentToAgentTestRequest) Options(opts client.CallOptions) ApiGetAgentToAgentTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAgentToAgentTestRequest) WithContext(ctx context.Context) ApiGetAgentToAgentTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAgentToAgentTestRequest) WithHeader(name, value string) ApiGetAgentToAgentTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAgentToAgentTestRequest) WithHeaderValues(name string, values ...string) ApiGetAgentToAgentTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAgentToAgentTestRequest) WithBearerToken(token string) ApiGetAgentToAgentTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAgentToAgentTestRequest) WithContentType(contentType string) ApiGetAgentToAgentTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAgentToAgentTestRequest) WithAccept(accept string) ApiGetAgentToAgentTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -379,11 +544,21 @@ func (a *AgentToAgentTestsAPIService) GetAgentToAgentTestExecute(r ApiGetAgentTo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -440,6 +615,7 @@ type ApiGetAgentToAgentTestsRequest struct {
 
 	ApiService *AgentToAgentTestsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -450,6 +626,53 @@ func (r ApiGetAgentToAgentTestsRequest) Aid(aid string) ApiGetAgentToAgentTestsR
 
 func (r ApiGetAgentToAgentTestsRequest) Execute() (*AgentToAgentTests, *http.Response, error) {
 	return r.ApiService.GetAgentToAgentTestsExecute(r)
+}
+
+// ExecuteContext runs GetAgentToAgentTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAgentToAgentTestsRequest) ExecuteContext(ctx context.Context) (*AgentToAgentTests, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAgentToAgentTestsRequest) Options(opts client.CallOptions) ApiGetAgentToAgentTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAgentToAgentTestsRequest) WithContext(ctx context.Context) ApiGetAgentToAgentTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAgentToAgentTestsRequest) WithHeader(name, value string) ApiGetAgentToAgentTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAgentToAgentTestsRequest) WithHeaderValues(name string, values ...string) ApiGetAgentToAgentTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAgentToAgentTestsRequest) WithBearerToken(token string) ApiGetAgentToAgentTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAgentToAgentTestsRequest) WithContentType(contentType string) ApiGetAgentToAgentTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAgentToAgentTestsRequest) WithAccept(accept string) ApiGetAgentToAgentTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -506,11 +729,21 @@ func (a *AgentToAgentTestsAPIService) GetAgentToAgentTestsExecute(r ApiGetAgentT
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -570,6 +803,7 @@ type ApiUpdateAgentToAgentTestRequest struct {
 	agentToAgentTestRequest *AgentToAgentTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
+	options client.CallOptions
 }
 
 func (r ApiUpdateAgentToAgentTestRequest) AgentToAgentTestRequest(agentToAgentTestRequest AgentToAgentTestRequest) ApiUpdateAgentToAgentTestRequest {
@@ -591,6 +825,53 @@ func (r ApiUpdateAgentToAgentTestRequest) Expand(expand []ExpandTestOptions) Api
 
 func (r ApiUpdateAgentToAgentTestRequest) Execute() (*AgentToAgentTestResponse, *http.Response, error) {
 	return r.ApiService.UpdateAgentToAgentTestExecute(r)
+}
+
+// ExecuteContext runs UpdateAgentToAgentTest with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateAgentToAgentTestRequest) ExecuteContext(ctx context.Context) (*AgentToAgentTestResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateAgentToAgentTestRequest) Options(opts client.CallOptions) ApiUpdateAgentToAgentTestRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateAgentToAgentTestRequest) WithContext(ctx context.Context) ApiUpdateAgentToAgentTestRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateAgentToAgentTestRequest) WithHeader(name, value string) ApiUpdateAgentToAgentTestRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateAgentToAgentTestRequest) WithHeaderValues(name string, values ...string) ApiUpdateAgentToAgentTestRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateAgentToAgentTestRequest) WithBearerToken(token string) ApiUpdateAgentToAgentTestRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateAgentToAgentTestRequest) WithContentType(contentType string) ApiUpdateAgentToAgentTestRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateAgentToAgentTestRequest) WithAccept(accept string) ApiUpdateAgentToAgentTestRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -652,6 +933,9 @@ func (a *AgentToAgentTestsAPIService) UpdateAgentToAgentTestExecute(r ApiUpdateA
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.agentToAgentTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -659,6 +943,13 @@ func (a *AgentToAgentTestsAPIService) UpdateAgentToAgentTestExecute(r ApiUpdateA
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

@@ -28,12 +28,12 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSFlowLogsMonitoringIntegrat
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-flow-logs-ro\",\n  \"name\" : \"integration name\",\n  \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-flow-logs-ro\",\r\n  \"name\" : \"integration name\",\r\n  \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ]\r\n}")
 	var requestBody AwsFlowLogsIntegrationRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"monitoringType\" : \"inventory-monitoring\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-monitoring-ro\",\n  \"name\" : \"integration name\",\n  \"externalId\" : \"37d8f861cffd34212b5a34466564da1f80b01a30\",\n  \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ],\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"monitoringType\" : \"inventory-monitoring\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-monitoring-ro\",\r\n  \"name\" : \"integration name\",\r\n  \"externalId\" : \"37d8f861cffd34212b5a34466564da1f80b01a30\",\r\n  \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ],\r\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\"\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse AwsMonitoringIntegration
@@ -103,7 +103,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSFlowLogsMonitoringIntegrat
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-flow-logs-ro\",\n  \"name\" : \"integration name\",\n  \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-flow-logs-ro\",\r\n  \"name\" : \"integration name\",\r\n  \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ]\r\n}")
 	var requestBody AwsFlowLogsIntegrationRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -198,7 +198,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSFlowLogsMonitoringIntegrat
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -214,7 +214,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSFlowLogsMonitoringIntegrat
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -230,7 +230,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSFlowLogsMonitoringIntegrat
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -246,7 +246,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSFlowLogsMonitoringIntegrat
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -262,7 +262,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSFlowLogsMonitoringIntegrat
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -278,7 +278,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSFlowLogsMonitoringIntegrat
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -298,12 +298,12 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSInventoryMonitoringIntegra
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-inventory-ro\",\n  \"name\" : \"integration name\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-inventory-ro\",\r\n  \"name\" : \"integration name\"\r\n}")
 	var requestBody AwsInventoryIntegrationRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"monitoringType\" : \"inventory-monitoring\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-monitoring-ro\",\n  \"name\" : \"integration name\",\n  \"externalId\" : \"37d8f861cffd34212b5a34466564da1f80b01a30\",\n  \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ],\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"monitoringType\" : \"inventory-monitoring\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-monitoring-ro\",\r\n  \"name\" : \"integration name\",\r\n  \"externalId\" : \"37d8f861cffd34212b5a34466564da1f80b01a30\",\r\n  \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ],\r\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\"\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse AwsMonitoringIntegration
@@ -373,7 +373,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSInventoryMonitoringIntegra
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-inventory-ro\",\n  \"name\" : \"integration name\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-inventory-ro\",\r\n  \"name\" : \"integration name\"\r\n}")
 	var requestBody AwsInventoryIntegrationRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -468,7 +468,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSInventoryMonitoringIntegra
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -484,7 +484,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSInventoryMonitoringIntegra
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -500,7 +500,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSInventoryMonitoringIntegra
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -516,7 +516,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSInventoryMonitoringIntegra
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -532,7 +532,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSInventoryMonitoringIntegra
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -548,7 +548,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAWSInventoryMonitoringIntegra
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -568,12 +568,12 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureFlowLogsMonitoringIntegr
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\r\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\r\n}")
 	var requestBody AzureFlowLogsIntegrationRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"password\" : \"********\",\n  \"monitoringType\" : \"azure-inventory-monitoring\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"password\" : \"********\",\r\n  \"monitoringType\" : \"azure-inventory-monitoring\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\r\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse AzureMonitoringIntegration
@@ -643,7 +643,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureFlowLogsMonitoringIntegr
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\r\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\r\n}")
 	var requestBody AzureFlowLogsIntegrationRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -738,7 +738,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureFlowLogsMonitoringIntegr
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -754,7 +754,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureFlowLogsMonitoringIntegr
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -770,7 +770,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureFlowLogsMonitoringIntegr
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -786,7 +786,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureFlowLogsMonitoringIntegr
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -802,7 +802,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureFlowLogsMonitoringIntegr
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -818,7 +818,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureFlowLogsMonitoringIntegr
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -838,12 +838,12 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureInventoryMonitoringInteg
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\"\r\n}")
 	var requestBody AzureInventoryIntegrationRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"password\" : \"********\",\n  \"monitoringType\" : \"azure-inventory-monitoring\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"password\" : \"********\",\r\n  \"monitoringType\" : \"azure-inventory-monitoring\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\r\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\r\n}")
 	responseStatus := 201
 	responseContentType := "application/json"
 	var expectedResponse AzureMonitoringIntegration
@@ -913,7 +913,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureInventoryMonitoringInteg
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\"\r\n}")
 	var requestBody AzureInventoryIntegrationRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -1008,7 +1008,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureInventoryMonitoringInteg
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -1024,7 +1024,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureInventoryMonitoringInteg
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1040,7 +1040,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureInventoryMonitoringInteg
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1056,7 +1056,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureInventoryMonitoringInteg
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1072,7 +1072,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureInventoryMonitoringInteg
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1088,7 +1088,7 @@ func TestCloudInsightsIntegrationsAPIService_CreateAzureInventoryMonitoringInteg
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1234,7 +1234,7 @@ func TestCloudInsightsIntegrationsAPIService_DeleteAwsMonitoringIntegration_Erro
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -1250,7 +1250,7 @@ func TestCloudInsightsIntegrationsAPIService_DeleteAwsMonitoringIntegration_Erro
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1266,7 +1266,7 @@ func TestCloudInsightsIntegrationsAPIService_DeleteAwsMonitoringIntegration_Erro
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1282,7 +1282,7 @@ func TestCloudInsightsIntegrationsAPIService_DeleteAwsMonitoringIntegration_Erro
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1298,7 +1298,7 @@ func TestCloudInsightsIntegrationsAPIService_DeleteAwsMonitoringIntegration_Erro
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1314,7 +1314,7 @@ func TestCloudInsightsIntegrationsAPIService_DeleteAwsMonitoringIntegration_Erro
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1460,7 +1460,7 @@ func TestCloudInsightsIntegrationsAPIService_DeleteAzureMonitoringIntegration_Er
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -1476,7 +1476,7 @@ func TestCloudInsightsIntegrationsAPIService_DeleteAzureMonitoringIntegration_Er
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1492,7 +1492,7 @@ func TestCloudInsightsIntegrationsAPIService_DeleteAzureMonitoringIntegration_Er
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1508,7 +1508,7 @@ func TestCloudInsightsIntegrationsAPIService_DeleteAzureMonitoringIntegration_Er
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1524,7 +1524,7 @@ func TestCloudInsightsIntegrationsAPIService_DeleteAzureMonitoringIntegration_Er
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1540,7 +1540,7 @@ func TestCloudInsightsIntegrationsAPIService_DeleteAzureMonitoringIntegration_Er
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1637,7 +1637,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSFlowlogsMonitoringIntegration
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1653,7 +1653,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSFlowlogsMonitoringIntegration
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1669,7 +1669,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSFlowlogsMonitoringIntegration
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1685,7 +1685,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSFlowlogsMonitoringIntegration
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1782,7 +1782,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSInventoryMonitoringIntegratio
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -1798,7 +1798,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSInventoryMonitoringIntegratio
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -1814,7 +1814,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSInventoryMonitoringIntegratio
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1830,7 +1830,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSInventoryMonitoringIntegratio
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -1851,7 +1851,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSMonitoringIntegration(t *test
 
 	var integrationId string = "e9c3bf02-a48c-4aa8-9e5f-898800d6f569"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"monitoringType\" : \"inventory-monitoring\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-monitoring-ro\",\n  \"name\" : \"integration name\",\n  \"externalId\" : \"37d8f861cffd34212b5a34466564da1f80b01a30\",\n  \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ],\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"monitoringType\" : \"inventory-monitoring\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-monitoring-ro\",\r\n  \"name\" : \"integration name\",\r\n  \"externalId\" : \"37d8f861cffd34212b5a34466564da1f80b01a30\",\r\n  \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ],\r\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AwsMonitoringIntegration
@@ -1988,7 +1988,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSMonitoringIntegration_Errors(
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -2004,7 +2004,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSMonitoringIntegration_Errors(
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -2020,7 +2020,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSMonitoringIntegration_Errors(
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -2036,7 +2036,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSMonitoringIntegration_Errors(
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -2052,7 +2052,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAWSMonitoringIntegration_Errors(
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -2072,7 +2072,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAllAWSMonitoringIntegrations(t *
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"integrations\" : [ {\n    \"monitoringType\" : \"inventory-monitoring\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-monitoring-ro\",\n    \"name\" : \"integration name\",\n    \"externalId\" : \"37d8f861cffd34212b5a34466564da1f80b01a30\",\n    \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ],\n    \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\"\n  }, {\n    \"monitoringType\" : \"inventory-monitoring\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-monitoring-ro\",\n    \"name\" : \"integration name\",\n    \"externalId\" : \"37d8f861cffd34212b5a34466564da1f80b01a30\",\n    \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ],\n    \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"integrations\" : [ {\r\n    \"monitoringType\" : \"inventory-monitoring\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-monitoring-ro\",\r\n    \"name\" : \"integration name\",\r\n    \"externalId\" : \"37d8f861cffd34212b5a34466564da1f80b01a30\",\r\n    \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ],\r\n    \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\"\r\n  }, {\r\n    \"monitoringType\" : \"inventory-monitoring\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"roleArn\" : \"arn:aws:iam::01234567890:role/aws-monitoring-ro\",\r\n    \"name\" : \"integration name\",\r\n    \"externalId\" : \"37d8f861cffd34212b5a34466564da1f80b01a30\",\r\n    \"snsTopicsArns\" : [ \"arn:aws:sns:us-east-1:01234567890:SNS-Topic-US\", \"arn:aws:sns:eu-central-1:01234567890:SNS-Topic-EU\" ],\r\n    \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AwsMonitoringIntegrations
@@ -2206,7 +2206,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAllAWSMonitoringIntegrations_Err
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -2222,7 +2222,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAllAWSMonitoringIntegrations_Err
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -2238,7 +2238,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAllAWSMonitoringIntegrations_Err
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -2254,7 +2254,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAllAWSMonitoringIntegrations_Err
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -2270,7 +2270,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAllAWSMonitoringIntegrations_Err
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -2290,7 +2290,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAllAzureMonitoringIntegrations(t
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"integrations\" : [ {\n    \"password\" : \"********\",\n    \"monitoringType\" : \"azure-inventory-monitoring\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n    \"name\" : \"integration name\",\n    \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\n    \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\n    \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\n  }, {\n    \"password\" : \"********\",\n    \"monitoringType\" : \"azure-inventory-monitoring\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    },\n    \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n    \"name\" : \"integration name\",\n    \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\n    \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\n    \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"integrations\" : [ {\r\n    \"password\" : \"********\",\r\n    \"monitoringType\" : \"azure-inventory-monitoring\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n    \"name\" : \"integration name\",\r\n    \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\r\n    \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\r\n    \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\r\n  }, {\r\n    \"password\" : \"********\",\r\n    \"monitoringType\" : \"azure-inventory-monitoring\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    },\r\n    \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n    \"name\" : \"integration name\",\r\n    \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\r\n    \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\r\n    \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AzureMonitoringIntegrations
@@ -2424,7 +2424,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAllAzureMonitoringIntegrations_E
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -2440,7 +2440,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAllAzureMonitoringIntegrations_E
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -2456,7 +2456,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAllAzureMonitoringIntegrations_E
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -2472,7 +2472,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAllAzureMonitoringIntegrations_E
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -2488,7 +2488,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAllAzureMonitoringIntegrations_E
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -2509,7 +2509,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAzureMonitoringIntegration(t *te
 
 	var integrationId string = "e9c3bf02-a48c-4aa8-9e5f-898800d6f569"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"password\" : \"********\",\n  \"monitoringType\" : \"azure-inventory-monitoring\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"password\" : \"********\",\r\n  \"monitoringType\" : \"azure-inventory-monitoring\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\r\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AzureMonitoringIntegration
@@ -2646,7 +2646,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAzureMonitoringIntegration_Error
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -2662,7 +2662,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAzureMonitoringIntegration_Error
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -2678,7 +2678,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAzureMonitoringIntegration_Error
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -2694,7 +2694,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAzureMonitoringIntegration_Error
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -2710,7 +2710,7 @@ func TestCloudInsightsIntegrationsAPIService_GetAzureMonitoringIntegration_Error
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -2731,12 +2731,12 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureFlowLogsMonitoringIntegr
 
 	var integrationId string = "e9c3bf02-a48c-4aa8-9e5f-898800d6f569"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\r\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\r\n}")
 	var requestBody AzureFlowLogsIntegrationRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"password\" : \"********\",\n  \"monitoringType\" : \"azure-inventory-monitoring\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"password\" : \"********\",\r\n  \"monitoringType\" : \"azure-inventory-monitoring\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\r\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AzureMonitoringIntegration
@@ -2808,7 +2808,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureFlowLogsMonitoringIntegr
 
 	var integrationId string = "e9c3bf02-a48c-4aa8-9e5f-898800d6f569"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\r\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\r\n}")
 	var requestBody AzureFlowLogsIntegrationRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -2904,7 +2904,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureFlowLogsMonitoringIntegr
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -2920,7 +2920,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureFlowLogsMonitoringIntegr
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -2936,7 +2936,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureFlowLogsMonitoringIntegr
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -2952,7 +2952,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureFlowLogsMonitoringIntegr
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -2968,7 +2968,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureFlowLogsMonitoringIntegr
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -2984,7 +2984,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureFlowLogsMonitoringIntegr
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -3005,12 +3005,12 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureInventoryMonitoringInteg
 
 	var integrationId string = "e9c3bf02-a48c-4aa8-9e5f-898800d6f569"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\"\r\n}")
 	var requestBody AzureInventoryIntegrationRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"password\" : \"********\",\n  \"monitoringType\" : \"azure-inventory-monitoring\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\n}")
+	responseBodyJSON := []byte("{\r\n  \"password\" : \"********\",\r\n  \"monitoringType\" : \"azure-inventory-monitoring\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"id\" : \"e9c3bf02-a48c-4aa8-9e5f-898800d6f569\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\",\r\n  \"serviceBusQueueUrl\" : \"https://your-service-bus-namespace.servicebus.windows.net/your-queue-name\"\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse AzureMonitoringIntegration
@@ -3082,7 +3082,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureInventoryMonitoringInteg
 
 	var integrationId string = "e9c3bf02-a48c-4aa8-9e5f-898800d6f569"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\n  \"name\" : \"integration name\",\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\"\n}")
+	requestBodyJSON := []byte("{\r\n  \"password\" : \"p9z4Q~U7LkdX1yZr3TcB6fJqG8aM0sDeT5R9hVnKw\",\r\n  \"appId\" : \"2f9b2a1c-6d87-4c92-9d51-37efc93c0a4f\",\r\n  \"name\" : \"integration name\",\r\n  \"azureTenantId\" : \"e3a72c9b-42b1-4e0b-9b9f-7f6a3b2a1c44\"\r\n}")
 	var requestBody AzureInventoryIntegrationRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -3178,7 +3178,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureInventoryMonitoringInteg
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -3194,7 +3194,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureInventoryMonitoringInteg
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -3210,7 +3210,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureInventoryMonitoringInteg
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -3226,7 +3226,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureInventoryMonitoringInteg
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -3242,7 +3242,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureInventoryMonitoringInteg
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -3258,7 +3258,7 @@ func TestCloudInsightsIntegrationsAPIService_UpdateAzureInventoryMonitoringInteg
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)

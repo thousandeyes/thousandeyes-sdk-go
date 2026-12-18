@@ -11,6 +11,7 @@ package emulation
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -28,6 +29,7 @@ type ApiCreateEmulatedDeviceRequest struct {
 	ApiService *EmulationAPIService
 	emulatedDevice *EmulatedDevice
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiCreateEmulatedDeviceRequest) EmulatedDevice(emulatedDevice EmulatedDevice) ApiCreateEmulatedDeviceRequest {
@@ -43,6 +45,53 @@ func (r ApiCreateEmulatedDeviceRequest) Aid(aid string) ApiCreateEmulatedDeviceR
 
 func (r ApiCreateEmulatedDeviceRequest) Execute() (*EmulatedDeviceResponse, *http.Response, error) {
 	return r.ApiService.CreateEmulatedDeviceExecute(r)
+}
+
+// ExecuteContext runs CreateEmulatedDevice with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateEmulatedDeviceRequest) ExecuteContext(ctx context.Context) (*EmulatedDeviceResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateEmulatedDeviceRequest) Options(opts client.CallOptions) ApiCreateEmulatedDeviceRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateEmulatedDeviceRequest) WithContext(ctx context.Context) ApiCreateEmulatedDeviceRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateEmulatedDeviceRequest) WithHeader(name, value string) ApiCreateEmulatedDeviceRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateEmulatedDeviceRequest) WithHeaderValues(name string, values ...string) ApiCreateEmulatedDeviceRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateEmulatedDeviceRequest) WithBearerToken(token string) ApiCreateEmulatedDeviceRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateEmulatedDeviceRequest) WithContentType(contentType string) ApiCreateEmulatedDeviceRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateEmulatedDeviceRequest) WithAccept(accept string) ApiCreateEmulatedDeviceRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -99,6 +148,9 @@ func (a *EmulationAPIService) CreateEmulatedDeviceExecute(r ApiCreateEmulatedDev
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.emulatedDevice
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -106,6 +158,13 @@ func (a *EmulationAPIService) CreateEmulatedDeviceExecute(r ApiCreateEmulatedDev
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -158,6 +217,7 @@ type ApiGetEmulatedDevicesRequest struct {
 
 	ApiService *EmulationAPIService
 	expand *[]ExpandEmulatedDeviceOptions
+	options client.CallOptions
 }
 
 // Optional query parameter that controls whether user-agent templates are included in the response. By default, user-agent templates are not included. To include them, add &#x60;?expand&#x3D;user-agent&#x60; to the request. 
@@ -168,6 +228,53 @@ func (r ApiGetEmulatedDevicesRequest) Expand(expand []ExpandEmulatedDeviceOption
 
 func (r ApiGetEmulatedDevicesRequest) Execute() (*EmulatedDeviceResponses, *http.Response, error) {
 	return r.ApiService.GetEmulatedDevicesExecute(r)
+}
+
+// ExecuteContext runs GetEmulatedDevices with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetEmulatedDevicesRequest) ExecuteContext(ctx context.Context) (*EmulatedDeviceResponses, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetEmulatedDevicesRequest) Options(opts client.CallOptions) ApiGetEmulatedDevicesRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetEmulatedDevicesRequest) WithContext(ctx context.Context) ApiGetEmulatedDevicesRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetEmulatedDevicesRequest) WithHeader(name, value string) ApiGetEmulatedDevicesRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetEmulatedDevicesRequest) WithHeaderValues(name string, values ...string) ApiGetEmulatedDevicesRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetEmulatedDevicesRequest) WithBearerToken(token string) ApiGetEmulatedDevicesRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetEmulatedDevicesRequest) WithContentType(contentType string) ApiGetEmulatedDevicesRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetEmulatedDevicesRequest) WithAccept(accept string) ApiGetEmulatedDevicesRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -221,11 +328,21 @@ func (a *EmulationAPIService) GetEmulatedDevicesExecute(r ApiGetEmulatedDevicesR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -278,6 +395,7 @@ type ApiGetUserAgentsRequest struct {
 
 	ApiService *EmulationAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -288,6 +406,53 @@ func (r ApiGetUserAgentsRequest) Aid(aid string) ApiGetUserAgentsRequest {
 
 func (r ApiGetUserAgentsRequest) Execute() (*UserAgents, *http.Response, error) {
 	return r.ApiService.GetUserAgentsExecute(r)
+}
+
+// ExecuteContext runs GetUserAgents with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetUserAgentsRequest) ExecuteContext(ctx context.Context) (*UserAgents, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetUserAgentsRequest) Options(opts client.CallOptions) ApiGetUserAgentsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetUserAgentsRequest) WithContext(ctx context.Context) ApiGetUserAgentsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetUserAgentsRequest) WithHeader(name, value string) ApiGetUserAgentsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetUserAgentsRequest) WithHeaderValues(name string, values ...string) ApiGetUserAgentsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetUserAgentsRequest) WithBearerToken(token string) ApiGetUserAgentsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetUserAgentsRequest) WithContentType(contentType string) ApiGetUserAgentsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetUserAgentsRequest) WithAccept(accept string) ApiGetUserAgentsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -341,11 +506,21 @@ func (a *EmulationAPIService) GetUserAgentsExecute(r ApiGetUserAgentsRequest) (*
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

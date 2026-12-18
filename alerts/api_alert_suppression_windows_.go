@@ -11,6 +11,7 @@ package alerts
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -30,6 +31,7 @@ type ApiCreateAlertSuppressionWindowRequest struct {
 	alertSuppressionWindowRequest *AlertSuppressionWindowRequest
 	aid *string
 	expand *[]ExpandAlertTestOptions
+	options client.CallOptions
 }
 
 func (r ApiCreateAlertSuppressionWindowRequest) AlertSuppressionWindowRequest(alertSuppressionWindowRequest AlertSuppressionWindowRequest) ApiCreateAlertSuppressionWindowRequest {
@@ -51,6 +53,53 @@ func (r ApiCreateAlertSuppressionWindowRequest) Expand(expand []ExpandAlertTestO
 
 func (r ApiCreateAlertSuppressionWindowRequest) Execute() (*AlertSuppressionWindowDetail, *http.Response, error) {
 	return r.ApiService.CreateAlertSuppressionWindowExecute(r)
+}
+
+// ExecuteContext runs CreateAlertSuppressionWindow with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateAlertSuppressionWindowRequest) ExecuteContext(ctx context.Context) (*AlertSuppressionWindowDetail, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateAlertSuppressionWindowRequest) Options(opts client.CallOptions) ApiCreateAlertSuppressionWindowRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateAlertSuppressionWindowRequest) WithContext(ctx context.Context) ApiCreateAlertSuppressionWindowRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateAlertSuppressionWindowRequest) WithHeader(name, value string) ApiCreateAlertSuppressionWindowRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateAlertSuppressionWindowRequest) WithHeaderValues(name string, values ...string) ApiCreateAlertSuppressionWindowRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateAlertSuppressionWindowRequest) WithBearerToken(token string) ApiCreateAlertSuppressionWindowRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateAlertSuppressionWindowRequest) WithContentType(contentType string) ApiCreateAlertSuppressionWindowRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateAlertSuppressionWindowRequest) WithAccept(accept string) ApiCreateAlertSuppressionWindowRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -110,6 +159,9 @@ func (a *AlertSuppressionWindowsAPIService) CreateAlertSuppressionWindowExecute(
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.alertSuppressionWindowRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -117,6 +169,13 @@ func (a *AlertSuppressionWindowsAPIService) CreateAlertSuppressionWindowExecute(
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -174,6 +233,7 @@ type ApiDeleteAlertSuppressionWindowRequest struct {
 	ApiService *AlertSuppressionWindowsAPIService
 	windowId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -184,6 +244,53 @@ func (r ApiDeleteAlertSuppressionWindowRequest) Aid(aid string) ApiDeleteAlertSu
 
 func (r ApiDeleteAlertSuppressionWindowRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteAlertSuppressionWindowExecute(r)
+}
+
+// ExecuteContext runs DeleteAlertSuppressionWindow with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteAlertSuppressionWindowRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteAlertSuppressionWindowRequest) Options(opts client.CallOptions) ApiDeleteAlertSuppressionWindowRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteAlertSuppressionWindowRequest) WithContext(ctx context.Context) ApiDeleteAlertSuppressionWindowRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteAlertSuppressionWindowRequest) WithHeader(name, value string) ApiDeleteAlertSuppressionWindowRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteAlertSuppressionWindowRequest) WithHeaderValues(name string, values ...string) ApiDeleteAlertSuppressionWindowRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteAlertSuppressionWindowRequest) WithBearerToken(token string) ApiDeleteAlertSuppressionWindowRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteAlertSuppressionWindowRequest) WithContentType(contentType string) ApiDeleteAlertSuppressionWindowRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteAlertSuppressionWindowRequest) WithAccept(accept string) ApiDeleteAlertSuppressionWindowRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -237,11 +344,21 @@ func (a *AlertSuppressionWindowsAPIService) DeleteAlertSuppressionWindowExecute(
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -291,6 +408,7 @@ type ApiGetAlertSuppressionWindowRequest struct {
 	windowId string
 	aid *string
 	expand *[]ExpandAlertTestOptions
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -307,6 +425,53 @@ func (r ApiGetAlertSuppressionWindowRequest) Expand(expand []ExpandAlertTestOpti
 
 func (r ApiGetAlertSuppressionWindowRequest) Execute() (*AlertSuppressionWindowDetail, *http.Response, error) {
 	return r.ApiService.GetAlertSuppressionWindowExecute(r)
+}
+
+// ExecuteContext runs GetAlertSuppressionWindow with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAlertSuppressionWindowRequest) ExecuteContext(ctx context.Context) (*AlertSuppressionWindowDetail, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAlertSuppressionWindowRequest) Options(opts client.CallOptions) ApiGetAlertSuppressionWindowRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAlertSuppressionWindowRequest) WithContext(ctx context.Context) ApiGetAlertSuppressionWindowRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAlertSuppressionWindowRequest) WithHeader(name, value string) ApiGetAlertSuppressionWindowRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAlertSuppressionWindowRequest) WithHeaderValues(name string, values ...string) ApiGetAlertSuppressionWindowRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAlertSuppressionWindowRequest) WithBearerToken(token string) ApiGetAlertSuppressionWindowRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAlertSuppressionWindowRequest) WithContentType(contentType string) ApiGetAlertSuppressionWindowRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAlertSuppressionWindowRequest) WithAccept(accept string) ApiGetAlertSuppressionWindowRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -365,11 +530,21 @@ func (a *AlertSuppressionWindowsAPIService) GetAlertSuppressionWindowExecute(r A
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -422,6 +597,7 @@ type ApiGetAlertSuppressionWindowsRequest struct {
 
 	ApiService *AlertSuppressionWindowsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -432,6 +608,53 @@ func (r ApiGetAlertSuppressionWindowsRequest) Aid(aid string) ApiGetAlertSuppres
 
 func (r ApiGetAlertSuppressionWindowsRequest) Execute() (*AlertSuppressionWindows, *http.Response, error) {
 	return r.ApiService.GetAlertSuppressionWindowsExecute(r)
+}
+
+// ExecuteContext runs GetAlertSuppressionWindows with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAlertSuppressionWindowsRequest) ExecuteContext(ctx context.Context) (*AlertSuppressionWindows, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAlertSuppressionWindowsRequest) Options(opts client.CallOptions) ApiGetAlertSuppressionWindowsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAlertSuppressionWindowsRequest) WithContext(ctx context.Context) ApiGetAlertSuppressionWindowsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAlertSuppressionWindowsRequest) WithHeader(name, value string) ApiGetAlertSuppressionWindowsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAlertSuppressionWindowsRequest) WithHeaderValues(name string, values ...string) ApiGetAlertSuppressionWindowsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAlertSuppressionWindowsRequest) WithBearerToken(token string) ApiGetAlertSuppressionWindowsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAlertSuppressionWindowsRequest) WithContentType(contentType string) ApiGetAlertSuppressionWindowsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAlertSuppressionWindowsRequest) WithAccept(accept string) ApiGetAlertSuppressionWindowsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -485,11 +708,21 @@ func (a *AlertSuppressionWindowsAPIService) GetAlertSuppressionWindowsExecute(r 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -545,6 +778,7 @@ type ApiUpdateAlertSuppressionWindowRequest struct {
 	alertSuppressionWindowRequest *AlertSuppressionWindowRequest
 	aid *string
 	expand *[]ExpandAlertTestOptions
+	options client.CallOptions
 }
 
 func (r ApiUpdateAlertSuppressionWindowRequest) AlertSuppressionWindowRequest(alertSuppressionWindowRequest AlertSuppressionWindowRequest) ApiUpdateAlertSuppressionWindowRequest {
@@ -566,6 +800,53 @@ func (r ApiUpdateAlertSuppressionWindowRequest) Expand(expand []ExpandAlertTestO
 
 func (r ApiUpdateAlertSuppressionWindowRequest) Execute() (*AlertSuppressionWindowDetail, *http.Response, error) {
 	return r.ApiService.UpdateAlertSuppressionWindowExecute(r)
+}
+
+// ExecuteContext runs UpdateAlertSuppressionWindow with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateAlertSuppressionWindowRequest) ExecuteContext(ctx context.Context) (*AlertSuppressionWindowDetail, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateAlertSuppressionWindowRequest) Options(opts client.CallOptions) ApiUpdateAlertSuppressionWindowRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateAlertSuppressionWindowRequest) WithContext(ctx context.Context) ApiUpdateAlertSuppressionWindowRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateAlertSuppressionWindowRequest) WithHeader(name, value string) ApiUpdateAlertSuppressionWindowRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateAlertSuppressionWindowRequest) WithHeaderValues(name string, values ...string) ApiUpdateAlertSuppressionWindowRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateAlertSuppressionWindowRequest) WithBearerToken(token string) ApiUpdateAlertSuppressionWindowRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateAlertSuppressionWindowRequest) WithContentType(contentType string) ApiUpdateAlertSuppressionWindowRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateAlertSuppressionWindowRequest) WithAccept(accept string) ApiUpdateAlertSuppressionWindowRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -627,6 +908,9 @@ func (a *AlertSuppressionWindowsAPIService) UpdateAlertSuppressionWindowExecute(
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.alertSuppressionWindowRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -634,6 +918,13 @@ func (a *AlertSuppressionWindowsAPIService) UpdateAlertSuppressionWindowExecute(
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

@@ -38,7 +38,7 @@ type ApiGetTestDnsServerResultRequest struct {
 	startDate *time.Time
 	endDate *time.Time
 	cursor *string
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -75,9 +75,51 @@ func (r ApiGetTestDnsServerResultRequest) Execute() (*DnsServerTestResults, *htt
 	return r.ApiService.GetTestDnsServerResultExecute(r)
 }
 
+// ExecuteContext runs GetTestDnsServerResult with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetTestDnsServerResultRequest) ExecuteContext(ctx context.Context) (*DnsServerTestResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetTestDnsServerResultRequest) Options(opts client.CallOptions) ApiGetTestDnsServerResultRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetTestDnsServerResultRequest) WithContext(ctx context.Context) ApiGetTestDnsServerResultRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetTestDnsServerResultRequest) WithHeader(name, value string) ApiGetTestDnsServerResultRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetTestDnsServerResultRequest) WithHeaderValues(name string, values ...string) ApiGetTestDnsServerResultRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetTestDnsServerResultRequest) WithBearerToken(token string) ApiGetTestDnsServerResultRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetTestDnsServerResultRequest) WithContentType(contentType string) ApiGetTestDnsServerResultRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetTestDnsServerResultRequest) WithAccept(accept string) ApiGetTestDnsServerResultRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetTestDnsServerResultRequest) Paginated() *pagination.Pager[DnsServerTestResults] {
@@ -183,13 +225,20 @@ func (a *DNSServerTestResultsAPIService) GetTestDnsServerResultExecute(r ApiGetT
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -256,7 +305,7 @@ type ApiGetTestDnsServersResultsRequest struct {
 	startDate *time.Time
 	endDate *time.Time
 	cursor *string
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -293,9 +342,51 @@ func (r ApiGetTestDnsServersResultsRequest) Execute() (*DnsServerTestResults, *h
 	return r.ApiService.GetTestDnsServersResultsExecute(r)
 }
 
+// ExecuteContext runs GetTestDnsServersResults with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetTestDnsServersResultsRequest) ExecuteContext(ctx context.Context) (*DnsServerTestResults, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetTestDnsServersResultsRequest) Options(opts client.CallOptions) ApiGetTestDnsServersResultsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetTestDnsServersResultsRequest) WithContext(ctx context.Context) ApiGetTestDnsServersResultsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetTestDnsServersResultsRequest) WithHeader(name, value string) ApiGetTestDnsServersResultsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetTestDnsServersResultsRequest) WithHeaderValues(name string, values ...string) ApiGetTestDnsServersResultsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetTestDnsServersResultsRequest) WithBearerToken(token string) ApiGetTestDnsServersResultsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetTestDnsServersResultsRequest) WithContentType(contentType string) ApiGetTestDnsServersResultsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetTestDnsServersResultsRequest) WithAccept(accept string) ApiGetTestDnsServersResultsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetTestDnsServersResultsRequest) Paginated() *pagination.Pager[DnsServerTestResults] {
@@ -399,13 +490,20 @@ func (a *DNSServerTestResultsAPIService) GetTestDnsServersResultsExecute(r ApiGe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {

@@ -25,7 +25,7 @@ func TestEndpointProxiesAPIService_GetEndpointProxies(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"proxies\" : [ {\n    \"testIds\" : [ \"9923667\", \"9923667\" ],\n    \"agentIds\" : [ \"861b7557-cd57-4bbb-b648-00bddf88ef49\", \"861b7557-cd57-4bbb-b648-00bddf88ef49\" ],\n    \"pac\" : \"https://example.com/proxy.pac\",\n    \"port\" : 8080,\n    \"name\" : \"Local Mitmproxy\",\n    \"host\" : \"localhost\",\n    \"type\" : \"static\",\n    \"userName\" : \"endpoint-proxy-user\",\n    \"authType\" : \"none\",\n    \"bypassList\" : \"localhost,127.0.0.1\",\n    \"proxyId\" : \"101498\"\n  }, {\n    \"testIds\" : [ \"9923667\", \"9923667\" ],\n    \"agentIds\" : [ \"861b7557-cd57-4bbb-b648-00bddf88ef49\", \"861b7557-cd57-4bbb-b648-00bddf88ef49\" ],\n    \"pac\" : \"https://example.com/proxy.pac\",\n    \"port\" : 8080,\n    \"name\" : \"Local Mitmproxy\",\n    \"host\" : \"localhost\",\n    \"type\" : \"static\",\n    \"userName\" : \"endpoint-proxy-user\",\n    \"authType\" : \"none\",\n    \"bypassList\" : \"localhost,127.0.0.1\",\n    \"proxyId\" : \"101498\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"proxies\" : [ {\r\n    \"testIds\" : [ \"9923667\", \"9923667\" ],\r\n    \"agentIds\" : [ \"861b7557-cd57-4bbb-b648-00bddf88ef49\", \"861b7557-cd57-4bbb-b648-00bddf88ef49\" ],\r\n    \"pac\" : \"https://example.com/proxy.pac\",\r\n    \"port\" : 8080,\r\n    \"name\" : \"Local Mitmproxy\",\r\n    \"host\" : \"localhost\",\r\n    \"type\" : \"static\",\r\n    \"userName\" : \"endpoint-proxy-user\",\r\n    \"authType\" : \"none\",\r\n    \"bypassList\" : \"localhost,127.0.0.1\",\r\n    \"proxyId\" : \"101498\"\r\n  }, {\r\n    \"testIds\" : [ \"9923667\", \"9923667\" ],\r\n    \"agentIds\" : [ \"861b7557-cd57-4bbb-b648-00bddf88ef49\", \"861b7557-cd57-4bbb-b648-00bddf88ef49\" ],\r\n    \"pac\" : \"https://example.com/proxy.pac\",\r\n    \"port\" : 8080,\r\n    \"name\" : \"Local Mitmproxy\",\r\n    \"host\" : \"localhost\",\r\n    \"type\" : \"static\",\r\n    \"userName\" : \"endpoint-proxy-user\",\r\n    \"authType\" : \"none\",\r\n    \"bypassList\" : \"localhost,127.0.0.1\",\r\n    \"proxyId\" : \"101498\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse EndpointProxiesResponse
@@ -159,7 +159,7 @@ func TestEndpointProxiesAPIService_GetEndpointProxies_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -175,7 +175,7 @@ func TestEndpointProxiesAPIService_GetEndpointProxies_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -191,7 +191,7 @@ func TestEndpointProxiesAPIService_GetEndpointProxies_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -207,7 +207,7 @@ func TestEndpointProxiesAPIService_GetEndpointProxies_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)

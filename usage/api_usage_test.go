@@ -28,7 +28,7 @@ func TestUsageAPIService_GetEnterpriseAgentsUnitsUsage(t *testing.T) {
 	var startDate time.Time
 	var endDate time.Time
 	var cursor string = "cursor_example"
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"next\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"previous\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"breakdowns\" : [ {\n    \"aid\" : \"1234\",\n    \"agentId\" : \"123456\",\n    \"accountGroupName\" : \"Support\",\n    \"agentName\" : \"TEVA-test-agent\",\n    \"enterpriseUnitsUsed\" : 599878,\n    \"enterpriseUnitsProjected\" : 597808\n  }, {\n    \"aid\" : \"315\",\n    \"agentId\" : \"789\",\n    \"accountGroupName\" : \"Documentation\",\n    \"agentName\" : \"lab-physical-appliance-1\",\n    \"enterpriseUnitsUsed\" : 597123,\n    \"enterpriseUnitsProjected\" : 597808\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"next\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    },\r\n    \"previous\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    },\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"breakdowns\" : [ {\r\n    \"aid\" : \"1234\",\r\n    \"agentId\" : \"123456\",\r\n    \"accountGroupName\" : \"Support\",\r\n    \"agentName\" : \"TEVA-test-agent\",\r\n    \"enterpriseUnitsUsed\" : 599878,\r\n    \"enterpriseUnitsProjected\" : 597808\r\n  }, {\r\n    \"aid\" : \"315\",\r\n    \"agentId\" : \"789\",\r\n    \"accountGroupName\" : \"Documentation\",\r\n    \"agentName\" : \"lab-physical-appliance-1\",\r\n    \"enterpriseUnitsUsed\" : 597123,\r\n    \"enterpriseUnitsProjected\" : 597808\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse EnterpriseAgentsUsage
@@ -176,7 +176,7 @@ func TestUsageAPIService_GetEnterpriseAgentsUnitsUsage_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -192,7 +192,7 @@ func TestUsageAPIService_GetEnterpriseAgentsUnitsUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -208,7 +208,7 @@ func TestUsageAPIService_GetEnterpriseAgentsUnitsUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -224,7 +224,7 @@ func TestUsageAPIService_GetEnterpriseAgentsUnitsUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -240,7 +240,7 @@ func TestUsageAPIService_GetEnterpriseAgentsUnitsUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -256,7 +256,7 @@ func TestUsageAPIService_GetEnterpriseAgentsUnitsUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -279,7 +279,7 @@ func TestUsageAPIService_GetTestsUnitsUsage(t *testing.T) {
 	var startDate time.Time
 	var endDate time.Time
 	var cursor string = "cursor_example"
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"next\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"previous\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    },\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"breakdowns\" : [ {\n    \"testId\" : \"1158\",\n    \"testName\" : \"https://app.thousandeyes.com\",\n    \"testType\" : \"Web-Page Load\",\n    \"enterpriseUnitsUsed\" : 14050,\n    \"enterpriseUnitsProjected\" : 340674,\n    \"cloudUnitsUsed\" : 10000,\n    \"cloudUnitsProjected\" : 12000,\n    \"aid\" : \"1234\",\n    \"accountGroupName\" : \"Support\"\n  }, {\n    \"testId\" : \"1221\",\n    \"testName\" : \"https://app.thousandeyes.com\",\n    \"testType\" : \"Web - HTTP Server\",\n    \"enterpriseUnitsUsed\" : 194051,\n    \"enterpriseUnitsProjected\" : 30622,\n    \"cloudUnitsUsed\" : 12000,\n    \"cloudUnitsProjected\" : 13000,\n    \"aid\" : \"1234\",\n    \"accountGroupName\" : \"Support\"\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"next\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    },\r\n    \"previous\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    },\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"breakdowns\" : [ {\r\n    \"testId\" : \"1158\",\r\n    \"testName\" : \"https://app.thousandeyes.com\",\r\n    \"testType\" : \"Web-Page Load\",\r\n    \"enterpriseUnitsUsed\" : 14050,\r\n    \"enterpriseUnitsProjected\" : 340674,\r\n    \"cloudUnitsUsed\" : 10000,\r\n    \"cloudUnitsProjected\" : 12000,\r\n    \"aid\" : \"1234\",\r\n    \"accountGroupName\" : \"Support\"\r\n  }, {\r\n    \"testId\" : \"1221\",\r\n    \"testName\" : \"https://app.thousandeyes.com\",\r\n    \"testType\" : \"Web - HTTP Server\",\r\n    \"enterpriseUnitsUsed\" : 194051,\r\n    \"enterpriseUnitsProjected\" : 30622,\r\n    \"cloudUnitsUsed\" : 12000,\r\n    \"cloudUnitsProjected\" : 13000,\r\n    \"aid\" : \"1234\",\r\n    \"accountGroupName\" : \"Support\"\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse TestsUsage
@@ -434,7 +434,7 @@ func TestUsageAPIService_GetTestsUnitsUsage_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -450,7 +450,7 @@ func TestUsageAPIService_GetTestsUnitsUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -466,7 +466,7 @@ func TestUsageAPIService_GetTestsUnitsUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -482,7 +482,7 @@ func TestUsageAPIService_GetTestsUnitsUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -498,7 +498,7 @@ func TestUsageAPIService_GetTestsUnitsUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -514,7 +514,7 @@ func TestUsageAPIService_GetTestsUnitsUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -535,7 +535,7 @@ func TestUsageAPIService_GetUsage(t *testing.T) {
 
 	var aid string = "1234"
 	var expand []ExpandUsageOptions
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"usage\" : {\n    \"cloudUnitsProjected\" : 20993812,\n    \"connectedDevicesUnitsUsed\" : 79640902,\n    \"enterpriseAgentsUsed\" : 58,\n    \"endpointAgents\" : [ {\n      \"aid\" : \"1234\",\n      \"accountGroupName\" : \"Support\",\n      \"endpointAgentsUsed\" : 22\n    }, {\n      \"aid\" : \"12345\",\n      \"accountGroupName\" : \"Documentation\",\n      \"endpointAgentsUsed\" : 14\n    } ],\n    \"cloudUnitsNextBillingPeriod\" : 25123456,\n    \"enterpriseUnitsNextBillingPeriod\" : 0,\n    \"endpointAgentsUsed\" : 42,\n    \"enterpriseUnitsUsed\" : 79640902,\n    \"cloudUnitsUsed\" : 8500489,\n    \"connectedDevicesUnitsNextBillingPeriod\" : 0,\n    \"connectedDevicesUnitsProjected\" : 108016317,\n    \"tests\" : [ {\n      \"aid\" : \"1234\",\n      \"testId\" : \"1158\",\n      \"accountGroupName\" : \"Documentation\",\n      \"testName\" : \"https://app.thousandeyes.com\",\n      \"testType\" : \"Web-Page Load\",\n      \"cloudUnitsUsed\" : 14050,\n      \"cloudUnitsProjected\" : 340674\n    }, {\n      \"aid\" : \"12345\",\n      \"testId\" : \"1159\",\n      \"accountGroupName\" : \"Documentation\",\n      \"testName\" : \"https://support.thousandeyes.com\",\n      \"testType\" : \"Web - HTTP Server\",\n      \"cloudUnitsUsed\" : 64390,\n      \"cloudUnitsProjected\" : 164457\n    } ],\n    \"endpointAgentsEmbedded\" : [ {\n      \"aid\" : \"1234\",\n      \"accountGroupName\" : \"Support\",\n      \"endpointAgentsEmbeddedUsed\" : 2\n    }, {\n      \"aid\" : \"12345\",\n      \"accountGroupName\" : \"Documentation\",\n      \"endpointAgentsEmbeddedUsed\" : 3\n    } ],\n    \"allocations\" : {\n      \"used\" : 1000,\n      \"projected\" : 1000,\n      \"allocations\" : [ {\n        \"productName\" : \"Some Product Name\",\n        \"allocatedUnits\" : 600\n      } ]\n    },\n    \"endpointAgentsEssentialsUsed\" : 5,\n    \"quota\" : {\n      \"monthEnd\" : \"2020-02-05T08:00:00Z\",\n      \"endpointAgentsEmbeddedIncluded\" : 10,\n      \"enterpriseAgentsIncluded\" : 25,\n      \"monthStart\" : \"2020-01-05T08:00:00Z\",\n      \"cloudUnitsIncluded\" : 4320000000,\n      \"deviceAgentsIncluded\" : 100,\n      \"endpointAgentsIncluded\" : 200,\n      \"endpointAgentsEssentialsIncluded\" : 10\n    },\n    \"enterpriseUnitsProjected\" : 108016317,\n    \"endpointAgentsEmbeddedUsed\" : 5,\n    \"enterpriseAgents\" : [ {\n      \"aid\" : \"1234\",\n      \"accountGroupName\" : \"Support\",\n      \"enterpriseAgentsUsed\" : 7\n    }, {\n      \"aid\" : \"12345\",\n      \"accountGroupName\" : \"Documentation\",\n      \"enterpriseAgentsUsed\" : 1\n    } ],\n    \"enterpriseAgentUnits\" : [ {\n      \"aid\" : \"1234\",\n      \"agentId\" : \"123456\",\n      \"accountGroupName\" : \"Support\",\n      \"agentName\" : \"TEVA-test-agent\",\n      \"enterpriseUnitsUsed\" : 599878,\n      \"enterpriseUnitsProjected\" : 597808\n    }, {\n      \"aid\" : \"315\",\n      \"agentId\" : \"789\",\n      \"accountGroupName\" : \"Documentation\",\n      \"agentName\" : \"lab-physical-appliance-1\",\n      \"enterpriseUnitsUsed\" : 597123,\n      \"enterpriseUnitsProjected\" : 597808\n    } ],\n    \"endpointAgentsEssentials\" : [ {\n      \"aid\" : \"1234\",\n      \"accountGroupName\" : \"Support\",\n      \"endpointAgentsEssentialsUsed\" : 2\n    }, {\n      \"aid\" : \"12345\",\n      \"accountGroupName\" : \"Documentation\",\n      \"endpointAgentsEssentialsUsed\" : 3\n    } ]\n  }\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"usage\" : {\r\n    \"cloudUnitsProjected\" : 20993812,\r\n    \"connectedDevicesUnitsUsed\" : 79640902,\r\n    \"enterpriseAgentsUsed\" : 58,\r\n    \"endpointAgents\" : [ {\r\n      \"aid\" : \"1234\",\r\n      \"accountGroupName\" : \"Support\",\r\n      \"endpointAgentsUsed\" : 22\r\n    }, {\r\n      \"aid\" : \"12345\",\r\n      \"accountGroupName\" : \"Documentation\",\r\n      \"endpointAgentsUsed\" : 14\r\n    } ],\r\n    \"cloudUnitsNextBillingPeriod\" : 25123456,\r\n    \"enterpriseUnitsNextBillingPeriod\" : 0,\r\n    \"endpointAgentsUsed\" : 42,\r\n    \"enterpriseUnitsUsed\" : 79640902,\r\n    \"cloudUnitsUsed\" : 8500489,\r\n    \"connectedDevicesUnitsNextBillingPeriod\" : 0,\r\n    \"connectedDevicesUnitsProjected\" : 108016317,\r\n    \"tests\" : [ {\r\n      \"aid\" : \"1234\",\r\n      \"testId\" : \"1158\",\r\n      \"accountGroupName\" : \"Documentation\",\r\n      \"testName\" : \"https://app.thousandeyes.com\",\r\n      \"testType\" : \"Web-Page Load\",\r\n      \"cloudUnitsUsed\" : 14050,\r\n      \"cloudUnitsProjected\" : 340674\r\n    }, {\r\n      \"aid\" : \"12345\",\r\n      \"testId\" : \"1159\",\r\n      \"accountGroupName\" : \"Documentation\",\r\n      \"testName\" : \"https://support.thousandeyes.com\",\r\n      \"testType\" : \"Web - HTTP Server\",\r\n      \"cloudUnitsUsed\" : 64390,\r\n      \"cloudUnitsProjected\" : 164457\r\n    } ],\r\n    \"endpointAgentsEmbedded\" : [ {\r\n      \"aid\" : \"1234\",\r\n      \"accountGroupName\" : \"Support\",\r\n      \"endpointAgentsEmbeddedUsed\" : 2\r\n    }, {\r\n      \"aid\" : \"12345\",\r\n      \"accountGroupName\" : \"Documentation\",\r\n      \"endpointAgentsEmbeddedUsed\" : 3\r\n    } ],\r\n    \"allocations\" : {\r\n      \"used\" : 1000,\r\n      \"projected\" : 1000,\r\n      \"allocations\" : [ {\r\n        \"productName\" : \"Some Product Name\",\r\n        \"allocatedUnits\" : 600\r\n      } ]\r\n    },\r\n    \"endpointAgentsEssentialsUsed\" : 5,\r\n    \"quota\" : {\r\n      \"monthEnd\" : \"2020-02-05T08:00:00Z\",\r\n      \"endpointAgentsEmbeddedIncluded\" : 10,\r\n      \"enterpriseAgentsIncluded\" : 25,\r\n      \"monthStart\" : \"2020-01-05T08:00:00Z\",\r\n      \"cloudUnitsIncluded\" : 4320000000,\r\n      \"deviceAgentsIncluded\" : 100,\r\n      \"endpointAgentsIncluded\" : 200,\r\n      \"endpointAgentsEssentialsIncluded\" : 10\r\n    },\r\n    \"enterpriseUnitsProjected\" : 108016317,\r\n    \"endpointAgentsEmbeddedUsed\" : 5,\r\n    \"enterpriseAgents\" : [ {\r\n      \"aid\" : \"1234\",\r\n      \"accountGroupName\" : \"Support\",\r\n      \"enterpriseAgentsUsed\" : 7\r\n    }, {\r\n      \"aid\" : \"12345\",\r\n      \"accountGroupName\" : \"Documentation\",\r\n      \"enterpriseAgentsUsed\" : 1\r\n    } ],\r\n    \"enterpriseAgentUnits\" : [ {\r\n      \"aid\" : \"1234\",\r\n      \"agentId\" : \"123456\",\r\n      \"accountGroupName\" : \"Support\",\r\n      \"agentName\" : \"TEVA-test-agent\",\r\n      \"enterpriseUnitsUsed\" : 599878,\r\n      \"enterpriseUnitsProjected\" : 597808\r\n    }, {\r\n      \"aid\" : \"315\",\r\n      \"agentId\" : \"789\",\r\n      \"accountGroupName\" : \"Documentation\",\r\n      \"agentName\" : \"lab-physical-appliance-1\",\r\n      \"enterpriseUnitsUsed\" : 597123,\r\n      \"enterpriseUnitsProjected\" : 597808\r\n    } ],\r\n    \"endpointAgentsEssentials\" : [ {\r\n      \"aid\" : \"1234\",\r\n      \"accountGroupName\" : \"Support\",\r\n      \"endpointAgentsEssentialsUsed\" : 2\r\n    }, {\r\n      \"aid\" : \"12345\",\r\n      \"accountGroupName\" : \"Documentation\",\r\n      \"endpointAgentsEssentialsUsed\" : 3\r\n    } ]\r\n  }\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse Usage
@@ -670,7 +670,7 @@ func TestUsageAPIService_GetUsage_Errors(t *testing.T) {
 	}
 
 	t.Run("400", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"errors\" : [ {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  }, {\n    \"code\" : \"code\",\n    \"field\" : \"field\",\n    \"message\" : \"message\"\n  } ],\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"errors\" : [ {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  }, {\r\n    \"code\" : \"code\",\r\n    \"field\" : \"field\",\r\n    \"message\" : \"message\"\r\n  } ],\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel ValidationError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 400 error body: %v", err)
@@ -686,7 +686,7 @@ func TestUsageAPIService_GetUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -702,7 +702,7 @@ func TestUsageAPIService_GetUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -718,7 +718,7 @@ func TestUsageAPIService_GetUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -734,7 +734,7 @@ func TestUsageAPIService_GetUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -750,7 +750,7 @@ func TestUsageAPIService_GetUsage_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)

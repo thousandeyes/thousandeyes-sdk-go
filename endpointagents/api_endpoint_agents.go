@@ -32,6 +32,7 @@ type ApiBulkRestoreEndpointAgentsRequest struct {
 	ApiService *EndpointAgentsAPIService
 	endpointAgentBulkRestoreRequest *EndpointAgentBulkRestoreRequest
 	aid *string
+	options client.CallOptions
 }
 
 // Agent IDs to restore.
@@ -48,6 +49,53 @@ func (r ApiBulkRestoreEndpointAgentsRequest) Aid(aid string) ApiBulkRestoreEndpo
 
 func (r ApiBulkRestoreEndpointAgentsRequest) Execute() (*EndpointAgentBulkRestoreResponse, *http.Response, error) {
 	return r.ApiService.BulkRestoreEndpointAgentsExecute(r)
+}
+
+// ExecuteContext runs BulkRestoreEndpointAgents with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiBulkRestoreEndpointAgentsRequest) ExecuteContext(ctx context.Context) (*EndpointAgentBulkRestoreResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiBulkRestoreEndpointAgentsRequest) Options(opts client.CallOptions) ApiBulkRestoreEndpointAgentsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiBulkRestoreEndpointAgentsRequest) WithContext(ctx context.Context) ApiBulkRestoreEndpointAgentsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiBulkRestoreEndpointAgentsRequest) WithHeader(name, value string) ApiBulkRestoreEndpointAgentsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiBulkRestoreEndpointAgentsRequest) WithHeaderValues(name string, values ...string) ApiBulkRestoreEndpointAgentsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiBulkRestoreEndpointAgentsRequest) WithBearerToken(token string) ApiBulkRestoreEndpointAgentsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiBulkRestoreEndpointAgentsRequest) WithContentType(contentType string) ApiBulkRestoreEndpointAgentsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiBulkRestoreEndpointAgentsRequest) WithAccept(accept string) ApiBulkRestoreEndpointAgentsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -125,6 +173,9 @@ func (a *EndpointAgentsAPIService) BulkRestoreEndpointAgentsExecute(r ApiBulkRes
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.endpointAgentBulkRestoreRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -132,6 +183,13 @@ func (a *EndpointAgentsAPIService) BulkRestoreEndpointAgentsExecute(r ApiBulkRes
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -186,6 +244,7 @@ type ApiDeleteEndpointAgentRequest struct {
 	agentId string
 	aid *string
 	expand *[]ExpandEndpointAgentOptions
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -202,6 +261,53 @@ func (r ApiDeleteEndpointAgentRequest) Expand(expand []ExpandEndpointAgentOption
 
 func (r ApiDeleteEndpointAgentRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteEndpointAgentExecute(r)
+}
+
+// ExecuteContext runs DeleteEndpointAgent with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteEndpointAgentRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteEndpointAgentRequest) Options(opts client.CallOptions) ApiDeleteEndpointAgentRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteEndpointAgentRequest) WithContext(ctx context.Context) ApiDeleteEndpointAgentRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteEndpointAgentRequest) WithHeader(name, value string) ApiDeleteEndpointAgentRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteEndpointAgentRequest) WithHeaderValues(name string, values ...string) ApiDeleteEndpointAgentRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteEndpointAgentRequest) WithBearerToken(token string) ApiDeleteEndpointAgentRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteEndpointAgentRequest) WithContentType(contentType string) ApiDeleteEndpointAgentRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteEndpointAgentRequest) WithAccept(accept string) ApiDeleteEndpointAgentRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -259,11 +365,21 @@ func (a *EndpointAgentsAPIService) DeleteEndpointAgentExecute(r ApiDeleteEndpoin
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -304,6 +420,7 @@ type ApiDisableEndpointAgentRequest struct {
 	ApiService *EndpointAgentsAPIService
 	agentId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -314,6 +431,53 @@ func (r ApiDisableEndpointAgentRequest) Aid(aid string) ApiDisableEndpointAgentR
 
 func (r ApiDisableEndpointAgentRequest) Execute() (*EndpointAgent, *http.Response, error) {
 	return r.ApiService.DisableEndpointAgentExecute(r)
+}
+
+// ExecuteContext runs DisableEndpointAgent with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDisableEndpointAgentRequest) ExecuteContext(ctx context.Context) (*EndpointAgent, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDisableEndpointAgentRequest) Options(opts client.CallOptions) ApiDisableEndpointAgentRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDisableEndpointAgentRequest) WithContext(ctx context.Context) ApiDisableEndpointAgentRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDisableEndpointAgentRequest) WithHeader(name, value string) ApiDisableEndpointAgentRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDisableEndpointAgentRequest) WithHeaderValues(name string, values ...string) ApiDisableEndpointAgentRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDisableEndpointAgentRequest) WithBearerToken(token string) ApiDisableEndpointAgentRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDisableEndpointAgentRequest) WithContentType(contentType string) ApiDisableEndpointAgentRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDisableEndpointAgentRequest) WithAccept(accept string) ApiDisableEndpointAgentRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -383,11 +547,21 @@ func (a *EndpointAgentsAPIService) DisableEndpointAgentExecute(r ApiDisableEndpo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -437,6 +611,7 @@ type ApiEnableEndpointAgentRequest struct {
 	ApiService *EndpointAgentsAPIService
 	agentId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -447,6 +622,53 @@ func (r ApiEnableEndpointAgentRequest) Aid(aid string) ApiEnableEndpointAgentReq
 
 func (r ApiEnableEndpointAgentRequest) Execute() (*EndpointAgent, *http.Response, error) {
 	return r.ApiService.EnableEndpointAgentExecute(r)
+}
+
+// ExecuteContext runs EnableEndpointAgent with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiEnableEndpointAgentRequest) ExecuteContext(ctx context.Context) (*EndpointAgent, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiEnableEndpointAgentRequest) Options(opts client.CallOptions) ApiEnableEndpointAgentRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiEnableEndpointAgentRequest) WithContext(ctx context.Context) ApiEnableEndpointAgentRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiEnableEndpointAgentRequest) WithHeader(name, value string) ApiEnableEndpointAgentRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiEnableEndpointAgentRequest) WithHeaderValues(name string, values ...string) ApiEnableEndpointAgentRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiEnableEndpointAgentRequest) WithBearerToken(token string) ApiEnableEndpointAgentRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiEnableEndpointAgentRequest) WithContentType(contentType string) ApiEnableEndpointAgentRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiEnableEndpointAgentRequest) WithAccept(accept string) ApiEnableEndpointAgentRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -516,11 +738,21 @@ func (a *EndpointAgentsAPIService) EnableEndpointAgentExecute(r ApiEnableEndpoin
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -574,7 +806,7 @@ type ApiFilterEndpointAgentsRequest struct {
 	aid *string
 	expand *[]ExpandEndpointAgentOptions
 	includeDeleted *bool
-	ctx context.Context
+	options client.CallOptions
 }
 
 // The filter options for advanced search filtering for agents.
@@ -617,9 +849,51 @@ func (r ApiFilterEndpointAgentsRequest) Execute() (*FilterEndpointAgentsResponse
 	return r.ApiService.FilterEndpointAgentsExecute(r)
 }
 
+// ExecuteContext runs FilterEndpointAgents with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiFilterEndpointAgentsRequest) ExecuteContext(ctx context.Context) (*FilterEndpointAgentsResponse, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiFilterEndpointAgentsRequest) Options(opts client.CallOptions) ApiFilterEndpointAgentsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiFilterEndpointAgentsRequest) WithContext(ctx context.Context) ApiFilterEndpointAgentsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiFilterEndpointAgentsRequest) WithHeader(name, value string) ApiFilterEndpointAgentsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiFilterEndpointAgentsRequest) WithHeaderValues(name string, values ...string) ApiFilterEndpointAgentsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiFilterEndpointAgentsRequest) WithBearerToken(token string) ApiFilterEndpointAgentsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiFilterEndpointAgentsRequest) WithContentType(contentType string) ApiFilterEndpointAgentsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiFilterEndpointAgentsRequest) WithAccept(accept string) ApiFilterEndpointAgentsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiFilterEndpointAgentsRequest) Paginated() *pagination.Pager[FilterEndpointAgentsResponse] {
@@ -738,6 +1012,9 @@ func (a *EndpointAgentsAPIService) FilterEndpointAgentsExecute(r ApiFilterEndpoi
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.agentSearchRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -745,8 +1022,12 @@ func (a *EndpointAgentsAPIService) FilterEndpointAgentsExecute(r ApiFilterEndpoi
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -799,6 +1080,7 @@ type ApiGetEndpointAgentRequest struct {
 	aid *string
 	expand *[]ExpandEndpointAgentOptions
 	includeDeleted *bool
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -821,6 +1103,53 @@ func (r ApiGetEndpointAgentRequest) IncludeDeleted(includeDeleted bool) ApiGetEn
 
 func (r ApiGetEndpointAgentRequest) Execute() (*EndpointAgent, *http.Response, error) {
 	return r.ApiService.GetEndpointAgentExecute(r)
+}
+
+// ExecuteContext runs GetEndpointAgent with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetEndpointAgentRequest) ExecuteContext(ctx context.Context) (*EndpointAgent, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetEndpointAgentRequest) Options(opts client.CallOptions) ApiGetEndpointAgentRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetEndpointAgentRequest) WithContext(ctx context.Context) ApiGetEndpointAgentRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetEndpointAgentRequest) WithHeader(name, value string) ApiGetEndpointAgentRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetEndpointAgentRequest) WithHeaderValues(name string, values ...string) ApiGetEndpointAgentRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetEndpointAgentRequest) WithBearerToken(token string) ApiGetEndpointAgentRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetEndpointAgentRequest) WithContentType(contentType string) ApiGetEndpointAgentRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetEndpointAgentRequest) WithAccept(accept string) ApiGetEndpointAgentRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -895,11 +1224,21 @@ func (a *EndpointAgentsAPIService) GetEndpointAgentExecute(r ApiGetEndpointAgent
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -956,7 +1295,7 @@ type ApiGetEndpointAgentsRequest struct {
 	useAllPermittedAids *bool
 	agentName *string
 	computerName *string
-	ctx context.Context
+	options client.CallOptions
 }
 
 // (Optional) Maximum number of objects to return.
@@ -1017,9 +1356,51 @@ func (r ApiGetEndpointAgentsRequest) Execute() (*ListEndpointAgentsResponse, *ht
 	return r.ApiService.GetEndpointAgentsExecute(r)
 }
 
+// ExecuteContext runs GetEndpointAgents with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetEndpointAgentsRequest) ExecuteContext(ctx context.Context) (*ListEndpointAgentsResponse, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetEndpointAgentsRequest) Options(opts client.CallOptions) ApiGetEndpointAgentsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetEndpointAgentsRequest) WithContext(ctx context.Context) ApiGetEndpointAgentsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetEndpointAgentsRequest) WithHeader(name, value string) ApiGetEndpointAgentsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetEndpointAgentsRequest) WithHeaderValues(name string, values ...string) ApiGetEndpointAgentsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetEndpointAgentsRequest) WithBearerToken(token string) ApiGetEndpointAgentsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetEndpointAgentsRequest) WithContentType(contentType string) ApiGetEndpointAgentsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetEndpointAgentsRequest) WithAccept(accept string) ApiGetEndpointAgentsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetEndpointAgentsRequest) Paginated() *pagination.Pager[ListEndpointAgentsResponse] {
@@ -1158,13 +1539,20 @@ func (a *EndpointAgentsAPIService) GetEndpointAgentsExecute(r ApiGetEndpointAgen
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -1210,6 +1598,7 @@ type ApiGetEndpointAgentsConnectionStringRequest struct {
 
 	ApiService *EndpointAgentsAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -1220,6 +1609,53 @@ func (r ApiGetEndpointAgentsConnectionStringRequest) Aid(aid string) ApiGetEndpo
 
 func (r ApiGetEndpointAgentsConnectionStringRequest) Execute() (*ConnectionString, *http.Response, error) {
 	return r.ApiService.GetEndpointAgentsConnectionStringExecute(r)
+}
+
+// ExecuteContext runs GetEndpointAgentsConnectionString with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetEndpointAgentsConnectionStringRequest) ExecuteContext(ctx context.Context) (*ConnectionString, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetEndpointAgentsConnectionStringRequest) Options(opts client.CallOptions) ApiGetEndpointAgentsConnectionStringRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetEndpointAgentsConnectionStringRequest) WithContext(ctx context.Context) ApiGetEndpointAgentsConnectionStringRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetEndpointAgentsConnectionStringRequest) WithHeader(name, value string) ApiGetEndpointAgentsConnectionStringRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetEndpointAgentsConnectionStringRequest) WithHeaderValues(name string, values ...string) ApiGetEndpointAgentsConnectionStringRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetEndpointAgentsConnectionStringRequest) WithBearerToken(token string) ApiGetEndpointAgentsConnectionStringRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetEndpointAgentsConnectionStringRequest) WithContentType(contentType string) ApiGetEndpointAgentsConnectionStringRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetEndpointAgentsConnectionStringRequest) WithAccept(accept string) ApiGetEndpointAgentsConnectionStringRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -1271,11 +1707,21 @@ func (a *EndpointAgentsAPIService) GetEndpointAgentsConnectionStringExecute(r Ap
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -1323,6 +1769,7 @@ type ApiUpdateEndpointAgentRequest struct {
 	aid *string
 	expand *[]ExpandEndpointAgentOptions
 	endpointAgentUpdate *EndpointAgentUpdate
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -1345,6 +1792,53 @@ func (r ApiUpdateEndpointAgentRequest) EndpointAgentUpdate(endpointAgentUpdate E
 
 func (r ApiUpdateEndpointAgentRequest) Execute() (*EndpointAgent, *http.Response, error) {
 	return r.ApiService.UpdateEndpointAgentExecute(r)
+}
+
+// ExecuteContext runs UpdateEndpointAgent with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateEndpointAgentRequest) ExecuteContext(ctx context.Context) (*EndpointAgent, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateEndpointAgentRequest) Options(opts client.CallOptions) ApiUpdateEndpointAgentRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateEndpointAgentRequest) WithContext(ctx context.Context) ApiUpdateEndpointAgentRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateEndpointAgentRequest) WithHeader(name, value string) ApiUpdateEndpointAgentRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateEndpointAgentRequest) WithHeaderValues(name string, values ...string) ApiUpdateEndpointAgentRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateEndpointAgentRequest) WithBearerToken(token string) ApiUpdateEndpointAgentRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateEndpointAgentRequest) WithContentType(contentType string) ApiUpdateEndpointAgentRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateEndpointAgentRequest) WithAccept(accept string) ApiUpdateEndpointAgentRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -1423,6 +1917,9 @@ func (a *EndpointAgentsAPIService) UpdateEndpointAgentExecute(r ApiUpdateEndpoin
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.endpointAgentUpdate
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -1430,6 +1927,13 @@ func (a *EndpointAgentsAPIService) UpdateEndpointAgentExecute(r ApiUpdateEndpoin
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

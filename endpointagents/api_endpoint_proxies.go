@@ -11,6 +11,7 @@ package endpointagents
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -27,6 +28,7 @@ type ApiGetEndpointProxiesRequest struct {
 
 	ApiService *EndpointProxiesAPIService
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -37,6 +39,53 @@ func (r ApiGetEndpointProxiesRequest) Aid(aid string) ApiGetEndpointProxiesReque
 
 func (r ApiGetEndpointProxiesRequest) Execute() (*EndpointProxiesResponse, *http.Response, error) {
 	return r.ApiService.GetEndpointProxiesExecute(r)
+}
+
+// ExecuteContext runs GetEndpointProxies with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetEndpointProxiesRequest) ExecuteContext(ctx context.Context) (*EndpointProxiesResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetEndpointProxiesRequest) Options(opts client.CallOptions) ApiGetEndpointProxiesRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetEndpointProxiesRequest) WithContext(ctx context.Context) ApiGetEndpointProxiesRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetEndpointProxiesRequest) WithHeader(name, value string) ApiGetEndpointProxiesRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetEndpointProxiesRequest) WithHeaderValues(name string, values ...string) ApiGetEndpointProxiesRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetEndpointProxiesRequest) WithBearerToken(token string) ApiGetEndpointProxiesRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetEndpointProxiesRequest) WithContentType(contentType string) ApiGetEndpointProxiesRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetEndpointProxiesRequest) WithAccept(accept string) ApiGetEndpointProxiesRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -90,11 +139,21 @@ func (a *EndpointProxiesAPIService) GetEndpointProxiesExecute(r ApiGetEndpointPr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

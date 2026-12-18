@@ -29,12 +29,12 @@ func TestTagAssignmentAPIService_AssignTag(t *testing.T) {
 
 	var id string = "c6b78e57-81a2-4c5f-a11a-d96c3c664d55"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"assignments\" : [ {\n    \"id\" : \"123\",\n    \"type\" : \"test\"\n  }, {\n    \"id\" : \"123\",\n    \"type\" : \"test\"\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"assignments\" : [ {\r\n    \"id\" : \"123\",\r\n    \"type\" : \"test\"\r\n  }, {\r\n    \"id\" : \"123\",\r\n    \"type\" : \"test\"\r\n  } ]\r\n}")
 	var requestBody TagAssignment
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"assignments\" : [ {\n    \"id\" : \"123\",\n    \"type\" : \"test\"\n  }, {\n    \"id\" : \"123\",\n    \"type\" : \"test\"\n  } ],\n  \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  }\n}")
+	responseBodyJSON := []byte("{\r\n  \"assignments\" : [ {\r\n    \"id\" : \"123\",\r\n    \"type\" : \"test\"\r\n  }, {\r\n    \"id\" : \"123\",\r\n    \"type\" : \"test\"\r\n  } ],\r\n  \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  }\r\n}")
 	responseStatus := 207
 	responseContentType := "application/json"
 	var expectedResponse BulkTagAssignment
@@ -106,7 +106,7 @@ func TestTagAssignmentAPIService_AssignTag_Errors(t *testing.T) {
 
 	var id string = "c6b78e57-81a2-4c5f-a11a-d96c3c664d55"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"assignments\" : [ {\n    \"id\" : \"123\",\n    \"type\" : \"test\"\n  }, {\n    \"id\" : \"123\",\n    \"type\" : \"test\"\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"assignments\" : [ {\r\n    \"id\" : \"123\",\r\n    \"type\" : \"test\"\r\n  }, {\r\n    \"id\" : \"123\",\r\n    \"type\" : \"test\"\r\n  } ]\r\n}")
 	var requestBody TagAssignment
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -202,7 +202,7 @@ func TestTagAssignmentAPIService_AssignTag_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -218,7 +218,7 @@ func TestTagAssignmentAPIService_AssignTag_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -234,7 +234,7 @@ func TestTagAssignmentAPIService_AssignTag_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -250,7 +250,7 @@ func TestTagAssignmentAPIService_AssignTag_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -266,7 +266,7 @@ func TestTagAssignmentAPIService_AssignTag_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"path\" : \"https://api.thousandeyes.com/v7/request/path\",\n  \"errors\" : \"Internal Server Error\",\n  \"timestamp\" : 1679677853573,\n  \"status\" : 500\n}")
+		responseBodyJSON := []byte("{\r\n  \"path\" : \"https://api.thousandeyes.com/v7/request/path\",\r\n  \"errors\" : \"Internal Server Error\",\r\n  \"timestamp\" : 1679677853573,\r\n  \"status\" : 500\r\n}")
 		var expectedErrorModel ApiError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -286,12 +286,12 @@ func TestTagAssignmentAPIService_AssignTags(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"tags\" : [ {\n    \"assignments\" : [ {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    }, {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    } ],\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    }\n  }, {\n    \"assignments\" : [ {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    }, {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    } ],\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    }\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"tags\" : [ {\r\n    \"assignments\" : [ {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    }, {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    } ],\r\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    }\r\n  }, {\r\n    \"assignments\" : [ {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    }, {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    } ],\r\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    }\r\n  } ]\r\n}")
 	var requestBody BulkTagAssignments
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"tags\" : [ {\n    \"assignments\" : [ {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    }, {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    } ],\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    }\n  }, {\n    \"assignments\" : [ {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    }, {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    } ],\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    }\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"tags\" : [ {\r\n    \"assignments\" : [ {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    }, {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    } ],\r\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    }\r\n  }, {\r\n    \"assignments\" : [ {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    }, {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    } ],\r\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    }\r\n  } ]\r\n}")
 	responseStatus := 207
 	responseContentType := "application/json"
 	var expectedResponse BulkTagAssignments
@@ -361,7 +361,7 @@ func TestTagAssignmentAPIService_AssignTags_Errors(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"tags\" : [ {\n    \"assignments\" : [ {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    }, {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    } ],\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    }\n  }, {\n    \"assignments\" : [ {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    }, {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    } ],\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    }\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"tags\" : [ {\r\n    \"assignments\" : [ {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    }, {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    } ],\r\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    }\r\n  }, {\r\n    \"assignments\" : [ {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    }, {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    } ],\r\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    }\r\n  } ]\r\n}")
 	var requestBody BulkTagAssignments
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -456,7 +456,7 @@ func TestTagAssignmentAPIService_AssignTags_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -472,7 +472,7 @@ func TestTagAssignmentAPIService_AssignTags_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -488,7 +488,7 @@ func TestTagAssignmentAPIService_AssignTags_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -504,7 +504,7 @@ func TestTagAssignmentAPIService_AssignTags_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -520,7 +520,7 @@ func TestTagAssignmentAPIService_AssignTags_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"path\" : \"https://api.thousandeyes.com/v7/request/path\",\n  \"errors\" : \"Internal Server Error\",\n  \"timestamp\" : 1679677853573,\n  \"status\" : 500\n}")
+		responseBodyJSON := []byte("{\r\n  \"path\" : \"https://api.thousandeyes.com/v7/request/path\",\r\n  \"errors\" : \"Internal Server Error\",\r\n  \"timestamp\" : 1679677853573,\r\n  \"status\" : 500\r\n}")
 		var expectedErrorModel ApiError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -541,7 +541,7 @@ func TestTagAssignmentAPIService_UnassignTag(t *testing.T) {
 
 	var id string = "c6b78e57-81a2-4c5f-a11a-d96c3c664d55"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"assignments\" : [ {\n    \"id\" : \"123\",\n    \"type\" : \"test\"\n  }, {\n    \"id\" : \"123\",\n    \"type\" : \"test\"\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"assignments\" : [ {\r\n    \"id\" : \"123\",\r\n    \"type\" : \"test\"\r\n  }, {\r\n    \"id\" : \"123\",\r\n    \"type\" : \"test\"\r\n  } ]\r\n}")
 	var requestBody TagAssignment
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -606,7 +606,7 @@ func TestTagAssignmentAPIService_UnassignTag_Errors(t *testing.T) {
 
 	var id string = "c6b78e57-81a2-4c5f-a11a-d96c3c664d55"
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"assignments\" : [ {\n    \"id\" : \"123\",\n    \"type\" : \"test\"\n  }, {\n    \"id\" : \"123\",\n    \"type\" : \"test\"\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"assignments\" : [ {\r\n    \"id\" : \"123\",\r\n    \"type\" : \"test\"\r\n  }, {\r\n    \"id\" : \"123\",\r\n    \"type\" : \"test\"\r\n  } ]\r\n}")
 	var requestBody TagAssignment
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -702,7 +702,7 @@ func TestTagAssignmentAPIService_UnassignTag_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -718,7 +718,7 @@ func TestTagAssignmentAPIService_UnassignTag_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -734,7 +734,7 @@ func TestTagAssignmentAPIService_UnassignTag_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -750,7 +750,7 @@ func TestTagAssignmentAPIService_UnassignTag_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -766,7 +766,7 @@ func TestTagAssignmentAPIService_UnassignTag_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"path\" : \"https://api.thousandeyes.com/v7/request/path\",\n  \"errors\" : \"Internal Server Error\",\n  \"timestamp\" : 1679677853573,\n  \"status\" : 500\n}")
+		responseBodyJSON := []byte("{\r\n  \"path\" : \"https://api.thousandeyes.com/v7/request/path\",\r\n  \"errors\" : \"Internal Server Error\",\r\n  \"timestamp\" : 1679677853573,\r\n  \"status\" : 500\r\n}")
 		var expectedErrorModel ApiError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -786,12 +786,12 @@ func TestTagAssignmentAPIService_UnassignTags(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"tags\" : [ {\n    \"assignments\" : [ {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    }, {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    } ],\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    }\n  }, {\n    \"assignments\" : [ {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    }, {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    } ],\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    }\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"tags\" : [ {\r\n    \"assignments\" : [ {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    }, {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    } ],\r\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    }\r\n  }, {\r\n    \"assignments\" : [ {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    }, {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    } ],\r\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    }\r\n  } ]\r\n}")
 	var requestBody BulkTagAssignments
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
-	responseBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"tags\" : [ {\n    \"assignments\" : [ {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    }, {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    } ],\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    }\n  }, {\n    \"assignments\" : [ {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    }, {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    } ],\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    }\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"tags\" : [ {\r\n    \"assignments\" : [ {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    }, {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    } ],\r\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    }\r\n  }, {\r\n    \"assignments\" : [ {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    }, {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    } ],\r\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    }\r\n  } ]\r\n}")
 	responseStatus := 207
 	responseContentType := "application/json"
 	var expectedResponse BulkTagAssignments
@@ -861,7 +861,7 @@ func TestTagAssignmentAPIService_UnassignTags_Errors(t *testing.T) {
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	requestBodyJSON := []byte("{\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"tags\" : [ {\n    \"assignments\" : [ {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    }, {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    } ],\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    }\n  }, {\n    \"assignments\" : [ {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    }, {\n      \"id\" : \"123\",\n      \"type\" : \"test\"\n    } ],\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\n    \"_links\" : {\n      \"self\" : {\n        \"hreflang\" : \"hreflang\",\n        \"templated\" : true,\n        \"profile\" : \"profile\",\n        \"name\" : \"name\",\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n        \"type\" : \"type\",\n        \"deprecation\" : \"deprecation\",\n        \"title\" : \"title\"\n      }\n    }\n  } ]\n}")
+	requestBodyJSON := []byte("{\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"tags\" : [ {\r\n    \"assignments\" : [ {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    }, {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    } ],\r\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    }\r\n  }, {\r\n    \"assignments\" : [ {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    }, {\r\n      \"id\" : \"123\",\r\n      \"type\" : \"test\"\r\n    } ],\r\n    \"tagId\" : \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\",\r\n    \"_links\" : {\r\n      \"self\" : {\r\n        \"hreflang\" : \"hreflang\",\r\n        \"templated\" : true,\r\n        \"profile\" : \"profile\",\r\n        \"name\" : \"name\",\r\n        \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n        \"type\" : \"type\",\r\n        \"deprecation\" : \"deprecation\",\r\n        \"title\" : \"title\"\r\n      }\r\n    }\r\n  } ]\r\n}")
 	var requestBody BulkTagAssignments
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -956,7 +956,7 @@ func TestTagAssignmentAPIService_UnassignTags_Errors(t *testing.T) {
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -972,7 +972,7 @@ func TestTagAssignmentAPIService_UnassignTags_Errors(t *testing.T) {
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -988,7 +988,7 @@ func TestTagAssignmentAPIService_UnassignTags_Errors(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -1004,7 +1004,7 @@ func TestTagAssignmentAPIService_UnassignTags_Errors(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 6\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 6\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -1020,7 +1020,7 @@ func TestTagAssignmentAPIService_UnassignTags_Errors(t *testing.T) {
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"path\" : \"https://api.thousandeyes.com/v7/request/path\",\n  \"errors\" : \"Internal Server Error\",\n  \"timestamp\" : 1679677853573,\n  \"status\" : 500\n}")
+		responseBodyJSON := []byte("{\r\n  \"path\" : \"https://api.thousandeyes.com/v7/request/path\",\r\n  \"errors\" : \"Internal Server Error\",\r\n  \"timestamp\" : 1679677853573,\r\n  \"status\" : 500\r\n}")
 		var expectedErrorModel ApiError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)

@@ -11,6 +11,7 @@ package internetinsights
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -29,6 +30,7 @@ type ApiFilterOutagesRequest struct {
 	ApiService *InternetInsightsOutagesAPIService
 	apiOutageFilter *ApiOutageFilter
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiFilterOutagesRequest) ApiOutageFilter(apiOutageFilter ApiOutageFilter) ApiFilterOutagesRequest {
@@ -44,6 +46,53 @@ func (r ApiFilterOutagesRequest) Aid(aid string) ApiFilterOutagesRequest {
 
 func (r ApiFilterOutagesRequest) Execute() (*ApiOutagesResponse, *http.Response, error) {
 	return r.ApiService.FilterOutagesExecute(r)
+}
+
+// ExecuteContext runs FilterOutages with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiFilterOutagesRequest) ExecuteContext(ctx context.Context) (*ApiOutagesResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiFilterOutagesRequest) Options(opts client.CallOptions) ApiFilterOutagesRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiFilterOutagesRequest) WithContext(ctx context.Context) ApiFilterOutagesRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiFilterOutagesRequest) WithHeader(name, value string) ApiFilterOutagesRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiFilterOutagesRequest) WithHeaderValues(name string, values ...string) ApiFilterOutagesRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiFilterOutagesRequest) WithBearerToken(token string) ApiFilterOutagesRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiFilterOutagesRequest) WithContentType(contentType string) ApiFilterOutagesRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiFilterOutagesRequest) WithAccept(accept string) ApiFilterOutagesRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -186,6 +235,9 @@ func (a *InternetInsightsOutagesAPIService) FilterOutagesExecute(r ApiFilterOuta
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.apiOutageFilter
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -193,6 +245,13 @@ func (a *InternetInsightsOutagesAPIService) FilterOutagesExecute(r ApiFilterOuta
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -254,6 +313,7 @@ type ApiGetAppOutageRequest struct {
 	ApiService *InternetInsightsOutagesAPIService
 	outageId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -264,6 +324,53 @@ func (r ApiGetAppOutageRequest) Aid(aid string) ApiGetAppOutageRequest {
 
 func (r ApiGetAppOutageRequest) Execute() (*ApiApplicationOutageDetails, *http.Response, error) {
 	return r.ApiService.GetAppOutageExecute(r)
+}
+
+// ExecuteContext runs GetAppOutage with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetAppOutageRequest) ExecuteContext(ctx context.Context) (*ApiApplicationOutageDetails, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetAppOutageRequest) Options(opts client.CallOptions) ApiGetAppOutageRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetAppOutageRequest) WithContext(ctx context.Context) ApiGetAppOutageRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetAppOutageRequest) WithHeader(name, value string) ApiGetAppOutageRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetAppOutageRequest) WithHeaderValues(name string, values ...string) ApiGetAppOutageRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetAppOutageRequest) WithBearerToken(token string) ApiGetAppOutageRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetAppOutageRequest) WithContentType(contentType string) ApiGetAppOutageRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetAppOutageRequest) WithAccept(accept string) ApiGetAppOutageRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -320,11 +427,21 @@ func (a *InternetInsightsOutagesAPIService) GetAppOutageExecute(r ApiGetAppOutag
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -386,6 +503,7 @@ type ApiGetNetworkOutageRequest struct {
 	ApiService *InternetInsightsOutagesAPIService
 	outageId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -396,6 +514,53 @@ func (r ApiGetNetworkOutageRequest) Aid(aid string) ApiGetNetworkOutageRequest {
 
 func (r ApiGetNetworkOutageRequest) Execute() (*ApiNetworkOutageDetails, *http.Response, error) {
 	return r.ApiService.GetNetworkOutageExecute(r)
+}
+
+// ExecuteContext runs GetNetworkOutage with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetNetworkOutageRequest) ExecuteContext(ctx context.Context) (*ApiNetworkOutageDetails, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetNetworkOutageRequest) Options(opts client.CallOptions) ApiGetNetworkOutageRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetNetworkOutageRequest) WithContext(ctx context.Context) ApiGetNetworkOutageRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetNetworkOutageRequest) WithHeader(name, value string) ApiGetNetworkOutageRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetNetworkOutageRequest) WithHeaderValues(name string, values ...string) ApiGetNetworkOutageRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetNetworkOutageRequest) WithBearerToken(token string) ApiGetNetworkOutageRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetNetworkOutageRequest) WithContentType(contentType string) ApiGetNetworkOutageRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetNetworkOutageRequest) WithAccept(accept string) ApiGetNetworkOutageRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -452,11 +617,21 @@ func (a *InternetInsightsOutagesAPIService) GetNetworkOutageExecute(r ApiGetNetw
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err

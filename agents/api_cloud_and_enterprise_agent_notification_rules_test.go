@@ -29,7 +29,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 
 	var notificationRuleId string = "281474976710706"
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"isDefault\" : false,\n  \"expression\" : \"((lastContact >= 30 min))\",\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"ruleName\" : \"Default Agent Offline Notification\",\n  \"ruleId\" : \"281474976710706\",\n  \"notifications\" : {\n    \"thirdParty\" : [ {\n      \"integrationType\" : \"slack\",\n      \"integrationName\" : \"integrationSlack1\",\n      \"authToken\" : \"0VqDYEpidpHVAK397x8PBsmZ\",\n      \"channel\" : \"#slackChannel\",\n      \"integrationId\" : \"wb-78\",\n      \"authMethod\" : \"Basic\",\n      \"authUser\" : \"user123\",\n      \"target\" : \"https://hooks.slack.com/services/asd/0VqDYEpidpHVAK397x8PBsmZ\"\n    }, {\n      \"integrationType\" : \"slack\",\n      \"integrationName\" : \"integrationSlack1\",\n      \"authToken\" : \"0VqDYEpidpHVAK397x8PBsmZ\",\n      \"channel\" : \"#slackChannel\",\n      \"integrationId\" : \"wb-78\",\n      \"authMethod\" : \"Basic\",\n      \"authUser\" : \"user123\",\n      \"target\" : \"https://hooks.slack.com/services/asd/0VqDYEpidpHVAK397x8PBsmZ\"\n    } ],\n    \"webhook\" : [ {\n      \"integrationType\" : \"slack\",\n      \"integrationName\" : \"integrationSlack1\",\n      \"authToken\" : \"0VqDYEpidpHVAK397x8PBsmZ\",\n      \"channel\" : \"#slackChannel\",\n      \"integrationId\" : \"wb-78\",\n      \"authMethod\" : \"Basic\",\n      \"authUser\" : \"user123\",\n      \"target\" : \"https://hooks.slack.com/services/asd/0VqDYEpidpHVAK397x8PBsmZ\"\n    }, {\n      \"integrationType\" : \"slack\",\n      \"integrationName\" : \"integrationSlack1\",\n      \"authToken\" : \"0VqDYEpidpHVAK397x8PBsmZ\",\n      \"channel\" : \"#slackChannel\",\n      \"integrationId\" : \"wb-78\",\n      \"authMethod\" : \"Basic\",\n      \"authUser\" : \"user123\",\n      \"target\" : \"https://hooks.slack.com/services/asd/0VqDYEpidpHVAK397x8PBsmZ\"\n    } ],\n    \"email\" : {\n      \"recipients\" : [ \"user1@thousandeyes.com\", \"user2@cisco.com\" ],\n      \"message\" : \"This test is failing, check as soon as possible.\"\n    }\n  },\n  \"notifyOnClear\" : true,\n  \"agents\" : [ {\n    \"agentId\" : \"281474976710706\",\n    \"agentType\" : \"enterprise-cluster\",\n    \"prefix\" : \"99.128.0.0/11\",\n    \"coordinates\" : {\n      \"latitude\" : 37.77493,\n      \"longitude\" : -122.41942\n    },\n    \"agentName\" : \"thousandeyes-stg-va-254\",\n    \"networkProviderInfo\" : {\n      \"asn\" : 7018,\n      \"name\" : \"AT&T Services, Inc.\",\n      \"type\" : \"isp\"\n    },\n    \"countryId\" : \"US\",\n    \"enabled\" : true,\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n    \"location\" : \"San Francisco Bay Area\",\n    \"verifySslCertificates\" : true\n  }, {\n    \"agentId\" : \"281474976710706\",\n    \"agentType\" : \"enterprise-cluster\",\n    \"prefix\" : \"99.128.0.0/11\",\n    \"coordinates\" : {\n      \"latitude\" : 37.77493,\n      \"longitude\" : -122.41942\n    },\n    \"agentName\" : \"thousandeyes-stg-va-254\",\n    \"networkProviderInfo\" : {\n      \"asn\" : 7018,\n      \"name\" : \"AT&T Services, Inc.\",\n      \"type\" : \"isp\"\n    },\n    \"countryId\" : \"US\",\n    \"enabled\" : true,\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\n    \"location\" : \"San Francisco Bay Area\",\n    \"verifySslCertificates\" : true\n  } ]\n}")
+	responseBodyJSON := []byte("{\r\n  \"isDefault\" : false,\r\n  \"expression\" : \"((lastContact >= 30 min))\",\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  },\r\n  \"ruleName\" : \"Default Agent Offline Notification\",\r\n  \"ruleId\" : \"281474976710706\",\r\n  \"notifications\" : {\r\n    \"thirdParty\" : [ {\r\n      \"integrationType\" : \"slack\",\r\n      \"integrationName\" : \"integrationSlack1\",\r\n      \"authToken\" : \"0VqDYEpidpHVAK397x8PBsmZ\",\r\n      \"channel\" : \"#slackChannel\",\r\n      \"integrationId\" : \"wb-78\",\r\n      \"authMethod\" : \"Basic\",\r\n      \"authUser\" : \"user123\",\r\n      \"target\" : \"https://hooks.slack.com/services/asd/0VqDYEpidpHVAK397x8PBsmZ\"\r\n    }, {\r\n      \"integrationType\" : \"slack\",\r\n      \"integrationName\" : \"integrationSlack1\",\r\n      \"authToken\" : \"0VqDYEpidpHVAK397x8PBsmZ\",\r\n      \"channel\" : \"#slackChannel\",\r\n      \"integrationId\" : \"wb-78\",\r\n      \"authMethod\" : \"Basic\",\r\n      \"authUser\" : \"user123\",\r\n      \"target\" : \"https://hooks.slack.com/services/asd/0VqDYEpidpHVAK397x8PBsmZ\"\r\n    } ],\r\n    \"webhook\" : [ {\r\n      \"integrationType\" : \"slack\",\r\n      \"integrationName\" : \"integrationSlack1\",\r\n      \"authToken\" : \"0VqDYEpidpHVAK397x8PBsmZ\",\r\n      \"channel\" : \"#slackChannel\",\r\n      \"integrationId\" : \"wb-78\",\r\n      \"authMethod\" : \"Basic\",\r\n      \"authUser\" : \"user123\",\r\n      \"target\" : \"https://hooks.slack.com/services/asd/0VqDYEpidpHVAK397x8PBsmZ\"\r\n    }, {\r\n      \"integrationType\" : \"slack\",\r\n      \"integrationName\" : \"integrationSlack1\",\r\n      \"authToken\" : \"0VqDYEpidpHVAK397x8PBsmZ\",\r\n      \"channel\" : \"#slackChannel\",\r\n      \"integrationId\" : \"wb-78\",\r\n      \"authMethod\" : \"Basic\",\r\n      \"authUser\" : \"user123\",\r\n      \"target\" : \"https://hooks.slack.com/services/asd/0VqDYEpidpHVAK397x8PBsmZ\"\r\n    } ],\r\n    \"email\" : {\r\n      \"recipients\" : [ \"user1@thousandeyes.com\", \"user2@cisco.com\" ],\r\n      \"message\" : \"This test is failing, check as soon as possible.\"\r\n    }\r\n  },\r\n  \"notifyOnClear\" : true,\r\n  \"agents\" : [ {\r\n    \"agentId\" : \"281474976710706\",\r\n    \"agentType\" : \"enterprise-cluster\",\r\n    \"prefix\" : \"99.128.0.0/11\",\r\n    \"coordinates\" : {\r\n      \"latitude\" : 37.77493,\r\n      \"longitude\" : -122.41942\r\n    },\r\n    \"agentName\" : \"thousandeyes-stg-va-254\",\r\n    \"networkProviderInfo\" : {\r\n      \"asn\" : 7018,\r\n      \"name\" : \"AT&T Services, Inc.\",\r\n      \"type\" : \"isp\"\r\n    },\r\n    \"countryId\" : \"US\",\r\n    \"enabled\" : true,\r\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\r\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\r\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\r\n    \"location\" : \"San Francisco Bay Area\",\r\n    \"verifySslCertificates\" : true\r\n  }, {\r\n    \"agentId\" : \"281474976710706\",\r\n    \"agentType\" : \"enterprise-cluster\",\r\n    \"prefix\" : \"99.128.0.0/11\",\r\n    \"coordinates\" : {\r\n      \"latitude\" : 37.77493,\r\n      \"longitude\" : -122.41942\r\n    },\r\n    \"agentName\" : \"thousandeyes-stg-va-254\",\r\n    \"networkProviderInfo\" : {\r\n      \"asn\" : 7018,\r\n      \"name\" : \"AT&T Services, Inc.\",\r\n      \"type\" : \"isp\"\r\n    },\r\n    \"countryId\" : \"US\",\r\n    \"enabled\" : true,\r\n    \"network\" : \"AT&T Services, Inc. (AS 7018)\",\r\n    \"publicIpAddresses\" : [ \"192.168.1.78\", \"f9b2:3a21:f25c:d300:03f4:586d:f8d6:4e1c\" ],\r\n    \"ipAddresses\" : [ \"99.139.65.220\", \"9bbd:8a0a:a257:5876:288b:6cb2:3f36:64ce\" ],\r\n    \"location\" : \"San Francisco Bay Area\",\r\n    \"verifySslCertificates\" : true\r\n  } ]\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse NotificationRuleDetail
@@ -166,7 +166,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -182,7 +182,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -198,7 +198,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -214,7 +214,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -230,7 +230,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -246,7 +246,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)
@@ -266,7 +266,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	const testToken = "test-token"
 
 	var aid string = "1234"
-	responseBodyJSON := []byte("{\n  \"agentAlertRules\" : [ {\n    \"ruleId\" : \"281474976710706\",\n    \"ruleName\" : \"Default Agent Offline Notification\",\n    \"expression\" : \"((lastContact >= 30 min))\",\n    \"notifyOnClear\" : true,\n    \"isDefault\" : false\n  }, {\n    \"ruleId\" : \"281474976710709\",\n    \"ruleName\" : \"Test Rule\",\n    \"expression\" : \"((lastContact >= 40 min))\",\n    \"notifyOnClear\" : true,\n    \"isDefault\" : true\n  } ],\n  \"_links\" : {\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  }\n}")
+	responseBodyJSON := []byte("{\r\n  \"agentAlertRules\" : [ {\r\n    \"ruleId\" : \"281474976710706\",\r\n    \"ruleName\" : \"Default Agent Offline Notification\",\r\n    \"expression\" : \"((lastContact >= 30 min))\",\r\n    \"notifyOnClear\" : true,\r\n    \"isDefault\" : false\r\n  }, {\r\n    \"ruleId\" : \"281474976710709\",\r\n    \"ruleName\" : \"Test Rule\",\r\n    \"expression\" : \"((lastContact >= 40 min))\",\r\n    \"notifyOnClear\" : true,\r\n    \"isDefault\" : true\r\n  } ],\r\n  \"_links\" : {\r\n    \"self\" : {\r\n      \"hreflang\" : \"hreflang\",\r\n      \"templated\" : true,\r\n      \"profile\" : \"profile\",\r\n      \"name\" : \"name\",\r\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\r\n      \"type\" : \"type\",\r\n      \"deprecation\" : \"deprecation\",\r\n      \"title\" : \"title\"\r\n    }\r\n  }\r\n}")
 	responseStatus := 200
 	responseContentType := "application/json"
 	var expectedResponse ListNotificationRulesResponse
@@ -400,7 +400,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	}
 
 	t.Run("401", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"error_description\" : \"Invalid access token\",\n  \"error\" : \"invalid_token\"\n}")
+		responseBodyJSON := []byte("{\r\n  \"error_description\" : \"Invalid access token\",\r\n  \"error\" : \"invalid_token\"\r\n}")
 		var expectedErrorModel UnauthorizedError
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 401 error body: %v", err)
@@ -416,7 +416,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	})
 
 	t.Run("403", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 403 error body: %v", err)
@@ -432,7 +432,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	})
 
 	t.Run("404", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 404 error body: %v", err)
@@ -448,7 +448,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	})
 
 	t.Run("429", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 429 error body: %v", err)
@@ -464,7 +464,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	})
 
 	t.Run("500", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 500 error body: %v", err)
@@ -480,7 +480,7 @@ func TestCloudAndEnterpriseAgentNotificationRulesAPIService_GetAgentsNotificatio
 	})
 
 	t.Run("502", func(t *testing.T) {
-		responseBodyJSON := []byte("{\n  \"instance\" : \"instance\",\n  \"detail\" : \"detail\",\n  \"type\" : \"type\",\n  \"title\" : \"title\",\n  \"status\" : 0\n}")
+		responseBodyJSON := []byte("{\r\n  \"instance\" : \"instance\",\r\n  \"detail\" : \"detail\",\r\n  \"type\" : \"type\",\r\n  \"title\" : \"title\",\r\n  \"status\" : 0\r\n}")
 		var expectedErrorModel Error
 		if err := json.Unmarshal(responseBodyJSON, &expectedErrorModel); err != nil {
 			t.Fatalf("unmarshal 502 error body: %v", err)

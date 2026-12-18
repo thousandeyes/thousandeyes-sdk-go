@@ -31,6 +31,7 @@ type ApiCreateDashboardSnapshotRequest struct {
 	ApiService *DashboardSnapshotsAPIService
 	generateDashboardSnapshotRequest *GenerateDashboardSnapshotRequest
 	aid *string
+	options client.CallOptions
 }
 
 // Request body schema to create a dashboard snapshot.
@@ -47,6 +48,53 @@ func (r ApiCreateDashboardSnapshotRequest) Aid(aid string) ApiCreateDashboardSna
 
 func (r ApiCreateDashboardSnapshotRequest) Execute() (*DashboardSnapshotResponse, *http.Response, error) {
 	return r.ApiService.CreateDashboardSnapshotExecute(r)
+}
+
+// ExecuteContext runs CreateDashboardSnapshot with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiCreateDashboardSnapshotRequest) ExecuteContext(ctx context.Context) (*DashboardSnapshotResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiCreateDashboardSnapshotRequest) Options(opts client.CallOptions) ApiCreateDashboardSnapshotRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiCreateDashboardSnapshotRequest) WithContext(ctx context.Context) ApiCreateDashboardSnapshotRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiCreateDashboardSnapshotRequest) WithHeader(name, value string) ApiCreateDashboardSnapshotRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiCreateDashboardSnapshotRequest) WithHeaderValues(name string, values ...string) ApiCreateDashboardSnapshotRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiCreateDashboardSnapshotRequest) WithBearerToken(token string) ApiCreateDashboardSnapshotRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiCreateDashboardSnapshotRequest) WithContentType(contentType string) ApiCreateDashboardSnapshotRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiCreateDashboardSnapshotRequest) WithAccept(accept string) ApiCreateDashboardSnapshotRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -104,6 +152,9 @@ func (a *DashboardSnapshotsAPIService) CreateDashboardSnapshotExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.generateDashboardSnapshotRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -111,6 +162,13 @@ func (a *DashboardSnapshotsAPIService) CreateDashboardSnapshotExecute(r ApiCreat
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -164,6 +222,7 @@ type ApiDeleteDashboardSnapshotRequest struct {
 	ApiService *DashboardSnapshotsAPIService
 	snapshotId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -174,6 +233,53 @@ func (r ApiDeleteDashboardSnapshotRequest) Aid(aid string) ApiDeleteDashboardSna
 
 func (r ApiDeleteDashboardSnapshotRequest) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteDashboardSnapshotExecute(r)
+}
+
+// ExecuteContext runs DeleteDashboardSnapshot with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiDeleteDashboardSnapshotRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiDeleteDashboardSnapshotRequest) Options(opts client.CallOptions) ApiDeleteDashboardSnapshotRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiDeleteDashboardSnapshotRequest) WithContext(ctx context.Context) ApiDeleteDashboardSnapshotRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiDeleteDashboardSnapshotRequest) WithHeader(name, value string) ApiDeleteDashboardSnapshotRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiDeleteDashboardSnapshotRequest) WithHeaderValues(name string, values ...string) ApiDeleteDashboardSnapshotRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiDeleteDashboardSnapshotRequest) WithBearerToken(token string) ApiDeleteDashboardSnapshotRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiDeleteDashboardSnapshotRequest) WithContentType(contentType string) ApiDeleteDashboardSnapshotRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiDeleteDashboardSnapshotRequest) WithAccept(accept string) ApiDeleteDashboardSnapshotRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -228,11 +334,21 @@ func (a *DashboardSnapshotsAPIService) DeleteDashboardSnapshotExecute(r ApiDelet
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err
@@ -281,6 +397,7 @@ type ApiGetDashboardSnapshotRequest struct {
 	ApiService *DashboardSnapshotsAPIService
 	snapshotId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -291,6 +408,53 @@ func (r ApiGetDashboardSnapshotRequest) Aid(aid string) ApiGetDashboardSnapshotR
 
 func (r ApiGetDashboardSnapshotRequest) Execute() (*ApiDashboardSnapshot, *http.Response, error) {
 	return r.ApiService.GetDashboardSnapshotExecute(r)
+}
+
+// ExecuteContext runs GetDashboardSnapshot with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetDashboardSnapshotRequest) ExecuteContext(ctx context.Context) (*ApiDashboardSnapshot, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetDashboardSnapshotRequest) Options(opts client.CallOptions) ApiGetDashboardSnapshotRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetDashboardSnapshotRequest) WithContext(ctx context.Context) ApiGetDashboardSnapshotRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetDashboardSnapshotRequest) WithHeader(name, value string) ApiGetDashboardSnapshotRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetDashboardSnapshotRequest) WithHeaderValues(name string, values ...string) ApiGetDashboardSnapshotRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetDashboardSnapshotRequest) WithBearerToken(token string) ApiGetDashboardSnapshotRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetDashboardSnapshotRequest) WithContentType(contentType string) ApiGetDashboardSnapshotRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetDashboardSnapshotRequest) WithAccept(accept string) ApiGetDashboardSnapshotRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -346,11 +510,21 @@ func (a *DashboardSnapshotsAPIService) GetDashboardSnapshotExecute(r ApiGetDashb
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -409,6 +583,7 @@ type ApiGetDashboardSnapshotWidgetDataRequest struct {
 	snapshotId string
 	widgetId string
 	aid *string
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -419,6 +594,53 @@ func (r ApiGetDashboardSnapshotWidgetDataRequest) Aid(aid string) ApiGetDashboar
 
 func (r ApiGetDashboardSnapshotWidgetDataRequest) Execute() (*ApiWidgetDataSnapshotResponse, *http.Response, error) {
 	return r.ApiService.GetDashboardSnapshotWidgetDataExecute(r)
+}
+
+// ExecuteContext runs GetDashboardSnapshotWidgetData with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiGetDashboardSnapshotWidgetDataRequest) ExecuteContext(ctx context.Context) (*ApiWidgetDataSnapshotResponse, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetDashboardSnapshotWidgetDataRequest) Options(opts client.CallOptions) ApiGetDashboardSnapshotWidgetDataRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetDashboardSnapshotWidgetDataRequest) WithContext(ctx context.Context) ApiGetDashboardSnapshotWidgetDataRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetDashboardSnapshotWidgetDataRequest) WithHeader(name, value string) ApiGetDashboardSnapshotWidgetDataRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetDashboardSnapshotWidgetDataRequest) WithHeaderValues(name string, values ...string) ApiGetDashboardSnapshotWidgetDataRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetDashboardSnapshotWidgetDataRequest) WithBearerToken(token string) ApiGetDashboardSnapshotWidgetDataRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetDashboardSnapshotWidgetDataRequest) WithContentType(contentType string) ApiGetDashboardSnapshotWidgetDataRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetDashboardSnapshotWidgetDataRequest) WithAccept(accept string) ApiGetDashboardSnapshotWidgetDataRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -477,11 +699,21 @@ func (a *DashboardSnapshotsAPIService) GetDashboardSnapshotWidgetDataExecute(r A
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -540,7 +772,7 @@ type ApiGetDashboardSnapshotsRequest struct {
 	aid *string
 	dashboardId *string
 	cursor *string
-	ctx context.Context
+	options client.CallOptions
 }
 
 // A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
@@ -564,9 +796,51 @@ func (r ApiGetDashboardSnapshotsRequest) Execute() (*DashboardSnapshotsPage, *ht
 	return r.ApiService.GetDashboardSnapshotsExecute(r)
 }
 
+// ExecuteContext runs GetDashboardSnapshots with ctx. The context covers the attempt, retries, and retry waits.
 func (r ApiGetDashboardSnapshotsRequest) ExecuteContext(ctx context.Context) (*DashboardSnapshotsPage, *http.Response, error) {
-	r.ctx = ctx
-	return r.Execute()
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiGetDashboardSnapshotsRequest) Options(opts client.CallOptions) ApiGetDashboardSnapshotsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiGetDashboardSnapshotsRequest) WithContext(ctx context.Context) ApiGetDashboardSnapshotsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiGetDashboardSnapshotsRequest) WithHeader(name, value string) ApiGetDashboardSnapshotsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiGetDashboardSnapshotsRequest) WithHeaderValues(name string, values ...string) ApiGetDashboardSnapshotsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiGetDashboardSnapshotsRequest) WithBearerToken(token string) ApiGetDashboardSnapshotsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiGetDashboardSnapshotsRequest) WithContentType(contentType string) ApiGetDashboardSnapshotsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiGetDashboardSnapshotsRequest) WithAccept(accept string) ApiGetDashboardSnapshotsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 func (r ApiGetDashboardSnapshotsRequest) Paginated() *pagination.Pager[DashboardSnapshotsPage] {
@@ -658,13 +932,20 @@ func (a *DashboardSnapshotsAPIService) GetDashboardSnapshotsExecute(r ApiGetDash
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
 
-	if r.ctx != nil {
-		req = req.WithContext(r.ctx)
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
@@ -724,6 +1005,7 @@ type ApiUpdateDashboardSnapshotExpirationDateRequest struct {
 	snapshotId string
 	updateSnapshotExpirationDateApiRequest *UpdateSnapshotExpirationDateApiRequest
 	aid *string
+	options client.CallOptions
 }
 
 // Request body schema to update a snapshot expiration.
@@ -740,6 +1022,53 @@ func (r ApiUpdateDashboardSnapshotExpirationDateRequest) Aid(aid string) ApiUpda
 
 func (r ApiUpdateDashboardSnapshotExpirationDateRequest) Execute() (*http.Response, error) {
 	return r.ApiService.UpdateDashboardSnapshotExpirationDateExecute(r)
+}
+
+// ExecuteContext runs UpdateDashboardSnapshotExpirationDate with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUpdateDashboardSnapshotExpirationDateRequest) ExecuteContext(ctx context.Context) (*http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUpdateDashboardSnapshotExpirationDateRequest) Options(opts client.CallOptions) ApiUpdateDashboardSnapshotExpirationDateRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUpdateDashboardSnapshotExpirationDateRequest) WithContext(ctx context.Context) ApiUpdateDashboardSnapshotExpirationDateRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUpdateDashboardSnapshotExpirationDateRequest) WithHeader(name, value string) ApiUpdateDashboardSnapshotExpirationDateRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUpdateDashboardSnapshotExpirationDateRequest) WithHeaderValues(name string, values ...string) ApiUpdateDashboardSnapshotExpirationDateRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUpdateDashboardSnapshotExpirationDateRequest) WithBearerToken(token string) ApiUpdateDashboardSnapshotExpirationDateRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUpdateDashboardSnapshotExpirationDateRequest) WithContentType(contentType string) ApiUpdateDashboardSnapshotExpirationDateRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUpdateDashboardSnapshotExpirationDateRequest) WithAccept(accept string) ApiUpdateDashboardSnapshotExpirationDateRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -797,6 +1126,9 @@ func (a *DashboardSnapshotsAPIService) UpdateDashboardSnapshotExpirationDateExec
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.updateSnapshotExpirationDateApiRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -804,6 +1136,13 @@ func (a *DashboardSnapshotsAPIService) UpdateDashboardSnapshotExpirationDateExec
 		return nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarHTTPResponse, err

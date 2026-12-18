@@ -11,6 +11,7 @@ package agents
 
 import (
 	"bytes"
+	"context"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
@@ -30,6 +31,7 @@ type ApiAssignTestsRequest struct {
 	agentId string
 	agentTestsAssignRequest *AgentTestsAssignRequest
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiAssignTestsRequest) AgentTestsAssignRequest(agentTestsAssignRequest AgentTestsAssignRequest) ApiAssignTestsRequest {
@@ -45,6 +47,53 @@ func (r ApiAssignTestsRequest) Aid(aid string) ApiAssignTestsRequest {
 
 func (r ApiAssignTestsRequest) Execute() (*AgentDetails, *http.Response, error) {
 	return r.ApiService.AssignTestsExecute(r)
+}
+
+// ExecuteContext runs AssignTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiAssignTestsRequest) ExecuteContext(ctx context.Context) (*AgentDetails, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiAssignTestsRequest) Options(opts client.CallOptions) ApiAssignTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiAssignTestsRequest) WithContext(ctx context.Context) ApiAssignTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiAssignTestsRequest) WithHeader(name, value string) ApiAssignTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiAssignTestsRequest) WithHeaderValues(name string, values ...string) ApiAssignTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiAssignTestsRequest) WithBearerToken(token string) ApiAssignTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiAssignTestsRequest) WithContentType(contentType string) ApiAssignTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiAssignTestsRequest) WithAccept(accept string) ApiAssignTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -120,6 +169,9 @@ func (a *TestsAssignmentOnAgentsAPIService) AssignTestsExecute(r ApiAssignTestsR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.agentTestsAssignRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -127,6 +179,13 @@ func (a *TestsAssignmentOnAgentsAPIService) AssignTestsExecute(r ApiAssignTestsR
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -189,6 +248,7 @@ type ApiOverwriteTestsRequest struct {
 	agentId string
 	agentTestsAssignRequest *AgentTestsAssignRequest
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiOverwriteTestsRequest) AgentTestsAssignRequest(agentTestsAssignRequest AgentTestsAssignRequest) ApiOverwriteTestsRequest {
@@ -204,6 +264,53 @@ func (r ApiOverwriteTestsRequest) Aid(aid string) ApiOverwriteTestsRequest {
 
 func (r ApiOverwriteTestsRequest) Execute() (*AgentDetails, *http.Response, error) {
 	return r.ApiService.OverwriteTestsExecute(r)
+}
+
+// ExecuteContext runs OverwriteTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiOverwriteTestsRequest) ExecuteContext(ctx context.Context) (*AgentDetails, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiOverwriteTestsRequest) Options(opts client.CallOptions) ApiOverwriteTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiOverwriteTestsRequest) WithContext(ctx context.Context) ApiOverwriteTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiOverwriteTestsRequest) WithHeader(name, value string) ApiOverwriteTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiOverwriteTestsRequest) WithHeaderValues(name string, values ...string) ApiOverwriteTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiOverwriteTestsRequest) WithBearerToken(token string) ApiOverwriteTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiOverwriteTestsRequest) WithContentType(contentType string) ApiOverwriteTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiOverwriteTestsRequest) WithAccept(accept string) ApiOverwriteTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -279,6 +386,9 @@ func (a *TestsAssignmentOnAgentsAPIService) OverwriteTestsExecute(r ApiOverwrite
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.agentTestsAssignRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -286,6 +396,13 @@ func (a *TestsAssignmentOnAgentsAPIService) OverwriteTestsExecute(r ApiOverwrite
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
@@ -348,6 +465,7 @@ type ApiUnassignTestsRequest struct {
 	agentId string
 	agentTestsAssignRequest *AgentTestsAssignRequest
 	aid *string
+	options client.CallOptions
 }
 
 func (r ApiUnassignTestsRequest) AgentTestsAssignRequest(agentTestsAssignRequest AgentTestsAssignRequest) ApiUnassignTestsRequest {
@@ -363,6 +481,53 @@ func (r ApiUnassignTestsRequest) Aid(aid string) ApiUnassignTestsRequest {
 
 func (r ApiUnassignTestsRequest) Execute() (*AgentDetails, *http.Response, error) {
 	return r.ApiService.UnassignTestsExecute(r)
+}
+
+// ExecuteContext runs UnassignTests with ctx. The context covers the attempt, retries, and retry waits.
+func (r ApiUnassignTestsRequest) ExecuteContext(ctx context.Context) (*AgentDetails, *http.Response, error) {
+	return r.WithContext(ctx).Execute()
+}
+
+// Options sets per-call options without changing shared configuration.
+func (r ApiUnassignTestsRequest) Options(opts client.CallOptions) ApiUnassignTestsRequest {
+	r.options = opts
+	return r
+}
+
+// WithContext sets a per-call context without changing shared configuration.
+func (r ApiUnassignTestsRequest) WithContext(ctx context.Context) ApiUnassignTestsRequest {
+	r.options = r.options.WithContext(ctx)
+	return r
+}
+
+// WithHeader replaces one request header for this call. Names are case-insensitive.
+func (r ApiUnassignTestsRequest) WithHeader(name, value string) ApiUnassignTestsRequest {
+	r.options = r.options.WithHeader(name, value)
+	return r
+}
+
+// WithHeaderValues replaces every value of name for this call.
+func (r ApiUnassignTestsRequest) WithHeaderValues(name string, values ...string) ApiUnassignTestsRequest {
+	r.options = r.options.WithHeaderValues(name, values...)
+	return r
+}
+
+// WithBearerToken overrides the bearer token for this call only.
+func (r ApiUnassignTestsRequest) WithBearerToken(token string) ApiUnassignTestsRequest {
+	r.options = r.options.WithBearerToken(token)
+	return r
+}
+
+// WithContentType overrides Content-Type when it is compatible with this operation.
+func (r ApiUnassignTestsRequest) WithContentType(contentType string) ApiUnassignTestsRequest {
+	r.options = r.options.WithContentType(contentType)
+	return r
+}
+
+// WithAccept overrides Accept when every listed type is compatible with this operation.
+func (r ApiUnassignTestsRequest) WithAccept(accept string) ApiUnassignTestsRequest {
+	r.options = r.options.WithAccept(accept)
+	return r
 }
 
 /*
@@ -434,6 +599,9 @@ func (a *TestsAssignmentOnAgentsAPIService) UnassignTestsExecute(r ApiUnassignTe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if contentType := r.options.Header().Get("Content-Type"); contentType != "" {
+		localVarHeaderParams["Content-Type"] = contentType
+	}
 	// body params
 	localVarPostBody = r.agentTestsAssignRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
@@ -441,6 +609,13 @@ func (a *TestsAssignmentOnAgentsAPIService) UnassignTestsExecute(r ApiUnassignTe
 		return localVarReturnValue, nil, err
 	}
 
+	req, err = client.ApplyCallOptions(req, r.options, client.OperationMedia{
+		ContentTypes: localVarHTTPContentTypes,
+		Accepts:      localVarHTTPHeaderAccepts,
+	})
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
 	localVarHTTPResponse, err := a.Client.CallAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
 		return localVarReturnValue, localVarHTTPResponse, err
