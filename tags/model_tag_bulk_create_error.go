@@ -24,6 +24,8 @@ type TagBulkCreateError struct {
 	ResponseCode *int32 `json:"responseCode,omitempty"`
 	// Status or error message.
 	Message *string `json:"message,omitempty"`
+	// Structured error details for this item. For duplicate tags, includes one entry for each distinct matching tag ID, with `field` set to `tagId` and the ID returned in `message`. Omitted for failures that do not include structured error details.
+	Errors []ValidationErrorItem `json:"errors,omitempty"`
 }
 
 // NewTagBulkCreateError instantiates a new TagBulkCreateError object
@@ -139,6 +141,38 @@ func (o *TagBulkCreateError) SetMessage(v string) {
 	o.Message = &v
 }
 
+// GetErrors returns the Errors field value if set, zero value otherwise.
+func (o *TagBulkCreateError) GetErrors() []ValidationErrorItem {
+	if o == nil || utils.IsNil(o.Errors) {
+		var ret []ValidationErrorItem
+		return ret
+	}
+	return o.Errors
+}
+
+// GetErrorsOk returns a tuple with the Errors field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TagBulkCreateError) GetErrorsOk() ([]ValidationErrorItem, bool) {
+	if o == nil || utils.IsNil(o.Errors) {
+		return nil, false
+	}
+	return o.Errors, true
+}
+
+// HasErrors returns a boolean if a field has been set.
+func (o *TagBulkCreateError) HasErrors() bool {
+	if o != nil && !utils.IsNil(o.Errors) {
+		return true
+	}
+
+	return false
+}
+
+// SetErrors gets a reference to the given []ValidationErrorItem and assigns it to the Errors field.
+func (o *TagBulkCreateError) SetErrors(v []ValidationErrorItem) {
+	o.Errors = v
+}
+
 func (o TagBulkCreateError) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -157,6 +191,9 @@ func (o TagBulkCreateError) ToMap() (map[string]interface{}, error) {
 	}
 	if !utils.IsNil(o.Message) {
 		toSerialize["message"] = o.Message
+	}
+	if !utils.IsNil(o.Errors) {
+		toSerialize["errors"] = o.Errors
 	}
 	return toSerialize, nil
 }

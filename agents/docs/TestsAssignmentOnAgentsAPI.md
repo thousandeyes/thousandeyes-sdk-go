@@ -18,6 +18,12 @@ Assign tests to an agent
 
 Assign tests to a specific Agent. Existing assigned tests are not removed.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit tests* permission (`SETTINGS_TESTS_UPDATE`).
+
 **Important notes:**
 
   * The operation fails if the specified agent does not exist.
@@ -27,6 +33,7 @@ Assign tests to a specific Agent. Existing assigned tests are not removed.
   * Already assigned tests are ignored; other valid tests will be assigned.
 
   * This operation does not overwrite existing assignments.
+
 
 ### Example
 
@@ -104,6 +111,12 @@ Overwrite tests assigned to an agent
 
 Replaces all tests assigned to a specific agent with the new set of test IDs provided.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit tests* permission (`SETTINGS_TESTS_UPDATE`).
+
 **Important notes:**
 
   * The operation fails if the specified agent does not exist.
@@ -113,6 +126,7 @@ Replaces all tests assigned to a specific agent with the new set of test IDs pro
   * Already assigned tests that are also in the request are ignored.
 
   * Previously assigned tests not included in the request will be removed.
+
 
 ### Example
 
@@ -190,11 +204,18 @@ Unassign tests from an agent
 
 Unassigns the specified tests from a specific agent.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit tests* permission (`SETTINGS_TESTS_UPDATE`).
+
 **Important notes:**
 
   * The operation fails if the specified agent does not exist.
 
   * If any test ID is invalid, the operation is canceled and no changes are made.
+
 
 ### Example
 

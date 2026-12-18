@@ -563,13 +563,13 @@ type ApiUpdateFtpServerTestRequest struct {
 
 	ApiService *FTPServerTestsAPIService
 	testId string
-	ftpServerTestRequest *FtpServerTestRequest
+	updateFtpServerTestRequest *UpdateFtpServerTestRequest
 	aid *string
 	expand *[]ExpandTestOptions
 }
 
-func (r ApiUpdateFtpServerTestRequest) FtpServerTestRequest(ftpServerTestRequest FtpServerTestRequest) ApiUpdateFtpServerTestRequest {
-	r.ftpServerTestRequest = &ftpServerTestRequest
+func (r ApiUpdateFtpServerTestRequest) UpdateFtpServerTestRequest(updateFtpServerTestRequest UpdateFtpServerTestRequest) ApiUpdateFtpServerTestRequest {
+	r.updateFtpServerTestRequest = &updateFtpServerTestRequest
 	return r
 }
 
@@ -622,8 +622,8 @@ func (a *FTPServerTestsAPIService) UpdateFtpServerTestExecute(r ApiUpdateFtpServ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.ftpServerTestRequest == nil {
-		return localVarReturnValue, nil, internalerror.ReportError("ftpServerTestRequest is required and must be specified")
+	if r.updateFtpServerTestRequest == nil {
+		return localVarReturnValue, nil, internalerror.ReportError("updateFtpServerTestRequest is required and must be specified")
 	}
 
 	if r.aid != nil {
@@ -650,7 +650,7 @@ func (a *FTPServerTestsAPIService) UpdateFtpServerTestExecute(r ApiUpdateFtpServ
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.ftpServerTestRequest
+	localVarPostBody = r.updateFtpServerTestRequest
 	req, err := a.Client.PrepareRequest(localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams)
 	if err != nil {
 		return localVarReturnValue, nil, err

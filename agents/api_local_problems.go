@@ -66,6 +66,12 @@ GetAgentsLocalProblems List Cloud agents with local problems
 
 Returns local problem intervals for Cloud Agents available to your account in ThousandEyes. FedRAMP Cloud Agents are not included. Local problems indicate agent-side impairment detected by ThousandEyes and do not indicate that a monitored target or service was down.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View agents in account group* permission (`SETTINGS_AGENTS_READ`).
+
 If no time range is specified, this operation returns active local problems.
 
 
