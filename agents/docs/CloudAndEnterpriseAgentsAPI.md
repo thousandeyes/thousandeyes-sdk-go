@@ -42,8 +42,8 @@ package main
 import (
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/agents"
 )
 
 func main() {
@@ -122,8 +122,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/agents"
 )
 
 func main() {
@@ -207,8 +207,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/agents"
 )
 
 func main() {
@@ -319,8 +319,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/agents"
 )
 
 func main() {

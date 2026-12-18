@@ -11,7 +11,7 @@ package dashboards
 
 import (
 	"encoding/json"
-    "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/utils"
+    "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/utils"
 )
 
 // checks if the Error type satisfies the MappedNullable interface at compile time
