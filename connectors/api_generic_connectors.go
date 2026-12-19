@@ -528,9 +528,11 @@ func (r ApiListGenericConnectorOperationsRequest) Execute() (*OperationAssignmen
 }
 
 /*
-ListGenericConnectorOperations List operation IDs for a connector
+ListGenericConnectorOperations List assigned operations
 
-Returns a list of operation IDs assigned to a connector.
+Returns the operations assigned to the connector. Use `operations` for
+typed operation references. The deprecated `items` field contains IDs for
+compatibility with existing clients.
 
  @param id The connector ID.
  @return ApiListGenericConnectorOperationsRequest

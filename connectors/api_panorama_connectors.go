@@ -409,9 +409,11 @@ func (r ApiGetPanoramaConnectorOperationsRequest) Execute() (*OperationAssignmen
 }
 
 /*
-GetPanoramaConnectorOperations List operation IDs for Panorama connector
+GetPanoramaConnectorOperations List assigned operations
 
-Returns a list of operation IDs assigned to a Panorama connector.
+Returns the operations assigned to the connector. Use `operations` for
+typed operation references. The deprecated `items` field contains IDs for
+compatibility with existing clients.
 
  @param id The connector ID.
  @return ApiGetPanoramaConnectorOperationsRequest

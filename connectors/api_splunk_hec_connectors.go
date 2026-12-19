@@ -49,6 +49,16 @@ CreateSplunkHecConnector Create Splunk HEC Connector
 
 Creates a Splunk HEC connector.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).
+
+This operation is unavailable when the `READ_ONLY` restriction applies.
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
+
 	@return ApiCreateSplunkHecConnectorRequest
 */
 func (a *SplunkHECConnectorsAPIService) CreateSplunkHecConnector() ApiCreateSplunkHecConnectorRequest {
@@ -176,7 +186,19 @@ func (r ApiDeleteSplunkHecConnectorRequest) Execute() (*http.Response, error) {
 /*
 DeleteSplunkHecConnector Delete Splunk HEC Connector
 
-Deletes the Splunk HEC connector specified by ID. The associated operation is retained.
+Deletes the Splunk HEC connector specified by ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).
+
+This operation is unavailable when the `READ_ONLY` restriction applies.
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
+
+The associated operation is retained.
 
 	@param id The connector ID.
 	@return ApiDeleteSplunkHecConnectorRequest
@@ -288,6 +310,14 @@ func (r ApiGetSplunkHecConnectorRequest) Execute() (*SplunkHecConnector, *http.R
 GetSplunkHecConnector Retrieve Splunk HEC Connector
 
 Returns the Splunk HEC connector specified by ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 	@param id The connector ID.
 	@return ApiGetSplunkHecConnectorRequest
@@ -411,6 +441,14 @@ GetSplunkHecConnectors List Splunk HEC Connectors
 
 Returns a list of Splunk HEC connectors.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
+
 	@return ApiGetSplunkHecConnectorsRequest
 */
 func (a *SplunkHECConnectorsAPIService) GetSplunkHecConnectors() ApiGetSplunkHecConnectorsRequest {
@@ -527,9 +565,19 @@ func (r ApiListSplunkHecConnectorOperationsRequest) Execute() (*OperationAssignm
 }
 
 /*
-ListSplunkHecConnectorOperations List assigned Operation IDs
+ListSplunkHecConnectorOperations Retrieve the assigned operation
 
-Returns the IDs of operations assigned to the connector.
+Returns the operation assigned to the connector, if any.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
+
+Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
 	@param id The connector ID.
 	@return ApiListSplunkHecConnectorOperationsRequest
@@ -658,7 +706,19 @@ func (r ApiSetSplunkHecConnectorOperationsRequest) Execute() (*OperationAssignme
 /*
 SetSplunkHecConnectorOperations Replace assigned Operation
 
-Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
+Assigns an operation to the connector, replacing any existing assignment.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).
+
+This operation is unavailable when the `READ_ONLY` restriction applies.
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
+
+An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
 	@param id The connector ID.
 	@return ApiSetSplunkHecConnectorOperationsRequest
@@ -796,6 +856,16 @@ func (r ApiUpdateSplunkHecConnectorRequest) Execute() (*SplunkHecConnector, *htt
 UpdateSplunkHecConnector Update Splunk HEC Connector
 
 Updates the Splunk HEC connector specified by ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).
+
+This operation is unavailable when the `READ_ONLY` restriction applies.
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 	@param id The connector ID.
 	@return ApiUpdateSplunkHecConnectorRequest

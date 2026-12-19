@@ -20,7 +20,7 @@ var _ utils.MappedNullable = &OpenTelemetryMetricV1Input{}
 
 // OpenTelemetryMetricV1Input The sources and selectors for the operation.
 type OpenTelemetryMetricV1Input struct {
-	// The sources to export. An empty list exports no data. test-result requires at least one test ID or tag ID in either test selector group.
+	// The sources to export. An empty list exports no data. test-result requires at least one test ID or tag ID in either test selector group. Requests without that selection return `400 Bad Request`.
 	Sources   []OpenTelemetryMetricV1Source          `json:"sources"`
 	Selectors NullableOpenTelemetryMetricV1Selectors `json:"selectors,omitempty"`
 }

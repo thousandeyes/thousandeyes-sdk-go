@@ -8,7 +8,7 @@ Method | HTTP request | Description
 [**DeleteOpenTelemetryConnector**](OpenTelemetryConnectorsAPI.md#DeleteOpenTelemetryConnector) | **Delete** /connectors/opentelemetry/{id} | Delete OpenTelemetry Connector
 [**GetOpenTelemetryConnector**](OpenTelemetryConnectorsAPI.md#GetOpenTelemetryConnector) | **Get** /connectors/opentelemetry/{id} | Retrieve OpenTelemetry Connector
 [**GetOpenTelemetryConnectors**](OpenTelemetryConnectorsAPI.md#GetOpenTelemetryConnectors) | **Get** /connectors/opentelemetry | List OpenTelemetry Connectors
-[**ListOpenTelemetryConnectorOperations**](OpenTelemetryConnectorsAPI.md#ListOpenTelemetryConnectorOperations) | **Get** /connectors/opentelemetry/{id}/operations | List assigned Operation IDs
+[**ListOpenTelemetryConnectorOperations**](OpenTelemetryConnectorsAPI.md#ListOpenTelemetryConnectorOperations) | **Get** /connectors/opentelemetry/{id}/operations | Retrieve the assigned operation
 [**SetOpenTelemetryConnectorOperations**](OpenTelemetryConnectorsAPI.md#SetOpenTelemetryConnectorOperations) | **Put** /connectors/opentelemetry/{id}/operations | Replace assigned Operation
 [**UpdateOpenTelemetryConnector**](OpenTelemetryConnectorsAPI.md#UpdateOpenTelemetryConnector) | **Put** /connectors/opentelemetry/{id} | Update OpenTelemetry Connector
 
@@ -20,7 +20,17 @@ Method | HTTP request | Description
 
 Create OpenTelemetry Connector
 
-Creates a OpenTelemetry connector.
+Creates an OpenTelemetry connector.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).
+
+This operation is unavailable when the `READ_ONLY` restriction applies.
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 ### Example
 
@@ -92,7 +102,19 @@ Name | Type | Description  | Notes
 
 Delete OpenTelemetry Connector
 
-Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
+Deletes the OpenTelemetry connector specified by ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).
+
+This operation is unavailable when the `READ_ONLY` restriction applies.
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
+
+The associated operation is retained.
 
 ### Example
 
@@ -163,6 +185,14 @@ Name | Type | Description  | Notes
 Retrieve OpenTelemetry Connector
 
 Returns the OpenTelemetry connector specified by ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 ### Example
 
@@ -238,6 +268,14 @@ List OpenTelemetry Connectors
 
 Returns a list of OpenTelemetry connectors.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
+
 ### Example
 
 ```go
@@ -304,9 +342,19 @@ Name | Type | Description  | Notes
 
 > OperationAssignments ListOpenTelemetryConnectorOperations(id).Aid(aid).Execute()
 
-List assigned Operation IDs
+Retrieve the assigned operation
 
-Returns the IDs of operations assigned to the connector.
+Returns the operation assigned to the connector, if any.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
+
+Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
 ### Example
 
@@ -380,7 +428,19 @@ Name | Type | Description  | Notes
 
 Replace assigned Operation
 
-Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
+Assigns an operation to the connector, replacing any existing assignment.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).
+
+This operation is unavailable when the `READ_ONLY` restriction applies.
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
+
+An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
 ### Example
 
@@ -457,6 +517,16 @@ Name | Type | Description  | Notes
 Update OpenTelemetry Connector
 
 Updates the OpenTelemetry connector specified by ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).
+
+This operation is unavailable when the `READ_ONLY` restriction applies.
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 ### Example
 

@@ -20,7 +20,7 @@ var _ utils.MappedNullable = &OpenTelemetryMetricV2Input{}
 
 // OpenTelemetryMetricV2Input The sources and selectors for the operation.
 type OpenTelemetryMetricV2Input struct {
-	// The sources to export. An empty list exports no data. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result requires at least one test ID or tag ID in either test selector group; local-network requires at least one endpointAgents.tagIds value.
+	// The sources to export. An empty list exports no data. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result requires at least one test ID or tag ID in either test selector group; local-network requires at least one endpointAgents.tagIds value. Each selected source must meet these requirements, including in mixed-source requests; otherwise, the request returns `400 Bad Request`.
 	Sources   []OpenTelemetryMetricV2Source          `json:"sources"`
 	Selectors NullableOpenTelemetryMetricV2Selectors `json:"selectors,omitempty"`
 }

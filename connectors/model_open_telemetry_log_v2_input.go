@@ -18,7 +18,7 @@ import (
 // checks if the OpenTelemetryLogV2Input type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &OpenTelemetryLogV2Input{}
 
-// OpenTelemetryLogV2Input The sources and selectors for the operation.
+// OpenTelemetryLogV2Input The data source for the log operation.
 type OpenTelemetryLogV2Input struct {
 	// The sources to export. Must contain only activity-log. activity-log uses account-group scope and does not use selectors. Exporting `activity-log` requires the *View activity log for all users in account group* permission (`AUDIT_USER_EVENTS_READ_ALL_USERS_IN_ACCOUNT`).
 	Sources []OpenTelemetryLogV2Source `json:"sources"`

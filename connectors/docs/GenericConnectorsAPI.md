@@ -8,7 +8,7 @@ Method | HTTP request | Description
 [**DeleteGenericConnector**](GenericConnectorsAPI.md#DeleteGenericConnector) | **Delete** /connectors/generic/{id} | Delete connector
 [**GetGenericConnector**](GenericConnectorsAPI.md#GetGenericConnector) | **Get** /connectors/generic/{id} | Retrieve connector
 [**GetGenericConnectors**](GenericConnectorsAPI.md#GetGenericConnectors) | **Get** /connectors/generic | List connectors
-[**ListGenericConnectorOperations**](GenericConnectorsAPI.md#ListGenericConnectorOperations) | **Get** /connectors/generic/{id}/operations | List operation IDs for a connector
+[**ListGenericConnectorOperations**](GenericConnectorsAPI.md#ListGenericConnectorOperations) | **Get** /connectors/generic/{id}/operations | List assigned operations
 [**SetGenericConnectorOperations**](GenericConnectorsAPI.md#SetGenericConnectorOperations) | **Put** /connectors/generic/{id}/operations | Assign operations to a connector
 [**UpdateGenericConnector**](GenericConnectorsAPI.md#UpdateGenericConnector) | **Put** /connectors/generic/{id} | Update connector
 
@@ -304,9 +304,11 @@ Name | Type | Description  | Notes
 
 > OperationAssignments ListGenericConnectorOperations(id).Aid(aid).Execute()
 
-List operation IDs for a connector
+List assigned operations
 
-Returns a list of operation IDs assigned to a connector.
+Returns the operations assigned to the connector. Use `operations` for
+typed operation references. The deprecated `items` field contains IDs for
+compatibility with existing clients.
 
 ### Example
 

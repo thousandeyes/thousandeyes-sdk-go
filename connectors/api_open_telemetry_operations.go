@@ -49,6 +49,30 @@ CreateOpenTelemetryOperation Create OpenTelemetry Operation
 
 Creates an OpenTelemetry operation.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).
+
+Selecting network/app synthetics tests by test ID also requires the *View tests* permission (`SETTINGS_TESTS_READ`).
+
+Selecting Endpoint Experience tests by test ID also requires the *View endpoint experience tests* permission (`SETTINGS_ENDPOINT_TESTS_READ`).
+
+Selecting Endpoint Experience tests or their tags, selecting Endpoint Agent tags, or exporting `web-rtc` also requires all of the following permissions:
+
+* *View endpoint experience data that identifies Endpoint Agents* (`VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA`)
+* *View endpoint experience data that identifies users* (`VIEWS_ENDPOINT_AGENTS_PII_USER_DATA`)
+* *View endpoint experience data that identifies location* (`VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA`)
+* *View endpoint experience data that identifies network* (`VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA`)
+* *View endpoint experience data that identifies visited pages* (`VIEWS_ENDPOINT_AGENTS_PII_PAGE_DATA`)
+
+Exporting `activity-log` also requires the *View activity log for all users in account group* permission (`AUDIT_USER_EVENTS_READ_ALL_USERS_IN_ACCOUNT`).
+
+This operation is unavailable when the `READ_ONLY` restriction applies.
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
+
 	@return ApiCreateOpenTelemetryOperationRequest
 */
 func (a *OpenTelemetryOperationsAPIService) CreateOpenTelemetryOperation() ApiCreateOpenTelemetryOperationRequest {
@@ -180,7 +204,19 @@ func (r ApiDeleteOpenTelemetryOperationRequest) Execute() (*http.Response, error
 /*
 DeleteOpenTelemetryOperation Delete OpenTelemetry Operation
 
-Deletes the OpenTelemetry operation specified by ID. The associated connector is retained.
+Deletes the OpenTelemetry operation specified by ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).
+
+This operation is unavailable when the `READ_ONLY` restriction applies.
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
+
+The associated connector is retained.
 
 	@param id The operation ID.
 	@return ApiDeleteOpenTelemetryOperationRequest
@@ -292,6 +328,14 @@ func (r ApiGetOpenTelemetryOperationRequest) Execute() (*OpenTelemetryOperation,
 GetOpenTelemetryOperation Retrieve OpenTelemetry Operation
 
 Returns the OpenTelemetry operation specified by ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 	@param id The operation ID.
 	@return ApiGetOpenTelemetryOperationRequest
@@ -414,6 +458,14 @@ func (r ApiGetOpenTelemetryOperationsRequest) Execute() (*OpenTelemetryOperation
 GetOpenTelemetryOperations List OpenTelemetry Operations
 
 Returns all OpenTelemetry operations in the account group, including disabled and unassigned operations.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 	@return ApiGetOpenTelemetryOperationsRequest
 */
@@ -539,7 +591,33 @@ func (r ApiUpdateOpenTelemetryOperationRequest) Execute() (*OpenTelemetryOperati
 /*
 UpdateOpenTelemetryOperation Replace OpenTelemetry Operation
 
-Replaces the OpenTelemetry operation specified by ID. Omitted optional settings are reset.
+Replaces the OpenTelemetry operation specified by ID.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).
+
+Selecting network/app synthetics tests by test ID also requires the *View tests* permission (`SETTINGS_TESTS_READ`).
+
+Selecting Endpoint Experience tests by test ID also requires the *View endpoint experience tests* permission (`SETTINGS_ENDPOINT_TESTS_READ`).
+
+Selecting Endpoint Experience tests or their tags, selecting Endpoint Agent tags, or exporting `web-rtc` also requires all of the following permissions:
+
+* *View endpoint experience data that identifies Endpoint Agents* (`VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA`)
+* *View endpoint experience data that identifies users* (`VIEWS_ENDPOINT_AGENTS_PII_USER_DATA`)
+* *View endpoint experience data that identifies location* (`VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA`)
+* *View endpoint experience data that identifies network* (`VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA`)
+* *View endpoint experience data that identifies visited pages* (`VIEWS_ENDPOINT_AGENTS_PII_PAGE_DATA`)
+
+Exporting `activity-log` also requires the *View activity log for all users in account group* permission (`AUDIT_USER_EVENTS_READ_ALL_USERS_IN_ACCOUNT`).
+
+This operation is unavailable when the `READ_ONLY` restriction applies.
+
+If a permission required for the request is missing, the API returns `403 Forbidden`.
+
+Omitted optional settings are reset.
 
 	@param id The operation ID.
 	@return ApiUpdateOpenTelemetryOperationRequest
