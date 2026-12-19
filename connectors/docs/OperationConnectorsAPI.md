@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## GetOperationConnectors
 
-> Assignments GetOperationConnectors(type_, id).Aid(aid).Execute()
+> ConnectorAssignments GetOperationConnectors(type_, id).Aid(aid).Execute()
 
 Retrieve connectors assigned to an operation
 
@@ -46,7 +46,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 		return
 	}
-	// response from `GetOperationConnectors`: Assignments
+	// response from `GetOperationConnectors`: ConnectorAssignments
 	respJSON, _ := json.Marshal(resp)
 	fmt.Fprintf(os.Stdout, "Response from `OperationConnectorsAPI.GetOperationConnectors`: %v\n", string(respJSON))
 }
@@ -70,7 +70,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**ConnectorAssignments**](ConnectorAssignments.md)
 
 ### Authorization
 
@@ -86,11 +86,11 @@ Name | Type | Description  | Notes
 
 ## SetOperationConnectors
 
-> Assignments SetOperationConnectors(type_, id).RequestBody(requestBody).ConfirmDisabledObjects(confirmDisabledObjects).Aid(aid).Execute()
+> ConnectorAssignments SetOperationConnectors(type_, id).RequestBody(requestBody).ConfirmDisabledObjects(confirmDisabledObjects).Aid(aid).Execute()
 
 Assign connectors to an operation
 
-Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed.
+Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed. For OpenTelemetry operations, assignments leave enabled unchanged. Unassigned OpenTelemetry operations do not export data.
 
 ### Example
 
@@ -123,7 +123,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 		return
 	}
-	// response from `SetOperationConnectors`: Assignments
+	// response from `SetOperationConnectors`: ConnectorAssignments
 	respJSON, _ := json.Marshal(resp)
 	fmt.Fprintf(os.Stdout, "Response from `OperationConnectorsAPI.SetOperationConnectors`: %v\n", string(respJSON))
 }
@@ -149,7 +149,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**ConnectorAssignments**](ConnectorAssignments.md)
 
 ### Authorization
 

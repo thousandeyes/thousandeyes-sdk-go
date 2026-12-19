@@ -7,7 +7,7 @@ Method | HTTP request | Description
 [**CreateConjurConnector**](CyberArkConjurConnectorsAPI.md#CreateConjurConnector) | **Post** /connectors/conjur | Create Conjur connector
 [**DeleteConjurConnector**](CyberArkConjurConnectorsAPI.md#DeleteConjurConnector) | **Delete** /connectors/conjur/{id} | Delete a Conjur connector
 [**GetConjurConnector**](CyberArkConjurConnectorsAPI.md#GetConjurConnector) | **Get** /connectors/conjur/{id} | Retrieve a Conjur connector
-[**GetConjurConnectorOperations**](CyberArkConjurConnectorsAPI.md#GetConjurConnectorOperations) | **Get** /connectors/conjur/{id}/operations | List operation IDs for a Conjur connector
+[**GetConjurConnectorOperations**](CyberArkConjurConnectorsAPI.md#GetConjurConnectorOperations) | **Get** /connectors/conjur/{id}/operations | List assigned operations
 [**GetConjurConnectors**](CyberArkConjurConnectorsAPI.md#GetConjurConnectors) | **Get** /connectors/conjur | List Conjur connectors
 [**SetConjurConnectorOperations**](CyberArkConjurConnectorsAPI.md#SetConjurConnectorOperations) | **Put** /connectors/conjur/{id}/operations | Assign operations to a Conjur connector
 [**UpdateConjurConnector**](CyberArkConjurConnectorsAPI.md#UpdateConjurConnector) | **Put** /connectors/conjur/{id} | Update a Conjur connector
@@ -234,11 +234,13 @@ Name | Type | Description  | Notes
 
 ## GetConjurConnectorOperations
 
-> Assignments GetConjurConnectorOperations(id).Aid(aid).Execute()
+> OperationAssignments GetConjurConnectorOperations(id).Aid(aid).Execute()
 
-List operation IDs for a Conjur connector
+List assigned operations
 
-Returns a list of operation IDs assigned to a CyberArk Conjur connector.
+Returns the operations assigned to the connector. Use `operations` for
+typed operation references. The deprecated `items` field contains IDs for
+compatibility with existing clients.
 
 ### Example
 
@@ -268,7 +270,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 		return
 	}
-	// response from `GetConjurConnectorOperations`: Assignments
+	// response from `GetConjurConnectorOperations`: OperationAssignments
 	respJSON, _ := json.Marshal(resp)
 	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.GetConjurConnectorOperations`: %v\n", string(respJSON))
 }
@@ -292,7 +294,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 
@@ -378,7 +380,7 @@ Name | Type | Description  | Notes
 
 ## SetConjurConnectorOperations
 
-> Assignments SetConjurConnectorOperations(id).ConfirmDisabledObjects(confirmDisabledObjects).RequestBody(requestBody).Aid(aid).Execute()
+> OperationAssignments SetConjurConnectorOperations(id).ConfirmDisabledObjects(confirmDisabledObjects).RequestBody(requestBody).Aid(aid).Execute()
 
 Assign operations to a Conjur connector
 
@@ -414,7 +416,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 		return
 	}
-	// response from `SetConjurConnectorOperations`: Assignments
+	// response from `SetConjurConnectorOperations`: OperationAssignments
 	respJSON, _ := json.Marshal(resp)
 	fmt.Fprintf(os.Stdout, "Response from `CyberArkConjurConnectorsAPI.SetConjurConnectorOperations`: %v\n", string(respJSON))
 }
@@ -440,7 +442,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 

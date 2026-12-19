@@ -7,7 +7,7 @@ Method | HTTP request | Description
 [**CreatePanoramaConnector**](PanoramaConnectorsAPI.md#CreatePanoramaConnector) | **Post** /connectors/panorama | Create Panorama connector
 [**DeletePanoramaConnector**](PanoramaConnectorsAPI.md#DeletePanoramaConnector) | **Delete** /connectors/panorama/{id} | Delete Panorama connector
 [**GetPanoramaConnector**](PanoramaConnectorsAPI.md#GetPanoramaConnector) | **Get** /connectors/panorama/{id} | Retrieve Panorama connector
-[**GetPanoramaConnectorOperations**](PanoramaConnectorsAPI.md#GetPanoramaConnectorOperations) | **Get** /connectors/panorama/{id}/operations | List operation IDs for Panorama connector
+[**GetPanoramaConnectorOperations**](PanoramaConnectorsAPI.md#GetPanoramaConnectorOperations) | **Get** /connectors/panorama/{id}/operations | List assigned operations
 [**GetPanoramaConnectors**](PanoramaConnectorsAPI.md#GetPanoramaConnectors) | **Get** /connectors/panorama | List Panorama connectors
 [**SetPanoramaConnectorOperations**](PanoramaConnectorsAPI.md#SetPanoramaConnectorOperations) | **Put** /connectors/panorama/{id}/operations | Assign operations to Panorama connector
 [**UpdatePanoramaConnector**](PanoramaConnectorsAPI.md#UpdatePanoramaConnector) | **Put** /connectors/panorama/{id} | Update Panorama connector
@@ -232,11 +232,13 @@ Name | Type | Description  | Notes
 
 ## GetPanoramaConnectorOperations
 
-> Assignments GetPanoramaConnectorOperations(id).Aid(aid).Execute()
+> OperationAssignments GetPanoramaConnectorOperations(id).Aid(aid).Execute()
 
-List operation IDs for Panorama connector
+List assigned operations
 
-Returns a list of operation IDs assigned to a Panorama connector.
+Returns the operations assigned to the connector. Use `operations` for
+typed operation references. The deprecated `items` field contains IDs for
+compatibility with existing clients.
 
 ### Example
 
@@ -266,7 +268,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 		return
 	}
-	// response from `GetPanoramaConnectorOperations`: Assignments
+	// response from `GetPanoramaConnectorOperations`: OperationAssignments
 	respJSON, _ := json.Marshal(resp)
 	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.GetPanoramaConnectorOperations`: %v\n", string(respJSON))
 }
@@ -290,7 +292,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 
@@ -376,7 +378,7 @@ Name | Type | Description  | Notes
 
 ## SetPanoramaConnectorOperations
 
-> Assignments SetPanoramaConnectorOperations(id).RequestBody(requestBody).Aid(aid).Execute()
+> OperationAssignments SetPanoramaConnectorOperations(id).RequestBody(requestBody).Aid(aid).Execute()
 
 Assign operations to Panorama connector
 
@@ -411,7 +413,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 		return
 	}
-	// response from `SetPanoramaConnectorOperations`: Assignments
+	// response from `SetPanoramaConnectorOperations`: OperationAssignments
 	respJSON, _ := json.Marshal(resp)
 	fmt.Fprintf(os.Stdout, "Response from `PanoramaConnectorsAPI.SetPanoramaConnectorOperations`: %v\n", string(respJSON))
 }
@@ -436,7 +438,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 
