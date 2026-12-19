@@ -21,7 +21,7 @@ var _ utils.MappedNullable = &SplunkHecTokenAuthentication{}
 // SplunkHecTokenAuthentication struct for SplunkHecTokenAuthentication
 type SplunkHecTokenAuthentication struct {
 	Type string `json:"type"`
-	// The HEC token. Returned as *****. Use ***** to retain the current token when updating.
+	// The HEC token. Returned as *****.
 	Token string `json:"token"`
 }
 

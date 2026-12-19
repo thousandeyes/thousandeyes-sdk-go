@@ -15,7 +15,7 @@ import (
 	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/utils"
 )
 
-// OpenTelemetryConnectorAuthentication - The authentication settings. Masked values retain the corresponding secret when the authentication method is unchanged.
+// OpenTelemetryConnectorAuthentication - The authentication settings.
 type OpenTelemetryConnectorAuthentication struct {
 	BasicAuthentication                  *BasicAuthentication
 	BearerTokenAuthentication            *BearerTokenAuthentication
