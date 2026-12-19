@@ -20,8 +20,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
 )
 
 func TestFTPServerTestsAPIService_CreateFtpServerTest(t *testing.T) {
@@ -1011,7 +1011,7 @@ func TestFTPServerTestsAPIService_UpdateFtpServerTest(t *testing.T) {
 	var aid string = "1234"
 	var expand []ExpandTestOptions
 	requestBodyJSON := []byte("{\n  \"mtuMeasurements\" : false,\n  \"ipv6Policy\" : \"use-agent-policy\",\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"downloadLimit\" : 1048576,\n  \"alertRules\" : [ \"344753\", \"212697\" ],\n  \"bandwidthMeasurements\" : true,\n  \"description\" : \"ThousandEyes Test\",\n  \"useExplicitFtps\" : false,\n  \"probeMode\" : \"auto\",\n  \"type\" : \"ftp-server\",\n  \"usePublicBgp\" : true,\n  \"enabled\" : true,\n  \"password\" : \"password\",\n  \"protocol\" : \"tcp\",\n  \"fixedPacketRate\" : 50,\n  \"ftpTargetTime\" : 1400,\n  \"pathTraceMode\" : \"classic\",\n  \"modifiedBy\" : \"user@user.com\",\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\",\n  \"numPathTraces\" : 3,\n  \"bgpMeasurements\" : true,\n  \"requestType\" : \"download\",\n  \"liveShare\" : false,\n  \"savedEvent\" : true,\n  \"networkMeasurements\" : true,\n  \"url\" : \"www.thousandeyes.com\",\n  \"labels\" : [ \"9842\", \"1283\" ],\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\n  \"agents\" : [ {\n    \"agentId\" : \"125\",\n    \"sourceIpAddress\" : \"1.1.1.1\"\n  } ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"randomizedStartTime\" : false,\n  \"ftpTimeLimit\" : 10,\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"interval\" : 60,\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\n  \"useActiveFtp\" : false,\n  \"username\" : \"username\",\n  \"monitors\" : [ \"17410\", \"5\" ]\n}")
-	var requestBody FtpServerTestRequest
+	var requestBody UpdateFtpServerTestRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
@@ -1043,7 +1043,7 @@ func TestFTPServerTestsAPIService_UpdateFtpServerTest(t *testing.T) {
 			t.Errorf("Content-Type = %q, want %q", got, "application/json")
 		}
 
-		var receivedBody FtpServerTestRequest
+		var receivedBody UpdateFtpServerTestRequest
 		if err := json.NewDecoder(r.Body).Decode(&receivedBody); err != nil {
 			t.Errorf("decode request body: %v", err)
 			http.Error(w, "invalid request body", http.StatusBadRequest)
@@ -1066,7 +1066,7 @@ func TestFTPServerTestsAPIService_UpdateFtpServerTest(t *testing.T) {
 	apiClient := client.NewAPIClient(config)
 	api := (*FTPServerTestsAPIService)(&apiClient.Common)
 
-	actualResponse, httpResponse, err := api.UpdateFtpServerTest(testId).FtpServerTestRequest(requestBody).Aid(aid).Expand(expand).Execute()
+	actualResponse, httpResponse, err := api.UpdateFtpServerTest(testId).UpdateFtpServerTestRequest(requestBody).Aid(aid).Expand(expand).Execute()
 	if err != nil {
 		t.Fatalf("UpdateFtpServerTest() error = %v", err)
 	}
@@ -1089,7 +1089,7 @@ func TestFTPServerTestsAPIService_UpdateFtpServerTest_Errors(t *testing.T) {
 	var aid string = "1234"
 	var expand []ExpandTestOptions
 	requestBodyJSON := []byte("{\n  \"mtuMeasurements\" : false,\n  \"ipv6Policy\" : \"use-agent-policy\",\n  \"_links\" : {\n    \"testResults\" : [ {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/network\"\n    }, {\n      \"href\" : \"https://api.thousandeyes.com/v7/test-results/281474976710706/path-vis\"\n    } ],\n    \"self\" : {\n      \"hreflang\" : \"hreflang\",\n      \"templated\" : true,\n      \"profile\" : \"profile\",\n      \"name\" : \"name\",\n      \"href\" : \"https://api.thousandeyes.com/v7/link/to/resource/id\",\n      \"type\" : \"type\",\n      \"deprecation\" : \"deprecation\",\n      \"title\" : \"title\"\n    }\n  },\n  \"downloadLimit\" : 1048576,\n  \"alertRules\" : [ \"344753\", \"212697\" ],\n  \"bandwidthMeasurements\" : true,\n  \"description\" : \"ThousandEyes Test\",\n  \"useExplicitFtps\" : false,\n  \"probeMode\" : \"auto\",\n  \"type\" : \"ftp-server\",\n  \"usePublicBgp\" : true,\n  \"enabled\" : true,\n  \"password\" : \"password\",\n  \"protocol\" : \"tcp\",\n  \"fixedPacketRate\" : 50,\n  \"ftpTargetTime\" : 1400,\n  \"pathTraceMode\" : \"classic\",\n  \"modifiedBy\" : \"user@user.com\",\n  \"alertsEnabled\" : true,\n  \"testName\" : \"ThousandEyes Test\",\n  \"numPathTraces\" : 3,\n  \"bgpMeasurements\" : true,\n  \"requestType\" : \"download\",\n  \"liveShare\" : false,\n  \"savedEvent\" : true,\n  \"networkMeasurements\" : true,\n  \"url\" : \"www.thousandeyes.com\",\n  \"labels\" : [ \"9842\", \"1283\" ],\n  \"tags\" : [ \"c6b78e57-81a2-4c5f-a11a-d96c3c664d55\", \"ec8e64fb-6f11-485c-a5d5-488098ad626a\" ],\n  \"agents\" : [ {\n    \"agentId\" : \"125\",\n    \"sourceIpAddress\" : \"1.1.1.1\"\n  } ],\n  \"createdDate\" : \"2022-07-17T22:00:54Z\",\n  \"createdBy\" : \"user@user.com\",\n  \"randomizedStartTime\" : false,\n  \"ftpTimeLimit\" : 10,\n  \"modifiedDate\" : \"2022-07-17T22:00:54Z\",\n  \"interval\" : 60,\n  \"testId\" : \"281474976710706\",\n  \"sharedWithAccounts\" : [ \"1234\", \"12345\" ],\n  \"useActiveFtp\" : false,\n  \"username\" : \"username\",\n  \"monitors\" : [ \"17410\", \"5\" ]\n}")
-	var requestBody FtpServerTestRequest
+	var requestBody UpdateFtpServerTestRequest
 	if err := json.Unmarshal(requestBodyJSON, &requestBody); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
@@ -1123,7 +1123,7 @@ func TestFTPServerTestsAPIService_UpdateFtpServerTest_Errors(t *testing.T) {
 				t.Errorf("Content-Type = %q, want %q", got, "application/json")
 			}
 
-			var receivedBody FtpServerTestRequest
+			var receivedBody UpdateFtpServerTestRequest
 			if err := json.NewDecoder(r.Body).Decode(&receivedBody); err != nil {
 				t.Errorf("decode request body: %v", err)
 				http.Error(w, "invalid request body", http.StatusBadRequest)
@@ -1147,7 +1147,7 @@ func TestFTPServerTestsAPIService_UpdateFtpServerTest_Errors(t *testing.T) {
 		apiClient.GetConfig().HTTPClient = server.Client()
 		api := (*FTPServerTestsAPIService)(&apiClient.Common)
 
-		_, httpResponse, err := api.UpdateFtpServerTest(testId).FtpServerTestRequest(requestBody).Aid(aid).Expand(expand).Execute()
+		_, httpResponse, err := api.UpdateFtpServerTest(testId).UpdateFtpServerTestRequest(requestBody).Aid(aid).Expand(expand).Execute()
 		if err == nil {
 			t.Fatalf("UpdateFtpServerTest() error = nil, want *GenericAPIError")
 		}

@@ -31,8 +31,8 @@ import (
 	"fmt"
 	"os"
     "time"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/endpointtestresults"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/endpointtestresults"
 )
 
 func main() {
@@ -120,8 +120,8 @@ import (
 	"fmt"
 	"os"
     "time"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/endpointtestresults"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/endpointtestresults"
 )
 
 func main() {
@@ -207,8 +207,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/endpointtestresults"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/endpointtestresults"
 )
 
 func main() {
@@ -285,8 +285,8 @@ import (
 	"fmt"
 	"os"
     "time"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/endpointtestresults"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/endpointtestresults"
 )
 
 func main() {

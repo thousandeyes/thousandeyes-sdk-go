@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Tag** | Pointer to [**map[string]TagInfo**](TagInfo.md) |  | [optional] 
 **ResponseCode** | Pointer to **int32** | HTTP response code. | [optional] 
 **Message** | Pointer to **string** | Status or error message. | [optional] 
+**Errors** | Pointer to [**[]ValidationErrorItem**](ValidationErrorItem.md) | Structured error details for this item. For duplicate tags, includes one entry for each distinct matching tag ID, with &#x60;field&#x60; set to &#x60;tagId&#x60; and the ID returned in &#x60;message&#x60;. Omitted for failures that do not include structured error details. | [optional] [readonly] 
 
 ## Methods
 
@@ -103,6 +104,32 @@ SetMessage sets Message field to given value.
 `func (o *TagBulkCreateError) HasMessage() bool`
 
 HasMessage returns a boolean if a field has been set.
+
+
+### GetErrors
+
+`func (o *TagBulkCreateError) GetErrors() []ValidationErrorItem`
+
+GetErrors returns the Errors field if non-nil, zero value otherwise.
+
+### GetErrorsOk
+
+`func (o *TagBulkCreateError) GetErrorsOk() ([]ValidationErrorItem, bool)`
+
+GetErrorsOk returns a tuple with the Errors field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetErrors
+
+`func (o *TagBulkCreateError) SetErrors(v []ValidationErrorItem)`
+
+SetErrors sets Errors field to given value.
+
+### HasErrors
+
+`func (o *TagBulkCreateError) HasErrors() bool`
+
+HasErrors returns a boolean if a field has been set.
 
 
 

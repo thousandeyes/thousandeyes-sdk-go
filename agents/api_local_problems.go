@@ -11,9 +11,9 @@ package agents
 
 import (
 	"bytes"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
 	"io"
 	"net/http"
 	"net/url"
@@ -65,6 +65,12 @@ func (r ApiGetAgentsLocalProblemsRequest) Execute() (*LocalProblemAgentResults, 
 GetAgentsLocalProblems List Cloud agents with local problems
 
 Returns local problem intervals for Cloud Agents available to your account in ThousandEyes. FedRAMP Cloud Agents are not included. Local problems indicate agent-side impairment detected by ThousandEyes and do not indicate that a monitored target or service was down.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View agents in account group* permission (`SETTINGS_AGENTS_READ`).
 
 If no time range is specified, this operation returns active local problems.
 

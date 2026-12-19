@@ -11,9 +11,9 @@ package agents
 
 import (
 	"bytes"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
 	"io"
 	"net/http"
 	"net/url"
@@ -46,10 +46,20 @@ DeleteAgent Delete Enterprise Agent
 
 Deletes an Enterprise Agent.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit agents in account group* permission (`SETTINGS_AGENTS_UPDATE`).
+
 Important notes related to agent removal:
+
 * If an agent is deleted, the modification date for tests using that agent at the time it was deleted will be changed.
+
 * If a deleted agent is the final remaining agent on a test, then the test will be disabled when the agent is removed.
+
 * If an agent is removed, it must be re-initialized to use the same machine again in different context. Virtual Appliances can be updated using the Reset State button in the Advanced tab of the agent management interface. Users running packaged versions of Linux will need to remove /var/lib/te-agent/\*.sqlite in order to reinitialize an agent.
+
 
  @param agentId Unique ID for the agent.
  @return ApiDeleteAgentRequest
@@ -173,6 +183,12 @@ func (r ApiGetAgentRequest) Execute() (*AgentDetails, *http.Response, error) {
 GetAgent Retrieve Cloud and Enterprise Agent
 
 Returns details for an agent, including assigned tests.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View agents in account group* permission (`SETTINGS_AGENTS_READ`).
 
 For Enterprise Agents, this operation returns additional details, including utilization data, assigned accounts, a list of account groups the agent is assigned to, and utilization details.
 
@@ -334,6 +350,12 @@ GetAgents List Cloud and Enterprise Agents
 
 List the Cloud and Enterprise Agents available to your account in ThousandEyes.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View agents in account group* permission (`SETTINGS_AGENTS_READ`).
+
 If an agent is an Enterprise Agent, this operation returns the agent’s public and private IP addresses, as well as the public network where the agent is located.
 
 
@@ -485,22 +507,41 @@ func (r ApiUpdateAgentRequest) Execute() (*AgentDetails, *http.Response, error) 
 /*
 UpdateAgent Update Enterprise Agent
 
-Updates details for an Enterprise Agent. This operation can only be used for Enterprise Agents, and only for users in a role that permits modification of Enterprise Agents.
+Updates details for an Enterprise Agent. This operation can only be used for Enterprise Agents.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *Edit agents in account group* permission (`SETTINGS_AGENTS_UPDATE`).
 
 Important notes related to agent modification on tests:
+
 * if an agent is removed from a test, the modification date for tests using that agent at the time it was removed will be changed.
+
 * If an agent is removed from an entire account group, then all tests using this agent in the removed account group will be updated to reflect the removed agent.
+
 * If a removed agent is the final remaining agent on a test, then the test will be disabled when the agent is removed.
 
+
 Users can update the following fields:
+
 * `agentName`: String representation of an agent. No two agents can have the same display name.
+
 * `enabled`: Boolean representation of agent state.
+
 * `accountGroups`: An array of account group ids. See `v7/account-groups` to pull a list of account IDs.
+
 * `tests`: An array of test Is. See `v7/tests` to retrieve a list tests available in the current account context.
+
 * `ipv6Policy`: Enum representation of the IP version policy.
+
 * `keepBrowserCache`: Boolean representation of the Keep browser cache state.
+
 * `targetForTests`: String representation of the target IP address or domain name. This represents the test destination when agent is acting as a test target in an agent-to-agent test.
+
 * `localResolutionPrefixes`: This array of strings represents the public IP ranges where the Enterprise Agent performs rDNS (Reverse DNS) lookups. The range should be in CIDR notation, such as `10.1.1.0/24`. Please note that a maximum of 5 prefixes is allowed. This only applies to Enterprise Agents and Enterprise Agent clusters.
+
 
  @param agentId Unique ID for the agent.
  @return ApiUpdateAgentRequest

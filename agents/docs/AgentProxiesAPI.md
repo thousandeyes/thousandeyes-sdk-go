@@ -16,6 +16,12 @@ List Enterprise Agent Proxies
 
 List all enterprise agent proxies available under the account group.
 
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View agents in account group* permission (`SETTINGS_AGENTS_READ`).
+
 
 ### Example
 
@@ -26,8 +32,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/agents"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/agents"
 )
 
 func main() {

@@ -12,10 +12,10 @@ package bgpupdates
 import (
 	"bytes"
 	"context"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/pagination"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/pagination"
 	"io"
 	"net/http"
 	"net/url"
@@ -170,6 +170,12 @@ GetBgpUpdates List BGP updates
 Retrieves a paginated list of BGP updates for prefixes tracked by the account group.
 When the `prefixes` filter is omitted, updates are returned for all prefixes currently tracked by the account group.
 Use the returned pagination links to request subsequent pages.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation doesn't require any additional permissions.
 
 
 

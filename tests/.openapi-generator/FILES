@@ -211,6 +211,7 @@ docs/UnexpandedVoiceTest.md
 docs/UnexpandedWebTransactionTest.md
 docs/UpdateAgentToServerTestRequest.md
 docs/UpdateBgpTestRequest.md
+docs/UpdateFtpServerTestRequest.md
 docs/ValidationError.md
 docs/ValidationErrorItem.md
 docs/VoiceInstantTest.md
@@ -395,6 +396,7 @@ model_unexpanded_voice_test_.go
 model_unexpanded_web_transaction_test_.go
 model_update_agent_to_server_test_request.go
 model_update_bgp_test_request.go
+model_update_ftp_server_test_request.go
 model_validation_error.go
 model_validation_error_item.go
 model_voice_instant_test_.go

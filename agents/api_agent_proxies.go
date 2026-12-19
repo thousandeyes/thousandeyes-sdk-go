@@ -11,9 +11,9 @@ package agents
 
 import (
 	"bytes"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
-	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/error"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/request"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
+	internalerror "github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/error"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/request"
 	"io"
 	"net/http"
 	"net/url"
@@ -43,6 +43,12 @@ func (r ApiGetAgentsProxiesRequest) Execute() (*AgentProxies, *http.Response, er
 GetAgentsProxies List Enterprise Agent Proxies
 
 List all enterprise agent proxies available under the account group.
+
+**Required permissions**
+
+For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).
+
+This operation requires the *View agents in account group* permission (`SETTINGS_AGENTS_READ`).
 
 
 
