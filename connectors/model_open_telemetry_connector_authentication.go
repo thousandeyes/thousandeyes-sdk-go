@@ -12,7 +12,7 @@ package connectors
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/utils"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/utils"
 )
 
 // OpenTelemetryConnectorAuthentication - The authentication settings. Masked values retain the corresponding secret when the authentication method is unchanged.

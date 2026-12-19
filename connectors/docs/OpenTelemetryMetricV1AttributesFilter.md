@@ -1,4 +1,4 @@
-# OpenTelemetryMetricV1AttributeExclusions
+# OpenTelemetryMetricV1AttributesFilter
 
 ## Properties
 
@@ -8,45 +8,45 @@ Name | Type | Description | Notes
 
 ## Methods
 
-### NewOpenTelemetryMetricV1AttributeExclusions
+### NewOpenTelemetryMetricV1AttributesFilter
 
-`func NewOpenTelemetryMetricV1AttributeExclusions() *OpenTelemetryMetricV1AttributeExclusions`
+`func NewOpenTelemetryMetricV1AttributesFilter() *OpenTelemetryMetricV1AttributesFilter`
 
-NewOpenTelemetryMetricV1AttributeExclusions instantiates a new OpenTelemetryMetricV1AttributeExclusions object
+NewOpenTelemetryMetricV1AttributesFilter instantiates a new OpenTelemetryMetricV1AttributesFilter object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewOpenTelemetryMetricV1AttributeExclusionsWithDefaults
+### NewOpenTelemetryMetricV1AttributesFilterWithDefaults
 
-`func NewOpenTelemetryMetricV1AttributeExclusionsWithDefaults() *OpenTelemetryMetricV1AttributeExclusions`
+`func NewOpenTelemetryMetricV1AttributesFilterWithDefaults() *OpenTelemetryMetricV1AttributesFilter`
 
-NewOpenTelemetryMetricV1AttributeExclusionsWithDefaults instantiates a new OpenTelemetryMetricV1AttributeExclusions object
+NewOpenTelemetryMetricV1AttributesFilterWithDefaults instantiates a new OpenTelemetryMetricV1AttributesFilter object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetExclude
 
-`func (o *OpenTelemetryMetricV1AttributeExclusions) GetExclude() []V1MetricAttributeFilterName`
+`func (o *OpenTelemetryMetricV1AttributesFilter) GetExclude() []V1MetricAttributeFilterName`
 
 GetExclude returns the Exclude field if non-nil, zero value otherwise.
 
 ### GetExcludeOk
 
-`func (o *OpenTelemetryMetricV1AttributeExclusions) GetExcludeOk() ([]V1MetricAttributeFilterName, bool)`
+`func (o *OpenTelemetryMetricV1AttributesFilter) GetExcludeOk() ([]V1MetricAttributeFilterName, bool)`
 
 GetExcludeOk returns a tuple with the Exclude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExclude
 
-`func (o *OpenTelemetryMetricV1AttributeExclusions) SetExclude(v []V1MetricAttributeFilterName)`
+`func (o *OpenTelemetryMetricV1AttributesFilter) SetExclude(v []V1MetricAttributeFilterName)`
 
 SetExclude sets Exclude field to given value.
 
 ### HasExclude
 
-`func (o *OpenTelemetryMetricV1AttributeExclusions) HasExclude() bool`
+`func (o *OpenTelemetryMetricV1AttributesFilter) HasExclude() bool`
 
 HasExclude returns a boolean if a field has been set.
 

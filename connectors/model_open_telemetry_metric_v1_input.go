@@ -12,7 +12,7 @@ package connectors
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/utils"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/utils"
 )
 
 // checks if the OpenTelemetryMetricV1Input type satisfies the MappedNullable interface at compile time
@@ -20,7 +20,7 @@ var _ utils.MappedNullable = &OpenTelemetryMetricV1Input{}
 
 // OpenTelemetryMetricV1Input The sources and selectors for the operation.
 type OpenTelemetryMetricV1Input struct {
-	// The sources to export. At least one source is required. test-result uses either test selector group.
+	// The sources to export. An empty list exports no data. test-result requires at least one test ID or tag ID in either test selector group.
 	Sources   []OpenTelemetryMetricV1Source          `json:"sources"`
 	Selectors NullableOpenTelemetryMetricV1Selectors `json:"selectors,omitempty"`
 }

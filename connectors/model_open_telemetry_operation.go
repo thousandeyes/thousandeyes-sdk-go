@@ -12,10 +12,10 @@ package connectors
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/utils"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/utils"
 )
 
-// OpenTelemetryOperation - An OpenTelemetry operation. Updates replace writable settings; omitted or null optional settings are reset. Unknown and read-only input properties are ignored. Nonempty selectors that apply to no selected source return 400 Bad Request. Partner-managed operations are read-only.
+// OpenTelemetryOperation - An OpenTelemetry operation. Updates replace writable settings; omitted or null optional settings are reset. Unknown and read-only input properties are ignored. Nonempty selectors that apply to no selected source return 400 Bad Request. Existing operations remain readable; a replacement must satisfy the current source and selector requirements. Partner-managed operations are read-only.
 type OpenTelemetryOperation struct {
 	OpenTelemetryLogOperation    *OpenTelemetryLogOperation
 	OpenTelemetryMetricOperation *OpenTelemetryMetricOperation

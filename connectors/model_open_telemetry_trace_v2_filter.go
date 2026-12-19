@@ -11,7 +11,7 @@ package connectors
 
 import (
 	"encoding/json"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/utils"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/utils"
 )
 
 // checks if the OpenTelemetryTraceV2Filter type satisfies the MappedNullable interface at compile time
@@ -19,8 +19,8 @@ var _ utils.MappedNullable = &OpenTelemetryTraceV2Filter{}
 
 // OpenTelemetryTraceV2Filter Filters for the selected signal and data model version.
 type OpenTelemetryTraceV2Filter struct {
-	AttributesFilter NullableOpenTelemetryTraceV2AttributeExclusions `json:"attributesFilter,omitempty"`
-	TestTypesFilter  NullableOpenTelemetryTestTypesFilter            `json:"testTypesFilter,omitempty"`
+	Attributes NullableOpenTelemetryTraceV2AttributesFilter `json:"attributes,omitempty"`
+	TestTypes  NullableOpenTelemetryTestTypesFilter         `json:"testTypes,omitempty"`
 }
 
 // NewOpenTelemetryTraceV2Filter instantiates a new OpenTelemetryTraceV2Filter object
@@ -40,90 +40,90 @@ func NewOpenTelemetryTraceV2FilterWithDefaults() *OpenTelemetryTraceV2Filter {
 	return &this
 }
 
-// GetAttributesFilter returns the AttributesFilter field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OpenTelemetryTraceV2Filter) GetAttributesFilter() OpenTelemetryTraceV2AttributeExclusions {
-	if o == nil || utils.IsNil(o.AttributesFilter.Get()) {
-		var ret OpenTelemetryTraceV2AttributeExclusions
+// GetAttributes returns the Attributes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OpenTelemetryTraceV2Filter) GetAttributes() OpenTelemetryTraceV2AttributesFilter {
+	if o == nil || utils.IsNil(o.Attributes.Get()) {
+		var ret OpenTelemetryTraceV2AttributesFilter
 		return ret
 	}
-	return *o.AttributesFilter.Get()
+	return *o.Attributes.Get()
 }
 
-// GetAttributesFilterOk returns a tuple with the AttributesFilter field value if set, nil otherwise
+// GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OpenTelemetryTraceV2Filter) GetAttributesFilterOk() (*OpenTelemetryTraceV2AttributeExclusions, bool) {
+func (o *OpenTelemetryTraceV2Filter) GetAttributesOk() (*OpenTelemetryTraceV2AttributesFilter, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.AttributesFilter.Get(), o.AttributesFilter.IsSet()
+	return o.Attributes.Get(), o.Attributes.IsSet()
 }
 
-// HasAttributesFilter returns a boolean if a field has been set.
-func (o *OpenTelemetryTraceV2Filter) HasAttributesFilter() bool {
-	if o != nil && o.AttributesFilter.IsSet() {
+// HasAttributes returns a boolean if a field has been set.
+func (o *OpenTelemetryTraceV2Filter) HasAttributes() bool {
+	if o != nil && o.Attributes.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAttributesFilter gets a reference to the given NullableOpenTelemetryTraceV2AttributeExclusions and assigns it to the AttributesFilter field.
-func (o *OpenTelemetryTraceV2Filter) SetAttributesFilter(v OpenTelemetryTraceV2AttributeExclusions) {
-	o.AttributesFilter.Set(&v)
+// SetAttributes gets a reference to the given NullableOpenTelemetryTraceV2AttributesFilter and assigns it to the Attributes field.
+func (o *OpenTelemetryTraceV2Filter) SetAttributes(v OpenTelemetryTraceV2AttributesFilter) {
+	o.Attributes.Set(&v)
 }
 
-// SetAttributesFilterNil sets the value for AttributesFilter to be an explicit nil
-func (o *OpenTelemetryTraceV2Filter) SetAttributesFilterNil() {
-	o.AttributesFilter.Set(nil)
+// SetAttributesNil sets the value for Attributes to be an explicit nil
+func (o *OpenTelemetryTraceV2Filter) SetAttributesNil() {
+	o.Attributes.Set(nil)
 }
 
-// UnsetAttributesFilter ensures that no value is present for AttributesFilter, not even an explicit nil
-func (o *OpenTelemetryTraceV2Filter) UnsetAttributesFilter() {
-	o.AttributesFilter.Unset()
+// UnsetAttributes ensures that no value is present for Attributes, not even an explicit nil
+func (o *OpenTelemetryTraceV2Filter) UnsetAttributes() {
+	o.Attributes.Unset()
 }
 
-// GetTestTypesFilter returns the TestTypesFilter field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OpenTelemetryTraceV2Filter) GetTestTypesFilter() OpenTelemetryTestTypesFilter {
-	if o == nil || utils.IsNil(o.TestTypesFilter.Get()) {
+// GetTestTypes returns the TestTypes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OpenTelemetryTraceV2Filter) GetTestTypes() OpenTelemetryTestTypesFilter {
+	if o == nil || utils.IsNil(o.TestTypes.Get()) {
 		var ret OpenTelemetryTestTypesFilter
 		return ret
 	}
-	return *o.TestTypesFilter.Get()
+	return *o.TestTypes.Get()
 }
 
-// GetTestTypesFilterOk returns a tuple with the TestTypesFilter field value if set, nil otherwise
+// GetTestTypesOk returns a tuple with the TestTypes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OpenTelemetryTraceV2Filter) GetTestTypesFilterOk() (*OpenTelemetryTestTypesFilter, bool) {
+func (o *OpenTelemetryTraceV2Filter) GetTestTypesOk() (*OpenTelemetryTestTypesFilter, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.TestTypesFilter.Get(), o.TestTypesFilter.IsSet()
+	return o.TestTypes.Get(), o.TestTypes.IsSet()
 }
 
-// HasTestTypesFilter returns a boolean if a field has been set.
-func (o *OpenTelemetryTraceV2Filter) HasTestTypesFilter() bool {
-	if o != nil && o.TestTypesFilter.IsSet() {
+// HasTestTypes returns a boolean if a field has been set.
+func (o *OpenTelemetryTraceV2Filter) HasTestTypes() bool {
+	if o != nil && o.TestTypes.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTestTypesFilter gets a reference to the given NullableOpenTelemetryTestTypesFilter and assigns it to the TestTypesFilter field.
-func (o *OpenTelemetryTraceV2Filter) SetTestTypesFilter(v OpenTelemetryTestTypesFilter) {
-	o.TestTypesFilter.Set(&v)
+// SetTestTypes gets a reference to the given NullableOpenTelemetryTestTypesFilter and assigns it to the TestTypes field.
+func (o *OpenTelemetryTraceV2Filter) SetTestTypes(v OpenTelemetryTestTypesFilter) {
+	o.TestTypes.Set(&v)
 }
 
-// SetTestTypesFilterNil sets the value for TestTypesFilter to be an explicit nil
-func (o *OpenTelemetryTraceV2Filter) SetTestTypesFilterNil() {
-	o.TestTypesFilter.Set(nil)
+// SetTestTypesNil sets the value for TestTypes to be an explicit nil
+func (o *OpenTelemetryTraceV2Filter) SetTestTypesNil() {
+	o.TestTypes.Set(nil)
 }
 
-// UnsetTestTypesFilter ensures that no value is present for TestTypesFilter, not even an explicit nil
-func (o *OpenTelemetryTraceV2Filter) UnsetTestTypesFilter() {
-	o.TestTypesFilter.Unset()
+// UnsetTestTypes ensures that no value is present for TestTypes, not even an explicit nil
+func (o *OpenTelemetryTraceV2Filter) UnsetTestTypes() {
+	o.TestTypes.Unset()
 }
 
 func (o OpenTelemetryTraceV2Filter) MarshalJSON() ([]byte, error) {
@@ -136,11 +136,11 @@ func (o OpenTelemetryTraceV2Filter) MarshalJSON() ([]byte, error) {
 
 func (o OpenTelemetryTraceV2Filter) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.AttributesFilter.IsSet() {
-		toSerialize["attributesFilter"] = o.AttributesFilter.Get()
+	if o.Attributes.IsSet() {
+		toSerialize["attributes"] = o.Attributes.Get()
 	}
-	if o.TestTypesFilter.IsSet() {
-		toSerialize["testTypesFilter"] = o.TestTypesFilter.Get()
+	if o.TestTypes.IsSet() {
+		toSerialize["testTypes"] = o.TestTypes.Get()
 	}
 	return toSerialize, nil
 }

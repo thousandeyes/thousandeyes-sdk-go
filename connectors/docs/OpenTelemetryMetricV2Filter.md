@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AttributesFilter** | Pointer to [**NullableOpenTelemetryMetricV2AttributeExclusions**](OpenTelemetryMetricV2AttributeExclusions.md) |  | [optional]
-**TestTypesFilter** | Pointer to [**NullableOpenTelemetryTestTypesFilter**](OpenTelemetryTestTypesFilter.md) |  | [optional]
-**MetricsFilter** | Pointer to [**NullableOpenTelemetryMetricV2MetricExclusions**](OpenTelemetryMetricV2MetricExclusions.md) |  | [optional]
+**Attributes** | Pointer to [**NullableOpenTelemetryMetricV2AttributesFilter**](OpenTelemetryMetricV2AttributesFilter.md) |  | [optional]
+**TestTypes** | Pointer to [**NullableOpenTelemetryTestTypesFilter**](OpenTelemetryTestTypesFilter.md) |  | [optional]
+**Metrics** | Pointer to [**NullableOpenTelemetryMetricV2MetricsFilter**](OpenTelemetryMetricV2MetricsFilter.md) |  | [optional]
 
 ## Methods
 
@@ -27,116 +27,116 @@ NewOpenTelemetryMetricV2FilterWithDefaults instantiates a new OpenTelemetryMetri
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetAttributesFilter
+### GetAttributes
 
-`func (o *OpenTelemetryMetricV2Filter) GetAttributesFilter() OpenTelemetryMetricV2AttributeExclusions`
+`func (o *OpenTelemetryMetricV2Filter) GetAttributes() OpenTelemetryMetricV2AttributesFilter`
 
-GetAttributesFilter returns the AttributesFilter field if non-nil, zero value otherwise.
+GetAttributes returns the Attributes field if non-nil, zero value otherwise.
 
-### GetAttributesFilterOk
+### GetAttributesOk
 
-`func (o *OpenTelemetryMetricV2Filter) GetAttributesFilterOk() (*OpenTelemetryMetricV2AttributeExclusions, bool)`
+`func (o *OpenTelemetryMetricV2Filter) GetAttributesOk() (*OpenTelemetryMetricV2AttributesFilter, bool)`
 
-GetAttributesFilterOk returns a tuple with the AttributesFilter field if it's non-nil, zero value otherwise
+GetAttributesOk returns a tuple with the Attributes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetAttributesFilter
+### SetAttributes
 
-`func (o *OpenTelemetryMetricV2Filter) SetAttributesFilter(v OpenTelemetryMetricV2AttributeExclusions)`
+`func (o *OpenTelemetryMetricV2Filter) SetAttributes(v OpenTelemetryMetricV2AttributesFilter)`
 
-SetAttributesFilter sets AttributesFilter field to given value.
+SetAttributes sets Attributes field to given value.
 
-### HasAttributesFilter
+### HasAttributes
 
-`func (o *OpenTelemetryMetricV2Filter) HasAttributesFilter() bool`
+`func (o *OpenTelemetryMetricV2Filter) HasAttributes() bool`
 
-HasAttributesFilter returns a boolean if a field has been set.
+HasAttributes returns a boolean if a field has been set.
 
-### SetAttributesFilterNil
+### SetAttributesNil
 
-`func (o *OpenTelemetryMetricV2Filter) SetAttributesFilterNil()`
+`func (o *OpenTelemetryMetricV2Filter) SetAttributesNil()`
 
-SetAttributesFilterNil sets the value for AttributesFilter to be an explicit nil
+SetAttributesNil sets the value for Attributes to be an explicit nil
 
-### UnsetAttributesFilter
+### UnsetAttributes
 
-`func (o *OpenTelemetryMetricV2Filter) UnsetAttributesFilter()`
+`func (o *OpenTelemetryMetricV2Filter) UnsetAttributes()`
 
-UnsetAttributesFilter ensures that no value is present for AttributesFilter, not even an explicit nil
+UnsetAttributes ensures that no value is present for Attributes, not even an explicit nil
 
-### GetTestTypesFilter
+### GetTestTypes
 
-`func (o *OpenTelemetryMetricV2Filter) GetTestTypesFilter() OpenTelemetryTestTypesFilter`
+`func (o *OpenTelemetryMetricV2Filter) GetTestTypes() OpenTelemetryTestTypesFilter`
 
-GetTestTypesFilter returns the TestTypesFilter field if non-nil, zero value otherwise.
+GetTestTypes returns the TestTypes field if non-nil, zero value otherwise.
 
-### GetTestTypesFilterOk
+### GetTestTypesOk
 
-`func (o *OpenTelemetryMetricV2Filter) GetTestTypesFilterOk() (*OpenTelemetryTestTypesFilter, bool)`
+`func (o *OpenTelemetryMetricV2Filter) GetTestTypesOk() (*OpenTelemetryTestTypesFilter, bool)`
 
-GetTestTypesFilterOk returns a tuple with the TestTypesFilter field if it's non-nil, zero value otherwise
+GetTestTypesOk returns a tuple with the TestTypes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTestTypesFilter
+### SetTestTypes
 
-`func (o *OpenTelemetryMetricV2Filter) SetTestTypesFilter(v OpenTelemetryTestTypesFilter)`
+`func (o *OpenTelemetryMetricV2Filter) SetTestTypes(v OpenTelemetryTestTypesFilter)`
 
-SetTestTypesFilter sets TestTypesFilter field to given value.
+SetTestTypes sets TestTypes field to given value.
 
-### HasTestTypesFilter
+### HasTestTypes
 
-`func (o *OpenTelemetryMetricV2Filter) HasTestTypesFilter() bool`
+`func (o *OpenTelemetryMetricV2Filter) HasTestTypes() bool`
 
-HasTestTypesFilter returns a boolean if a field has been set.
+HasTestTypes returns a boolean if a field has been set.
 
-### SetTestTypesFilterNil
+### SetTestTypesNil
 
-`func (o *OpenTelemetryMetricV2Filter) SetTestTypesFilterNil()`
+`func (o *OpenTelemetryMetricV2Filter) SetTestTypesNil()`
 
-SetTestTypesFilterNil sets the value for TestTypesFilter to be an explicit nil
+SetTestTypesNil sets the value for TestTypes to be an explicit nil
 
-### UnsetTestTypesFilter
+### UnsetTestTypes
 
-`func (o *OpenTelemetryMetricV2Filter) UnsetTestTypesFilter()`
+`func (o *OpenTelemetryMetricV2Filter) UnsetTestTypes()`
 
-UnsetTestTypesFilter ensures that no value is present for TestTypesFilter, not even an explicit nil
+UnsetTestTypes ensures that no value is present for TestTypes, not even an explicit nil
 
-### GetMetricsFilter
+### GetMetrics
 
-`func (o *OpenTelemetryMetricV2Filter) GetMetricsFilter() OpenTelemetryMetricV2MetricExclusions`
+`func (o *OpenTelemetryMetricV2Filter) GetMetrics() OpenTelemetryMetricV2MetricsFilter`
 
-GetMetricsFilter returns the MetricsFilter field if non-nil, zero value otherwise.
+GetMetrics returns the Metrics field if non-nil, zero value otherwise.
 
-### GetMetricsFilterOk
+### GetMetricsOk
 
-`func (o *OpenTelemetryMetricV2Filter) GetMetricsFilterOk() (*OpenTelemetryMetricV2MetricExclusions, bool)`
+`func (o *OpenTelemetryMetricV2Filter) GetMetricsOk() (*OpenTelemetryMetricV2MetricsFilter, bool)`
 
-GetMetricsFilterOk returns a tuple with the MetricsFilter field if it's non-nil, zero value otherwise
+GetMetricsOk returns a tuple with the Metrics field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMetricsFilter
+### SetMetrics
 
-`func (o *OpenTelemetryMetricV2Filter) SetMetricsFilter(v OpenTelemetryMetricV2MetricExclusions)`
+`func (o *OpenTelemetryMetricV2Filter) SetMetrics(v OpenTelemetryMetricV2MetricsFilter)`
 
-SetMetricsFilter sets MetricsFilter field to given value.
+SetMetrics sets Metrics field to given value.
 
-### HasMetricsFilter
+### HasMetrics
 
-`func (o *OpenTelemetryMetricV2Filter) HasMetricsFilter() bool`
+`func (o *OpenTelemetryMetricV2Filter) HasMetrics() bool`
 
-HasMetricsFilter returns a boolean if a field has been set.
+HasMetrics returns a boolean if a field has been set.
 
-### SetMetricsFilterNil
+### SetMetricsNil
 
-`func (o *OpenTelemetryMetricV2Filter) SetMetricsFilterNil()`
+`func (o *OpenTelemetryMetricV2Filter) SetMetricsNil()`
 
-SetMetricsFilterNil sets the value for MetricsFilter to be an explicit nil
+SetMetricsNil sets the value for Metrics to be an explicit nil
 
-### UnsetMetricsFilter
+### UnsetMetrics
 
-`func (o *OpenTelemetryMetricV2Filter) UnsetMetricsFilter()`
+`func (o *OpenTelemetryMetricV2Filter) UnsetMetrics()`
 
-UnsetMetricsFilter ensures that no value is present for MetricsFilter, not even an explicit nil
+UnsetMetrics ensures that no value is present for Metrics, not even an explicit nil
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

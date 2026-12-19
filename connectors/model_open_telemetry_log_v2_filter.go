@@ -11,7 +11,7 @@ package connectors
 
 import (
 	"encoding/json"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/utils"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/utils"
 )
 
 // checks if the OpenTelemetryLogV2Filter type satisfies the MappedNullable interface at compile time
@@ -19,7 +19,7 @@ var _ utils.MappedNullable = &OpenTelemetryLogV2Filter{}
 
 // OpenTelemetryLogV2Filter Filters for the selected signal and data model version.
 type OpenTelemetryLogV2Filter struct {
-	AttributesFilter NullableOpenTelemetryLogV2AttributeExclusions `json:"attributesFilter,omitempty"`
+	Attributes NullableOpenTelemetryLogV2AttributesFilter `json:"attributes,omitempty"`
 }
 
 // NewOpenTelemetryLogV2Filter instantiates a new OpenTelemetryLogV2Filter object
@@ -39,47 +39,47 @@ func NewOpenTelemetryLogV2FilterWithDefaults() *OpenTelemetryLogV2Filter {
 	return &this
 }
 
-// GetAttributesFilter returns the AttributesFilter field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OpenTelemetryLogV2Filter) GetAttributesFilter() OpenTelemetryLogV2AttributeExclusions {
-	if o == nil || utils.IsNil(o.AttributesFilter.Get()) {
-		var ret OpenTelemetryLogV2AttributeExclusions
+// GetAttributes returns the Attributes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OpenTelemetryLogV2Filter) GetAttributes() OpenTelemetryLogV2AttributesFilter {
+	if o == nil || utils.IsNil(o.Attributes.Get()) {
+		var ret OpenTelemetryLogV2AttributesFilter
 		return ret
 	}
-	return *o.AttributesFilter.Get()
+	return *o.Attributes.Get()
 }
 
-// GetAttributesFilterOk returns a tuple with the AttributesFilter field value if set, nil otherwise
+// GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OpenTelemetryLogV2Filter) GetAttributesFilterOk() (*OpenTelemetryLogV2AttributeExclusions, bool) {
+func (o *OpenTelemetryLogV2Filter) GetAttributesOk() (*OpenTelemetryLogV2AttributesFilter, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.AttributesFilter.Get(), o.AttributesFilter.IsSet()
+	return o.Attributes.Get(), o.Attributes.IsSet()
 }
 
-// HasAttributesFilter returns a boolean if a field has been set.
-func (o *OpenTelemetryLogV2Filter) HasAttributesFilter() bool {
-	if o != nil && o.AttributesFilter.IsSet() {
+// HasAttributes returns a boolean if a field has been set.
+func (o *OpenTelemetryLogV2Filter) HasAttributes() bool {
+	if o != nil && o.Attributes.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAttributesFilter gets a reference to the given NullableOpenTelemetryLogV2AttributeExclusions and assigns it to the AttributesFilter field.
-func (o *OpenTelemetryLogV2Filter) SetAttributesFilter(v OpenTelemetryLogV2AttributeExclusions) {
-	o.AttributesFilter.Set(&v)
+// SetAttributes gets a reference to the given NullableOpenTelemetryLogV2AttributesFilter and assigns it to the Attributes field.
+func (o *OpenTelemetryLogV2Filter) SetAttributes(v OpenTelemetryLogV2AttributesFilter) {
+	o.Attributes.Set(&v)
 }
 
-// SetAttributesFilterNil sets the value for AttributesFilter to be an explicit nil
-func (o *OpenTelemetryLogV2Filter) SetAttributesFilterNil() {
-	o.AttributesFilter.Set(nil)
+// SetAttributesNil sets the value for Attributes to be an explicit nil
+func (o *OpenTelemetryLogV2Filter) SetAttributesNil() {
+	o.Attributes.Set(nil)
 }
 
-// UnsetAttributesFilter ensures that no value is present for AttributesFilter, not even an explicit nil
-func (o *OpenTelemetryLogV2Filter) UnsetAttributesFilter() {
-	o.AttributesFilter.Unset()
+// UnsetAttributes ensures that no value is present for Attributes, not even an explicit nil
+func (o *OpenTelemetryLogV2Filter) UnsetAttributes() {
+	o.Attributes.Unset()
 }
 
 func (o OpenTelemetryLogV2Filter) MarshalJSON() ([]byte, error) {
@@ -92,8 +92,8 @@ func (o OpenTelemetryLogV2Filter) MarshalJSON() ([]byte, error) {
 
 func (o OpenTelemetryLogV2Filter) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.AttributesFilter.IsSet() {
-		toSerialize["attributesFilter"] = o.AttributesFilter.Get()
+	if o.Attributes.IsSet() {
+		toSerialize["attributes"] = o.Attributes.Get()
 	}
 	return toSerialize, nil
 }

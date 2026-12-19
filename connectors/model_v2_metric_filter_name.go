@@ -32,7 +32,13 @@ const (
 	V2METRICFILTERNAME_FTP_CLIENT_REQUEST_DURATION                      V2MetricFilterName = "ftp.client.request.duration"
 	V2METRICFILTERNAME_FTP_SERVER_REQUEST_AVAILABILITY                  V2MetricFilterName = "ftp.server.request.availability"
 	V2METRICFILTERNAME_FTP_SERVER_THROUGHPUT                            V2MetricFilterName = "ftp.server.throughput"
+	V2METRICFILTERNAME_HTTP_CLIENT_CONNECTION_DURATION                  V2MetricFilterName = "http.client.connection.duration"
+	V2METRICFILTERNAME_HTTP_CLIENT_RECEIVE_DURATION                     V2MetricFilterName = "http.client.receive.duration"
 	V2METRICFILTERNAME_HTTP_CLIENT_REQUEST_DURATION                     V2MetricFilterName = "http.client.request.duration"
+	V2METRICFILTERNAME_HTTP_CLIENT_REQUEST_TOTAL_DURATION               V2MetricFilterName = "http.client.request.total_duration"
+	V2METRICFILTERNAME_HTTP_CLIENT_RESPONSE_WIRE_SIZE                   V2MetricFilterName = "http.client.response.wire.size"
+	V2METRICFILTERNAME_HTTP_CLIENT_TLS_HANDSHAKE_DURATION               V2MetricFilterName = "http.client.tls.handshake.duration"
+	V2METRICFILTERNAME_HTTP_CLIENT_WAIT_DURATION                        V2MetricFilterName = "http.client.wait.duration"
 	V2METRICFILTERNAME_HTTP_SERVER_REQUEST_AVAILABILITY                 V2MetricFilterName = "http.server.request.availability"
 	V2METRICFILTERNAME_HTTP_SERVER_REQUEST_DURATION                     V2MetricFilterName = "http.server.request.duration"
 	V2METRICFILTERNAME_HTTP_SERVER_REQUEST_THROUGHPUT                   V2MetricFilterName = "http.server.request.throughput"
@@ -47,6 +53,7 @@ const (
 	V2METRICFILTERNAME_NETWORK_JITTER                                   V2MetricFilterName = "network.jitter"
 	V2METRICFILTERNAME_NETWORK_LATENCY                                  V2MetricFilterName = "network.latency"
 	V2METRICFILTERNAME_NETWORK_LOSS                                     V2MetricFilterName = "network.loss"
+	V2METRICFILTERNAME_NETWORK_ONE_WAY_LATENCY                          V2MetricFilterName = "network.one_way_latency"
 	V2METRICFILTERNAME_NETWORK_SCORE                                    V2MetricFilterName = "network.score"
 	V2METRICFILTERNAME_NETWORK_SIGNAL_QUALITY                           V2MetricFilterName = "network.signal.quality"
 	V2METRICFILTERNAME_NETWORK_SIGNAL_RSCP                              V2MetricFilterName = "network.signal.rscp"
@@ -83,6 +90,12 @@ const (
 	V2METRICFILTERNAME_WEB_TRANSACTION_COMPLETION                       V2MetricFilterName = "web.transaction.completion"
 	V2METRICFILTERNAME_WEB_TRANSACTION_DURATION                         V2MetricFilterName = "web.transaction.duration"
 	V2METRICFILTERNAME_WEB_TRANSACTION_ERRORS_COUNT                     V2MetricFilterName = "web.transaction.errors.count"
+	V2METRICFILTERNAME_WEBRTC_OBSERVATION_COUNT                         V2MetricFilterName = "webrtc.observation.count"
+	V2METRICFILTERNAME_WEBRTC_PACKETS_LOST                              V2MetricFilterName = "webrtc.packets.lost"
+	V2METRICFILTERNAME_WEBRTC_SCORE_HEALTH                              V2MetricFilterName = "webrtc.score.health"
+	V2METRICFILTERNAME_WEBRTC_SCORE_JITTER                              V2MetricFilterName = "webrtc.score.jitter"
+	V2METRICFILTERNAME_WEBRTC_SCORE_LATENCY                             V2MetricFilterName = "webrtc.score.latency"
+	V2METRICFILTERNAME_WEBRTC_SCORE_PACKET_LOSS                         V2MetricFilterName = "webrtc.score.packet_loss"
 	V2METRICFILTERNAME_UNKNOWN                                          V2MetricFilterName = "unknown"
 )
 
@@ -101,7 +114,13 @@ var AllowedV2MetricFilterNameEnumValues = []V2MetricFilterName{
 	"ftp.client.request.duration",
 	"ftp.server.request.availability",
 	"ftp.server.throughput",
+	"http.client.connection.duration",
+	"http.client.receive.duration",
 	"http.client.request.duration",
+	"http.client.request.total_duration",
+	"http.client.response.wire.size",
+	"http.client.tls.handshake.duration",
+	"http.client.wait.duration",
 	"http.server.request.availability",
 	"http.server.request.duration",
 	"http.server.request.throughput",
@@ -116,6 +135,7 @@ var AllowedV2MetricFilterNameEnumValues = []V2MetricFilterName{
 	"network.jitter",
 	"network.latency",
 	"network.loss",
+	"network.one_way_latency",
 	"network.score",
 	"network.signal.quality",
 	"network.signal.rscp",
@@ -152,6 +172,12 @@ var AllowedV2MetricFilterNameEnumValues = []V2MetricFilterName{
 	"web.transaction.completion",
 	"web.transaction.duration",
 	"web.transaction.errors.count",
+	"webrtc.observation.count",
+	"webrtc.packets.lost",
+	"webrtc.score.health",
+	"webrtc.score.jitter",
+	"webrtc.score.latency",
+	"webrtc.score.packet_loss",
 	"unknown",
 }
 

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AttributesFilter** | Pointer to [**NullableOpenTelemetryTraceV2AttributeExclusions**](OpenTelemetryTraceV2AttributeExclusions.md) |  | [optional]
-**TestTypesFilter** | Pointer to [**NullableOpenTelemetryTestTypesFilter**](OpenTelemetryTestTypesFilter.md) |  | [optional]
+**Attributes** | Pointer to [**NullableOpenTelemetryTraceV2AttributesFilter**](OpenTelemetryTraceV2AttributesFilter.md) |  | [optional]
+**TestTypes** | Pointer to [**NullableOpenTelemetryTestTypesFilter**](OpenTelemetryTestTypesFilter.md) |  | [optional]
 
 ## Methods
 
@@ -26,79 +26,79 @@ NewOpenTelemetryTraceV2FilterWithDefaults instantiates a new OpenTelemetryTraceV
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetAttributesFilter
+### GetAttributes
 
-`func (o *OpenTelemetryTraceV2Filter) GetAttributesFilter() OpenTelemetryTraceV2AttributeExclusions`
+`func (o *OpenTelemetryTraceV2Filter) GetAttributes() OpenTelemetryTraceV2AttributesFilter`
 
-GetAttributesFilter returns the AttributesFilter field if non-nil, zero value otherwise.
+GetAttributes returns the Attributes field if non-nil, zero value otherwise.
 
-### GetAttributesFilterOk
+### GetAttributesOk
 
-`func (o *OpenTelemetryTraceV2Filter) GetAttributesFilterOk() (*OpenTelemetryTraceV2AttributeExclusions, bool)`
+`func (o *OpenTelemetryTraceV2Filter) GetAttributesOk() (*OpenTelemetryTraceV2AttributesFilter, bool)`
 
-GetAttributesFilterOk returns a tuple with the AttributesFilter field if it's non-nil, zero value otherwise
+GetAttributesOk returns a tuple with the Attributes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetAttributesFilter
+### SetAttributes
 
-`func (o *OpenTelemetryTraceV2Filter) SetAttributesFilter(v OpenTelemetryTraceV2AttributeExclusions)`
+`func (o *OpenTelemetryTraceV2Filter) SetAttributes(v OpenTelemetryTraceV2AttributesFilter)`
 
-SetAttributesFilter sets AttributesFilter field to given value.
+SetAttributes sets Attributes field to given value.
 
-### HasAttributesFilter
+### HasAttributes
 
-`func (o *OpenTelemetryTraceV2Filter) HasAttributesFilter() bool`
+`func (o *OpenTelemetryTraceV2Filter) HasAttributes() bool`
 
-HasAttributesFilter returns a boolean if a field has been set.
+HasAttributes returns a boolean if a field has been set.
 
-### SetAttributesFilterNil
+### SetAttributesNil
 
-`func (o *OpenTelemetryTraceV2Filter) SetAttributesFilterNil()`
+`func (o *OpenTelemetryTraceV2Filter) SetAttributesNil()`
 
-SetAttributesFilterNil sets the value for AttributesFilter to be an explicit nil
+SetAttributesNil sets the value for Attributes to be an explicit nil
 
-### UnsetAttributesFilter
+### UnsetAttributes
 
-`func (o *OpenTelemetryTraceV2Filter) UnsetAttributesFilter()`
+`func (o *OpenTelemetryTraceV2Filter) UnsetAttributes()`
 
-UnsetAttributesFilter ensures that no value is present for AttributesFilter, not even an explicit nil
+UnsetAttributes ensures that no value is present for Attributes, not even an explicit nil
 
-### GetTestTypesFilter
+### GetTestTypes
 
-`func (o *OpenTelemetryTraceV2Filter) GetTestTypesFilter() OpenTelemetryTestTypesFilter`
+`func (o *OpenTelemetryTraceV2Filter) GetTestTypes() OpenTelemetryTestTypesFilter`
 
-GetTestTypesFilter returns the TestTypesFilter field if non-nil, zero value otherwise.
+GetTestTypes returns the TestTypes field if non-nil, zero value otherwise.
 
-### GetTestTypesFilterOk
+### GetTestTypesOk
 
-`func (o *OpenTelemetryTraceV2Filter) GetTestTypesFilterOk() (*OpenTelemetryTestTypesFilter, bool)`
+`func (o *OpenTelemetryTraceV2Filter) GetTestTypesOk() (*OpenTelemetryTestTypesFilter, bool)`
 
-GetTestTypesFilterOk returns a tuple with the TestTypesFilter field if it's non-nil, zero value otherwise
+GetTestTypesOk returns a tuple with the TestTypes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTestTypesFilter
+### SetTestTypes
 
-`func (o *OpenTelemetryTraceV2Filter) SetTestTypesFilter(v OpenTelemetryTestTypesFilter)`
+`func (o *OpenTelemetryTraceV2Filter) SetTestTypes(v OpenTelemetryTestTypesFilter)`
 
-SetTestTypesFilter sets TestTypesFilter field to given value.
+SetTestTypes sets TestTypes field to given value.
 
-### HasTestTypesFilter
+### HasTestTypes
 
-`func (o *OpenTelemetryTraceV2Filter) HasTestTypesFilter() bool`
+`func (o *OpenTelemetryTraceV2Filter) HasTestTypes() bool`
 
-HasTestTypesFilter returns a boolean if a field has been set.
+HasTestTypes returns a boolean if a field has been set.
 
-### SetTestTypesFilterNil
+### SetTestTypesNil
 
-`func (o *OpenTelemetryTraceV2Filter) SetTestTypesFilterNil()`
+`func (o *OpenTelemetryTraceV2Filter) SetTestTypesNil()`
 
-SetTestTypesFilterNil sets the value for TestTypesFilter to be an explicit nil
+SetTestTypesNil sets the value for TestTypes to be an explicit nil
 
-### UnsetTestTypesFilter
+### UnsetTestTypes
 
-`func (o *OpenTelemetryTraceV2Filter) UnsetTestTypesFilter()`
+`func (o *OpenTelemetryTraceV2Filter) UnsetTestTypes()`
 
-UnsetTestTypesFilter ensures that no value is present for TestTypesFilter, not even an explicit nil
+UnsetTestTypes ensures that no value is present for TestTypes, not even an explicit nil
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

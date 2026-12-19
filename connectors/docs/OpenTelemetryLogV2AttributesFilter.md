@@ -1,4 +1,4 @@
-# OpenTelemetryLogV2AttributeExclusions
+# OpenTelemetryLogV2AttributesFilter
 
 ## Properties
 
@@ -8,45 +8,45 @@ Name | Type | Description | Notes
 
 ## Methods
 
-### NewOpenTelemetryLogV2AttributeExclusions
+### NewOpenTelemetryLogV2AttributesFilter
 
-`func NewOpenTelemetryLogV2AttributeExclusions() *OpenTelemetryLogV2AttributeExclusions`
+`func NewOpenTelemetryLogV2AttributesFilter() *OpenTelemetryLogV2AttributesFilter`
 
-NewOpenTelemetryLogV2AttributeExclusions instantiates a new OpenTelemetryLogV2AttributeExclusions object
+NewOpenTelemetryLogV2AttributesFilter instantiates a new OpenTelemetryLogV2AttributesFilter object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewOpenTelemetryLogV2AttributeExclusionsWithDefaults
+### NewOpenTelemetryLogV2AttributesFilterWithDefaults
 
-`func NewOpenTelemetryLogV2AttributeExclusionsWithDefaults() *OpenTelemetryLogV2AttributeExclusions`
+`func NewOpenTelemetryLogV2AttributesFilterWithDefaults() *OpenTelemetryLogV2AttributesFilter`
 
-NewOpenTelemetryLogV2AttributeExclusionsWithDefaults instantiates a new OpenTelemetryLogV2AttributeExclusions object
+NewOpenTelemetryLogV2AttributesFilterWithDefaults instantiates a new OpenTelemetryLogV2AttributesFilter object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetExclude
 
-`func (o *OpenTelemetryLogV2AttributeExclusions) GetExclude() []V2LogAttributeFilterName`
+`func (o *OpenTelemetryLogV2AttributesFilter) GetExclude() []V2LogAttributeFilterName`
 
 GetExclude returns the Exclude field if non-nil, zero value otherwise.
 
 ### GetExcludeOk
 
-`func (o *OpenTelemetryLogV2AttributeExclusions) GetExcludeOk() ([]V2LogAttributeFilterName, bool)`
+`func (o *OpenTelemetryLogV2AttributesFilter) GetExcludeOk() ([]V2LogAttributeFilterName, bool)`
 
 GetExcludeOk returns a tuple with the Exclude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExclude
 
-`func (o *OpenTelemetryLogV2AttributeExclusions) SetExclude(v []V2LogAttributeFilterName)`
+`func (o *OpenTelemetryLogV2AttributesFilter) SetExclude(v []V2LogAttributeFilterName)`
 
 SetExclude sets Exclude field to given value.
 
 ### HasExclude
 
-`func (o *OpenTelemetryLogV2AttributeExclusions) HasExclude() bool`
+`func (o *OpenTelemetryLogV2AttributesFilter) HasExclude() bool`
 
 HasExclude returns a boolean if a field has been set.
 

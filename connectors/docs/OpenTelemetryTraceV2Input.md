@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Sources** | [**[]OpenTelemetryTraceV2Source**](OpenTelemetryTraceV2Source.md) | The sources to export. At least one source is required. har and netpath use networkAppSyntheticsTests. |
+**Sources** | [**[]OpenTelemetryTraceV2Source**](OpenTelemetryTraceV2Source.md) | The sources to export. An empty list exports no data. har and netpath use networkAppSyntheticsTests. Nonempty test selections require either source. |
 **Selectors** | Pointer to [**NullableOpenTelemetryTraceV2Selectors**](OpenTelemetryTraceV2Selectors.md) |  | [optional]
 
 ## Methods

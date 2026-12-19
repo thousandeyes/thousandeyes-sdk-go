@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Sources** | [**[]OpenTelemetryMetricV1Source**](OpenTelemetryMetricV1Source.md) | The sources to export. At least one source is required. test-result uses either test selector group. |
+**Sources** | [**[]OpenTelemetryMetricV1Source**](OpenTelemetryMetricV1Source.md) | The sources to export. An empty list exports no data. test-result requires at least one test ID or tag ID in either test selector group. |
 **Selectors** | Pointer to [**NullableOpenTelemetryMetricV1Selectors**](OpenTelemetryMetricV1Selectors.md) |  | [optional]
 
 ## Methods

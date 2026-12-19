@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AttributesFilter** | Pointer to [**NullableOpenTelemetryLogV2AttributeExclusions**](OpenTelemetryLogV2AttributeExclusions.md) |  | [optional]
+**Attributes** | Pointer to [**NullableOpenTelemetryLogV2AttributesFilter**](OpenTelemetryLogV2AttributesFilter.md) |  | [optional]
 
 ## Methods
 
@@ -25,42 +25,42 @@ NewOpenTelemetryLogV2FilterWithDefaults instantiates a new OpenTelemetryLogV2Fil
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetAttributesFilter
+### GetAttributes
 
-`func (o *OpenTelemetryLogV2Filter) GetAttributesFilter() OpenTelemetryLogV2AttributeExclusions`
+`func (o *OpenTelemetryLogV2Filter) GetAttributes() OpenTelemetryLogV2AttributesFilter`
 
-GetAttributesFilter returns the AttributesFilter field if non-nil, zero value otherwise.
+GetAttributes returns the Attributes field if non-nil, zero value otherwise.
 
-### GetAttributesFilterOk
+### GetAttributesOk
 
-`func (o *OpenTelemetryLogV2Filter) GetAttributesFilterOk() (*OpenTelemetryLogV2AttributeExclusions, bool)`
+`func (o *OpenTelemetryLogV2Filter) GetAttributesOk() (*OpenTelemetryLogV2AttributesFilter, bool)`
 
-GetAttributesFilterOk returns a tuple with the AttributesFilter field if it's non-nil, zero value otherwise
+GetAttributesOk returns a tuple with the Attributes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetAttributesFilter
+### SetAttributes
 
-`func (o *OpenTelemetryLogV2Filter) SetAttributesFilter(v OpenTelemetryLogV2AttributeExclusions)`
+`func (o *OpenTelemetryLogV2Filter) SetAttributes(v OpenTelemetryLogV2AttributesFilter)`
 
-SetAttributesFilter sets AttributesFilter field to given value.
+SetAttributes sets Attributes field to given value.
 
-### HasAttributesFilter
+### HasAttributes
 
-`func (o *OpenTelemetryLogV2Filter) HasAttributesFilter() bool`
+`func (o *OpenTelemetryLogV2Filter) HasAttributes() bool`
 
-HasAttributesFilter returns a boolean if a field has been set.
+HasAttributes returns a boolean if a field has been set.
 
-### SetAttributesFilterNil
+### SetAttributesNil
 
-`func (o *OpenTelemetryLogV2Filter) SetAttributesFilterNil()`
+`func (o *OpenTelemetryLogV2Filter) SetAttributesNil()`
 
-SetAttributesFilterNil sets the value for AttributesFilter to be an explicit nil
+SetAttributesNil sets the value for Attributes to be an explicit nil
 
-### UnsetAttributesFilter
+### UnsetAttributes
 
-`func (o *OpenTelemetryLogV2Filter) UnsetAttributesFilter()`
+`func (o *OpenTelemetryLogV2Filter) UnsetAttributes()`
 
-UnsetAttributesFilter ensures that no value is present for AttributesFilter, not even an explicit nil
+UnsetAttributes ensures that no value is present for Attributes, not even an explicit nil
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

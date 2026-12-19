@@ -31,6 +31,9 @@ const (
 	V2METRICATTRIBUTEFILTERNAME_HTTP_REQUEST_METHOD                             V2MetricAttributeFilterName = "http.request.method"
 	V2METRICATTRIBUTEFILTERNAME_HTTP_RESPONSE_STATUS_CODE                       V2MetricAttributeFilterName = "http.response.status_code"
 	V2METRICATTRIBUTEFILTERNAME_HTTP_ROUTE                                      V2MetricAttributeFilterName = "http.route"
+	V2METRICATTRIBUTEFILTERNAME_MEETING_APP                                     V2MetricAttributeFilterName = "meeting.app"
+	V2METRICATTRIBUTEFILTERNAME_MEETING_DOMAIN                                  V2MetricAttributeFilterName = "meeting.domain"
+	V2METRICATTRIBUTEFILTERNAME_MEETING_ID                                      V2MetricAttributeFilterName = "meeting.id"
 	V2METRICATTRIBUTEFILTERNAME_NETWORK_AS_PATH                                 V2MetricAttributeFilterName = "network.as.path"
 	V2METRICATTRIBUTEFILTERNAME_NETWORK_CARRIER_NAME                            V2MetricAttributeFilterName = "network.carrier.name"
 	V2METRICATTRIBUTEFILTERNAME_NETWORK_CELLULAR_GENERATION                     V2MetricAttributeFilterName = "network.cellular.generation"
@@ -50,6 +53,7 @@ const (
 	V2METRICATTRIBUTEFILTERNAME_NETWORK_WIFI_SSID                               V2MetricAttributeFilterName = "network.wifi.ssid"
 	V2METRICATTRIBUTEFILTERNAME_SERVER_ADDRESS                                  V2MetricAttributeFilterName = "server.address"
 	V2METRICATTRIBUTEFILTERNAME_SERVER_PORT                                     V2MetricAttributeFilterName = "server.port"
+	V2METRICATTRIBUTEFILTERNAME_SESSION_ID                                      V2MetricAttributeFilterName = "session.id"
 	V2METRICATTRIBUTEFILTERNAME_SIP_RESPONSE_STATUS_CODE                        V2MetricAttributeFilterName = "sip.response.status_code"
 	V2METRICATTRIBUTEFILTERNAME_TARGET_TYPE                                     V2MetricAttributeFilterName = "target.type"
 	V2METRICATTRIBUTEFILTERNAME_THOUSANDEYES_MONITOR_ID                         V2MetricAttributeFilterName = "thousandeyes.monitor.id"
@@ -90,9 +94,17 @@ const (
 	V2METRICATTRIBUTEFILTERNAME_THOUSANDEYES_TEST_STEP                          V2MetricAttributeFilterName = "thousandeyes.test.step"
 	V2METRICATTRIBUTEFILTERNAME_THOUSANDEYES_TEST_TYPE                          V2MetricAttributeFilterName = "thousandeyes.test.type"
 	V2METRICATTRIBUTEFILTERNAME_THOUSANDEYES_TRIGGERING_AGENT_ID                V2MetricAttributeFilterName = "thousandeyes.triggering.agent.id"
+	V2METRICATTRIBUTEFILTERNAME_TLS_CIPHER                                      V2MetricAttributeFilterName = "tls.cipher"
+	V2METRICATTRIBUTEFILTERNAME_TLS_PROTOCOL_NAME                               V2MetricAttributeFilterName = "tls.protocol.name"
+	V2METRICATTRIBUTEFILTERNAME_TLS_PROTOCOL_VERSION                            V2MetricAttributeFilterName = "tls.protocol.version"
 	V2METRICATTRIBUTEFILTERNAME_TRANSITION_TYPE                                 V2MetricAttributeFilterName = "transition.type"
 	V2METRICATTRIBUTEFILTERNAME_URL_SCHEME                                      V2MetricAttributeFilterName = "url.scheme"
 	V2METRICATTRIBUTEFILTERNAME_VPN_VENDOR                                      V2MetricAttributeFilterName = "vpn.vendor"
+	V2METRICATTRIBUTEFILTERNAME_WEBRTC_CANDIDATE_ID                             V2MetricAttributeFilterName = "webrtc.candidate.id"
+	V2METRICATTRIBUTEFILTERNAME_WEBRTC_MEDIA_KIND                               V2MetricAttributeFilterName = "webrtc.media.kind"
+	V2METRICATTRIBUTEFILTERNAME_WEBRTC_PEER_CONNECTION_ID                       V2MetricAttributeFilterName = "webrtc.peer.connection.id"
+	V2METRICATTRIBUTEFILTERNAME_WEBRTC_QUALITY                                  V2MetricAttributeFilterName = "webrtc.quality"
+	V2METRICATTRIBUTEFILTERNAME_WEBRTC_TOPOLOGY                                 V2MetricAttributeFilterName = "webrtc.topology"
 	V2METRICATTRIBUTEFILTERNAME_UNKNOWN                                         V2MetricAttributeFilterName = "unknown"
 )
 
@@ -110,6 +122,9 @@ var AllowedV2MetricAttributeFilterNameEnumValues = []V2MetricAttributeFilterName
 	"http.request.method",
 	"http.response.status_code",
 	"http.route",
+	"meeting.app",
+	"meeting.domain",
+	"meeting.id",
 	"network.as.path",
 	"network.carrier.name",
 	"network.cellular.generation",
@@ -129,6 +144,7 @@ var AllowedV2MetricAttributeFilterNameEnumValues = []V2MetricAttributeFilterName
 	"network.wifi.ssid",
 	"server.address",
 	"server.port",
+	"session.id",
 	"sip.response.status_code",
 	"target.type",
 	"thousandeyes.monitor.id",
@@ -169,9 +185,17 @@ var AllowedV2MetricAttributeFilterNameEnumValues = []V2MetricAttributeFilterName
 	"thousandeyes.test.step",
 	"thousandeyes.test.type",
 	"thousandeyes.triggering.agent.id",
+	"tls.cipher",
+	"tls.protocol.name",
+	"tls.protocol.version",
 	"transition.type",
 	"url.scheme",
 	"vpn.vendor",
+	"webrtc.candidate.id",
+	"webrtc.media.kind",
+	"webrtc.peer.connection.id",
+	"webrtc.quality",
+	"webrtc.topology",
 	"unknown",
 }
 

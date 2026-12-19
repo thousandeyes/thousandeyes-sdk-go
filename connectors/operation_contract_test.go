@@ -2,7 +2,7 @@ package connectors
 
 import (
 	"encoding/json"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/client"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/client"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -35,6 +35,25 @@ func TestOpenTelemetryContractVariants(t *testing.T) {
 			}
 			if sent["enabled"] != false {
 				t.Fatalf("false lost: %s", raw)
+			}
+			filters := sent["processors"].(map[string]interface{})["filter"].(map[string]interface{})
+			if _, ok := filters["attributes"]; !ok {
+				t.Fatalf("missing attributes: %s", raw)
+			}
+			for _, key := range []string{"testTypesFilter", "metricsFilter", "attributesFilter"} {
+				if _, ok := filters[key]; ok {
+					t.Fatalf("old filter key %s: %s", key, raw)
+				}
+			}
+			if tc.name != "LogV2" {
+				if _, ok := filters["testTypes"]; !ok {
+					t.Fatalf("missing testTypes: %s", raw)
+				}
+			}
+			if tc.name == "MetricV1" || tc.name == "MetricV2" {
+				if _, ok := filters["metrics"]; !ok {
+					t.Fatalf("missing metrics: %s", raw)
+				}
 			}
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				if r.Method != "PUT" || r.URL.Path != "/operations/opentelemetry/operation-id" || r.URL.Query().Get("aid") != "1234" {
@@ -87,8 +106,8 @@ func TestOpenTelemetryContractVariants(t *testing.T) {
 func TestOpenTelemetryCatalogSizes(t *testing.T) {
 	// The custom generator adds an unknown fallback, in addition to the upstream catalog.
 	counts := map[string]struct{ got, want int }{
-		"v1 metrics": {len(AllowedV1MetricFilterNameEnumValues), 34}, "v2 metrics": {len(AllowedV2MetricFilterNameEnumValues), 65},
-		"v1 attributes": {len(AllowedV1MetricAttributeFilterNameEnumValues), 54}, "v2 attributes": {len(AllowedV2MetricAttributeFilterNameEnumValues), 75},
+		"v1 metrics": {len(AllowedV1MetricFilterNameEnumValues), 34}, "v2 metrics": {len(AllowedV2MetricFilterNameEnumValues), 78},
+		"v1 attributes": {len(AllowedV1MetricAttributeFilterNameEnumValues), 54}, "v2 attributes": {len(AllowedV2MetricAttributeFilterNameEnumValues), 87},
 		"log attributes": {len(AllowedV2LogAttributeFilterNameEnumValues), 8}, "trace attributes": {len(AllowedV2TraceAttributeFilterNameEnumValues), 39},
 	}
 	for name, c := range counts {
@@ -100,17 +119,17 @@ func TestOpenTelemetryCatalogSizes(t *testing.T) {
 
 func buildMetricV1Contract() OpenTelemetryOperation {
 	f := NewOpenTelemetryMetricV1Filter()
-	f.SetAttributesFilter(*NewOpenTelemetryMetricV1AttributeExclusions())
-	a := f.GetAttributesFilter()
+	f.SetAttributes(*NewOpenTelemetryMetricV1AttributesFilter())
+	a := f.GetAttributes()
 	a.SetExclude([]V1MetricAttributeFilterName{V1METRICATTRIBUTEFILTERNAME_AGENT_NAME})
-	f.SetAttributesFilter(a)
+	f.SetAttributes(a)
 
-	m := NewOpenTelemetryMetricV1MetricExclusions()
+	m := NewOpenTelemetryMetricV1MetricsFilter()
 	m.SetExclude([]V1MetricFilterName{V1METRICFILTERNAME_HTTP_METRICS_AVAILABILITY})
-	f.SetMetricsFilter(*m)
+	f.SetMetrics(*m)
 	types := NewOpenTelemetryTestTypesFilter()
 	types.SetInclude([]TestType{TESTTYPE_HTTP_SERVER})
-	f.SetTestTypesFilter(*types)
+	f.SetTestTypes(*types)
 	processors := NewOpenTelemetryMetricV1Processors()
 	processors.SetFilter(*f)
 	leaf := NewOpenTelemetryMetricV1Operation("contract", false, "metric", "v1", *NewOpenTelemetryMetricV1Input([]OpenTelemetryMetricV1Source{OPENTELEMETRYMETRICV1SOURCE_TEST_RESULT}))
@@ -120,17 +139,17 @@ func buildMetricV1Contract() OpenTelemetryOperation {
 }
 func buildMetricV2Contract() OpenTelemetryOperation {
 	f := NewOpenTelemetryMetricV2Filter()
-	f.SetAttributesFilter(*NewOpenTelemetryMetricV2AttributeExclusions())
-	a := f.GetAttributesFilter()
+	f.SetAttributes(*NewOpenTelemetryMetricV2AttributesFilter())
+	a := f.GetAttributes()
 	a.SetExclude([]V2MetricAttributeFilterName{V2METRICATTRIBUTEFILTERNAME_SERVER_ADDRESS})
-	f.SetAttributesFilter(a)
+	f.SetAttributes(a)
 
-	m := NewOpenTelemetryMetricV2MetricExclusions()
+	m := NewOpenTelemetryMetricV2MetricsFilter()
 	m.SetExclude([]V2MetricFilterName{V2METRICFILTERNAME_HTTP_SERVER_REQUEST_DURATION})
-	f.SetMetricsFilter(*m)
+	f.SetMetrics(*m)
 	types := NewOpenTelemetryTestTypesFilter()
 	types.SetInclude([]TestType{TESTTYPE_HTTP_SERVER})
-	f.SetTestTypesFilter(*types)
+	f.SetTestTypes(*types)
 	processors := NewOpenTelemetryMetricV2Processors()
 	processors.SetFilter(*f)
 	leaf := NewOpenTelemetryMetricV2Operation("contract", false, "metric", "v2", *NewOpenTelemetryMetricV2Input([]OpenTelemetryMetricV2Source{OPENTELEMETRYMETRICV2SOURCE_TEST_RESULT}))
@@ -140,10 +159,10 @@ func buildMetricV2Contract() OpenTelemetryOperation {
 }
 func buildLogV2Contract() OpenTelemetryOperation {
 	f := NewOpenTelemetryLogV2Filter()
-	f.SetAttributesFilter(*NewOpenTelemetryLogV2AttributeExclusions())
-	a := f.GetAttributesFilter()
+	f.SetAttributes(*NewOpenTelemetryLogV2AttributesFilter())
+	a := f.GetAttributes()
 	a.SetExclude([]V2LogAttributeFilterName{V2LOGATTRIBUTEFILTERNAME_USER_EMAIL})
-	f.SetAttributesFilter(a)
+	f.SetAttributes(a)
 
 	processors := NewOpenTelemetryLogV2Processors()
 	processors.SetFilter(*f)
@@ -154,14 +173,14 @@ func buildLogV2Contract() OpenTelemetryOperation {
 }
 func buildTraceV2Contract() OpenTelemetryOperation {
 	f := NewOpenTelemetryTraceV2Filter()
-	f.SetAttributesFilter(*NewOpenTelemetryTraceV2AttributeExclusions())
-	a := f.GetAttributesFilter()
+	f.SetAttributes(*NewOpenTelemetryTraceV2AttributesFilter())
+	a := f.GetAttributes()
 	a.SetExclude([]V2TraceAttributeFilterName{V2TRACEATTRIBUTEFILTERNAME_CLOUD_PROVIDER})
-	f.SetAttributesFilter(a)
+	f.SetAttributes(a)
 
 	types := NewOpenTelemetryTestTypesFilter()
 	types.SetInclude([]TestType{TESTTYPE_HTTP_SERVER})
-	f.SetTestTypesFilter(*types)
+	f.SetTestTypes(*types)
 	processors := NewOpenTelemetryTraceV2Processors()
 	processors.SetFilter(*f)
 	leaf := NewOpenTelemetryTraceV2Operation("contract", false, "trace", "v2", *NewOpenTelemetryTraceV2Input([]OpenTelemetryTraceV2Source{OPENTELEMETRYTRACEV2SOURCE_HAR}))
@@ -174,7 +193,7 @@ func TestOpenTelemetryOptionalReplacementSettings(t *testing.T) {
 	for _, raw := range []string{
 		`{"name":"x","enabled":false,"signal":"metric","dataModelVersion":"v2","input":{"sources":["test-result"]}}`,
 		`{"name":"x","enabled":false,"signal":"metric","dataModelVersion":"v2","input":{"sources":["test-result"],"selectors":null},"processors":null}`,
-		`{"name":"x","enabled":false,"signal":"metric","dataModelVersion":"v2","input":{"sources":["test-result"],"selectors":{}},"processors":{"filter":{"testTypesFilter":{"include":[]},"metricsFilter":{"exclude":[]},"attributesFilter":{"exclude":[]}}}}`,
+		`{"name":"x","enabled":false,"signal":"metric","dataModelVersion":"v2","input":{"sources":["test-result"],"selectors":{}},"processors":{"filter":{"testTypes":{"include":[]},"metrics":{"exclude":[]},"attributes":{"exclude":[]}}}}`,
 	} {
 		var value OpenTelemetryOperation
 		if err := json.Unmarshal([]byte(raw), &value); err != nil {
@@ -194,9 +213,9 @@ func TestOpenTelemetryOptionalReplacementSettings(t *testing.T) {
 		}
 		if f, ok := result["processors"].(map[string]interface{}); ok && f["filter"] != nil {
 			lists := f["filter"].(map[string]interface{})
-			for _, key := range []string{"testTypesFilter", "metricsFilter", "attributesFilter"} {
+			for _, key := range []string{"testTypes", "metrics", "attributes"} {
 				name := "exclude"
-				if key == "testTypesFilter" {
+				if key == "testTypes" {
 					name = "include"
 				}
 				xs, ok := lists[key].(map[string]interface{})[name].([]interface{})

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Sources** | [**[]OpenTelemetryLogV2Source**](OpenTelemetryLogV2Source.md) | The sources to export. At least one source is required. activity-log uses account-group scope and does not use selectors. Exporting &#x60;activity-log&#x60; requires the *View activity log for all users in account group* permission (&#x60;AUDIT_USER_EVENTS_READ_ALL_USERS_IN_ACCOUNT&#x60;). |
+**Sources** | [**[]OpenTelemetryLogV2Source**](OpenTelemetryLogV2Source.md) | The sources to export. Must contain only activity-log. activity-log uses account-group scope and does not use selectors. Exporting &#x60;activity-log&#x60; requires the *View activity log for all users in account group* permission (&#x60;AUDIT_USER_EVENTS_READ_ALL_USERS_IN_ACCOUNT&#x60;). |
 
 ## Methods
 

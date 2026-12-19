@@ -12,7 +12,7 @@ package connectors
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/thousandeyes/thousandeyes-sdk-go/v4/internal/utils"
+	"github.com/thousandeyes/thousandeyes-sdk-go/v5/internal/utils"
 )
 
 // checks if the OpenTelemetryTraceV2Input type satisfies the MappedNullable interface at compile time
@@ -20,7 +20,7 @@ var _ utils.MappedNullable = &OpenTelemetryTraceV2Input{}
 
 // OpenTelemetryTraceV2Input The sources and selectors for the operation.
 type OpenTelemetryTraceV2Input struct {
-	// The sources to export. At least one source is required. har and netpath use networkAppSyntheticsTests.
+	// The sources to export. An empty list exports no data. har and netpath use networkAppSyntheticsTests. Nonempty test selections require either source.
 	Sources   []OpenTelemetryTraceV2Source          `json:"sources"`
 	Selectors NullableOpenTelemetryTraceV2Selectors `json:"selectors,omitempty"`
 }
